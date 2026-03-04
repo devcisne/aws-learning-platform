@@ -1,4 +1,4 @@
-import baseConfig from '@ultimate-monorepo/config/eslint/base';
+import baseConfig from '@aws-learning-platform/config/eslint/base';
 import vitest from 'eslint-plugin-vitest';
 import globals from 'globals';
 

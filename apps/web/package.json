@@ -14,15 +14,16 @@
     "clean": "rm -rf .next"
   },
   "dependencies": {
-    "@ultimate-monorepo/utils": "workspace:*",
+    "@aws-learning-platform/utils": "workspace:*",
     "@headlessui/react": "^2.2.9",
     "clsx": "^2.1.1",
+    "motion": "^12.23.24",
     "next": "15.5.4",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "@ultimate-monorepo/config": "workspace:*",
+    "@aws-learning-platform/config": "workspace:*",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",

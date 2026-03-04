@@ -1,7 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
-import { hello } from '@ultimate-monorepo/utils';
-import { HttpStatus } from '@ultimate-monorepo/types';
+import { hello } from '@aws-learning-platform/utils';
+import { HttpStatus } from '@aws-learning-platform/types';
 
 @Controller()
 export class AppController {

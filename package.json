@@ -1,5 +1,5 @@
 {
-    "name": "ultimate-monorepo-template",
+    "name": "aws-learning-platform",
     "private": true,
     "packageManager": "pnpm@10.18.1",
     "engines": {

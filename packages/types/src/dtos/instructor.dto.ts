@@ -1,4 +1,4 @@
-import { MoneyUtils } from '@ultimate-monorepo/utils';
+import { MoneyUtils } from '@aws-learning-platform/utils';
 
 /**
  * DTO for instructor data sent to the frontend

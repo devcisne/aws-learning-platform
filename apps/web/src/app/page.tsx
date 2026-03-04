@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { hello } from '@ultimate-monorepo/utils';
+import { hello } from '@aws-learning-platform/utils';
 
 export default function Home() {
   return (

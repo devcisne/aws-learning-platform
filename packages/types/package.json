@@ -1,5 +1,5 @@
 {
-    "name": "@ultimate-monorepo/types",
+    "name": "@aws-learning-platform/types",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -17,7 +17,7 @@
         "clean": "rm -rf dist"
     },
     "dependencies": {
-        "@ultimate-monorepo/utils": "workspace:*"
+        "@aws-learning-platform/utils": "workspace:*"
     },
     "devDependencies": {
         "typescript": "^5.7.3"

@@ -1,3 +1,3 @@
-import nextConfig from '@ultimate-monorepo/config/eslint/next';
+import nextConfig from '@aws-learning-platform/config/eslint/next';
 
 export default nextConfig;
