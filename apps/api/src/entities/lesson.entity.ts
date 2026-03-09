@@ -35,7 +35,7 @@ export class LessonEntity {
     @Column({ type: 'text' })
     contentMarkdown: string;
 
-    @Column({ nullable: true })
+    @Column({ type: 'text', nullable: true })
     awsDocsUrl: string | null;
 
     @Column({ type: 'integer', default: 0 })
