@@ -72,5 +72,3 @@ logs/
 # Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
-# Local documentation notes (intentionally not committed)
-docs/
