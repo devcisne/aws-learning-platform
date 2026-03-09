@@ -6,7 +6,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
-export type UserRole = 'student' | 'instructor' | 'admin';
+export type UserRole = 'student' | 'admin';
 
 @Entity('users')
 export class UserEntity {
@@ -24,19 +24,10 @@ export class UserEntity {
 
   @Column({
     type: 'simple-enum',
-    enum: ['student', 'instructor', 'admin'],
+    enum: ['student', 'admin'],
     default: 'student',
   })
   role: UserRole;
-
-  @Column({ nullable: true })
-  bio?: string;
-
-  @Column({ nullable: true })
-  qualifications?: string;
-
-  @Column('integer', { nullable: true })
-  hourlyRateCents?: number;
 
   @CreateDateColumn()
   createdAt: Date;

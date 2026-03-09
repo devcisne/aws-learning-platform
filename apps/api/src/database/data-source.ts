@@ -5,7 +5,7 @@ dotenv.config({ path: '.env.local' });
 
 export const AppDataSource = new DataSource({
   type: 'sqlite',
-  database: process.env.DATABASE_PATH || 'apps/api/data/database.sqlite',
+  database: process.env.DATABASE_PATH || 'data/database.sqlite',
   entities: ['src/**/*.entity{.ts,.js}'],
   migrations: ['src/migrations/*{.ts,.js}'],
   synchronize: false,

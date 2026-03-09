@@ -7,11 +7,11 @@ export const getDatabaseConfig = (
   type: 'sqlite',
   database: configService.get<string>(
     'DATABASE_PATH',
-    'apps/api/data/database.sqlite',
+    'data/database.sqlite',
   ),
   entities: ['dist/**/*.entity{.ts,.js}'],
   migrations: ['dist/migrations/*{.ts,.js}'],
-  synchronize: configService.get<string>('NODE_ENV') !== 'production', // Use migrations in production
+  synchronize: false,
   logging: configService.get<string>('NODE_ENV') === 'development',
   dropSchema: false,
 });
