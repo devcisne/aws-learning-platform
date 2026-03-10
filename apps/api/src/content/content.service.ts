@@ -1,6 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ExamCode } from '@aws-learning-platform/types';
+import {
+    ExamCode,
+    ExamDomainsResponseDto,
+    TopicLessonsResponseDto,
+} from '@aws-learning-platform/types';
 import { Repository } from 'typeorm';
 import { ExamEntity, TopicEntity } from '../entities';
 
@@ -13,7 +17,7 @@ export class ContentService {
         private readonly topicRepository: Repository<TopicEntity>,
     ) { }
 
-    async getExamDomains(code: ExamCode) {
+    async getExamDomains(code: ExamCode): Promise<ExamDomainsResponseDto> {
         const exam = await this.examRepository.findOne({
             where: { code },
             relations: {
@@ -38,7 +42,7 @@ export class ContentService {
         return {
             exam: {
                 id: exam.id,
-                code: exam.code,
+                code: exam.code as ExamCode,
                 title: exam.title,
             },
             domains: exam.domains.map((domain) => ({
@@ -56,7 +60,7 @@ export class ContentService {
         };
     }
 
-    async getTopicLessons(topicId: string) {
+    async getTopicLessons(topicId: string): Promise<TopicLessonsResponseDto> {
         const topic = await this.topicRepository.findOne({
             where: { id: topicId },
             relations: {

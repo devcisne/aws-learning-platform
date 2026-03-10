@@ -7,10 +7,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
-import { UserEntity, UserRole } from '../entities';
+import { AuthUser, UserRole } from '@aws-learning-platform/types';
+import { UserEntity } from '../entities';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-import { AuthUser } from './types/auth-user.type';
 
 @Injectable()
 export class AuthService {
@@ -35,7 +35,7 @@ export class AuthService {
             email: dto.email.toLowerCase(),
             name: dto.name,
             passwordHash,
-            role: 'student',
+            role: UserRole.STUDENT,
         });
 
         const saved = await this.usersRepository.save(user);
@@ -88,7 +88,7 @@ export class AuthService {
             id: user.id,
             email: user.email,
             name: user.name,
-            role: user.role as UserRole,
+            role: user.role,
         };
     }
 }

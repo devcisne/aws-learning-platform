@@ -1,4 +1,4 @@
-import { UserRole } from '../../entities';
+import { UserRole } from './user-role';
 
 export type AuthUser = {
     id: string;

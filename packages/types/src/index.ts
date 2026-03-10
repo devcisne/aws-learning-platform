@@ -12,7 +12,10 @@ export enum HttpStatus {
 // DTOs
 export * from './dtos/instructor.dto';
 export * from './dtos/item.dto';
+export * from './dtos/content.dto';
 export * from './exam-code';
+export * from './user-role';
+export * from './auth-user';
 
 // Export everything (add more exports as you develop)
 export { };

@@ -5,8 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-
-export type UserRole = 'student' | 'admin';
+import { UserRole } from '@aws-learning-platform/types';
 
 @Entity('users')
 export class UserEntity {
@@ -24,8 +23,8 @@ export class UserEntity {
 
   @Column({
     type: 'simple-enum',
-    enum: ['student', 'admin'],
-    default: 'student',
+    enum: [UserRole.STUDENT, UserRole.ADMIN],
+    default: UserRole.STUDENT,
   })
   role: UserRole;
 
