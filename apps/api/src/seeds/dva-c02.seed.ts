@@ -1,4 +1,5 @@
 import { DataSource } from 'typeorm';
+import { ExamCode } from '@aws-learning-platform/types';
 import { DomainEntity, ExamEntity, LessonEntity, TopicEntity } from '../entities';
 
 type LessonSeed = {
@@ -105,11 +106,11 @@ export async function seedDvaC02Structure(dataSource: DataSource): Promise<void>
     const topicRepo = dataSource.getRepository(TopicEntity);
     const lessonRepo = dataSource.getRepository(LessonEntity);
 
-    let exam = await examRepo.findOne({ where: { code: 'dva-c02' } });
+    let exam = await examRepo.findOne({ where: { code: ExamCode.DVA_C02 } });
 
     if (!exam) {
         exam = examRepo.create({
-            code: 'dva-c02',
+            code: ExamCode.DVA_C02,
             title: 'AWS Certified Developer - Associate',
             description: 'Structured study content for DVA-C02 exam preparation.',
             isActive: true,
