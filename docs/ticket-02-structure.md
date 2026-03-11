@@ -191,7 +191,7 @@ Response (example):
 
 ### UI
 - [x] User can navigate Domain -> Topic -> Lesson
-- [ ] Loading state implemented (can be improved with `loading.tsx` pages)
+- [x] Loading state implemented (`/study/loading.tsx` generic segment loading)
 - [x] Empty state implemented
 - [x] Error state implemented
 
