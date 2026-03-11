@@ -153,6 +153,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@aws-learning-platform/types':
+        specifier: workspace:*
+        version: link:../../packages/types
       '@aws-learning-platform/utils':
         specifier: workspace:*
         version: link:../../packages/utils
