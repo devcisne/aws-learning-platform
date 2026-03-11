@@ -4,3 +4,6 @@ export * from './exam.entity';
 export * from './domain.entity';
 export * from './topic.entity';
 export * from './lesson.entity';
+export * from './question.entity';
+export * from './question-option.entity';
+export * from './quiz-attempt.entity';

@@ -1,0 +1,57 @@
+import {
+    Entity,
+    PrimaryGeneratedColumn,
+    Column,
+    CreateDateColumn,
+    UpdateDateColumn,
+    ManyToOne,
+    JoinColumn,
+    Index,
+} from 'typeorm';
+import { UserEntity } from './user.entity';
+import { TopicEntity } from './topic.entity';
+
+export type QuizMode = 'topic' | 'mixed' | 'exam';
+export type QuizAttemptStatus = 'in_progress' | 'completed';
+
+@Entity('quiz_attempts')
+@Index(['userId', 'status'])
+export class QuizAttemptEntity {
+    @PrimaryGeneratedColumn('uuid')
+    id: string;
+
+    @Column()
+    userId: string;
+
+    @ManyToOne(() => UserEntity, { onDelete: 'CASCADE' })
+    @JoinColumn({ name: 'userId' })
+    user: UserEntity;
+
+    @Column({ type: 'simple-enum', enum: ['topic', 'mixed', 'exam'] })
+    mode: QuizMode;
+
+    @Column({ nullable: true })
+    topicId: string | null;
+
+    @ManyToOne(() => TopicEntity, { onDelete: 'SET NULL', nullable: true })
+    @JoinColumn({ name: 'topicId' })
+    topic: TopicEntity | null;
+
+    @Column({ type: 'simple-enum', enum: ['in_progress', 'completed'], default: 'in_progress' })
+    status: QuizAttemptStatus;
+
+    @Column({ type: 'integer' })
+    totalQuestions: number;
+
+    @Column({ type: 'datetime' })
+    startedAt: Date;
+
+    @Column({ type: 'datetime', nullable: true })
+    finishedAt: Date | null;
+
+    @CreateDateColumn()
+    createdAt: Date;
+
+    @UpdateDateColumn()
+    updatedAt: Date;
+}

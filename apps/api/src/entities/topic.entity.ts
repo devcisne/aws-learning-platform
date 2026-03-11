@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 import { DomainEntity } from './domain.entity';
 import { LessonEntity } from './lesson.entity';
+import { QuestionEntity } from './question.entity';
 
 @Entity('topics')
 @Index(['domainId', 'slug'], { unique: true })
@@ -39,6 +40,9 @@ export class TopicEntity {
 
     @OneToMany(() => LessonEntity, (lesson) => lesson.topic)
     lessons: LessonEntity[];
+
+    @OneToMany(() => QuestionEntity, (question) => question.topic)
+    questions: QuestionEntity[];
 
     @CreateDateColumn()
     createdAt: Date;
