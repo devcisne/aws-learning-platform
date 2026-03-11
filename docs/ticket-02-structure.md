@@ -1,4 +1,8 @@
-# Ticket 02 — DVA-C02 Structure Browsing (Pre-Implementation Spec)
+# Ticket 02 — DVA-C02 Structure Browsing
+
+## Status
+
+Implemented ✅
 
 ## Objective
 Deliver the first true **vertical slice** (backend + frontend) so users can browse the DVA-C02 learning structure end-to-end:
@@ -28,7 +32,7 @@ This ticket establishes the content foundation used by all quiz and progress tic
    - Seed at least one lesson per topic
 
 4. **Read APIs**
-   - `GET /exam/dva-c02/domains`
+   - `GET /exam/:code/domains`
    - `GET /topics/:id/lessons`
    - Return stable payload shape for web consumption
 
@@ -153,9 +157,12 @@ Response (example):
 ## Frontend implementation notes
 
 - Keep routing simple and explicit (App Router):
-  - `/study` (domain list)
-  - `/study/domain/[domainId]` (topic list)
+  - `/study` (exam overview + domains list)
+  - `/study/domain/[domainId]` (topic list for selected domain)
   - `/study/topic/[topicId]` (lesson list/detail)
+- Web uses thin BFF/proxy routes:
+  - `/api/exam/[code]/domains`
+  - `/api/topics/[id]/lessons`
 - Prefer server-side fetch in route components for initial implementation.
 - Reuse existing shared UI components where possible; avoid design detours.
 
@@ -173,25 +180,25 @@ Response (example):
 ## Verification checklist (Definition of Done)
 
 ### Data
-- [ ] Migration generated and committed
-- [ ] Migration applied successfully
-- [ ] Seed data inserted and queryable
+- [x] Migration generated and committed
+- [x] Migration applied successfully
+- [x] Seed data inserted and queryable
 
 ### API
-- [ ] `/exam/dva-c02/domains` returns domains + nested topics
-- [ ] `/topics/:id/lessons` returns lesson list/content
-- [ ] Error cases return expected status codes
+- [x] `/exam/:code/domains` returns domains + nested topics
+- [x] `/topics/:id/lessons` returns lesson list/content
+- [x] Error cases return expected status codes
 
 ### UI
-- [ ] User can navigate Domain -> Topic -> Lesson
-- [ ] Loading state implemented
-- [ ] Empty state implemented
-- [ ] Error state implemented
+- [x] User can navigate Domain -> Topic -> Lesson
+- [ ] Loading state implemented (can be improved with `loading.tsx` pages)
+- [x] Empty state implemented
+- [x] Error state implemented
 
 ### Stability
-- [ ] `pnpm --dir apps/api build` passes
-- [ ] `pnpm --dir apps/web build` passes
-- [ ] Ticket 1 auth endpoints still working
+- [x] `pnpm --dir apps/api build` passes
+- [x] `pnpm --dir apps/web build` passes
+- [x] Ticket 1 auth endpoints still working
 
 ---
 

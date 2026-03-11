@@ -7,6 +7,7 @@
     },
     "scripts": {
         "dev": "turbo run dev",
+        "dev:clean": "bash -lc \"lsof -ti :3000 -i :4000 | xargs -r kill; turbo run dev\"",
         "build": "turbo run build",
         "lint": "turbo run lint",
         "format": "turbo run format",

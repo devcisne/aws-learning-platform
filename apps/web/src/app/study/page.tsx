@@ -25,23 +25,15 @@ export default async function StudyPage() {
                         <h2 className="text-lg font-medium">
                             {domain.sortOrder}. {domain.title}
                         </h2>
-
-                        {domain.topics.length === 0 ? (
-                            <p className="mt-2 text-sm text-gray-600">No topics yet.</p>
-                        ) : (
-                            <ul className="mt-3 space-y-2">
-                                {domain.topics.map((topic) => (
-                                    <li key={topic.id}>
-                                        <Link
-                                            href={`/study/topic/${topic.id}`}
-                                            className="text-blue-600 hover:underline"
-                                        >
-                                            {domain.sortOrder}.{topic.sortOrder} {topic.title}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
+                        <p className="mt-2 text-sm text-gray-600">
+                            {domain.topics.length} topic{domain.topics.length === 1 ? '' : 's'}
+                        </p>
+                        <Link
+                            href={`/study/domain/${domain.id}`}
+                            className="mt-3 inline-block text-blue-600 hover:underline"
+                        >
+                            Browse topics →
+                        </Link>
                     </section>
                 ))}
             </div>
