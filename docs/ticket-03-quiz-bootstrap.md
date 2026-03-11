@@ -55,6 +55,43 @@ This ticket establishes the quiz foundation that Ticket 4 (answer submission + s
 
 ---
 
+## Incremental execution batches (review gate after each batch)
+
+1. **Batch A:** add backend quiz entities + exports only
+   - `Question`, `QuestionOption`, `QuizAttempt`
+   - relationships + enum fields only
+   - no migration command, no seed, no API logic yet
+
+2. **Batch B:** generate/apply migration + inspect SQL diff
+   - create migration from new entities
+   - apply migration locally
+   - verify schema/FKs/indexes/constraints
+
+3. **Batch C:** add seed data only
+   - representative question set across 2–3 topics
+   - enforce exam format constraints:
+     - single: 4 options, exactly 1 correct
+     - multi: 5 options, at least 2 correct
+
+4. **Batch D:** add quiz bootstrap API only
+   - `POST /quiz-attempts/start`
+   - auth + payload validation
+   - returns attempt metadata + initial question batch
+
+5. **Batch E:** add web quiz bootstrap flow only
+   - start page + attempt shell page
+   - BFF route wiring (`/api/quiz-attempts/start`)
+   - loading/empty/error states for start flow
+
+6. **Batch F:** verification + docs sync
+   - API and UI checks
+   - build checks (`apps/api`, `apps/web`)
+   - update checklist status in this ticket doc
+
+**Execution rule:** stop after each batch and wait for explicit review/approval before continuing.
+
+---
+
 ## Scope for this ticket
 
 ### In scope

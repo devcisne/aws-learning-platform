@@ -7,6 +7,11 @@
 - Development mode: **agentic coding** (assistant implements, developer supervises/audits/architects).
 - Planning rule: no ticket starts without clear scope, done criteria, and verification steps.
 - Documentation rule: every ticket gets its own `docs/ticket-XX-*.md` record.
+- Collaboration framework rule (mandatory for every ticket):
+  1. plan first in ticket doc,
+  2. split execution into explicit incremental batches (`Batch A`, `Batch B`, ...),
+  3. execute one batch at a time,
+  4. stop after each batch for explicit review/approval before continuing.
 - Safety rule: all environment secrets stay in `.env.local` only; never commit secrets or local DB files.
 - Change control: update this file at ticket boundaries (start/end), not mid-ticket unless scope changes.
 
@@ -176,7 +181,7 @@ Phase 4 deliverable: realistic exam rehearsal with post-attempt analysis.
    - Backend: JWT auth, `/auth/register`, `/auth/login`, `/auth/me`, users cleanup migration
    - Frontend: deferred (kept backend-first for initial foundation)
 
-2. [ ] **Ticket 2 — DVA structure browseable end-to-end**
+2. [x] **Ticket 2 — DVA structure browseable end-to-end**
    - Backend: `Exam/Domain/Topic/Lesson` entities + migration + read endpoints
    - Frontend: pages/components to list domains/topics and render lesson content
    - Done when: user can browse DVA-C02 structure from UI using live API
@@ -233,6 +238,12 @@ For each ticket, define:
 5. **Validation & errors** (expected error codes and behaviors)
 6. **Verification** (build/tests/manual API checks)
 7. **Rollback notes** (how to safely revert if needed)
+8. **Incremental batches** (`Batch A`, `Batch B`, ...), with clear review gate after each batch
+
+Execution protocol:
+- Never merge batches in one step unless explicitly approved.
+- After each completed batch, summarize changes + validation and wait for approval.
+- Only proceed when approval is given.
 
 ---
 
