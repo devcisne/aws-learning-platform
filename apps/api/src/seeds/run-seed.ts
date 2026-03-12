@@ -1,12 +1,13 @@
 import 'reflect-metadata';
 import { AppDataSource } from '../database/data-source';
-import { seedDvaC02Structure } from './dva-c02.seed';
+import { seedDvaC02QuestionBank, seedDvaC02Structure } from './dva-c02.seed';
 
 async function run() {
     await AppDataSource.initialize();
 
     try {
         await seedDvaC02Structure(AppDataSource);
+        await seedDvaC02QuestionBank(AppDataSource);
         console.log('[seed] DVA-C02 structure seeded successfully');
     } finally {
         await AppDataSource.destroy();
