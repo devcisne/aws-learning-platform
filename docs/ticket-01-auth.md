@@ -61,3 +61,111 @@ Implement a production-like authentication slice in `apps/api` with JWT auth, us
 
 - Keep auth module stable; avoid role model changes until domain model settles.
 - Add DTOs into shared package only when web starts consuming typed API client.
+
+---
+
+## Retroactive Addendum — Frontend Auth + Session Hardening Plan
+
+### Why this addendum exists
+
+Backend auth endpoints were completed in Ticket 01, but frontend auth flow was not implemented at the same time.
+As a result, downstream features (e.g., quiz start) currently require temporary manual token handling.
+
+This addendum defines the **proper production-oriented auth architecture** before continuing implementation:
+- short-lived access token,
+- refresh token in secure HttpOnly cookie,
+- refresh rotation + revocation,
+- Next BFF-mediated auth flow.
+
+### Updated objective (Ticket 01 extension)
+
+Deliver a secure end-to-end auth flow for web users so they can register/login/logout and use protected app flows (including quiz start) without manual token copy/paste.
+
+---
+
+### Full implementation checklist (extension)
+
+1. **Backend refresh/session foundation**
+   - Add refresh token issuance semantics on login/register
+   - Add `POST /auth/refresh`
+   - Add `POST /auth/logout`
+   - Add refresh token rotation + revocation persistence (DB-backed)
+
+2. **Token/cookie policy hardening**
+   - Access token remains short-lived
+   - Refresh token delivered as cookie with:
+     - `HttpOnly`
+     - `Secure` (env-aware for local dev)
+     - `SameSite=Lax` (or stricter where possible)
+     - explicit `Path` + `Max-Age`
+   - Keep strict JWT validation controls on backend
+
+3. **Next BFF auth layer**
+   - Add web auth route handlers:
+     - `/api/auth/register`
+     - `/api/auth/login`
+     - `/api/auth/refresh`
+     - `/api/auth/logout`
+     - `/api/auth/me`
+   - Route handlers set/clear cookies server-side and proxy to Nest
+   - Existing protected BFF routes use server-side auth context
+
+4. **Frontend auth pages/UX (MVP UI, secure auth)**
+   - Update landing page with auth CTAs
+   - Add `/auth/login` page
+   - Add `/auth/register` page
+   - Add authenticated nav affordance + logout action
+
+5. **Access token lifecycle in web app**
+   - Keep access token in memory only (client runtime)
+   - Add refresh-and-retry-once behavior for protected calls
+   - Remove manual JWT input from quiz start flow
+
+6. **Verification**
+   - UI flow: register -> login -> protected page access
+   - refresh flow works after access token expiration
+   - logout clears session + blocks protected calls
+   - quiz start works without token paste
+   - build checks pass for `apps/api` and `apps/web`
+
+---
+
+### Incremental execution batches (mandatory review gate)
+
+1. **Batch A — Backend refresh foundation**
+   - Refresh token persistence model + migration
+   - `POST /auth/refresh`, `POST /auth/logout`
+   - Rotation + revocation behavior
+   - **Stop for review**
+
+2. **Batch B — Next BFF auth routes + cookie wiring**
+   - Implement auth BFF route handlers
+   - Cookie set/clear and proxy behavior
+   - Integrate protected BFF route auth context
+   - **Stop for review**
+
+3. **Batch C — Frontend auth pages + session wiring**
+   - Landing/login/register/logout UX
+   - In-memory access token flow
+   - Remove manual token input from quiz start UI
+   - **Stop for review**
+
+4. **Batch D — Refresh/retry integration hardening**
+   - Guarded request helper with refresh + single retry
+   - Protected route behavior validation
+   - **Stop for review**
+
+5. **Batch E — Final verification + docs sync**
+   - Build verification (`apps/api`, `apps/web`)
+   - Manual E2E checks
+   - Update evidence/checklists in this ticket doc
+   - **Final sign-off**
+
+---
+
+### Non-goals for this extension
+
+- UI visual polish beyond MVP usability
+- Full enterprise SSO/OIDC provider integration
+- Broad unrelated refactors (e.g., quiz start quality refactor TODO)
+

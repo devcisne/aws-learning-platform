@@ -4,6 +4,8 @@
 
 In Progress 🟡 (Batch A-E complete, Batch F verification/docs update in progress)
 
+> 🔖 Pinned follow-up: `docs/todo-quiz-start-refactor.md`
+
 ## Objective
 Deliver the first true **quiz vertical slice** so an authenticated user can:
 
