@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { getDatabaseConfig } from './database/database.config';
 import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
+import { QuizModule } from './quiz/quiz.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { ContentModule } from './content/content.module';
     }),
     AuthModule,
     ContentModule,
+    QuizModule,
   ],
   controllers: [AppController],
   providers: [AppService],

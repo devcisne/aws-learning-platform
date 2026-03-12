@@ -13,6 +13,7 @@ export enum HttpStatus {
 export * from './dtos/instructor.dto';
 export * from './dtos/item.dto';
 export * from './dtos/content.dto';
+export * from './dtos/quiz.dto';
 export * from './exam-code';
 export * from './user-role';
 export * from './auth-user';

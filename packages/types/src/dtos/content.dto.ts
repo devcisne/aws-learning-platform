@@ -1,18 +1,18 @@
 import { ExamCode } from '../exam-code';
 
-export type ExamTopicDto = {
+export type ExamTopic = {
     id: string;
     slug: string;
     title: string;
     sortOrder: number;
 };
 
-export type ExamDomainDto = {
+export type ExamDomain = {
     id: string;
     slug: string;
     title: string;
     sortOrder: number;
-    topics: ExamTopicDto[];
+    topics: ExamTopic[];
 };
 
 export type ExamDomainsResponseDto = {
@@ -21,10 +21,10 @@ export type ExamDomainsResponseDto = {
         code: ExamCode;
         title: string;
     };
-    domains: ExamDomainDto[];
+    domains: ExamDomain[];
 };
 
-export type TopicLessonDto = {
+export type TopicLesson = {
     id: string;
     title: string;
     slug: string;
@@ -40,5 +40,5 @@ export type TopicLessonsResponseDto = {
         title: string;
         slug: string;
     };
-    lessons: TopicLessonDto[];
+    lessons: TopicLesson[];
 };
