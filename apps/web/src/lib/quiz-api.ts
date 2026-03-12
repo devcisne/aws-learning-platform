@@ -8,7 +8,7 @@ function getAppBaseUrl() {
 }
 
 export async function startQuizAttempt(
-    payload: StartQuizAttemptRequestDto & { token: string },
+    payload: StartQuizAttemptRequestDto,
 ): Promise<StartQuizAttemptResponseDto> {
     const apiResponse = await fetch(`${getAppBaseUrl()}/api/quiz-attempts/start`, {
         method: 'POST',

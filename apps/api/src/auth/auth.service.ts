@@ -9,16 +9,10 @@ import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'crypto';
-import { AuthUser, UserRole } from '@aws-learning-platform/types';
+import { AuthTokensResponseDto, AuthUser, UserRole } from '@aws-learning-platform/types';
 import { AuthRefreshSessionEntity, UserEntity } from '../entities';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-
-type AuthTokensResponse = {
-    accessToken: string;
-    refreshToken: string;
-    user: AuthUser;
-};
 
 @Injectable()
 export class AuthService {
@@ -31,7 +25,7 @@ export class AuthService {
         private readonly configService: ConfigService,
     ) { }
 
-    async register(dto: RegisterDto): Promise<AuthTokensResponse> {
+    async register(dto: RegisterDto): Promise<AuthTokensResponseDto> {
         const existingUser = await this.usersRepository.findOne({
             where: { email: dto.email.toLowerCase() },
         });
@@ -54,7 +48,7 @@ export class AuthService {
         return this.buildAuthResponse(saved);
     }
 
-    async login(dto: LoginDto): Promise<AuthTokensResponse> {
+    async login(dto: LoginDto): Promise<AuthTokensResponseDto> {
         const user = await this.usersRepository.findOne({
             where: { email: dto.email.toLowerCase() },
         });
@@ -71,7 +65,7 @@ export class AuthService {
         return this.buildAuthResponse(user);
     }
 
-    async refresh(refreshToken: string): Promise<AuthTokensResponse> {
+    async refresh(refreshToken: string): Promise<AuthTokensResponseDto> {
         const tokenHash = this.hashToken(refreshToken);
         const refreshSession = await this.refreshSessionsRepository.findOne({
             where: { tokenHash },
@@ -128,7 +122,7 @@ export class AuthService {
         return this.toAuthUser(user);
     }
 
-    private async buildAuthResponse(user: UserEntity): Promise<AuthTokensResponse> {
+    private async buildAuthResponse(user: UserEntity): Promise<AuthTokensResponseDto> {
         const accessToken = await this.signAccessToken(user);
         const refreshToken = await this.createRefreshSession(user.id);
 

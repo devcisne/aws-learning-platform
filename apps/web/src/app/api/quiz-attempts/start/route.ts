@@ -1,27 +1,53 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { StartQuizAttemptRequestDto } from '@aws-learning-platform/types';
+import {
+    AuthTokensResponseDto,
+    StartQuizAttemptRequestDto,
+} from '@aws-learning-platform/types';
+import {
+    clearRefreshTokenCookie,
+    getRefreshTokenFromCookie,
+    setRefreshTokenCookie,
+} from '@/lib/auth-cookie';
 
 function getApiBaseUrl() {
     return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
 }
 
-type StartQuizAttemptBody = StartQuizAttemptRequestDto & {
-    token?: string;
-};
-
 export async function POST(request: NextRequest) {
-    let body: StartQuizAttemptBody;
+    let body: StartQuizAttemptRequestDto;
 
     try {
-        body = (await request.json()) as StartQuizAttemptBody;
+        body = (await request.json()) as StartQuizAttemptRequestDto;
     } catch {
         return NextResponse.json({ message: 'Invalid JSON body' }, { status: 400 });
     }
 
-    const token = request.headers.get('x-access-token') || body.token;
-    if (!token) {
-        return NextResponse.json({ message: 'Missing access token' }, { status: 401 });
+    const refreshToken = await getRefreshTokenFromCookie();
+    if (!refreshToken) {
+        return NextResponse.json({ message: 'Missing refresh token cookie' }, { status: 401 });
     }
+
+    const refreshResponse = await fetch(`${getApiBaseUrl()}/auth/refresh`, {
+        method: 'POST',
+        headers: {
+            'content-type': 'application/json',
+        },
+        body: JSON.stringify({ refreshToken }),
+    });
+
+    if (!refreshResponse.ok) {
+        await clearRefreshTokenCookie();
+        const refreshError = await refreshResponse.json();
+        return NextResponse.json(refreshError, { status: refreshResponse.status });
+    }
+
+    const refreshPayload = (await refreshResponse.json()) as Partial<AuthTokensResponseDto> & { message?: string };
+    if (!refreshPayload.accessToken || !refreshPayload.refreshToken) {
+        await clearRefreshTokenCookie();
+        return NextResponse.json({ message: 'Invalid refresh response from auth backend' }, { status: 502 });
+    }
+
+    await setRefreshTokenCookie(refreshPayload.refreshToken);
 
     const payload: StartQuizAttemptRequestDto = {
         mode: body.mode,
@@ -33,17 +59,11 @@ export async function POST(request: NextRequest) {
         method: 'POST',
         headers: {
             'content-type': 'application/json',
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${refreshPayload.accessToken}`,
         },
         body: JSON.stringify(payload),
     });
 
-    const apiResponseBody = await apiResponse.text();
-
-    return new NextResponse(apiResponseBody, {
-        status: apiResponse.status,
-        headers: {
-            'content-type': apiResponse.headers.get('content-type') ?? 'application/json',
-        },
-    });
+    const apiResponseBody = await apiResponse.json();
+    return NextResponse.json(apiResponseBody, { status: apiResponse.status });
 }

@@ -13,7 +13,6 @@ type DomainsPayload = {
 export default function QuizStartPage() {
     const router = useRouter();
 
-    const [token, setToken] = useState('');
     const [mode, setMode] = useState<QuizMode>('topic');
     const [topicId, setTopicId] = useState('');
     const [limit, setLimit] = useState(10);
@@ -78,7 +77,6 @@ export default function QuizStartPage() {
 
         try {
             const data = await startQuizAttempt({
-                token,
                 mode,
                 topicId: mode === 'topic' ? topicId : undefined,
                 limit,
@@ -102,23 +100,9 @@ export default function QuizStartPage() {
             </Link>
 
             <h1 className="mt-3 text-2xl font-semibold">Start Quiz</h1>
-            <p className="mt-2 text-sm text-gray-600">
-                MVP note: paste a JWT access token from `/auth/login` while web auth wiring is pending.
-            </p>
+            <p className="mt-2 text-sm text-gray-600">Uses authenticated session from secure cookie.</p>
 
             <form onSubmit={handleStart} className="mt-6 space-y-4 rounded-lg border p-4">
-                <label className="block text-sm">
-                    <span className="mb-1 block font-medium">Access token</span>
-                    <textarea
-                        value={token}
-                        onChange={(event) => setToken(event.target.value)}
-                        rows={4}
-                        required
-                        className="w-full rounded border px-3 py-2 text-sm"
-                        placeholder="Paste JWT token here"
-                    />
-                </label>
-
                 <label className="block text-sm">
                     <span className="mb-1 block font-medium">Mode</span>
                     <select
