@@ -13,7 +13,7 @@ type DomainsPayload = {
 
 export default function QuizStartPage() {
     const router = useRouter();
-    const { status } = useAuth();
+    const { authedFetch, status } = useAuth();
 
     const [mode, setMode] = useState<QuizMode>('topic');
     const [topicId, setTopicId] = useState('');
@@ -88,7 +88,7 @@ export default function QuizStartPage() {
                 mode,
                 topicId: mode === 'topic' ? topicId : undefined,
                 limit,
-            });
+            }, authedFetch);
 
             const storageKey = `quiz-attempt:${data.attempt.id}`;
             sessionStorage.setItem(storageKey, JSON.stringify(data));

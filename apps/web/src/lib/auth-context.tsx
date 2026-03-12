@@ -13,6 +13,7 @@ import {
     useMemo,
     useState,
 } from 'react';
+import { createAuthedFetch } from './auth-http';
 
 type LoginPayload = {
     email: string;
@@ -34,7 +35,8 @@ type AuthContextValue = {
     login: (payload: LoginPayload) => Promise<void>;
     register: (payload: RegisterPayload) => Promise<void>;
     logout: () => Promise<void>;
-    refreshSession: () => Promise<void>;
+    refreshSession: () => Promise<AuthSessionResponseDto | null>;
+    authedFetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -60,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setStatus('unauthenticated');
     }, []);
 
-    const refreshSession = useCallback(async () => {
+    const refreshSession = useCallback(async (): Promise<AuthSessionResponseDto | null> => {
         const response = await fetch('/api/auth/refresh', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
@@ -68,16 +70,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (!response.ok) {
             clearSession();
-            return;
+            return null;
         }
 
         const data = await readJson(response);
         if (!data.accessToken || !data.user) {
             clearSession();
-            return;
+            return null;
         }
 
-        applySession({ accessToken: data.accessToken, user: data.user });
+        const session = { accessToken: data.accessToken, user: data.user };
+        applySession(session);
+        return session;
     }, [applySession, clearSession]);
 
     useEffect(() => {
@@ -119,6 +123,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearSession();
     }, [clearSession]);
 
+    const authedFetch = useMemo(
+        () => createAuthedFetch({
+            getAccessToken: () => accessToken,
+            refreshSession,
+        }),
+        [accessToken, refreshSession],
+    );
+
     const value = useMemo<AuthContextValue>(
         () => ({
             status,
@@ -128,8 +140,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             register,
             logout,
             refreshSession,
+            authedFetch,
         }),
-        [status, accessToken, user, login, logout, refreshSession, register],
+        [status, accessToken, user, login, logout, refreshSession, register, authedFetch],
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

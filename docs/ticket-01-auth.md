@@ -128,6 +128,15 @@ Deliver a secure end-to-end auth flow for web users so they can register/login/l
    - quiz start works without token paste
    - build checks pass for `apps/api` and `apps/web`
 
+### Extension completion status (current)
+
+- [x] Backend refresh/session foundation
+- [x] Token/cookie policy hardening
+- [x] Next BFF auth layer
+- [x] Frontend auth pages/UX (MVP)
+- [x] Access token lifecycle in web app (in-memory + refresh/retry-once)
+- [x] Verification (build + manual flow checks)
+
 ---
 
 ### Incremental execution batches (mandatory review gate)
@@ -160,6 +169,38 @@ Deliver a secure end-to-end auth flow for web users so they can register/login/l
    - Manual E2E checks
    - Update evidence/checklists in this ticket doc
    - **Final sign-off**
+
+### Batch completion record
+
+- [x] **Batch A — Backend refresh foundation**
+  - Refresh session persistence, rotation, revocation, and logout path implemented.
+- [x] **Batch B — Next BFF auth routes + cookie wiring**
+  - `/api/auth/login|register|refresh|logout|me` implemented with secure cookie handling.
+- [x] **Batch C — Frontend auth pages + session wiring**
+  - Added `/auth/login` and `/auth/register`, global auth provider, auth CTAs, logout action.
+  - Quiz start now session-driven (no manual token input/paste flow).
+- [x] **Batch D — Refresh/retry integration hardening**
+  - Added centralized auth-aware request helper (`auth-http.ts`) with in-flight refresh lock and single retry policy.
+  - Integrated into protected quiz start call path.
+- [x] **Batch E — Final verification + docs sync**
+  - Build and manual verification completed; documentation updated in this section.
+
+### Verification evidence (extension)
+
+- [x] `packages/types` build passed
+- [x] `apps/api` build passed
+- [x] `apps/web` build passed
+- [x] Manual auth flow verified: register → login → protected access
+- [x] Manual refresh behavior verified under active session usage
+- [x] Manual logout behavior verified (session cleared + protected path denied)
+- [x] Quiz start verified without manual token paste
+
+### Notes / implementation highlights
+
+- Shared auth DTO contracts were consolidated in `@aws-learning-platform/types` and applied end-to-end (API + web BFF).
+- `/auth/me` now has explicit shared response typing across Nest controller and BFF handler.
+- Client auth state is memory-first (access token), with refresh cookie bootstrap handled via BFF.
+- Protected client requests now use centralized `authedFetch` with refresh lock to avoid concurrent refresh storms.
 
 ---
 
