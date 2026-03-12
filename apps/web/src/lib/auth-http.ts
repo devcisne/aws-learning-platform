@@ -23,7 +23,7 @@ export const createAuthedFetch = ({
     getAccessToken,
     refreshSession,
 }: CreateAuthedFetchOptions) => {
-    return async function authedFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+    return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
         const execute = (token: string) => {
             const headers = new Headers(init?.headers);
             headers.set('authorization', `Bearer ${token}`);
