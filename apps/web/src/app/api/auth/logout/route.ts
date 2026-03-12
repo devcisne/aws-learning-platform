@@ -4,11 +4,11 @@ import {
     getRefreshTokenFromCookie,
 } from '@/lib/auth-cookie';
 
-function getApiBaseUrl() {
+const getApiBaseUrl = () => {
     return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
-}
+};
 
-export async function POST() {
+export const POST = async () => {
     const refreshToken = await getRefreshTokenFromCookie();
 
     if (refreshToken) {
@@ -23,4 +23,4 @@ export async function POST() {
 
     await clearRefreshTokenCookie();
     return new NextResponse(null, { status: 204 });
-}
+};

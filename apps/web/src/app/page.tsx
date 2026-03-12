@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AuthActions } from '@/components/auth-actions';
 
-export default function Home() {
+const Home = () => {
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col items-start justify-center gap-6 p-6">
       <AuthActions />
@@ -17,4 +17,6 @@ export default function Home() {
       </Link>
     </main>
   );
-}
+};
+
+export default Home;

@@ -3,7 +3,7 @@ import { ExamCode } from '@aws-learning-platform/types';
 import { fetchExamDomains } from '../../lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
 
-export default async function StudyPage() {
+const StudyPage = async () => {
     const data = await fetchExamDomains(ExamCode.DVA_C02);
 
     if (data.domains.length === 0) {
@@ -41,4 +41,6 @@ export default async function StudyPage() {
             </div>
         </main>
     );
-}
+};
+
+export default StudyPage;

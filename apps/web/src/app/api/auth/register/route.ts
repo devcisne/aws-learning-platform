@@ -5,11 +5,11 @@ import {
 } from '@aws-learning-platform/types';
 import { clearRefreshTokenCookie, setRefreshTokenCookie } from '@/lib/auth-cookie';
 
-function getApiBaseUrl() {
+const getApiBaseUrl = () => {
     return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
-}
+};
 
-export async function POST(request: NextRequest) {
+export const POST = async (request: NextRequest) => {
     const payload = await request.json();
 
     const apiResponse = await fetch(`${getApiBaseUrl()}/auth/register`, {
@@ -40,4 +40,4 @@ export async function POST(request: NextRequest) {
     };
 
     return NextResponse.json(responseBody, { status: apiResponse.status });
-}
+};

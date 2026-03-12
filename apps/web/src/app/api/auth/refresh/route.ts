@@ -9,11 +9,11 @@ import {
     setRefreshTokenCookie,
 } from '@/lib/auth-cookie';
 
-function getApiBaseUrl() {
+const getApiBaseUrl = () => {
     return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
-}
+};
 
-export async function POST() {
+export const POST = async () => {
     const refreshToken = await getRefreshTokenFromCookie();
     if (!refreshToken) {
         return NextResponse.json({ message: 'Missing refresh token cookie' }, { status: 401 });
@@ -49,4 +49,4 @@ export async function POST() {
     return NextResponse.json(responseBody, {
         status: apiResponse.status,
     });
-}
+};

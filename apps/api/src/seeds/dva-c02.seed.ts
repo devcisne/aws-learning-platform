@@ -193,7 +193,7 @@ const DVA_C02_QUESTION_BANK: Record<string, QuestionSeed[]> = {
     ],
 };
 
-function assertQuestionFormat(question: QuestionSeed) {
+const assertQuestionFormat = (question: QuestionSeed) => {
     const correctCount = question.options.filter((option) => option.isCorrect).length;
 
     if (question.questionType === 'single') {
@@ -212,9 +212,9 @@ function assertQuestionFormat(question: QuestionSeed) {
     if (correctCount < 2) {
         throw new Error(`[seed] multi question must have at least 2 correct options: "${question.prompt}"`);
     }
-}
+};
 
-export async function seedDvaC02Structure(dataSource: DataSource): Promise<void> {
+export const seedDvaC02Structure = async (dataSource: DataSource): Promise<void> => {
     const examRepo = dataSource.getRepository(ExamEntity);
     const domainRepo = dataSource.getRepository(DomainEntity);
     const topicRepo = dataSource.getRepository(TopicEntity);
@@ -283,9 +283,9 @@ export async function seedDvaC02Structure(dataSource: DataSource): Promise<void>
             }
         }
     }
-}
+};
 
-export async function seedDvaC02QuestionBank(dataSource: DataSource): Promise<void> {
+export const seedDvaC02QuestionBank = async (dataSource: DataSource): Promise<void> => {
     const topicRepo = dataSource.getRepository(TopicEntity);
     const questionRepo = dataSource.getRepository(QuestionEntity);
     const optionRepo = dataSource.getRepository(QuestionOptionEntity);
@@ -341,4 +341,4 @@ export async function seedDvaC02QuestionBank(dataSource: DataSource): Promise<vo
             }
         }
     }
-}
+};

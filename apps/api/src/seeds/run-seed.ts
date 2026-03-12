@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { AppDataSource } from '../database/data-source';
 import { seedDvaC02QuestionBank, seedDvaC02Structure } from './dva-c02.seed';
 
-async function run() {
+const run = async () => {
     await AppDataSource.initialize();
 
     try {
@@ -12,7 +12,7 @@ async function run() {
     } finally {
         await AppDataSource.destroy();
     }
-}
+};
 
 run().catch((error) => {
     console.error('[seed] Failed to seed DVA-C02 structure:', error);

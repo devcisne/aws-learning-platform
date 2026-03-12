@@ -1,4 +1,4 @@
-export default function StudyLoading() {
+const StudyLoading = () => {
     return (
         <main className="mx-auto max-w-4xl p-6">
             <h1 className="text-2xl font-semibold">Loading study content...</h1>
@@ -7,4 +7,6 @@ export default function StudyLoading() {
             </p>
         </main>
     );
-}
+};
+
+export default StudyLoading;

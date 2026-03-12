@@ -5,7 +5,7 @@ type TopicPageProps = {
     params: Promise<{ topicId: string }>;
 };
 
-export default async function TopicPage({ params }: TopicPageProps) {
+const TopicPage = async ({ params }: TopicPageProps) => {
     const { topicId } = await params;
     const data = await fetchTopicLessons(topicId);
 
@@ -63,4 +63,6 @@ export default async function TopicPage({ params }: TopicPageProps) {
             </div>
         </main>
     );
-}
+};
+
+export default TopicPage;

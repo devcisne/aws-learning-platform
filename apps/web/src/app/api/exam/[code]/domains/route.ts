@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ExamCode } from '@aws-learning-platform/types';
 
-function getApiBaseUrl() {
+const getApiBaseUrl = () => {
     return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
-}
+};
 
-export async function GET(
+export const GET = async (
     _request: NextRequest,
     { params }: { params: Promise<{ code: string }> },
-) {
+) => {
     const { code } = await params;
 
     if (!Object.values(ExamCode).includes(code as ExamCode)) {
@@ -27,4 +27,4 @@ export async function GET(
             'content-type': apiResponse.headers.get('content-type') ?? 'application/json',
         },
     });
-}
+};

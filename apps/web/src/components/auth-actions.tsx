@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
 
-export function AuthActions() {
+export const AuthActions = () => {
     const { status, user, logout } = useAuth();
 
     if (status === 'loading') {
@@ -38,4 +38,4 @@ export function AuthActions() {
             </button>
         </div>
     );
-}
+};

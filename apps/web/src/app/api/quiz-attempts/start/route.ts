@@ -9,11 +9,11 @@ import {
     setRefreshTokenCookie,
 } from '@/lib/auth-cookie';
 
-function getApiBaseUrl() {
+const getApiBaseUrl = () => {
     return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
-}
+};
 
-export async function POST(request: NextRequest) {
+export const POST = async (request: NextRequest) => {
     let body: StartQuizAttemptRequestDto;
 
     try {
@@ -66,4 +66,4 @@ export async function POST(request: NextRequest) {
 
     const apiResponseBody = await apiResponse.json();
     return NextResponse.json(apiResponseBody, { status: apiResponse.status });
-}
+};

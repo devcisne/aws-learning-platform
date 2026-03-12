@@ -6,7 +6,7 @@ type DomainPageProps = {
     params: Promise<{ domainId: string }>;
 };
 
-export default async function DomainPage({ params }: DomainPageProps) {
+const DomainPage = async ({ params }: DomainPageProps) => {
     const { domainId } = await params;
     const data = await fetchExamDomains(ExamCode.DVA_C02);
 
@@ -52,4 +52,6 @@ export default async function DomainPage({ params }: DomainPageProps) {
             )}
         </main>
     );
-}
+};
+
+export default DomainPage;

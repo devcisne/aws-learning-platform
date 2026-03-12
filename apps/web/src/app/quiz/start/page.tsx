@@ -11,7 +11,7 @@ type DomainsPayload = {
     domains: ExamDomain[];
 };
 
-export default function QuizStartPage() {
+const QuizStartPage = () => {
     const router = useRouter();
     const { authedFetch, status } = useAuth();
 
@@ -35,7 +35,7 @@ export default function QuizStartPage() {
     }, []);
 
     useEffect(() => {
-        async function loadDomains() {
+        const loadDomains = async () => {
             setIsLoadingDomains(true);
             setDomainsError(null);
 
@@ -56,7 +56,7 @@ export default function QuizStartPage() {
             } finally {
                 setIsLoadingDomains(false);
             }
-        }
+        };
 
         void loadDomains();
     }, []);
@@ -72,7 +72,7 @@ export default function QuizStartPage() {
         }
     }, [mode, topicId, topics]);
 
-    async function handleStart(event: FormEvent<HTMLFormElement>) {
+    const handleStart = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
         if (status !== 'authenticated') {
@@ -99,7 +99,7 @@ export default function QuizStartPage() {
         } finally {
             setIsStarting(false);
         }
-    }
+    };
 
     return (
         <main className="mx-auto max-w-3xl p-6">
@@ -183,4 +183,6 @@ export default function QuizStartPage() {
             </form>
         </main>
     );
-}
+};
+
+export default QuizStartPage;

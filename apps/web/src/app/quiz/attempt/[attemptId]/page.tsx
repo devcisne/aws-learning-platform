@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-export default function QuizAttemptPage() {
+const QuizAttemptPage = () => {
     const params = useParams<{ attemptId: string }>();
     const attemptId = params.attemptId;
 
@@ -90,4 +90,6 @@ export default function QuizAttemptPage() {
             </div>
         </main>
     );
-}
+};
+
+export default QuizAttemptPage;

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 
-export default function LoginPage() {
+const LoginPage = () => {
     const router = useRouter();
     const { login, status } = useAuth();
 
@@ -14,7 +14,7 @@ export default function LoginPage() {
     const [error, setError] = useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError(null);
         setIsSubmitting(true);
@@ -28,7 +28,7 @@ export default function LoginPage() {
         } finally {
             setIsSubmitting(false);
         }
-    }
+    };
 
     if (status === 'loading') {
         return <main className="mx-auto max-w-md p-6">Checking session...</main>;
@@ -81,4 +81,6 @@ export default function LoginPage() {
             </p>
         </main>
     );
-}
+};
+
+export default LoginPage;
