@@ -29,6 +29,13 @@ export default async function TopicPage({ params }: TopicPageProps) {
 
             <h1 className="mt-3 text-2xl font-semibold">{data.topic.title}</h1>
 
+            <Link
+                href={`/quiz/start?topicId=${data.topic.id}`}
+                className="mt-3 inline-block rounded bg-black px-4 py-2 text-sm text-white hover:bg-gray-800"
+            >
+                Start quiz for this topic
+            </Link>
+
             <div className="mt-6 space-y-6">
                 {data.lessons.map((lesson) => (
                     <article key={lesson.id} className="rounded-lg border p-4">

@@ -2,7 +2,7 @@
 
 ## Status
 
-Planned 🟡
+In Progress 🟡 (Batch A-E complete, Batch F verification/docs update in progress)
 
 ## Objective
 Deliver the first true **quiz vertical slice** so an authenticated user can:
@@ -234,26 +234,26 @@ Response (example):
 ## Verification checklist (Definition of Done)
 
 ### Data
-- [ ] Migration generated and committed
-- [ ] Migration applied successfully
-- [ ] Seed questions/options inserted and queryable
-- [ ] Single-answer questions verified as 4 options + 1 correct
-- [ ] Multi-response questions verified as 5 options + >=2 correct
+- [x] Migration generated and committed
+- [x] Migration applied successfully
+- [x] Seed questions/options inserted and queryable
+- [x] Single-answer questions verified as 4 options + 1 correct
+- [x] Multi-response questions verified as 5 options + >=2 correct
 
 ### API
-- [ ] `POST /quiz-attempts/start` creates attempt and returns initial question batch
-- [ ] Auth and validation errors return expected status codes
+- [x] `POST /quiz-attempts/start` creates attempt and returns initial question batch
+- [x] Auth and validation errors return expected status codes
 
 ### UI
-- [ ] User can start quiz from UI with live API
-- [ ] Loading state implemented for start action
-- [ ] Empty state implemented for no-question scenario
-- [ ] Error state implemented for bootstrap failures
+- [x] User can start quiz from UI with live API
+- [x] Loading state implemented for start action
+- [x] Empty state implemented for no-question scenario
+- [x] Error state implemented for bootstrap failures
 
 ### Stability
-- [ ] `pnpm --dir apps/api build` passes
-- [ ] `pnpm --dir apps/web build` passes
-- [ ] Ticket 1 + Ticket 2 flows still work
+- [x] `pnpm --dir apps/api build` passes
+- [x] `pnpm --dir apps/web build` passes
+- [x] Ticket 1 + Ticket 2 flows still work
 
 ---
 
