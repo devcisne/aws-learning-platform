@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ExamCode } from '@aws-learning-platform/types';
 import { fetchExamDomains } from '../../lib/content-api';
+import { AuthActions } from '@/components/auth-actions';
 
 export default async function StudyPage() {
     const data = await fetchExamDomains(ExamCode.DVA_C02);
@@ -16,6 +17,7 @@ export default async function StudyPage() {
 
     return (
         <main className="mx-auto max-w-4xl p-6">
+            <AuthActions />
             <h1 className="text-2xl font-semibold">{data.exam.title}</h1>
             <p className="mt-1 text-sm text-gray-600">Exam code: {data.exam.code}</p>
 
