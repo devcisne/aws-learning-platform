@@ -4,10 +4,7 @@ import {
     AuthTokensResponseDto,
 } from '@aws-learning-platform/types';
 import { clearRefreshTokenCookie, setRefreshTokenCookie } from '@/lib/auth-cookie';
-
-const getApiBaseUrl = () => {
-    return process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:4000';
-};
+import { getApiBaseUrl } from '@/lib/api-base-url';
 
 export const POST = async (request: NextRequest) => {
     const payload = await request.json();
