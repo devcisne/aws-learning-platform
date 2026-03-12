@@ -7,9 +7,9 @@ type CreateAuthedFetchOptions = {
 
 let inFlightRefresh: Promise<AuthSessionResponseDto | null> | null = null;
 
-async function resolveRefresh(
+const resolveRefresh = async (
     refreshSession: () => Promise<AuthSessionResponseDto | null>,
-): Promise<AuthSessionResponseDto | null> {
+): Promise<AuthSessionResponseDto | null> => {
     if (!inFlightRefresh) {
         inFlightRefresh = refreshSession().finally(() => {
             inFlightRefresh = null;
@@ -17,12 +17,12 @@ async function resolveRefresh(
     }
 
     return inFlightRefresh;
-}
+};
 
-export function createAuthedFetch({
+export const createAuthedFetch = ({
     getAccessToken,
     refreshSession,
-}: CreateAuthedFetchOptions) {
+}: CreateAuthedFetchOptions) => {
     return async function authedFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
         const execute = (token: string) => {
             const headers = new Headers(init?.headers);
@@ -63,4 +63,4 @@ export function createAuthedFetch({
             headers: { 'content-type': 'application/json' },
         });
     };
-}
+};

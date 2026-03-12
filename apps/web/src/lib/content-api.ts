@@ -4,13 +4,13 @@ import {
     TopicLessonsResponseDto,
 } from '@aws-learning-platform/types';
 
-function getAppBaseUrl() {
+const getAppBaseUrl = () => {
     return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-}
+};
 
-export async function fetchExamDomains(
+export const fetchExamDomains = async (
     code: ExamCode,
-): Promise<ExamDomainsResponseDto> {
+): Promise<ExamDomainsResponseDto> => {
     const apiResponse = await fetch(`${getAppBaseUrl()}/api/exam/${code}/domains`, {
         cache: 'no-store',
     });
@@ -20,11 +20,11 @@ export async function fetchExamDomains(
     }
 
     return apiResponse.json() as Promise<ExamDomainsResponseDto>;
-}
+};
 
-export async function fetchTopicLessons(
+export const fetchTopicLessons = async (
     topicId: string,
-): Promise<TopicLessonsResponseDto> {
+): Promise<TopicLessonsResponseDto> => {
     const apiResponse = await fetch(`${getAppBaseUrl()}/api/topics/${topicId}/lessons`, {
         cache: 'no-store',
     });
@@ -34,4 +34,4 @@ export async function fetchTopicLessons(
     }
 
     return apiResponse.json() as Promise<TopicLessonsResponseDto>;
-}
+};

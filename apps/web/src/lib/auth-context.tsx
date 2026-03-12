@@ -41,11 +41,11 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-async function readJson(response: Response): Promise<{ message?: string } & Partial<AuthSessionResponseDto>> {
+const readJson = async (response: Response): Promise<{ message?: string } & Partial<AuthSessionResponseDto>> => {
     return (await response.json()) as { message?: string } & Partial<AuthSessionResponseDto>;
-}
+};
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [status, setStatus] = useState<AuthStatus>('loading');
     const [accessToken, setAccessToken] = useState<string | null>(null);
     const [user, setUser] = useState<AuthUser | null>(null);
@@ -146,13 +146,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
+};
 
-export function useAuth() {
+export const useAuth = () => {
     const context = useContext(AuthContext);
     if (!context) {
         throw new Error('useAuth must be used inside AuthProvider');
     }
 
     return context;
-}
+};

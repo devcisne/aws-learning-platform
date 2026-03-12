@@ -5,14 +5,14 @@ import {
 
 type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
-function getAppBaseUrl() {
+const getAppBaseUrl = () => {
     return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-}
+};
 
-export async function startQuizAttempt(
+export const startQuizAttempt = async (
     payload: StartQuizAttemptRequestDto,
     fetcher: FetchLike = fetch,
-): Promise<StartQuizAttemptResponseDto> {
+): Promise<StartQuizAttemptResponseDto> => {
     const apiResponse = await fetcher(`${getAppBaseUrl()}/api/quiz-attempts/start`, {
         method: 'POST',
         headers: {
@@ -27,4 +27,4 @@ export async function startQuizAttempt(
     }
 
     return apiResponse.json() as Promise<StartQuizAttemptResponseDto>;
-}
+};

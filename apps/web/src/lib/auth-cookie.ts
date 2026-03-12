@@ -2,15 +2,15 @@ import { cookies } from 'next/headers';
 
 export const AUTH_REFRESH_COOKIE_NAME = 'alp_refresh_token';
 
-function isProduction() {
+const isProduction = () => {
     return process.env.NODE_ENV === 'production';
-}
+};
 
-function getRefreshCookieMaxAgeSeconds() {
+const getRefreshCookieMaxAgeSeconds = () => {
     return Number(process.env.REFRESH_TOKEN_EXPIRES_IN_SECONDS ?? '2592000');
-}
+};
 
-export async function setRefreshTokenCookie(refreshToken: string) {
+export const setRefreshTokenCookie = async (refreshToken: string) => {
     const cookieStore = await cookies();
     cookieStore.set(AUTH_REFRESH_COOKIE_NAME, refreshToken, {
         httpOnly: true,
@@ -19,9 +19,9 @@ export async function setRefreshTokenCookie(refreshToken: string) {
         path: '/',
         maxAge: getRefreshCookieMaxAgeSeconds(),
     });
-}
+};
 
-export async function clearRefreshTokenCookie() {
+export const clearRefreshTokenCookie = async () => {
     const cookieStore = await cookies();
     cookieStore.set(AUTH_REFRESH_COOKIE_NAME, '', {
         httpOnly: true,
@@ -30,9 +30,9 @@ export async function clearRefreshTokenCookie() {
         path: '/',
         maxAge: 0,
     });
-}
+};
 
-export async function getRefreshTokenFromCookie(): Promise<string | null> {
+export const getRefreshTokenFromCookie = async (): Promise<string | null> => {
     const cookieStore = await cookies();
     return cookieStore.get(AUTH_REFRESH_COOKIE_NAME)?.value ?? null;
-}
+};
