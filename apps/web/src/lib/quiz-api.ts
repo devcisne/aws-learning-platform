@@ -1,6 +1,9 @@
 import {
+    FinishQuizAttemptResponseDto,
     StartQuizAttemptRequestDto,
     StartQuizAttemptResponseDto,
+    SubmitQuizAttemptAnswerRequestDto,
+    SubmitQuizAttemptAnswerResponseDto,
 } from '@aws-learning-platform/types';
 
 type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
@@ -58,4 +61,69 @@ export const startQuizAttempt = async (
     }
 
     return apiResponse.json() as Promise<StartQuizAttemptResponseDto>;
+};
+
+export const submitQuizAttemptAnswer = async (
+    attemptId: string,
+    payload: SubmitQuizAttemptAnswerRequestDto,
+    fetcher: FetchLike = fetch,
+): Promise<SubmitQuizAttemptAnswerResponseDto> => {
+    const apiResponse = await fetcher(`${getAppBaseUrl()}/api/quiz-attempts/${attemptId}/answer`, {
+        method: 'POST',
+        headers: {
+            'content-type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+    });
+
+    if (!apiResponse.ok) {
+        const contentType = apiResponse.headers.get('content-type') ?? '';
+
+        if (contentType.includes('application/json')) {
+            const errorPayload = (await apiResponse.json()) as ApiErrorPayload;
+            throw new ApiError(
+                errorPayload.message || `Failed to submit quiz answer (${apiResponse.status})`,
+                apiResponse.status,
+                errorPayload,
+            );
+        }
+
+        const errorText = await apiResponse.text();
+        throw new ApiError(
+            errorText || `Failed to submit quiz answer (${apiResponse.status})`,
+            apiResponse.status,
+        );
+    }
+
+    return apiResponse.json() as Promise<SubmitQuizAttemptAnswerResponseDto>;
+};
+
+export const finishQuizAttempt = async (
+    attemptId: string,
+    fetcher: FetchLike = fetch,
+): Promise<FinishQuizAttemptResponseDto> => {
+    const apiResponse = await fetcher(`${getAppBaseUrl()}/api/quiz-attempts/${attemptId}/finish`, {
+        method: 'POST',
+    });
+
+    if (!apiResponse.ok) {
+        const contentType = apiResponse.headers.get('content-type') ?? '';
+
+        if (contentType.includes('application/json')) {
+            const errorPayload = (await apiResponse.json()) as ApiErrorPayload;
+            throw new ApiError(
+                errorPayload.message || `Failed to finish quiz attempt (${apiResponse.status})`,
+                apiResponse.status,
+                errorPayload,
+            );
+        }
+
+        const errorText = await apiResponse.text();
+        throw new ApiError(
+            errorText || `Failed to finish quiz attempt (${apiResponse.status})`,
+            apiResponse.status,
+        );
+    }
+
+    return apiResponse.json() as Promise<FinishQuizAttemptResponseDto>;
 };

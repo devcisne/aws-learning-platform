@@ -2,7 +2,7 @@
 
 ## Status
 
-Planned 🔵 (not started)
+Completed ✅
 
 ## Objective
 
@@ -237,26 +237,50 @@ Status: ✅ **Locked/approved** — all-or-nothing policy confirmed.
 ## Verification checklist (Definition of Done)
 
 ### Data
-- [ ] Migration generated and committed
-- [ ] Migration applied successfully
-- [ ] Unique constraints prevent duplicate per-question answer rows
-- [ ] Option FK integrity enforced via answer-option join table
+- [x] Migration generated and committed
+- [x] Migration applied successfully
+- [x] Unique constraints prevent duplicate per-question answer rows
+- [x] Option FK integrity enforced via answer-option join table
 
 ### API
-- [ ] `POST /quiz-attempts/:id/answer` persists answer and returns feedback payload
-- [ ] `POST /quiz-attempts/:id/finish` returns score + review payload
-- [ ] Ownership/status/validation errors return expected status codes
+- [x] `POST /quiz-attempts/:id/answer` persists answer and returns feedback payload
+- [x] `POST /quiz-attempts/:id/finish` returns score + review payload
+- [x] Ownership/status/validation errors return expected status codes
 
 ### UI
-- [ ] User can answer single and multi questions in attempt flow
-- [ ] Immediate feedback + explanation shown per submission
-- [ ] User can finish attempt and see summary + per-question review
-- [ ] Loading and error states implemented for answer/finish actions
+- [x] User can answer single and multi questions in attempt flow
+- [x] Immediate feedback + explanation shown per submission
+- [x] User can finish attempt and see summary + per-question review
+- [x] Loading and error states implemented for answer/finish actions
 
 ### Stability
-- [ ] `pnpm --dir apps/api build` passes
-- [ ] `pnpm --dir apps/web build` passes
-- [ ] Ticket 1–3 flows still work
+- [x] `pnpm --dir apps/api build` passes
+- [x] `pnpm --dir apps/web build` passes
+- [x] Ticket 1–3 flows still work
+
+---
+
+## Implementation notes (completed)
+
+- Added normalized entities:
+  - `quiz_attempt_answers`
+  - `quiz_attempt_answer_options`
+- Added migration: `apps/api/src/migrations/1773364252431-Migration.ts`
+- Added backend endpoints:
+  - `POST /quiz-attempts/:attemptId/answer`
+  - `POST /quiz-attempts/:attemptId/finish`
+- Added web BFF routes:
+  - `apps/web/src/app/api/quiz-attempts/[id]/answer/route.ts`
+  - `apps/web/src/app/api/quiz-attempts/[id]/finish/route.ts`
+- Extended frontend attempt page:
+  - answer selection/submit flow
+  - immediate correctness + explanation feedback
+  - finish flow with summary/review rendering
+
+Verification run:
+- `pnpm --filter @aws-learning-platform/types build`
+- `pnpm --dir apps/api build`
+- `pnpm --dir apps/web build`
 
 ---
 
