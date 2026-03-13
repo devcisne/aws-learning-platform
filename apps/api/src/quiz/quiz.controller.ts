@@ -1,9 +1,14 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { AuthUser, StartQuizAttemptResponseDto } from '@aws-learning-platform/types';
+import {
+    AuthUser,
+    StartQuizAttemptResponseDto,
+    SubmitQuizAttemptAnswerResponseDto,
+} from '@aws-learning-platform/types';
 import { QuizService } from './quiz.service';
 import { StartQuizAttemptDto } from './dto/start-quiz-attempt.dto';
+import { SubmitQuizAttemptAnswerDto } from './dto/submit-quiz-attempt-answer.dto';
 
 @Controller('quiz-attempts')
 @UseGuards(JwtAuthGuard)
@@ -16,5 +21,14 @@ export class QuizController {
         @Body() dto: StartQuizAttemptDto,
     ): Promise<StartQuizAttemptResponseDto> {
         return this.quizService.startAttempt(user.id, dto);
+    }
+
+    @Post(':attemptId/answer')
+    submitAnswer(
+        @CurrentUser() user: AuthUser,
+        @Param('attemptId', ParseUUIDPipe) attemptId: string,
+        @Body() dto: SubmitQuizAttemptAnswerDto,
+    ): Promise<SubmitQuizAttemptAnswerResponseDto> {
+        return this.quizService.submitAnswer(user.id, attemptId, dto);
     }
 }

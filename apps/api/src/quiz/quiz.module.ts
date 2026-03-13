@@ -4,6 +4,8 @@ import {
     QuestionEntity,
     QuestionOptionEntity,
     QuizAttemptEntity,
+    QuizAttemptAnswerEntity,
+    QuizAttemptAnswerOptionEntity,
     TopicEntity,
 } from '../entities';
 import { AuthModule } from '../auth/auth.module';
@@ -18,6 +20,8 @@ import { QuizService } from './quiz.service';
             TopicEntity,
             QuestionEntity,
             QuestionOptionEntity,
+            QuizAttemptAnswerEntity,
+            QuizAttemptAnswerOptionEntity,
         ]),
     ],
     controllers: [QuizController],
