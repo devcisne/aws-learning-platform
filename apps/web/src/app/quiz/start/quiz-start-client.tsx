@@ -1,9 +1,10 @@
 'use client';
 
-import { ExamCode, QuizMode } from '@aws-learning-platform/types';
+import { ExamCode } from '@aws-learning-platform/types';
+import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { ApiError, startQuizAttempt } from '../../../lib/quiz-api';
 import { useExamTopics } from './use-exam-topics';
@@ -16,12 +17,26 @@ type QuizStartClientProps = {
 export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
     const router = useRouter();
     const { authedFetch, status } = useAuth();
-    const { state, actions, bounds } = useQuizStartForm(presetTopicId);
+    const [startError, setStartError] = useState<string | null>(null);
+    const { form, normalizeQuestionLimit, bounds } = useQuizStartForm(presetTopicId);
     const topicsState = useExamTopics(ExamCode.DVA_C02);
 
-    const { mode, topicId, limit } = state.form;
-    const { status: submitStatus, error: startError } = state.submit;
-    const isStarting = submitStatus === 'submitting';
+    const {
+        register,
+        watch,
+        setValue,
+        handleSubmit,
+        formState: { errors },
+    } = form;
+
+    const mode = watch('mode');
+    const topicId = watch('topicId');
+
+    const startMutation = useMutation({
+        mutationFn: (payload: Parameters<typeof startQuizAttempt>[0]) => startQuizAttempt(payload, authedFetch),
+    });
+
+    const isStarting = startMutation.isPending;
 
     const { domains, status: topicsStatus, error: domainsError } = topicsState;
     const isLoadingDomains = topicsStatus === 'loading';
@@ -33,41 +48,37 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
 
     useEffect(() => {
         if (mode === 'topic' && !topicId && topics.length > 0) {
-            actions.setTopicId(topics[0].id);
+            setValue('topicId', topics[0].id, { shouldValidate: true });
         }
-    }, [actions, mode, topicId, topics]);
+    }, [mode, setValue, topicId, topics]);
 
-    const handleStart = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-
+    const handleStart = handleSubmit(async (values) => {
         if (status !== 'authenticated') {
-            actions.setSubmitError('You need to log in first.');
+            setStartError('You need to log in first.');
             return;
         }
 
-        actions.startSubmit();
+        setStartError(null);
 
         try {
-            const data = await startQuizAttempt({
-                mode,
-                topicId: mode === 'topic' ? topicId : undefined,
-                limit,
-            }, authedFetch);
+            const data = await startMutation.mutateAsync({
+                mode: values.mode,
+                topicId: values.mode === 'topic' ? values.topicId : undefined,
+                limit: values.limit,
+            });
 
             const storageKey = `quiz-attempt:${data.attempt.id}`;
             sessionStorage.setItem(storageKey, JSON.stringify(data));
             router.push(`/quiz/attempt/${data.attempt.id}`);
         } catch (error) {
             if (error instanceof ApiError) {
-                actions.setSubmitError(error.message);
+                setStartError(error.message);
             } else {
                 const message = error instanceof Error ? error.message : 'Failed to start quiz';
-                actions.setSubmitError(message);
+                setStartError(message);
             }
-        } finally {
-            actions.finishSubmit();
         }
-    };
+    });
 
     return (
         <main className="mx-auto max-w-3xl p-6">
@@ -88,8 +99,7 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
                 <label className="block text-sm">
                     <span className="mb-1 block font-medium">Mode</span>
                     <select
-                        value={mode}
-                        onChange={(event) => actions.setMode(event.target.value as QuizMode)}
+                        {...register('mode')}
                         className="w-full rounded border px-3 py-2"
                     >
                         <option value="topic">Topic</option>
@@ -109,8 +119,7 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
                             <p className="text-sm text-gray-600">No topics available.</p>
                         ) : (
                             <select
-                                value={topicId}
-                                onChange={(event) => actions.setTopicId(event.target.value)}
+                                {...register('topicId')}
                                 className="w-full rounded border px-3 py-2"
                             >
                                 {topics.map((topic) => (
@@ -120,19 +129,22 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
                                 ))}
                             </select>
                         )}
+                        {errors.topicId ? <p className="mt-1 text-sm text-red-600">{errors.topicId.message}</p> : null}
                     </label>
                 ) : null}
 
                 <label className="block text-sm">
                     <span className="mb-1 block font-medium">Question limit</span>
                     <input
-                        value={limit}
-                        onChange={(event) => actions.setLimitInput(event.target.value)}
+                        {...register('limit', {
+                            setValueAs: normalizeQuestionLimit,
+                        })}
                         type="number"
                         min={bounds.minLimit}
                         max={bounds.maxLimit}
                         className="w-full rounded border px-3 py-2"
                     />
+                    {errors.limit ? <p className="mt-1 text-sm text-red-600">{errors.limit.message}</p> : null}
                 </label>
 
                 {startError ? <p className="text-sm text-red-600">{startError}</p> : null}

@@ -1,7 +1,7 @@
 'use client';
 
 import { ExamCode, ExamDomain } from '@aws-learning-platform/types';
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 type DomainsPayload = {
     domains: ExamDomain[];
@@ -13,55 +13,32 @@ type TopicsState = {
     error: string | null;
 };
 
-export const useExamTopics = (examCode: ExamCode) => {
-    const [state, setState] = useState<TopicsState>({
-        domains: [],
-        status: 'loading',
-        error: null,
+const fetchExamDomains = async (examCode: ExamCode, signal?: AbortSignal): Promise<ExamDomain[]> => {
+    const response = await fetch(`/api/exam/${examCode}/domains`, {
+        cache: 'no-store',
+        signal,
     });
 
-    useEffect(() => {
-        const abortController = new AbortController();
+    if (!response.ok) {
+        throw new Error(`Failed to load domains (${response.status})`);
+    }
 
-        const loadDomains = async () => {
-            setState({ domains: [], status: 'loading', error: null });
+    const payload = (await response.json()) as DomainsPayload;
+    return payload.domains ?? [];
+};
 
-            try {
-                const response = await fetch(`/api/exam/${examCode}/domains`, {
-                    cache: 'no-store',
-                    signal: abortController.signal,
-                });
+export const useExamTopics = (examCode: ExamCode) => {
+    const query = useQuery({
+        queryKey: ['exam-domains', examCode],
+        queryFn: ({ signal }) => fetchExamDomains(examCode, signal),
+    });
 
-                if (!response.ok) {
-                    throw new Error(`Failed to load domains (${response.status})`);
-                }
+    const status: TopicsState['status'] =
+        query.status === 'pending' ? 'loading' : query.status === 'error' ? 'error' : 'success';
 
-                const payload = (await response.json()) as DomainsPayload;
-                setState({
-                    domains: payload.domains ?? [],
-                    status: 'success',
-                    error: null,
-                });
-            } catch (error) {
-                if (abortController.signal.aborted) {
-                    return;
-                }
-
-                const message = error instanceof Error ? error.message : 'Failed to load quiz topics';
-                setState({
-                    domains: [],
-                    status: 'error',
-                    error: message,
-                });
-            }
-        };
-
-        void loadDomains();
-
-        return () => {
-            abortController.abort();
-        };
-    }, [examCode]);
-
-    return state;
+    return {
+        domains: query.data ?? [],
+        status,
+        error: query.error instanceof Error ? query.error.message : query.error ? 'Failed to load quiz topics' : null,
+    } satisfies TopicsState;
 };
