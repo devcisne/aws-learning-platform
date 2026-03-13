@@ -249,6 +249,7 @@ Execution protocol:
 
 ## 11) Documentation index
 
+- `docs/engineering-playbook.local.md` → coding preferences, architectural guardrails, and decision policy
 - `docs/implementation-plan.local.md` → master plan and roadmap
 - `docs/ticket-01-auth.md` → completed implementation record for Ticket 1
 - `docs/ticket-02-structure.md` → completed implementation record for Ticket 2
