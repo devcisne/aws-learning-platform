@@ -1,53 +1,47 @@
-# TODO (Pinned) — `apps/web/src/app/quiz/start/page.tsx` Refactor
+# TODO (Pinned) — `apps/web/src/app/quiz/start` Enterprise Migration
 
 ## Why this exists
 
-Current implementation is functionally correct for Ticket 03, but quality/maintainability is below the standard we want for long-term evolution.
+The page has already been refactored to improve structure and safety, but we now want to align the implementation with the stack we prefer for long-term enterprise maintenance:
 
-This TODO is intentionally pinned so we can address a different priority first without losing the refactor plan.
+- TanStack Query for server state
+- React Hook Form + Zod for form and validation
 
----
-
-## Refactor goals
-
-1. Replace ad-hoc URL param parsing (`window.location.search`) with Next-native approach.
-2. Reduce state fragmentation (too many disconnected `useState` hooks).
-3. Separate concerns: URL/input state, domain/topic fetching, submit orchestration, and view rendering.
-4. Improve type and error handling contracts.
-5. Keep behavior unchanged (no product/UX regression) while improving code quality.
+This document captures both:
+1) what is already completed
+2) the next migration plan
 
 ---
 
-## Key issues identified
+## Current status (already completed)
 
-### 1) URL parameter parsing via `window.location.search`
-- Non-idiomatic for Next App Router.
-- Not reactive to navigation changes.
-- Weak testability and late initialization side-effects.
+- [x] Next-native URL handling via server wrapper (`searchParams` -> `presetTopicId`)
+- [x] UI split into dedicated client component (`quiz-start-client.tsx`)
+- [x] State grouped through custom form hook/reducer
+- [x] Validation/input normalization centralized (limit parsing/clamping)
+- [x] Typed `ApiError` introduced in `startQuizAttempt`
+- [x] Abort handling added for topic fetch
+- [x] `pnpm --dir apps/web build` passes
 
-### 2) State model is too fragmented
-- Many independent `useState` hooks:
-  - form: `token`, `mode`, `topicId`, `limit`
-  - domains fetch: `isLoadingDomains`, `domainsError`, `domains`
-  - submit: `isStarting`, `startError`
-- Increases accidental state coupling and makes transitions hard to reason about.
+These changes are kept as the stable baseline.
 
-### 3) Data-fetching logic in component body
-- Manually managed loading/error lifecycle in `useEffect`.
-- No explicit cancellation/abort handling.
-- Harder to test and reuse.
+---
 
-### 4) Validation and coercion are simplistic
-- `Number(value) || 1` style coercion hides invalid inputs.
-- Validation is spread across disabled conditions + runtime API errors.
+## Migration goals (next)
 
-### 5) Error handling is not strongly typed
-- `startQuizAttempt` throws generic `Error` with raw text.
-- UI cannot reliably discriminate expected API failures.
+1. Replace custom async/form state management with widely adopted libraries.
+2. Reduce custom boilerplate and cognitive overhead in quiz-start flow.
+3. Keep existing behavior and UX unchanged (no regressions).
+4. Improve consistency and testability of validation + API error handling.
 
-### 6) Navigation payload depends on `sessionStorage`
-- Works for bootstrap, but brittle on refresh/new-tab.
-- Should be isolated now and replaced with API-backed attempt load later.
+---
+
+## Package choices (agreed)
+
+- `@tanstack/react-query`
+- `react-hook-form`
+- `zod`
+- `@hookform/resolvers`
 
 ---
 
@@ -56,34 +50,56 @@ This TODO is intentionally pinned so we can address a different priority first w
 ### File split
 - `apps/web/src/app/quiz/start/page.tsx` → server wrapper
 - `apps/web/src/app/quiz/start/quiz-start-client.tsx` → client component
-- `apps/web/src/app/quiz/start/use-quiz-start-form.ts` → reducer or form hook
-- `apps/web/src/app/quiz/start/use-exam-topics.ts` (optional) → topics fetch hook
+- `apps/web/src/app/quiz/start/use-quiz-start-form.ts` → RHF + Zod form hook
+- `apps/web/src/app/quiz/start/use-exam-topics.ts` → TanStack Query wrapper for domains
 
 ### State model
-Use reducer or grouped state with explicit subtrees:
-- `form`: token, mode, topicId, limit
-- `topics`: data + status + error
-- `submit`: status + error
+- **Form state**: React Hook Form + Zod schema (`mode`, `topicId`, `limit`)
+- **Server state**: TanStack Query (`domains` query + `start quiz` mutation)
+- **Error model**: continue using typed `ApiError`
 
 ### URL param strategy
-- Read `searchParams` in server wrapper and pass `presetTopicId` prop to client component.
-- Avoid direct `window` parsing.
+- Keep current server wrapper strategy (`searchParams` -> `presetTopicId`)
 
 ### Error model
-- Introduce typed `ApiError` in web API helper layer.
-- Parse API error payload consistently.
+- Keep typed `ApiError` contract in web API helper layer
+- Surface mutation failures in a consistent user-facing message path
 
 ---
 
-## Implementation order (suggested)
+## Implementation order (agreed checkpoints)
 
-- [ ] Step 1: Introduce server wrapper + pass `presetTopicId`
-- [ ] Step 2: Move existing UI to dedicated client component
-- [ ] Step 3: Consolidate state via reducer/custom hook
-- [ ] Step 4: Centralize validation and input normalization
-- [ ] Step 5: Improve typed API error parsing in `startQuizAttempt`
-- [ ] Step 6: Add abort handling for topic fetch
-- [ ] Step 7: Re-run `pnpm --dir apps/web build` and verify no behavior regressions
+### Checkpoint A — Foundation (no behavior change)
+- [ ] Add dependencies (`@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`)
+- [ ] Add QueryClient provider in `apps/web/src/app/providers.tsx`
+- [ ] Build + smoke check
+
+### Checkpoint B — Topics query migration
+- [ ] Refactor `use-exam-topics.ts` to use `useQuery`
+- [ ] Keep current submit flow unchanged
+- [ ] Build + verify topic load/error states
+
+### Checkpoint C — Form migration
+- [ ] Replace reducer-driven form state with RHF + Zod in `quiz-start-client.tsx`
+- [ ] Preserve `presetTopicId` behavior and mode/topic interactions
+- [ ] Build + verify form behavior parity
+
+### Checkpoint D — Submit mutation migration + cleanup
+- [ ] Replace manual submit state with `useMutation`
+- [ ] Keep sessionStorage handoff + navigation unchanged
+- [ ] Remove obsolete reducer code only after parity is confirmed
+- [ ] Final build + regression pass
+
+---
+
+## Verification checklist (for each checkpoint)
+
+- [ ] `pnpm --dir apps/web build`
+- [ ] `/quiz/start?topicId=<id>` preselect still works
+- [ ] Topic mode requires topic selection
+- [ ] Limit normalization/validation still enforced
+- [ ] Unauthenticated start shows expected error state
+- [ ] Successful start still stores `quiz-attempt:<id>` and routes to `/quiz/attempt/<id>`
 
 ---
 
