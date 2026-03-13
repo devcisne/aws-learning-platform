@@ -3,6 +3,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import {
     AuthUser,
+    FinishQuizAttemptResponseDto,
     StartQuizAttemptResponseDto,
     SubmitQuizAttemptAnswerResponseDto,
 } from '@aws-learning-platform/types';
@@ -30,5 +31,13 @@ export class QuizController {
         @Body() dto: SubmitQuizAttemptAnswerDto,
     ): Promise<SubmitQuizAttemptAnswerResponseDto> {
         return this.quizService.submitAnswer(user.id, attemptId, dto);
+    }
+
+    @Post(':attemptId/finish')
+    finishAttempt(
+        @CurrentUser() user: AuthUser,
+        @Param('attemptId', ParseUUIDPipe) attemptId: string,
+    ): Promise<FinishQuizAttemptResponseDto> {
+        return this.quizService.finishAttempt(user.id, attemptId);
     }
 }
