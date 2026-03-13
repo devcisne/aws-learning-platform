@@ -7,9 +7,11 @@ import {
     ManyToOne,
     JoinColumn,
     Index,
+    OneToMany,
 } from 'typeorm';
 import { UserEntity } from './user.entity';
 import { TopicEntity } from './topic.entity';
+import { QuizAttemptAnswerEntity } from './quiz-attempt-answer.entity';
 
 export type QuizMode = 'topic' | 'mixed' | 'exam';
 export type QuizAttemptStatus = 'in_progress' | 'completed';
@@ -48,6 +50,9 @@ export class QuizAttemptEntity {
 
     @Column({ type: 'datetime', nullable: true })
     finishedAt: Date | null;
+
+    @OneToMany(() => QuizAttemptAnswerEntity, (answer) => answer.attempt)
+    answers: QuizAttemptAnswerEntity[];
 
     @CreateDateColumn()
     createdAt: Date;

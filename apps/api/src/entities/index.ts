@@ -7,4 +7,6 @@ export * from './lesson.entity';
 export * from './question.entity';
 export * from './question-option.entity';
 export * from './quiz-attempt.entity';
+export * from './quiz-attempt-answer.entity';
+export * from './quiz-attempt-answer-option.entity';
 export * from './auth-refresh-session.entity';

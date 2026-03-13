@@ -36,3 +36,47 @@ export type StartQuizAttemptResponseDto = {
     };
     questions: QuizQuestion[];
 };
+
+export type SubmitQuizAttemptAnswerRequestDto = {
+    questionId: string;
+    selectedOptionIds: string[];
+};
+
+export type SubmitQuizAttemptAnswerResponseDto = {
+    attemptId: string;
+    questionId: string;
+    isCorrect: boolean;
+    scoreAwarded: number;
+    selectedOptionIds: string[];
+    correctOptionIds: string[];
+    explanation: string;
+    progress: {
+        answeredCount: number;
+        totalQuestions: number;
+    };
+};
+
+export type FinishQuizAttemptResponseDto = {
+    attempt: {
+        id: string;
+        status: QuizAttemptStatus;
+        startedAt: string;
+        finishedAt: string;
+        totalQuestions: number;
+    };
+    summary: {
+        correctCount: number;
+        answeredCount: number;
+        scorePercent: number;
+    };
+    review: Array<{
+        questionId: string;
+        topicId: string;
+        prompt: string;
+        questionType: QuestionType;
+        isCorrect: boolean;
+        selectedOptionIds: string[];
+        correctOptionIds: string[];
+        explanation: string;
+    }>;
+};

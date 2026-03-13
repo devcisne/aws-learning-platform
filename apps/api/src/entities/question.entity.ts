@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 import { TopicEntity } from './topic.entity';
 import { QuestionOptionEntity } from './question-option.entity';
+import { QuizAttemptAnswerEntity } from './quiz-attempt-answer.entity';
 
 export type QuestionType = 'single' | 'multi';
 export type QuestionDifficulty = 'easy' | 'medium' | 'hard';
@@ -48,6 +49,9 @@ export class QuestionEntity {
 
     @OneToMany(() => QuestionOptionEntity, (option) => option.question)
     options: QuestionOptionEntity[];
+
+    @OneToMany(() => QuizAttemptAnswerEntity, (answer) => answer.question)
+    attemptAnswers: QuizAttemptAnswerEntity[];
 
     @CreateDateColumn()
     createdAt: Date;

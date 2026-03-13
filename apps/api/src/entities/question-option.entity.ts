@@ -7,8 +7,10 @@ import {
     ManyToOne,
     JoinColumn,
     Index,
+    OneToMany,
 } from 'typeorm';
 import { QuestionEntity } from './question.entity';
+import { QuizAttemptAnswerOptionEntity } from './quiz-attempt-answer-option.entity';
 
 @Entity('question_options')
 @Index(['questionId', 'sortOrder'], { unique: true })
@@ -31,6 +33,9 @@ export class QuestionOptionEntity {
 
     @Column({ type: 'integer', default: 0 })
     sortOrder: number;
+
+    @OneToMany(() => QuizAttemptAnswerOptionEntity, (selectedOption) => selectedOption.option)
+    selectedInAnswers: QuizAttemptAnswerOptionEntity[];
 
     @CreateDateColumn()
     createdAt: Date;
