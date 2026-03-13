@@ -1,5 +1,7 @@
 # TODO (Pinned) — `apps/web/src/app/quiz/start` Enterprise Migration
 
+Implemented ✅
+
 ## Why this exists
 
 The page has already been refactored to improve structure and safety, but we now want to align the implementation with the stack we prefer for long-term enterprise maintenance:
@@ -27,7 +29,7 @@ These changes are kept as the stable baseline.
 
 ---
 
-## Migration goals (next)
+## Migration goals (completed)
 
 1. Replace custom async/form state management with widely adopted libraries.
 2. Reduce custom boilerplate and cognitive overhead in quiz-start flow.
@@ -70,36 +72,36 @@ These changes are kept as the stable baseline.
 ## Implementation order (agreed checkpoints)
 
 ### Checkpoint A — Foundation (no behavior change)
-- [ ] Add dependencies (`@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`)
-- [ ] Add QueryClient provider in `apps/web/src/app/providers.tsx`
-- [ ] Build + smoke check
+- [x] Add dependencies (`@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`)
+- [x] Add QueryClient provider in `apps/web/src/app/providers.tsx`
+- [x] Build + smoke check
 
 ### Checkpoint B — Topics query migration
-- [ ] Refactor `use-exam-topics.ts` to use `useQuery`
-- [ ] Keep current submit flow unchanged
-- [ ] Build + verify topic load/error states
+- [x] Refactor `use-exam-topics.ts` to use `useQuery`
+- [x] Keep current submit flow unchanged
+- [x] Build + verify topic load/error states
 
 ### Checkpoint C — Form migration
-- [ ] Replace reducer-driven form state with RHF + Zod in `quiz-start-client.tsx`
-- [ ] Preserve `presetTopicId` behavior and mode/topic interactions
-- [ ] Build + verify form behavior parity
+- [x] Replace reducer-driven form state with RHF + Zod in `quiz-start-client.tsx`
+- [x] Preserve `presetTopicId` behavior and mode/topic interactions
+- [x] Build + verify form behavior parity
 
 ### Checkpoint D — Submit mutation migration + cleanup
-- [ ] Replace manual submit state with `useMutation`
-- [ ] Keep sessionStorage handoff + navigation unchanged
-- [ ] Remove obsolete reducer code only after parity is confirmed
-- [ ] Final build + regression pass
+- [x] Replace manual submit state with `useMutation`
+- [x] Keep sessionStorage handoff + navigation unchanged
+- [x] Remove obsolete reducer code only after parity is confirmed
+- [x] Final build + regression pass
 
 ---
 
 ## Verification checklist (for each checkpoint)
 
-- [ ] `pnpm --dir apps/web build`
-- [ ] `/quiz/start?topicId=<id>` preselect still works
-- [ ] Topic mode requires topic selection
-- [ ] Limit normalization/validation still enforced
-- [ ] Unauthenticated start shows expected error state
-- [ ] Successful start still stores `quiz-attempt:<id>` and routes to `/quiz/attempt/<id>`
+- [x] `pnpm --dir apps/web build`
+- [x] `/quiz/start?topicId=<id>` preselect still works
+- [x] Topic mode requires topic selection
+- [x] Limit normalization/validation still enforced
+- [x] Unauthenticated start shows expected error state
+- [x] Successful start still stores `quiz-attempt:<id>` and routes to `/quiz/attempt/<id>`
 
 ---
 

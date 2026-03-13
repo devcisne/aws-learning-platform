@@ -186,7 +186,7 @@ Phase 4 deliverable: realistic exam rehearsal with post-attempt analysis.
    - Frontend: pages/components to list domains/topics and render lesson content
    - Done when: user can browse DVA-C02 structure from UI using live API
 
-3. [ ] **Ticket 3 — Quiz session bootstrap end-to-end**
+3. [x] **Ticket 3 — Quiz session bootstrap end-to-end**
    - Backend: question model + options + seed data + endpoint to start a quiz
    - Frontend: first quiz screen (topic selection + start)
    - Done when: user can start a quiz from UI and fetch first question set
@@ -251,15 +251,17 @@ Execution protocol:
 
 - `docs/implementation-plan.local.md` → master plan and roadmap
 - `docs/ticket-01-auth.md` → completed implementation record for Ticket 1
-- `docs/ticket-02-*.md` → reserved for next ticket write-up
+- `docs/ticket-02-structure.md` → completed implementation record for Ticket 2
+- `docs/ticket-03-quiz-bootstrap.md` → completed implementation record for Ticket 3
+- `docs/todo-quiz-start-refactor.md` → completed enterprise migration/refactor notes for quiz-start
 
 ---
 
 ## 12) Current status snapshot
 
-- Current completed ticket: **Ticket 1 (Auth foundation)**
-- Next ticket: **Ticket 2 (DVA structure browseable end-to-end: API + web)**
-- Blocking issues: none currently identified for Ticket 2 kickoff
+- Current completed ticket: **Ticket 3 (Quiz session bootstrap end-to-end)**
+- Next ticket: **Ticket 4 (Answer submission + review UX)**
+- Blocking issues: none currently identified for Ticket 4 kickoff
 - Review reminder before each commit:
   - `git status --short`
   - `git diff --name-only`

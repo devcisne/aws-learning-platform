@@ -2,7 +2,7 @@
 
 ## Status
 
-In Progress 🟡 (Batch A-E complete, Batch F verification/docs update in progress)
+Implemented ✅
 
 > 🔖 Pinned follow-up: `docs/todo-quiz-start-refactor.md`
 
