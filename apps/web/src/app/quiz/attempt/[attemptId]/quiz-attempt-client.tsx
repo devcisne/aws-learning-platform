@@ -11,24 +11,30 @@ type QuizAttemptClientProps = {
 
 export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
     const {
-        status,
-        isLoading,
-        bootstrapError,
-        actionError,
-        payload,
-        finishSummary,
-        currentIndex,
-        totalQuestions,
-        question,
-        selectedOptionIds,
-        questionFeedback,
-        isQuestionAnswered,
-        isSubmitting,
-        isFinishing,
-        setCurrentIndex,
-        setSelection,
-        submitCurrentAnswer,
-        finishAttempt,
+        state: {
+            status,
+            isLoading,
+            bootstrapError,
+            actionError,
+            payload,
+            finishSummary,
+        },
+        view: {
+            currentIndex,
+            totalQuestions,
+            question,
+            selectedOptionIds,
+            questionFeedback,
+            isQuestionAnswered,
+            isSubmitting,
+            isFinishing,
+        },
+        actions: {
+            setCurrentIndex,
+            setSelection,
+            submitCurrentAnswer,
+            finishAttempt,
+        },
     } = useQuizAttemptSession(attemptId);
 
     const error = bootstrapError ?? actionError;

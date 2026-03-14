@@ -5,11 +5,38 @@ import {
     SubmitQuizAttemptAnswerResponseDto,
 } from '@aws-learning-platform/types';
 import { useMutation } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { ApiError, finishQuizAttempt, getQuizAttempt, submitQuizAttemptAnswer } from '@/lib/quiz-api';
 
-export const useQuizAttemptSession = (attemptId: string) => {
+type UseQuizAttemptSessionResult = {
+    state: {
+        status: ReturnType<typeof useAuth>['status'];
+        isLoading: boolean;
+        bootstrapError: string | null;
+        actionError: string | null;
+        payload: GetQuizAttemptResponseDto | null;
+        finishSummary: FinishQuizAttemptResponseDto | null;
+    };
+    view: {
+        currentIndex: number;
+        totalQuestions: number;
+        question: GetQuizAttemptResponseDto['questions'][number] | null;
+        selectedOptionIds: string[];
+        questionFeedback?: SubmitQuizAttemptAnswerResponseDto;
+        isQuestionAnswered: boolean;
+        isSubmitting: boolean;
+        isFinishing: boolean;
+    };
+    actions: {
+        setCurrentIndex: (value: number | ((previous: number) => number)) => void;
+        setSelection: (optionId: string, checked: boolean) => void;
+        submitCurrentAnswer: () => Promise<void>;
+        finishAttempt: () => Promise<void>;
+    };
+};
+
+export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionResult => {
     const { authedFetch, status } = useAuth();
 
     const [isLoading, setIsLoading] = useState(true);
@@ -91,7 +118,7 @@ export const useQuizAttemptSession = (attemptId: string) => {
         },
     });
 
-    const setSelection = (optionId: string, checked: boolean) => {
+    const setSelection = useCallback((optionId: string, checked: boolean) => {
         if (!question) {
             return;
         }
@@ -115,9 +142,9 @@ export const useQuizAttemptSession = (attemptId: string) => {
                 [question.id]: next,
             };
         });
-    };
+    }, [question]);
 
-    const submitCurrentAnswer = async () => {
+    const submitCurrentAnswer = useCallback(async () => {
         if (!question) {
             return;
         }
@@ -137,9 +164,9 @@ export const useQuizAttemptSession = (attemptId: string) => {
             questionId: question.id,
             selectedOptionIds,
         });
-    };
+    }, [question, selectedOptionIds, status, submitAnswerMutation]);
 
-    const finishAttempt = async () => {
+    const finishAttempt = useCallback(async () => {
         if (status !== 'authenticated') {
             setActionError('You need to log in first.');
             return;
@@ -147,15 +174,18 @@ export const useQuizAttemptSession = (attemptId: string) => {
 
         setActionError(null);
         await finishAttemptMutation.mutateAsync();
-    };
+    }, [finishAttemptMutation, status]);
 
-    return {
+    const state = {
         status,
         isLoading,
         bootstrapError,
         actionError,
         payload,
         finishSummary,
+    };
+
+    const view = {
         currentIndex,
         totalQuestions,
         question,
@@ -164,9 +194,18 @@ export const useQuizAttemptSession = (attemptId: string) => {
         isQuestionAnswered,
         isSubmitting: submitAnswerMutation.isPending,
         isFinishing: finishAttemptMutation.isPending,
+    };
+
+    const actions = {
         setCurrentIndex,
         setSelection,
         submitCurrentAnswer,
         finishAttempt,
+    };
+
+    return {
+        state,
+        view,
+        actions,
     };
 };
