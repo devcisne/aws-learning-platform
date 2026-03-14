@@ -1,6 +1,7 @@
 import {
     ExamCode,
     ExamDomainsResponseDto,
+    MeProgressResponseDto,
     TopicLessonsResponseDto,
 } from '@aws-learning-platform/types';
 
@@ -34,4 +35,20 @@ export const fetchTopicLessons = async (
     }
 
     return apiResponse.json() as Promise<TopicLessonsResponseDto>;
+};
+
+export const fetchMeProgress = async (): Promise<MeProgressResponseDto | null> => {
+    const apiResponse = await fetch(`${getAppBaseUrl()}/api/me/progress`, {
+        cache: 'no-store',
+    });
+
+    if (apiResponse.status === 401) {
+        return null;
+    }
+
+    if (!apiResponse.ok) {
+        throw new Error(`Failed to load progress (${apiResponse.status})`);
+    }
+
+    return apiResponse.json() as Promise<MeProgressResponseDto>;
 };
