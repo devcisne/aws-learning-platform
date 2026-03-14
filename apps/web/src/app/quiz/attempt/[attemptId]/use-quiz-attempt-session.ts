@@ -82,8 +82,14 @@ export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionR
     }, [payload, currentIndex]);
 
     const totalQuestions = payload?.questions.length ?? 0;
-    const selectedOptionIds = question ? (selectedOptionIdsByQuestionId[question.id] ?? []) : [];
-    const questionFeedback = question ? answerFeedbackByQuestionId[question.id] : undefined;
+    const selectedOptionIds = useMemo(
+        () => (question ? (selectedOptionIdsByQuestionId[question.id] ?? []) : []),
+        [question, selectedOptionIdsByQuestionId],
+    );
+    const questionFeedback = useMemo(
+        () => (question ? answerFeedbackByQuestionId[question.id] : undefined),
+        [answerFeedbackByQuestionId, question],
+    );
     const isQuestionAnswered = Boolean(questionFeedback);
 
     const submitAnswerMutation = useMutation({

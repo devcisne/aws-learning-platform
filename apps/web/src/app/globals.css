@@ -1,8 +1,14 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f8ff;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --border: #dbe5f4;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --danger: #dc2626;
 }
 
 @theme inline {
@@ -14,13 +20,72 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #070b16;
+    --foreground: #e7eefc;
+    --surface: #0f172a;
+    --surface-soft: #111c34;
+    --border: #223255;
+    --primary: #60a5fa;
+    --primary-strong: #3b82f6;
+    --danger: #f87171;
   }
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.1), transparent 30%),
+    radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.1), transparent 28%),
+    var(--background);
+}
+
+.app-shell {
+  @apply mx-auto w-full max-w-4xl px-5 py-8 md:px-8;
+}
+
+.page-title {
+  @apply text-3xl font-semibold tracking-tight;
+}
+
+.page-subtitle {
+  @apply mt-2 text-sm text-slate-600 dark:text-slate-300;
+}
+
+.glass-card {
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  @apply rounded-2xl;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-white transition;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
+  border-color: color-mix(in oklab, var(--danger) 55%, var(--border));
+  color: var(--danger);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-danger:disabled {
+  @apply cursor-not-allowed opacity-60;
 }

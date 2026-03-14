@@ -41,35 +41,45 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
 
     if (isLoading) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
-                <p className="text-sm text-gray-600">Loading quiz attempt...</p>
+            <main className="app-shell">
+                <div className="glass-card p-6 md:p-8">
+                    <p className="text-sm text-slate-600 dark:text-slate-300">Loading quiz attempt...</p>
+                </div>
             </main>
         );
     }
 
     if (error) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
-                <p className="text-sm text-red-600">{error}</p>
-                <Link href="/quiz/start" className="mt-3 inline-block text-blue-600 hover:underline">
-                    Start a new quiz →
-                </Link>
+            <main className="app-shell">
+                <div className="glass-card p-6 md:p-8">
+                    <p className="rounded-xl border border-red-300/70 bg-red-50/70 px-3 py-2 text-sm text-red-700 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300">
+                        {error}
+                    </p>
+                    <Link href="/quiz/start" className="mt-3 inline-block text-sm text-blue-600 hover:underline">
+                        Start a new quiz →
+                    </Link>
+                </div>
             </main>
         );
     }
 
     if (!payload || payload.questions.length === 0) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
-                <p className="text-sm text-gray-600">No questions available for this attempt.</p>
+            <main className="app-shell">
+                <div className="glass-card p-6 md:p-8">
+                    <p className="text-sm text-slate-600 dark:text-slate-300">No questions available for this attempt.</p>
+                </div>
             </main>
         );
     }
 
     if (!question) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
-                <p className="text-sm text-gray-600">Question not available.</p>
+            <main className="app-shell">
+                <div className="glass-card p-6 md:p-8">
+                    <p className="text-sm text-slate-600 dark:text-slate-300">Question not available.</p>
+                </div>
             </main>
         );
     }
@@ -79,76 +89,78 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
     }
 
     return (
-        <main className="mx-auto max-w-4xl p-6">
+        <main className="app-shell">
             <Link href="/quiz/start" className="text-sm text-blue-600 hover:underline">
                 ← Back to quiz start
             </Link>
 
-            <h1 className="mt-3 text-2xl font-semibold">Quiz Attempt</h1>
-            <p className="mt-1 text-sm text-gray-600">
-                Attempt {payload.attempt.id} · {payload.attempt.mode} · {payload.attempt.totalQuestions} question(s)
-            </p>
-            <p className="mt-1 text-sm text-gray-600">
-                Question {currentIndex + 1} of {totalQuestions}
-            </p>
-
-            {status === 'unauthenticated' ? (
-                <p className="mt-2 text-sm text-amber-700">
-                    Please <Link href="/auth/login" className="underline">log in</Link> to submit and finish this attempt.
+            <section className="glass-card mt-3 p-6 md:p-8">
+                <h1 className="page-title">Quiz Attempt</h1>
+                <p className="page-subtitle">
+                    Attempt {payload.attempt.id} · {payload.attempt.mode} · {payload.attempt.totalQuestions} question(s)
                 </p>
-            ) : null}
+                <p className="mt-1 inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                    Question {currentIndex + 1} of {totalQuestions}
+                </p>
 
-            <QuizQuestionCard
-                question={question}
-                selectedOptionIds={selectedOptionIds}
-                questionFeedback={questionFeedback}
-                isQuestionAnswered={isQuestionAnswered}
-                onSelect={setSelection}
-            />
+                {status === 'unauthenticated' ? (
+                    <p className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+                        Please <Link href="/auth/login" className="underline">log in</Link> to submit and finish this attempt.
+                    </p>
+                ) : null}
 
-            {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+                <QuizQuestionCard
+                    question={question}
+                    selectedOptionIds={selectedOptionIds}
+                    questionFeedback={questionFeedback}
+                    isQuestionAnswered={isQuestionAnswered}
+                    onSelect={setSelection}
+                />
 
-            <div className="mt-4 flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    onClick={submitCurrentAnswer}
-                    disabled={
-                        isSubmitting
-                        || isQuestionAnswered
-                        || status !== 'authenticated'
-                    }
-                    className="rounded bg-black px-4 py-2 text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    {isSubmitting ? 'Submitting...' : isQuestionAnswered ? 'Answered' : 'Submit answer'}
-                </button>
+                {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
 
-                <button
-                    type="button"
-                    onClick={() => setCurrentIndex((index) => Math.max(0, index - 1))}
-                    disabled={currentIndex === 0}
-                    className="rounded border px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    Previous
-                </button>
+                <div className="mt-5 flex flex-wrap gap-2">
+                    <button
+                        type="button"
+                        onClick={submitCurrentAnswer}
+                        disabled={
+                            isSubmitting
+                            || isQuestionAnswered
+                            || status !== 'authenticated'
+                        }
+                        className="btn-primary"
+                    >
+                        {isSubmitting ? 'Submitting...' : isQuestionAnswered ? 'Answered' : 'Submit answer'}
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={() => setCurrentIndex((index) => Math.min(totalQuestions - 1, index + 1))}
-                    disabled={currentIndex >= totalQuestions - 1}
-                    className="rounded border px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    Next
-                </button>
+                    <button
+                        type="button"
+                        onClick={() => setCurrentIndex((index) => Math.max(0, index - 1))}
+                        disabled={currentIndex === 0}
+                        className="btn-secondary"
+                    >
+                        Previous
+                    </button>
 
-                <button
-                    type="button"
-                    onClick={finishAttempt}
-                    disabled={isFinishing || status !== 'authenticated'}
-                    className="rounded border border-red-600 px-4 py-2 text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    {isFinishing ? 'Finishing...' : 'Finish attempt'}
-                </button>
-            </div>
+                    <button
+                        type="button"
+                        onClick={() => setCurrentIndex((index) => Math.min(totalQuestions - 1, index + 1))}
+                        disabled={currentIndex >= totalQuestions - 1}
+                        className="btn-secondary"
+                    >
+                        Next
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={finishAttempt}
+                        disabled={isFinishing || status !== 'authenticated'}
+                        className="btn-danger"
+                    >
+                        {isFinishing ? 'Finishing...' : 'Finish attempt'}
+                    </button>
+                </div>
+            </section>
         </main>
     );
 };

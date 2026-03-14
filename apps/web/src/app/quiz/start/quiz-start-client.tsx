@@ -79,86 +79,88 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
     });
 
     return (
-        <main className="mx-auto max-w-3xl p-6">
-            <Link href="/study" className="text-sm text-blue-600 hover:underline">
-                ← Back to study
-            </Link>
+        <main className="app-shell">
+            <div className="glass-card p-6 md:p-8">
+                <Link href="/study" className="text-sm text-blue-600 hover:underline">
+                    ← Back to study
+                </Link>
 
-            <h1 className="mt-3 text-2xl font-semibold">Start Quiz</h1>
-            <p className="mt-2 text-sm text-gray-600">Uses authenticated session from secure cookie.</p>
+                <h1 className="page-title mt-4">Start Quiz</h1>
+                <p className="page-subtitle">Pick a mode, tune the question count, and jump in.</p>
 
-            {status === 'unauthenticated' ? (
-                <p className="mt-2 text-sm text-amber-700">
-                    Please <Link href="/auth/login" className="underline">log in</Link> before starting a quiz.
-                </p>
-            ) : null}
-
-            <form onSubmit={handleStart} className="mt-6 space-y-4 rounded-lg border p-4">
-                <label className="block text-sm">
-                    <span className="mb-1 block font-medium">Mode</span>
-                    <select
-                        {...register('mode')}
-                        className="w-full rounded border px-3 py-2"
-                    >
-                        <option value="topic">Topic</option>
-                        <option value="mixed">Mixed</option>
-                        <option value="exam">Exam</option>
-                    </select>
-                </label>
-
-                {mode === 'topic' ? (
-                    <label className="block text-sm">
-                        <span className="mb-1 block font-medium">Topic</span>
-                        {isLoadingDomains ? (
-                            <p className="text-sm text-gray-600">Loading topics...</p>
-                        ) : domainsError ? (
-                            <p className="text-sm text-red-600">{domainsError}</p>
-                        ) : topics.length === 0 ? (
-                            <p className="text-sm text-gray-600">No topics available.</p>
-                        ) : (
-                            <select
-                                {...register('topicId')}
-                                className="w-full rounded border px-3 py-2"
-                            >
-                                {topics.map((topic) => (
-                                    <option key={topic.id} value={topic.id}>
-                                        {topic.domainTitle} — {topic.title}
-                                    </option>
-                                ))}
-                            </select>
-                        )}
-                        {errors.topicId ? <p className="mt-1 text-sm text-red-600">{errors.topicId.message}</p> : null}
-                    </label>
+                {status === 'unauthenticated' ? (
+                    <p className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+                        Please <Link href="/auth/login" className="underline">log in</Link> before starting a quiz.
+                    </p>
                 ) : null}
 
-                <label className="block text-sm">
-                    <span className="mb-1 block font-medium">Question limit</span>
-                    <input
-                        {...register('limit', {
-                            setValueAs: normalizeQuestionLimit,
-                        })}
-                        type="number"
-                        min={bounds.minLimit}
-                        max={bounds.maxLimit}
-                        className="w-full rounded border px-3 py-2"
-                    />
-                    {errors.limit ? <p className="mt-1 text-sm text-red-600">{errors.limit.message}</p> : null}
-                </label>
+                <form onSubmit={handleStart} className="mt-6 space-y-5">
+                    <label className="block text-sm">
+                        <span className="mb-1 block font-medium">Mode</span>
+                        <select
+                            {...register('mode')}
+                            className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
+                        >
+                            <option value="topic">Topic</option>
+                            <option value="mixed">Mixed</option>
+                            <option value="exam">Exam</option>
+                        </select>
+                    </label>
 
-                {startError ? <p className="text-sm text-red-600">{startError}</p> : null}
+                    {mode === 'topic' ? (
+                        <label className="block text-sm">
+                            <span className="mb-1 block font-medium">Topic</span>
+                            {isLoadingDomains ? (
+                                <p className="text-sm text-gray-600">Loading topics...</p>
+                            ) : domainsError ? (
+                                <p className="text-sm text-red-600">{domainsError}</p>
+                            ) : topics.length === 0 ? (
+                                <p className="text-sm text-gray-600">No topics available.</p>
+                            ) : (
+                                <select
+                                    {...register('topicId')}
+                                    className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
+                                >
+                                    {topics.map((topic) => (
+                                        <option key={topic.id} value={topic.id}>
+                                            {topic.domainTitle} — {topic.title}
+                                        </option>
+                                    ))}
+                                </select>
+                            )}
+                            {errors.topicId ? <p className="mt-1 text-sm text-red-600">{errors.topicId.message}</p> : null}
+                        </label>
+                    ) : null}
 
-                <button
-                    type="submit"
-                    disabled={
-                        isStarting
-                        || status !== 'authenticated'
-                        || (mode === 'topic' && !topicId)
-                    }
-                    className="rounded bg-black px-4 py-2 text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    {isStarting ? 'Starting...' : 'Start quiz'}
-                </button>
-            </form>
+                    <label className="block text-sm">
+                        <span className="mb-1 block font-medium">Question limit</span>
+                        <input
+                            {...register('limit', {
+                                setValueAs: normalizeQuestionLimit,
+                            })}
+                            type="number"
+                            min={bounds.minLimit}
+                            max={bounds.maxLimit}
+                            className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
+                        />
+                        {errors.limit ? <p className="mt-1 text-sm text-red-600">{errors.limit.message}</p> : null}
+                    </label>
+
+                    {startError ? <p className="text-sm text-red-600">{startError}</p> : null}
+
+                    <button
+                        type="submit"
+                        disabled={
+                            isStarting
+                            || status !== 'authenticated'
+                            || (mode === 'topic' && !topicId)
+                        }
+                        className="btn-primary"
+                    >
+                        {isStarting ? 'Starting...' : 'Start quiz'}
+                    </button>
+                </form>
+            </div>
         </main>
     );
 };

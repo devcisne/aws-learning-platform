@@ -3,18 +3,24 @@ import { AuthActions } from '@/components/auth-actions';
 
 const Home = () => {
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col items-start justify-center gap-6 p-6">
-      <AuthActions />
-      <h1 className="text-3xl font-semibold">AWS Learning Platform</h1>
-      <p className="text-gray-600">
-        Ticket 2 study structure is ready. Browse domains, topics, and lessons.
-      </p>
-      <Link
-        href="/study"
-        className="rounded bg-black px-4 py-2 text-white hover:bg-gray-800"
-      >
-        Go to Study
-      </Link>
+    <main className="app-shell flex min-h-screen flex-col justify-center gap-6">
+      <div className="glass-card p-6 md:p-8">
+        <AuthActions />
+        <h1 className="page-title mt-4">AWS Learning Platform</h1>
+        <p className="page-subtitle max-w-2xl">
+          Study smarter for AWS certifications with structured domains, curated topics,
+          and hands-on quiz flows that reinforce retention.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/study" className="btn-primary">
+            Go to Study
+          </Link>
+          <Link href="/quiz/start" className="btn-secondary">
+            Start Quiz
+          </Link>
+        </div>
+      </div>
     </main>
   );
 };
