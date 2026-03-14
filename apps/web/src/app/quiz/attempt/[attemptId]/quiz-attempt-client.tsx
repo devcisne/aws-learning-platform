@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { QuizQuestionCard } from './quiz-question-card';
+import { QuizSummary } from './quiz-summary';
 import { useQuizAttemptSession } from './use-quiz-attempt-session';
 
 type QuizAttemptClientProps = {
@@ -67,31 +69,7 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
     }
 
     if (finishSummary) {
-        return (
-            <main className="mx-auto max-w-4xl p-6">
-                <Link href="/quiz/start" className="text-sm text-blue-600 hover:underline">
-                    ← Back to quiz start
-                </Link>
-
-                <h1 className="mt-3 text-2xl font-semibold">Quiz Summary</h1>
-                <p className="mt-1 text-sm text-gray-600">
-                    Score: {finishSummary.summary.correctCount}/{finishSummary.attempt.totalQuestions} ({finishSummary.summary.scorePercent}%)
-                </p>
-
-                <div className="mt-6 space-y-4">
-                    {finishSummary.review.map((entry, index) => (
-                        <article key={entry.questionId} className="rounded-lg border p-4">
-                            <p className="text-xs text-gray-500">Q{index + 1}</p>
-                            <h2 className="mt-1 text-base font-medium">{entry.prompt}</h2>
-                            <p className={`mt-2 text-sm ${entry.isCorrect ? 'text-emerald-700' : 'text-red-700'}`}>
-                                {entry.isCorrect ? 'Correct' : 'Incorrect'}
-                            </p>
-                            <p className="mt-2 text-sm text-gray-700">{entry.explanation}</p>
-                        </article>
-                    ))}
-                </div>
-            </main>
-        );
+        return <QuizSummary summary={finishSummary} />;
     }
 
     return (
@@ -114,56 +92,13 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                 </p>
             ) : null}
 
-            <article className="mt-6 rounded-lg border p-4">
-                <p className="text-xs text-gray-500">
-                    {question.questionType} · {question.difficulty}
-                </p>
-                <h2 className="mt-2 text-base font-medium">{question.prompt}</h2>
-
-                <ul className="mt-3 space-y-2">
-                    {question.options.map((option) => {
-                        const isSelected = selectedOptionIds.includes(option.id);
-                        const isCorrectOption = questionFeedback?.correctOptionIds.includes(option.id) ?? false;
-                        const isWrongSelected = Boolean(questionFeedback) && isSelected && !isCorrectOption;
-
-                        return (
-                            <li key={option.id} className="rounded border px-3 py-2 text-sm">
-                                <label className="flex cursor-pointer items-start gap-2">
-                                    <input
-                                        type={question.questionType === 'single' ? 'radio' : 'checkbox'}
-                                        name={question.id}
-                                        checked={isSelected}
-                                        disabled={isQuestionAnswered}
-                                        onChange={(event) => setSelection(option.id, event.target.checked)}
-                                    />
-                                    <span>
-                                        {option.sortOrder}. {option.content}
-                                        {questionFeedback
-                                            ? isCorrectOption
-                                                ? <span className="ml-2 text-emerald-700">✓ correct</span>
-                                                : isWrongSelected
-                                                    ? <span className="ml-2 text-red-700">✕ selected</span>
-                                                    : null
-                                            : null}
-                                    </span>
-                                </label>
-                            </li>
-                        );
-                    })}
-                </ul>
-
-                {questionFeedback ? (
-                    <div className="mt-4 rounded border bg-gray-50 p-3 text-sm">
-                        <p className={questionFeedback.isCorrect ? 'text-emerald-700' : 'text-red-700'}>
-                            {questionFeedback.isCorrect ? 'Correct answer' : 'Incorrect answer'}
-                        </p>
-                        <p className="mt-1 text-gray-700">{questionFeedback.explanation}</p>
-                        <p className="mt-1 text-xs text-gray-500">
-                            Progress: {questionFeedback.progress.answeredCount}/{questionFeedback.progress.totalQuestions}
-                        </p>
-                    </div>
-                ) : null}
-            </article>
+            <QuizQuestionCard
+                question={question}
+                selectedOptionIds={selectedOptionIds}
+                questionFeedback={questionFeedback}
+                isQuestionAnswered={isQuestionAnswered}
+                onSelect={setSelection}
+            />
 
             {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
 
