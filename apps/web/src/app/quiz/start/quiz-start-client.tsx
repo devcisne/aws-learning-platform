@@ -67,8 +67,6 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
                 limit: values.limit,
             });
 
-            const storageKey = `quiz-attempt:${data.attempt.id}`;
-            sessionStorage.setItem(storageKey, JSON.stringify(data));
             router.push(`/quiz/attempt/${data.attempt.id}`);
         } catch (error) {
             if (error instanceof ApiError) {

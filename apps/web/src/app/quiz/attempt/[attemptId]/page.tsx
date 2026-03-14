@@ -2,14 +2,14 @@
 
 import {
     FinishQuizAttemptResponseDto,
-    StartQuizAttemptResponseDto,
+    GetQuizAttemptResponseDto,
     SubmitQuizAttemptAnswerResponseDto,
 } from '@aws-learning-platform/types';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
-import { ApiError, finishQuizAttempt, submitQuizAttemptAnswer } from '@/lib/quiz-api';
+import { ApiError, finishQuizAttempt, getQuizAttempt, submitQuizAttemptAnswer } from '@/lib/quiz-api';
 
 const QuizAttemptPage = () => {
     const params = useParams<{ attemptId: string }>();
@@ -18,7 +18,7 @@ const QuizAttemptPage = () => {
 
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [payload, setPayload] = useState<StartQuizAttemptResponseDto | null>(null);
+    const [payload, setPayload] = useState<GetQuizAttemptResponseDto | null>(null);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedOptionIdsByQuestionId, setSelectedOptionIdsByQuestionId] = useState<Record<string, string[]>>({});
     const [answerFeedbackByQuestionId, setAnswerFeedbackByQuestionId] = useState<
@@ -29,23 +29,27 @@ const QuizAttemptPage = () => {
     const [finishSummary, setFinishSummary] = useState<FinishQuizAttemptResponseDto | null>(null);
 
     useEffect(() => {
-        const storageKey = `quiz-attempt:${attemptId}`;
-        const raw = sessionStorage.getItem(storageKey);
-
-        if (!raw) {
-            setError('Attempt payload not found in session. Please start a new quiz.');
-            setIsLoading(false);
+        if (status === 'loading') {
             return;
         }
 
-        try {
-            setPayload(JSON.parse(raw) as StartQuizAttemptResponseDto);
-        } catch {
-            setError('Failed to read attempt payload. Please restart the quiz.');
-        } finally {
-            setIsLoading(false);
-        }
-    }, [attemptId]);
+        const run = async () => {
+            try {
+                const attemptPayload = await getQuizAttempt(attemptId, authedFetch);
+                setPayload(attemptPayload);
+            } catch (loadError) {
+                if (loadError instanceof ApiError) {
+                    setError(loadError.message);
+                } else {
+                    setError(loadError instanceof Error ? loadError.message : 'Failed to load attempt');
+                }
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        void run();
+    }, [attemptId, authedFetch, status]);
 
     if (isLoading) {
         return (
