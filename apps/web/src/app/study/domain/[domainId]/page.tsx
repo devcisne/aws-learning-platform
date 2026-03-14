@@ -14,42 +14,52 @@ const DomainPage = async ({ params }: DomainPageProps) => {
 
     if (!domain) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
+            <main className="app-shell">
                 <Link href="/study" className="text-sm text-blue-600 hover:underline">
                     ← Back to study
                 </Link>
-                <h1 className="mt-3 text-2xl font-semibold">Domain not found</h1>
-                <p className="mt-2 text-sm text-gray-600">
-                    The requested domain does not exist for this exam.
-                </p>
+                <section className="glass-card mt-3 p-6 md:p-8">
+                    <h1 className="page-title">Domain not found</h1>
+                    <p className="page-subtitle">
+                        The requested domain does not exist for this exam.
+                    </p>
+                </section>
             </main>
         );
     }
 
     return (
-        <main className="mx-auto max-w-4xl p-6">
+        <main className="app-shell">
             <Link href="/study" className="text-sm text-blue-600 hover:underline">
                 ← Back to study
             </Link>
 
-            <h1 className="mt-3 text-2xl font-semibold">{domain.title}</h1>
+            <section className="glass-card mt-3 p-6 md:p-8">
+                <h1 className="page-title">{domain.title}</h1>
 
-            {domain.topics.length === 0 ? (
-                <p className="mt-4 text-sm text-gray-600">No topics available yet.</p>
-            ) : (
-                <ul className="mt-4 space-y-3">
-                    {domain.topics.map((topic) => (
-                        <li key={topic.id} className="rounded-lg border p-4">
-                            <Link
-                                href={`/study/topic/${topic.id}`}
-                                className="text-blue-600 hover:underline"
+                {domain.topics.length === 0 ? (
+                    <p className="page-subtitle">No topics available yet.</p>
+                ) : (
+                    <ul className="mt-5 space-y-3">
+                        {domain.topics.map((topic) => (
+                            <li
+                                key={topic.id}
+                                className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
                             >
-                                {domain.sortOrder}.{topic.sortOrder} {topic.title}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            )}
+                                <Link
+                                    href={`/study/topic/${topic.id}`}
+                                    className="inline-flex items-center gap-2 text-blue-700 hover:underline dark:text-blue-300"
+                                >
+                                    <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                                        {domain.sortOrder}.{topic.sortOrder}
+                                    </span>
+                                    {topic.title}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </section>
         </main>
     );
 };

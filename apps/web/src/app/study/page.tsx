@@ -8,37 +8,44 @@ const StudyPage = async () => {
 
     if (data.domains.length === 0) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
-                <h1 className="text-2xl font-semibold">Study</h1>
-                <p className="mt-4 text-sm text-gray-600">No domains available yet.</p>
+            <main className="app-shell">
+                <section className="glass-card p-6 md:p-8">
+                    <h1 className="page-title">Study</h1>
+                    <p className="page-subtitle">No domains available yet.</p>
+                </section>
             </main>
         );
     }
 
     return (
-        <main className="mx-auto max-w-4xl p-6">
+        <main className="app-shell">
             <AuthActions />
-            <h1 className="text-2xl font-semibold">{data.exam.title}</h1>
-            <p className="mt-1 text-sm text-gray-600">Exam code: {data.exam.code}</p>
+            <section className="glass-card mt-4 p-6 md:p-8">
+                <h1 className="page-title">{data.exam.title}</h1>
+                <p className="page-subtitle">Exam code: {data.exam.code}</p>
 
-            <div className="mt-6 space-y-6">
-                {data.domains.map((domain) => (
-                    <section key={domain.id} className="rounded-lg border p-4">
-                        <h2 className="text-lg font-medium">
-                            {domain.sortOrder}. {domain.title}
-                        </h2>
-                        <p className="mt-2 text-sm text-gray-600">
-                            {domain.topics.length} topic{domain.topics.length === 1 ? '' : 's'}
-                        </p>
-                        <Link
-                            href={`/study/domain/${domain.id}`}
-                            className="mt-3 inline-block text-blue-600 hover:underline"
+                <div className="mt-6 space-y-4">
+                    {data.domains.map((domain) => (
+                        <section
+                            key={domain.id}
+                            className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
                         >
-                            Browse topics →
-                        </Link>
-                    </section>
-                ))}
-            </div>
+                            <h2 className="text-lg font-semibold">
+                                {domain.sortOrder}. {domain.title}
+                            </h2>
+                            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                                {domain.topics.length} topic{domain.topics.length === 1 ? '' : 's'}
+                            </p>
+                            <Link
+                                href={`/study/domain/${domain.id}`}
+                                className="mt-3 inline-flex rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20"
+                            >
+                                Browse topics →
+                            </Link>
+                        </section>
+                    ))}
+                </div>
+            </section>
         </main>
     );
 };

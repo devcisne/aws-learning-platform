@@ -11,56 +11,63 @@ const TopicPage = async ({ params }: TopicPageProps) => {
 
     if (data.lessons.length === 0) {
         return (
-            <main className="mx-auto max-w-4xl p-6">
+            <main className="app-shell">
                 <Link href="/study" className="text-sm text-blue-600 hover:underline">
                     ← Back to study
                 </Link>
-                <h1 className="mt-3 text-2xl font-semibold">{data.topic.title}</h1>
-                <p className="mt-4 text-sm text-gray-600">No lessons available yet.</p>
+                <section className="glass-card mt-3 p-6 md:p-8">
+                    <h1 className="page-title">{data.topic.title}</h1>
+                    <p className="page-subtitle">No lessons available yet.</p>
+                </section>
             </main>
         );
     }
 
     return (
-        <main className="mx-auto max-w-4xl p-6">
+        <main className="app-shell">
             <Link href="/study" className="text-sm text-blue-600 hover:underline">
                 ← Back to study
             </Link>
 
-            <h1 className="mt-3 text-2xl font-semibold">{data.topic.title}</h1>
+            <section className="glass-card mt-3 p-6 md:p-8">
+                <h1 className="page-title">{data.topic.title}</h1>
 
-            <Link
-                href={`/quiz/start?topicId=${data.topic.id}`}
-                className="mt-3 inline-block rounded bg-black px-4 py-2 text-sm text-white hover:bg-gray-800"
-            >
-                Start quiz for this topic
-            </Link>
+                <Link
+                    href={`/quiz/start?topicId=${data.topic.id}`}
+                    className="btn-primary mt-4"
+                >
+                    Start quiz for this topic
+                </Link>
 
-            <div className="mt-6 space-y-6">
-                {data.lessons.map((lesson) => (
-                    <article key={lesson.id} className="rounded-lg border p-4">
-                        <h2 className="text-lg font-medium">{lesson.title}</h2>
-                        {lesson.summary ? (
-                            <p className="mt-2 text-sm text-gray-700">{lesson.summary}</p>
-                        ) : null}
+                <div className="mt-6 space-y-5">
+                    {data.lessons.map((lesson) => (
+                        <article
+                            key={lesson.id}
+                            className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
+                        >
+                            <h2 className="text-lg font-semibold">{lesson.title}</h2>
+                            {lesson.summary ? (
+                                <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{lesson.summary}</p>
+                            ) : null}
 
-                        <pre className="mt-4 overflow-x-auto rounded bg-gray-50 p-3 text-sm whitespace-pre-wrap">
-                            {lesson.contentMarkdown}
-                        </pre>
+                            <pre className="mt-4 overflow-x-auto rounded-xl border border-slate-200/70 bg-slate-50/80 p-3 text-sm whitespace-pre-wrap text-slate-800 dark:border-slate-700/70 dark:bg-slate-950/60 dark:text-slate-200">
+                                {lesson.contentMarkdown}
+                            </pre>
 
-                        {lesson.awsDocsUrl ? (
-                            <a
-                                href={lesson.awsDocsUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-3 inline-block text-sm text-blue-600 hover:underline"
-                            >
-                                Open AWS docs ↗
-                            </a>
-                        ) : null}
-                    </article>
-                ))}
-            </div>
+                            {lesson.awsDocsUrl ? (
+                                <a
+                                    href={lesson.awsDocsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-3 inline-flex text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+                                >
+                                    Open AWS docs ↗
+                                </a>
+                            ) : null}
+                        </article>
+                    ))}
+                </div>
+            </section>
         </main>
     );
 };

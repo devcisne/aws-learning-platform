@@ -31,54 +31,56 @@ const LoginPage = () => {
     };
 
     if (status === 'loading') {
-        return <main className="mx-auto max-w-md p-6">Checking session...</main>;
+        return <main className="app-shell"><section className="glass-card max-w-md p-6">Checking session...</section></main>;
     }
 
     return (
-        <main className="mx-auto max-w-md p-6">
-            <h1 className="text-2xl font-semibold">Log in</h1>
-            <p className="mt-2 text-sm text-gray-600">Access your AWS learning session.</p>
+        <main className="app-shell flex justify-center">
+            <section className="glass-card w-full max-w-md p-6 md:p-8">
+                <h1 className="page-title">Log in</h1>
+                <p className="page-subtitle">Access your AWS learning session.</p>
 
-            <form className="mt-6 space-y-4" onSubmit={onSubmit}>
-                <label className="block text-sm">
-                    <span className="mb-1 block font-medium">Email</span>
-                    <input
-                        className="w-full rounded border px-3 py-2"
-                        type="email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        required
-                    />
-                </label>
+                <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+                    <label className="block text-sm">
+                        <span className="mb-1 block font-medium">Email</span>
+                        <input
+                            className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
+                            type="email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                            required
+                        />
+                    </label>
 
-                <label className="block text-sm">
-                    <span className="mb-1 block font-medium">Password</span>
-                    <input
-                        className="w-full rounded border px-3 py-2"
-                        type="password"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                        required
-                    />
-                </label>
+                    <label className="block text-sm">
+                        <span className="mb-1 block font-medium">Password</span>
+                        <input
+                            className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
+                            type="password"
+                            value={password}
+                            onChange={(event) => setPassword(event.target.value)}
+                            required
+                        />
+                    </label>
 
-                {error ? <p className="text-sm text-red-600">{error}</p> : null}
+                    {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
-                <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="rounded bg-black px-4 py-2 text-white hover:bg-gray-800 disabled:opacity-60"
-                >
-                    {isSubmitting ? 'Logging in...' : 'Log in'}
-                </button>
-            </form>
+                    <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="btn-primary"
+                    >
+                        {isSubmitting ? 'Logging in...' : 'Log in'}
+                    </button>
+                </form>
 
-            <p className="mt-4 text-sm text-gray-600">
-                Don&apos;t have an account?{' '}
-                <Link href="/auth/register" className="text-blue-600 hover:underline">
-                    Create one
-                </Link>
-            </p>
+                <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
+                    Don&apos;t have an account?{' '}
+                    <Link href="/auth/register" className="text-blue-600 hover:underline">
+                        Create one
+                    </Link>
+                </p>
+            </section>
         </main>
     );
 };

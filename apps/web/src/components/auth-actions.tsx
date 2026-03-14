@@ -7,7 +7,7 @@ export const AuthActions = () => {
     const { status, user, logout } = useAuth();
 
     if (status === 'loading') {
-        return <p className="text-sm text-gray-600">Checking session...</p>;
+        return <p className="text-sm text-slate-600 dark:text-slate-300">Checking session...</p>;
     }
 
     if (status === 'unauthenticated') {
@@ -16,10 +16,7 @@ export const AuthActions = () => {
                 <Link href="/auth/login" className="text-sm text-blue-600 hover:underline">
                     Log in
                 </Link>
-                <Link
-                    href="/auth/register"
-                    className="rounded bg-black px-3 py-1.5 text-sm text-white hover:bg-gray-800"
-                >
+                <Link href="/auth/register" className="btn-primary px-3 py-1.5">
                     Create account
                 </Link>
             </div>
@@ -28,11 +25,13 @@ export const AuthActions = () => {
 
     return (
         <div className="flex items-center gap-3">
-            <p className="text-sm text-gray-700">Signed in as {user?.name}</p>
+            <p className="rounded-full border border-slate-200/70 bg-slate-50/70 px-3 py-1 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
+                Signed in as {user?.name}
+            </p>
             <button
                 type="button"
                 onClick={() => void logout()}
-                className="rounded border px-3 py-1.5 text-sm hover:bg-gray-50"
+                className="btn-secondary px-3 py-1.5"
             >
                 Logout
             </button>
