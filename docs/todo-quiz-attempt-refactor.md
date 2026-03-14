@@ -1,6 +1,6 @@
 # TODO (Pinned) — `apps/web/src/app/quiz/attempt/[attemptId]` Refactor Plan
 
-Planned 🔵
+Completed ✅
 
 ## Why this exists
 
@@ -78,6 +78,8 @@ This plan defines a controlled refactor aligned with `docs/engineering-playbook.
   - error partitioning (fatal bootstrap vs action errors)
 - Keep behavior unchanged
 
+Status: ✅ Completed
+
 ### Batch A.1 — Web BFF fetch route
 - Add/confirm web BFF route for attempt read:
   - `GET /api/quiz-attempts/[id]`
@@ -88,6 +90,8 @@ This plan defines a controlled refactor aligned with `docs/engineering-playbook.
 - Keep API helpers in `apps/web/src/lib/quiz-api.ts`
 - Ensure UI continues to reflect pending/error/success states correctly
 
+Status: ✅ Completed
+
 ### Batch C — Presentational split
 - Extract:
   - `quiz-question-card.tsx`
@@ -95,9 +99,17 @@ This plan defines a controlled refactor aligned with `docs/engineering-playbook.
   - `quiz-summary.tsx`
 - Keep components presentational and prop-driven
 
+Status: ✅ Completed
+
 ### Batch D — Thin route/client wrappers
 - Convert `[attemptId]/page.tsx` into thin wrapper
 - Add `quiz-attempt-client.tsx` as composition shell
+
+Status: ✅ Completed
+
+Verification:
+- `apps/web/src/app/quiz/attempt/[attemptId]/page.tsx` is now a thin wrapper that resolves params and renders `QuizAttemptClient`.
+- `apps/web/src/app/quiz/attempt/[attemptId]/quiz-attempt-client.tsx` is the composition shell for the attempt UI.
 
 ### Batch E — Hardening + parity checks
 - Confirm behavior parity for:
@@ -107,9 +119,13 @@ This plan defines a controlled refactor aligned with `docs/engineering-playbook.
   - finish flow and summary rendering
   - unauthenticated messaging
 
+Status: ✅ Completed
+
 ### Batch E.1 — Remove legacy storage handoff
 - Remove attempt payload write/read reliance tied to quiz-start -> quiz-attempt navigation.
 - Ensure direct navigation to `/quiz/attempt/[attemptId]` works without prior tab state.
+
+Status: ✅ Completed
 
 ### Batch F — Build + docs update
 - Run:
@@ -118,18 +134,20 @@ This plan defines a controlled refactor aligned with `docs/engineering-playbook.
   - `pnpm --dir apps/web build`
 - Update this doc status/checklist when done
 
+Status: ✅ Completed
+
 ---
 
 ## Verification checklist
 
-- [ ] Route file is thin and easy to scan
-- [ ] Orchestration logic is isolated in custom hook
-- [ ] Attempt bootstrap is API-backed by `attemptId`
-- [ ] Submit/finish actions are handled via React Query mutations
-- [ ] Immediate feedback UX still works per question
-- [ ] Finish summary/review still renders correctly
-- [ ] Direct URL navigation works without any `sessionStorage` dependency
-- [ ] Build passes across touched workspaces
+- [x] Route file is thin and easy to scan
+- [x] Orchestration logic is isolated in custom hook
+- [x] Attempt bootstrap is API-backed by `attemptId`
+- [x] Submit/finish actions are handled via React Query mutations
+- [x] Immediate feedback UX still works per question
+- [x] Finish summary/review still renders correctly
+- [x] Direct URL navigation works without any `sessionStorage` dependency
+- [x] Build passes across touched workspaces
 
 ---
 
