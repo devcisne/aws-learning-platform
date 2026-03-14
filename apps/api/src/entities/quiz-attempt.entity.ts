@@ -12,6 +12,7 @@ import {
 import { UserEntity } from './user.entity';
 import { TopicEntity } from './topic.entity';
 import { QuizAttemptAnswerEntity } from './quiz-attempt-answer.entity';
+import { QuizAttemptQuestionEntity } from './quiz-attempt-question.entity';
 
 export type QuizMode = 'topic' | 'mixed' | 'exam';
 export type QuizAttemptStatus = 'in_progress' | 'completed';
@@ -53,6 +54,9 @@ export class QuizAttemptEntity {
 
     @OneToMany(() => QuizAttemptAnswerEntity, (answer) => answer.attempt)
     answers: QuizAttemptAnswerEntity[];
+
+    @OneToMany(() => QuizAttemptQuestionEntity, (attemptQuestion) => attemptQuestion.attempt)
+    attemptQuestions: QuizAttemptQuestionEntity[];
 
     @CreateDateColumn()
     createdAt: Date;
