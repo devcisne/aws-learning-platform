@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { getDatabaseConfig } from './database/database.config';
 import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
+import { ProgressModule } from './progress/progress.module';
 import { QuizModule } from './quiz/quiz.module';
 
 @Module({
@@ -21,6 +22,7 @@ import { QuizModule } from './quiz/quiz.module';
     }),
     AuthModule,
     ContentModule,
+    ProgressModule,
     QuizModule,
   ],
   controllers: [AppController],

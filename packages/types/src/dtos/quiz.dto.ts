@@ -105,3 +105,30 @@ export type FinishQuizAttemptResponseDto = {
         explanation: string;
     }>;
 };
+
+export type MeProgressResponseDto = {
+    summary: {
+        attemptsCompleted: number;
+        questionsAnswered: number;
+        correctAnswers: number;
+        accuracyPercent: number;
+    };
+    recentAttempts: Array<{
+        attemptId: string;
+        mode: QuizMode;
+        topicId: string | null;
+        totalQuestions: number;
+        answeredCount: number;
+        correctCount: number;
+        scorePercent: number;
+        startedAt: string;
+        finishedAt: string;
+    }>;
+    domainPerformance: Array<{
+        domainId: string;
+        domainTitle: string;
+        answeredCount: number;
+        correctCount: number;
+        accuracyPercent: number;
+    }>;
+};
