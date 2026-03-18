@@ -1,0 +1,101 @@
+import { MeProgressResponseDto } from '@aws-learning-platform/types';
+
+type ProgressWidgetsProps = {
+    progress: MeProgressResponseDto;
+    recentAttemptsLimit?: number;
+};
+
+export const ProgressWidgets = ({
+    progress,
+    recentAttemptsLimit = 5,
+}: ProgressWidgetsProps) => {
+    const recentAccuracy = progress.recentAttempts
+        .slice(0, 5)
+        .reduce((sum, attempt) => sum + attempt.scorePercent, 0)
+        / Math.max(1, Math.min(progress.recentAttempts.length, 5));
+
+    const previousAccuracyWindow = progress.recentAttempts.slice(5, 10);
+    const previousAccuracy = previousAccuracyWindow
+        .reduce((sum, attempt) => sum + attempt.scorePercent, 0)
+        / Math.max(1, previousAccuracyWindow.length);
+
+    const trendDelta = Math.round(recentAccuracy - previousAccuracy);
+    const trendLabel = trendDelta > 0
+        ? `▲ +${trendDelta}% vs previous attempts`
+        : trendDelta < 0
+            ? `▼ ${trendDelta}% vs previous attempts`
+            : '→ 0% vs previous attempts';
+
+    return (
+        <section className="space-y-4">
+            <div className="grid gap-3 md:grid-cols-4">
+                <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Completed attempts</p>
+                    <p className="mt-1 text-2xl font-semibold">{progress.summary.attemptsCompleted}</p>
+                </article>
+                <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Questions answered</p>
+                    <p className="mt-1 text-2xl font-semibold">{progress.summary.questionsAnswered}</p>
+                </article>
+                <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Correct answers</p>
+                    <p className="mt-1 text-2xl font-semibold">{progress.summary.correctAnswers}</p>
+                </article>
+                <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Accuracy</p>
+                    <p className="mt-1 text-2xl font-semibold text-blue-700 dark:text-blue-300">{progress.summary.accuracyPercent}%</p>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{trendLabel}</p>
+                </article>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-2">
+                <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent attempts</h2>
+                    {progress.recentAttempts.length === 0 ? (
+                        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No completed attempts yet.</p>
+                    ) : (
+                        <ul className="mt-3 space-y-2">
+                            {progress.recentAttempts.slice(0, recentAttemptsLimit).map((attempt) => (
+                                <li
+                                    key={attempt.attemptId}
+                                    className="rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60"
+                                >
+                                    <p className="font-medium">
+                                        {attempt.mode} · {attempt.correctCount}/{attempt.totalQuestions} · {attempt.scorePercent}%
+                                    </p>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                        Finished {new Date(attempt.finishedAt).toLocaleString()}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
+
+                <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Accuracy by domain</h2>
+                    {progress.domainPerformance.length === 0 ? (
+                        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No domain stats yet.</p>
+                    ) : (
+                        <ul className="mt-3 space-y-2">
+                            {progress.domainPerformance.map((domain) => (
+                                <li
+                                    key={domain.domainId}
+                                    className="rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60"
+                                >
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="font-medium">{domain.domainTitle}</p>
+                                        <p className="text-blue-700 dark:text-blue-300">{domain.accuracyPercent}%</p>
+                                    </div>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                        {domain.correctCount}/{domain.answeredCount} correct
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
+            </div>
+        </section>
+    );
+};

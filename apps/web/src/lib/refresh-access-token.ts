@@ -13,6 +13,7 @@ type RefreshTokenResult =
 
 export const refreshAccessToken = async (): Promise<RefreshTokenResult> => {
     const refreshToken = await getRefreshTokenFromCookie();
+
     if (!refreshToken) {
         return {
             errorResponse: NextResponse.json({ message: 'Missing refresh token cookie' }, { status: 401 }),

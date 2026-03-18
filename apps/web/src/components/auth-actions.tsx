@@ -28,6 +28,9 @@ export const AuthActions = () => {
             <p className="rounded-full border border-slate-200/70 bg-slate-50/70 px-3 py-1 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
                 Signed in as {user?.name}
             </p>
+            <Link href="/progress" className="text-sm text-blue-600 hover:underline">
+                Progress
+            </Link>
             <button
                 type="button"
                 onClick={() => void logout()}
