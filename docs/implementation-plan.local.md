@@ -196,7 +196,7 @@ Phase 4 deliverable: realistic exam rehearsal with post-attempt analysis.
    - Frontend: answer interactions + instant/summary feedback UI
    - Done when: complete quiz flow with score + explanation rendering
 
-5. [ ] **Ticket 5 — Progress dashboard v1**
+5. [x] **Ticket 5 — Progress dashboard v1**
    - Backend: `/me/progress` aggregates and domain/topic performance
    - Frontend: dashboard widgets (recent attempts, per-domain accuracy)
    - Done when: user sees meaningful progress from completed attempts
@@ -255,15 +255,16 @@ Execution protocol:
 - `docs/ticket-02-structure.md` → completed implementation record for Ticket 2
 - `docs/ticket-03-quiz-bootstrap.md` → completed implementation record for Ticket 3
 - `docs/ticket-04-answer-review.md` → completed implementation record for Ticket 4
+- `docs/ticket-05-progress-dashboard.md` → completed implementation record for Ticket 5
 - `docs/todo-quiz-start-refactor.md` → completed enterprise migration/refactor notes for quiz-start
 
 ---
 
 ## 12) Current status snapshot
 
-- Current completed ticket: **Ticket 4 (Answer submission + review UX)**
-- Next ticket: **Ticket 5 (Progress dashboard v1)**
-- Blocking issues: none currently identified for Ticket 5 kickoff
+- Current completed ticket: **Ticket 5 (Progress dashboard v1)**
+- Next ticket: **Ticket 6 (Recommendations + weak-topic loop)**
+- Blocking issues: none currently identified for Ticket 6 kickoff
 - Review reminder before each commit:
   - `git status --short`
   - `git diff --name-only`

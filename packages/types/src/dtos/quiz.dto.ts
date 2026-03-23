@@ -132,3 +132,10 @@ export type MeProgressResponseDto = {
         accuracyPercent: number;
     }>;
 };
+
+export type MeProgressQueryDto = {
+    mode?: QuizMode;
+    from?: string;
+    to?: string;
+    recentLimit?: number;
+};

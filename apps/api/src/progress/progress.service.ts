@@ -1,14 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { MeProgressResponseDto, QuizMode } from '@aws-learning-platform/types';
-import { FindOptionsWhere, MoreThanOrEqual, Repository } from 'typeorm';
+import { MeProgressQueryDto, MeProgressResponseDto } from '@aws-learning-platform/types';
+import { Repository, SelectQueryBuilder } from 'typeorm';
 import { QuizAttemptEntity, QuizAttemptAnswerEntity } from '../entities';
-
-type ProgressFilters = {
-    mode?: QuizMode;
-    days?: number;
-    recentAttemptsLimit?: number;
-};
 
 @Injectable()
 export class ProgressService {
@@ -19,21 +13,18 @@ export class ProgressService {
         private readonly quizAttemptAnswerRepository: Repository<QuizAttemptAnswerEntity>,
     ) { }
 
-    async getMeProgress(userId: string, filters: ProgressFilters = {}): Promise<MeProgressResponseDto> {
-        const finishedAtCutoff = typeof filters.days === 'number'
-            ? new Date(Date.now() - (filters.days * 24 * 60 * 60 * 1000))
-            : null;
+    async getMeProgress(userId: string, filters: MeProgressQueryDto = {}): Promise<MeProgressResponseDto> {
+        const recentLimit = filters.recentLimit ?? 10;
 
-        const attemptsWhere: FindOptionsWhere<QuizAttemptEntity> = {
-            userId,
-            status: 'completed',
-            ...(filters.mode ? { mode: filters.mode } : {}),
-            ...(finishedAtCutoff ? { finishedAt: MoreThanOrEqual(finishedAtCutoff) } : {}),
-        };
+        const attemptsCompleted = await this.applyAttemptFilters(
+            this.quizAttemptRepository
+                .createQueryBuilder('attempt')
+                .where('attempt.userId = :userId', { userId })
+                .andWhere('attempt.status = :status', { status: 'completed' }),
+            filters,
+        ).getCount();
 
-        const attemptsCompleted = await this.quizAttemptRepository.count({ where: attemptsWhere });
-
-        const answerTotalsQuery = this.quizAttemptAnswerRepository
+        const answerTotals = await this.quizAttemptAnswerRepository
             .createQueryBuilder('answer')
             .innerJoin('answer.attempt', 'attempt')
             .where('attempt.userId = :userId', { userId })
@@ -41,34 +32,28 @@ export class ProgressService {
             .select('COUNT(answer.id)', 'questionsAnswered')
             .addSelect('SUM(CASE WHEN answer.isCorrect = 1 THEN 1 ELSE 0 END)', 'correctAnswers');
 
-        if (filters.mode) {
-            answerTotalsQuery.andWhere('attempt.mode = :mode', { mode: filters.mode });
-        }
+        this.applyAnswerAttemptFilters(answerTotals, filters);
 
-        if (finishedAtCutoff) {
-            answerTotalsQuery.andWhere('attempt.finishedAt >= :finishedAtCutoff', { finishedAtCutoff });
-        }
-
-        const answerTotals = await answerTotalsQuery.getRawOne<{
+        const answerTotalsRaw = await answerTotals.getRawOne<{
             questionsAnswered: string | null;
             correctAnswers: string | null;
         }>();
 
-        const questionsAnswered = Number(answerTotals?.questionsAnswered ?? 0);
-        const correctAnswers = Number(answerTotals?.correctAnswers ?? 0);
+        const questionsAnswered = Number(answerTotalsRaw?.questionsAnswered ?? 0);
+        const correctAnswers = Number(answerTotalsRaw?.correctAnswers ?? 0);
 
-        const recentAttempts = await this.quizAttemptRepository.find({
-            where: attemptsWhere,
-            relations: {
-                answers: true,
-            },
-            order: {
-                finishedAt: 'DESC',
-            },
-            take: filters.recentAttemptsLimit ?? 10,
-        });
+        const recentAttempts = await this.applyAttemptFilters(
+            this.quizAttemptRepository
+                .createQueryBuilder('attempt')
+                .leftJoinAndSelect('attempt.answers', 'answer')
+                .where('attempt.userId = :userId', { userId })
+                .andWhere('attempt.status = :status', { status: 'completed' })
+                .orderBy('attempt.finishedAt', 'DESC')
+                .take(recentLimit),
+            filters,
+        ).getMany();
 
-        const domainPerformanceQuery = this.quizAttemptAnswerRepository
+        const domainPerformanceRaw = await this.quizAttemptAnswerRepository
             .createQueryBuilder('answer')
             .innerJoin('answer.attempt', 'attempt')
             .innerJoin('answer.question', 'question')
@@ -85,15 +70,9 @@ export class ProgressService {
             .orderBy('domain.sortOrder', 'ASC')
             .addOrderBy('domain.title', 'ASC');
 
-        if (filters.mode) {
-            domainPerformanceQuery.andWhere('attempt.mode = :mode', { mode: filters.mode });
-        }
+        this.applyAnswerAttemptFilters(domainPerformanceRaw, filters);
 
-        if (finishedAtCutoff) {
-            domainPerformanceQuery.andWhere('attempt.finishedAt >= :finishedAtCutoff', { finishedAtCutoff });
-        }
-
-        const domainPerformanceRaw = await domainPerformanceQuery.getRawMany<{
+        const domainPerformanceRows = await domainPerformanceRaw.getRawMany<{
             domainId: string;
             domainTitle: string;
             answeredCount: string;
@@ -130,7 +109,7 @@ export class ProgressService {
                     finishedAt: (attempt.finishedAt ?? attempt.updatedAt).toISOString(),
                 };
             }),
-            domainPerformance: domainPerformanceRaw.map((domain) => {
+            domainPerformance: domainPerformanceRows.map((domain) => {
                 const answeredCount = Number(domain.answeredCount);
                 const correctCount = Number(domain.correctCount ?? 0);
 
@@ -145,5 +124,43 @@ export class ProgressService {
                 };
             }),
         };
+    }
+
+    private applyAttemptFilters(
+        queryBuilder: SelectQueryBuilder<QuizAttemptEntity>,
+        filters: MeProgressQueryDto,
+    ): SelectQueryBuilder<QuizAttemptEntity> {
+        if (filters.mode) {
+            queryBuilder.andWhere('attempt.mode = :mode', { mode: filters.mode });
+        }
+
+        if (filters.from) {
+            queryBuilder.andWhere('attempt.finishedAt >= :from', { from: filters.from });
+        }
+
+        if (filters.to) {
+            queryBuilder.andWhere('attempt.finishedAt <= :to', { to: filters.to });
+        }
+
+        return queryBuilder;
+    }
+
+    private applyAnswerAttemptFilters(
+        queryBuilder: SelectQueryBuilder<QuizAttemptAnswerEntity>,
+        filters: MeProgressQueryDto,
+    ): SelectQueryBuilder<QuizAttemptAnswerEntity> {
+        if (filters.mode) {
+            queryBuilder.andWhere('attempt.mode = :mode', { mode: filters.mode });
+        }
+
+        if (filters.from) {
+            queryBuilder.andWhere('attempt.finishedAt >= :from', { from: filters.from });
+        }
+
+        if (filters.to) {
+            queryBuilder.andWhere('attempt.finishedAt <= :to', { to: filters.to });
+        }
+
+        return queryBuilder;
     }
 }

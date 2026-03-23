@@ -1,17 +1,12 @@
 import {
     ExamCode,
     ExamDomainsResponseDto,
+    MeProgressQueryDto,
     MeProgressResponseDto,
-    QuizMode,
     TopicLessonsResponseDto,
 } from '@aws-learning-platform/types';
 import { cookies } from 'next/headers';
-
-type ProgressFilters = {
-    mode?: QuizMode;
-    days?: number;
-    recentAttemptsLimit?: number;
-};
+import { toDefinedStringEntries } from './object-mapping';
 
 const getAppBaseUrl = () => {
     return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
@@ -46,22 +41,16 @@ export const fetchTopicLessons = async (
 };
 
 export const fetchMeProgress = async (
-    filters: ProgressFilters = {},
+    query: MeProgressQueryDto = {},
 ): Promise<MeProgressResponseDto | null> => {
     const cookieHeader = (await cookies()).toString();
-    const query = new URLSearchParams();
+    const apiUrl = new URL(`${getAppBaseUrl()}/api/me/progress`);
 
-    if (filters.mode) query.set('mode', filters.mode);
-    if (typeof filters.days === 'number') query.set('days', String(filters.days));
-    if (typeof filters.recentAttemptsLimit === 'number') {
-        query.set('recentAttemptsLimit', String(filters.recentAttemptsLimit));
+    for (const [key, value] of toDefinedStringEntries(query)) {
+        apiUrl.searchParams.set(key, value);
     }
 
-    const url = query.size > 0
-        ? `${getAppBaseUrl()}/api/me/progress?${query.toString()}`
-        : `${getAppBaseUrl()}/api/me/progress`;
-
-    const apiResponse = await fetch(url, {
+    const apiResponse = await fetch(apiUrl.toString(), {
         cache: 'no-store',
         headers: {
             cookie: cookieHeader,

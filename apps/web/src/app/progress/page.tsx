@@ -2,71 +2,26 @@ import Link from 'next/link';
 import { QuizMode } from '@aws-learning-platform/types';
 import { fetchMeProgress } from '@/lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
-import { ProgressClient } from './progress-client';
+import { ProgressWidgets } from '@/components/progress-widgets';
 
 type ProgressPageProps = {
     searchParams: Promise<{
-        mode?: string;
-        days?: string;
-        recentAttemptsLimit?: string;
+        mode?: QuizMode;
+        from?: string;
+        to?: string;
+        recentLimit?: string;
     }>;
 };
 
-const MODES: Array<{ label: string; value: QuizMode | 'all' }> = [
-    { label: 'All modes', value: 'all' },
-    { label: 'Topic', value: 'topic' },
-    { label: 'Mixed', value: 'mixed' },
-    { label: 'Exam', value: 'exam' },
-];
-
-const WINDOWS = [
-    { label: 'All time', value: 0 },
-    { label: 'Last 7d', value: 7 },
-    { label: 'Last 30d', value: 30 },
-    { label: 'Last 90d', value: 90 },
-];
-
-const LIMITS = [5, 10, 20];
-
 const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
-    const params = await searchParams;
-
-    const parsedMode = params.mode === 'topic' || params.mode === 'mixed' || params.mode === 'exam'
-        ? params.mode
-        : undefined;
-    const parsedDays = params.days ? Number(params.days) : undefined;
-    const parsedRecentAttemptsLimit = params.recentAttemptsLimit ? Number(params.recentAttemptsLimit) : undefined;
-
-    const days = typeof parsedDays === 'number' && Number.isFinite(parsedDays) && parsedDays > 0
-        ? Math.floor(parsedDays)
-        : undefined;
-
-    const recentAttemptsLimit = typeof parsedRecentAttemptsLimit === 'number'
-        && Number.isFinite(parsedRecentAttemptsLimit)
-        && parsedRecentAttemptsLimit > 0
-        ? Math.min(50, Math.floor(parsedRecentAttemptsLimit))
-        : 10;
-
-    const createHref = (
-        next: Partial<{ mode?: QuizMode; days?: number; recentAttemptsLimit?: number }>,
-    ) => {
-        const query = new URLSearchParams();
-        const mode = next.mode ?? parsedMode;
-        const daysValue = next.days ?? days;
-        const limitValue = next.recentAttemptsLimit ?? recentAttemptsLimit;
-
-        if (mode) query.set('mode', mode);
-        if (daysValue) query.set('days', String(daysValue));
-        if (limitValue) query.set('recentAttemptsLimit', String(limitValue));
-
-        const qs = query.toString();
-        return qs ? `/progress?${qs}` : '/progress';
-    };
+    const query = await searchParams;
+    const recentLimit = Number(query.recentLimit ?? 10);
 
     const progress = await fetchMeProgress({
-        mode: parsedMode,
-        days,
-        recentAttemptsLimit,
+        mode: query.mode,
+        from: query.from,
+        to: query.to,
+        recentLimit: Number.isFinite(recentLimit) ? recentLimit : 10,
     });
 
     return (
@@ -81,88 +36,78 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
                 <h1 className="page-title mt-3">Progress Dashboard</h1>
                 <p className="page-subtitle">Track your quiz performance trends and weak domains.</p>
 
-                <div className="mt-5 space-y-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 dark:border-slate-700/70 dark:bg-slate-900/40">
-                    <div>
-                        <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Mode</p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                            {MODES.map((entry) => {
-                                const active = (entry.value === 'all' && !parsedMode)
-                                    || (entry.value !== 'all' && parsedMode === entry.value);
-                                const href = entry.value === 'all'
-                                    ? createHref({ mode: undefined })
-                                    : createHref({ mode: entry.value });
+                <form className="mt-4 grid gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 md:grid-cols-4 dark:border-slate-700/70 dark:bg-slate-900/50">
+                    <label className="text-sm">
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Mode</span>
+                        <select
+                            name="mode"
+                            defaultValue={query.mode ?? ''}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
+                        >
+                            <option value="">All modes</option>
+                            <option value="topic">Topic</option>
+                            <option value="mixed">Mixed</option>
+                            <option value="exam">Exam</option>
+                        </select>
+                    </label>
 
-                                return (
-                                    <Link
-                                        key={entry.value}
-                                        href={href}
-                                        className={`rounded-md px-3 py-1.5 text-sm ${active
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-                                            }`}
-                                    >
-                                        {entry.label}
-                                    </Link>
-                                );
-                            })}
-                        </div>
+                    <label className="text-sm">
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">From</span>
+                        <input
+                            type="date"
+                            name="from"
+                            defaultValue={query.from ?? ''}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
+                        />
+                    </label>
+
+                    <label className="text-sm">
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">To</span>
+                        <input
+                            type="date"
+                            name="to"
+                            defaultValue={query.to ?? ''}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
+                        />
+                    </label>
+
+                    <label className="text-sm">
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent attempts</span>
+                        <input
+                            type="number"
+                            min={1}
+                            max={50}
+                            name="recentLimit"
+                            defaultValue={String(Number.isFinite(recentLimit) ? recentLimit : 10)}
+                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
+                        />
+                    </label>
+
+                    <div className="md:col-span-4 flex gap-2">
+                        <button
+                            type="submit"
+                            className="inline-flex rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                        >
+                            Apply filters
+                        </button>
+                        <Link
+                            href="/progress"
+                            className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
+                        >
+                            Reset
+                        </Link>
                     </div>
+                </form>
 
-                    <div>
-                        <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Time window</p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                            {WINDOWS.map((entry) => {
-                                const active = (entry.value === 0 && !days) || entry.value === days;
-                                const href = entry.value === 0
-                                    ? createHref({ days: undefined })
-                                    : createHref({ days: entry.value });
-
-                                return (
-                                    <Link
-                                        key={entry.label}
-                                        href={href}
-                                        className={`rounded-md px-3 py-1.5 text-sm ${active
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-                                            }`}
-                                    >
-                                        {entry.label}
-                                    </Link>
-                                );
-                            })}
-                        </div>
+                {progress ? (
+                    <div className="mt-6">
+                        <ProgressWidgets progress={progress} recentAttemptsLimit={Number.isFinite(recentLimit) ? recentLimit : 10} />
                     </div>
-
-                    <div>
-                        <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent attempts shown</p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                            {LIMITS.map((limit) => {
-                                const active = recentAttemptsLimit === limit;
-                                return (
-                                    <Link
-                                        key={limit}
-                                        href={createHref({ recentAttemptsLimit: limit })}
-                                        className={`rounded-md px-3 py-1.5 text-sm ${active
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-                                            }`}
-                                    >
-                                        {limit}
-                                    </Link>
-                                );
-                            })}
-                        </div>
-                    </div>
-                </div>
-
-                <div className="mt-6">
-                    <ProgressClient
-                        initialProgress={progress}
-                        mode={parsedMode}
-                        days={days}
-                        recentAttemptsLimit={recentAttemptsLimit}
-                    />
-                </div>
+                ) : (
+                    <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
+                        Please log in to view your progress.
+                    </p>
+                )}
             </section>
         </main>
     );

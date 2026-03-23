@@ -68,6 +68,19 @@ When alternatives exist, proposals should be ranked as:
 - Prefer arrow functions in web/client code and utility modules.
 - Keep Nest class methods in idiomatic class-method style unless there is a clear reason otherwise.
 
+### Declarative mapping over repetitive conditionals
+- Prefer **declarative object mapping/helpers** when logic is repetitive field-by-field plumbing.
+- Avoid long chains of `if (...)` used only to copy/set/normalize many optional keys.
+- Use map/helper/composition patterns for common transformations:
+  - request/query/body shaping,
+  - response normalization,
+  - config/value projection between layers.
+- Keep `if/else` branching for true control-flow decisions, not routine key assignment.
+
+Example direction:
+- Less preferred: many repeated key checks and manual assignments.
+- Preferred: one mapping object + helper that filters/transforms defined values.
+
 ---
 
 ## 5) Refactor protocol

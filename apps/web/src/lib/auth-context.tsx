@@ -35,7 +35,6 @@ type AuthContextValue = {
     login: (payload: LoginPayload) => Promise<void>;
     register: (payload: RegisterPayload) => Promise<void>;
     logout: () => Promise<void>;
-
     refreshSession: () => Promise<AuthSessionResponseDto | null>;
     authedFetch: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 };
