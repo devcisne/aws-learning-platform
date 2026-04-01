@@ -6,6 +6,7 @@ import {
     SubmitQuizAttemptAnswerRequestDto,
     SubmitQuizAttemptAnswerResponseDto,
 } from '@aws-learning-platform/types';
+import { getAppBaseUrl } from './app-base-url';
 
 type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
@@ -25,10 +26,6 @@ export class ApiError extends Error {
         this.payload = payload;
     }
 }
-
-const getAppBaseUrl = () => {
-    return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-};
 
 const throwApiError = async (apiResponse: Response, fallbackMessage: string): Promise<never> => {
     const contentType = apiResponse.headers.get('content-type') ?? '';

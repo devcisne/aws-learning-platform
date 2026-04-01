@@ -64,6 +64,15 @@ When alternatives exist, proposals should be ranked as:
 - If the type is used across app boundaries (web/api or multiple packages), define it in `packages/types`.
 - Keep local-only types local only when they are truly feature-internal and not shared.
 
+### Helper reuse-first policy
+- Before creating a new helper function, first check existing shared utility locations:
+  - local app helpers in `apps/*/src/lib`,
+  - cross-workspace helpers in `packages/utils`.
+- Reuse existing helpers when behavior matches.
+- If behavior is close but not exact, prefer extending/refactoring the existing helper over creating a parallel duplicate.
+- Create a new helper only when there is a clear semantic or boundary difference.
+- When adding a new helper where overlap exists, include a short rationale in the PR/commit notes.
+
 ### Arrow function preference
 - Prefer arrow functions in web/client code and utility modules.
 - Keep Nest class methods in idiomatic class-method style unless there is a clear reason otherwise.

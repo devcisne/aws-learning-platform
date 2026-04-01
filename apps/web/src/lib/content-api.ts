@@ -6,11 +6,8 @@ import {
     TopicLessonsResponseDto,
 } from '@aws-learning-platform/types';
 import { cookies } from 'next/headers';
+import { getAppBaseUrl } from './app-base-url';
 import { toDefinedStringEntries } from './object-mapping';
-
-const getAppBaseUrl = () => {
-    return process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-};
 
 export const fetchExamDomains = async (
     code: ExamCode,
