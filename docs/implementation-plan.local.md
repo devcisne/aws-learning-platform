@@ -256,15 +256,17 @@ Execution protocol:
 - `docs/ticket-03-quiz-bootstrap.md` → completed implementation record for Ticket 3
 - `docs/ticket-04-answer-review.md` → completed implementation record for Ticket 4
 - `docs/ticket-05-progress-dashboard.md` → completed implementation record for Ticket 5
+- `docs/ticket-06-recommendations.md` → planned implementation record for Ticket 6
 - `docs/todo-quiz-start-refactor.md` → completed enterprise migration/refactor notes for quiz-start
 
 ---
 
 ## 12) Current status snapshot
 
-- Current completed ticket: **Ticket 5 (Progress dashboard v1)**
-- Next ticket: **Ticket 6 (Recommendations + weak-topic loop)**
-- Blocking issues: none currently identified for Ticket 6 kickoff
+- Current planning target: **Ticket 6 (Recommendations + weak-topic loop)**
+- Ticket 6 status: **Planned** (`docs/ticket-06-recommendations.md` created)
+- Next execution step: **Ticket 6 Batch A** (DTOs + backend scaffolding)
+- Blocking issues: none currently identified
 - Review reminder before each commit:
   - `git status --short`
   - `git diff --name-only`
