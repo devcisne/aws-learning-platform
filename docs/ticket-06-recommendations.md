@@ -2,7 +2,7 @@
 
 ## Status
 
-Planned 🚧
+Implemented ✅
 
 ## Objective
 
@@ -85,6 +85,31 @@ This ticket builds on Ticket 4/5 attempt + answer history and progress aggregate
    - Update this ticket status and `implementation-plan.local.md` snapshot.
 
 **Execution rule:** stop after each batch and wait for explicit review/approval before continuing.
+
+### Batch completion record
+
+- [x] **Batch A — Contracts + backend scaffolding**
+  - Added `MeRecommendationsQueryDto`, `MeRecommendationsResponseDto`, and confidence type in shared contracts.
+  - Added recommendations API module/controller/service scaffold and `/me/recommendations` route.
+  - Wired `RecommendationsModule` in `AppModule`.
+
+- [x] **Batch B — Backend aggregation + scoring logic**
+  - Implemented topic/domain answer aggregation from completed attempts.
+  - Implemented deterministic scoring heuristic, confidence tiers, and rationale generation.
+  - Implemented fallback-compatible empty result behavior via stable response shape.
+
+- [x] **Batch C — Web BFF + data helper**
+  - Added `/api/me/recommendations` BFF route with auth refresh and query allowlist pass-through.
+  - Added `fetchMeRecommendations()` helper in web content API.
+
+- [x] **Batch D — Recommendations UI + actions**
+  - Added `RecommendationCards` component with stats/rationale/action rendering.
+  - Integrated recommendations section into `/study` page.
+  - Wired remediation links (`reviewTopicHref`, `retryQuizHref`).
+
+- [x] **Batch E — Verification + docs sync**
+  - Build checks completed for `types`, `api`, and `web`.
+  - Ticket and implementation plan docs synchronized.
 
 ---
 
@@ -224,22 +249,22 @@ For each topic candidate:
 ## Verification checklist (Definition of Done)
 
 ### Data/API
-- [ ] Recommendation DTOs added to shared types
-- [ ] `GET /me/recommendations` implemented and guarded
-- [ ] Deterministic scoring yields stable ordered output for same dataset
-- [ ] Fallback/no-data behaviors return expected payloads
+- [x] Recommendation DTOs added to shared types
+- [x] `GET /me/recommendations` implemented and guarded
+- [x] Deterministic scoring yields stable ordered output for same dataset
+- [x] Fallback/no-data behaviors return expected payloads
 
 ### Web
-- [ ] `/api/me/recommendations` BFF route implemented
-- [ ] Recommendations render with rationale + stats + actions
-- [ ] Review/retry links navigate correctly
-- [ ] Empty/loading/error states implemented
+- [x] `/api/me/recommendations` BFF route implemented
+- [x] Recommendations render with rationale + stats + actions
+- [x] Review/retry links navigate correctly
+- [x] Empty/loading/error states implemented
 
 ### Stability
-- [ ] `pnpm --filter @aws-learning-platform/types build`
-- [ ] `pnpm --dir apps/api build`
-- [ ] `pnpm --dir apps/web build`
-- [ ] Ticket 5 progress dashboard behavior remains stable
+- [x] `pnpm --filter @aws-learning-platform/types build`
+- [x] `pnpm --dir apps/api build`
+- [x] `pnpm --dir apps/web build`
+- [x] Ticket 5 progress dashboard behavior remains stable
 
 ---
 

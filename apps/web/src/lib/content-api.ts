@@ -1,6 +1,8 @@
 import {
     ExamCode,
     ExamDomainsResponseDto,
+    MeRecommendationsQueryDto,
+    MeRecommendationsResponseDto,
     MeProgressQueryDto,
     MeProgressResponseDto,
     TopicLessonsResponseDto,
@@ -63,4 +65,32 @@ export const fetchMeProgress = async (
     }
 
     return apiResponse.json() as Promise<MeProgressResponseDto>;
+};
+
+export const fetchMeRecommendations = async (
+    query: MeRecommendationsQueryDto = {},
+): Promise<MeRecommendationsResponseDto | null> => {
+    const cookieHeader = (await cookies()).toString();
+    const apiUrl = new URL(`${getAppBaseUrl()}/api/me/recommendations`);
+
+    for (const [key, value] of toDefinedStringEntries(query)) {
+        apiUrl.searchParams.set(key, value);
+    }
+
+    const apiResponse = await fetch(apiUrl.toString(), {
+        cache: 'no-store',
+        headers: {
+            cookie: cookieHeader,
+        },
+    });
+
+    if (apiResponse.status === 401) {
+        return null;
+    }
+
+    if (!apiResponse.ok) {
+        throw new Error(`Failed to load recommendations (${apiResponse.status})`);
+    }
+
+    return apiResponse.json() as Promise<MeRecommendationsResponseDto>;
 };

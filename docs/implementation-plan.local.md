@@ -201,7 +201,7 @@ Phase 4 deliverable: realistic exam rehearsal with post-attempt analysis.
    - Frontend: dashboard widgets (recent attempts, per-domain accuracy)
    - Done when: user sees meaningful progress from completed attempts
 
-6. [ ] **Ticket 6 — Recommendations + weak-topic loop**
+6. [x] **Ticket 6 — Recommendations + weak-topic loop**
    - Backend: `/me/recommendations` logic
    - Frontend: “study next” cards + retry-missed flow entry point
    - Done when: user gets actionable next-study suggestions
@@ -256,16 +256,16 @@ Execution protocol:
 - `docs/ticket-03-quiz-bootstrap.md` → completed implementation record for Ticket 3
 - `docs/ticket-04-answer-review.md` → completed implementation record for Ticket 4
 - `docs/ticket-05-progress-dashboard.md` → completed implementation record for Ticket 5
-- `docs/ticket-06-recommendations.md` → planned implementation record for Ticket 6
+- `docs/ticket-06-recommendations.md` → in-progress implementation record for Ticket 6
 - `docs/todo-quiz-start-refactor.md` → completed enterprise migration/refactor notes for quiz-start
 
 ---
 
 ## 12) Current status snapshot
 
-- Current planning target: **Ticket 6 (Recommendations + weak-topic loop)**
-- Ticket 6 status: **Planned** (`docs/ticket-06-recommendations.md` created)
-- Next execution step: **Ticket 6 Batch A** (DTOs + backend scaffolding)
+- Last completed ticket: **Ticket 6 (Recommendations + weak-topic loop)** ✅
+- Ticket 6 status: **Implemented**
+- Next execution step: **Ticket 7 Batch A** (timed exam simulation backend + contract planning)
 - Blocking issues: none currently identified
 - Review reminder before each commit:
   - `git status --short`

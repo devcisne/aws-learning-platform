@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { ExamCode } from '@aws-learning-platform/types';
-import { fetchExamDomains, fetchMeProgress } from '../../lib/content-api';
+import { fetchExamDomains, fetchMeProgress, fetchMeRecommendations } from '../../lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
 import { ProgressWidgets } from '@/components/progress-widgets';
+import { RecommendationCards } from '@/components/recommendation-cards';
 
 const StudyPage = async () => {
-    const [data, progress] = await Promise.all([
+    const [data, progress, recommendations] = await Promise.all([
         fetchExamDomains(ExamCode.DVA_C02),
         fetchMeProgress(),
+        fetchMeRecommendations(),
     ]);
 
     if (data.domains.length === 0) {
@@ -37,6 +39,12 @@ const StudyPage = async () => {
                 {progress ? (
                     <div className="mt-6">
                         <ProgressWidgets progress={progress} recentAttemptsLimit={5} />
+                    </div>
+                ) : null}
+
+                {recommendations ? (
+                    <div className="mt-6">
+                        <RecommendationCards data={recommendations} />
                     </div>
                 ) : null}
 

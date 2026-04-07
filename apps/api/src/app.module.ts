@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
 import { ProgressModule } from './progress/progress.module';
 import { QuizModule } from './quiz/quiz.module';
+import { RecommendationsModule } from './recommendations/recommendations.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { QuizModule } from './quiz/quiz.module';
     ContentModule,
     ProgressModule,
     QuizModule,
+    RecommendationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

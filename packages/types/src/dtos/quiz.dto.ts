@@ -139,3 +139,44 @@ export type MeProgressQueryDto = {
     to?: string;
     recentLimit?: number;
 };
+
+export type RecommendationConfidence = 'low' | 'medium' | 'high';
+
+export type MeRecommendationsQueryDto = {
+    limit?: number;
+    mode?: QuizMode;
+    minAnswered?: number;
+};
+
+export type MeRecommendationsResponseDto = {
+    generatedAt: string;
+    summary: {
+        consideredTopics: number;
+        returnedTopics: number;
+        filtering: {
+            mode?: QuizMode;
+            minAnswered: number;
+            limit: number;
+        };
+    };
+    recommendations: Array<{
+        topicId: string;
+        topicTitle: string;
+        domainId: string;
+        domainTitle: string;
+        priorityScore: number;
+        confidence: RecommendationConfidence;
+        rationale: string;
+        stats: {
+            answeredCount: number;
+            correctCount: number;
+            accuracyPercent: number;
+            lastAnsweredAt: string | null;
+            daysSinceLastAttempt: number | null;
+        };
+        actions: {
+            reviewTopicHref: string;
+            retryQuizHref: string;
+        };
+    }>;
+};
