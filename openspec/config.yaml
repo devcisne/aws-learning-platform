@@ -1,0 +1,74 @@
+schema: spec-driven
+
+context: |
+  Product: a solo-built study platform for the AWS Certified Developer – Associate
+  exam (DVA-C02). Users sign up, study Exam -> Domain -> Topic -> Lesson content,
+  take topic / mixed / timed-exam quizzes with explanations, and track progress and
+  weak-topic recommendations. It is also a portfolio piece, so it must stay demo- and
+  interview-ready.
+
+  MVP exclusions (do not propose unless explicitly asked): instructors/teachers,
+  community/forum, AI tutor/chat, payments/subscriptions, native mobile app.
+
+  Roadmap (not yet started, in order):
+  1. Timed exam simulation: exam-mode attempt config (timed, mixed, up to 65
+     questions), timed attempt UX, completion summary with domain breakdown.
+     Today `exam` mode is just an untimed mixed quiz.
+  2. Content freshness instrumentation: a source_watch table plus a change-check
+     endpoint/job, and a minimal internal page flagging stale content.
+  3. Internal content operations: internal endpoints and panel for a solo
+     generate/review/publish content workflow (stub provider first).
+  4. Hardening + polish: tests, validation hardening, error contract cleanup,
+     empty/loading/error states, basic accessibility pass.
+  Open product decisions: partial credit for multi-select (currently all-or-nothing);
+  question authoring is seed-only, an admin UI may come later.
+
+  Architecture constraints:
+  - Monorepo (pnpm + turbo): apps/api (NestJS + TypeORM), apps/web (Next.js App
+    Router), packages/types (shared DTO contracts), packages/utils, packages/config.
+  - The browser never calls apps/api directly. apps/web route handlers under
+    src/app/api/** act as a BFF: they hold the refresh token in an HttpOnly cookie,
+    refresh short-lived access tokens, and forward to the API.
+  - SQLite for local dev; schema must stay Postgres-portable. Every schema change
+    ships as a generated TypeORM migration (pnpm --dir apps/api db:generate).
+  - Content is markdown in the DB, seeded from apps/api/src/seeds.
+
+  Engineering conventions:
+  - Prefer installed packages and existing repo conventions; a new library or
+    pattern needs an explicit justification.
+  - Shared types first: any contract crossing the web/api boundary lives in
+    packages/types. The `Dto` suffix is reserved for request/response contracts.
+  - Reuse helpers before writing new ones (apps/*/src/lib, packages/utils); extend a
+    near-match instead of adding a parallel duplicate.
+  - Web state: TanStack Query for server state, useState for ephemeral UI state,
+    React Hook Form + Zod for forms; useReducer only if a hook is still complex
+    after extraction.
+  - Route files are thin wrappers; orchestration lives in custom hooks; rendering in
+    small presentational components. No god components.
+  - Arrow functions in web and utility code; idiomatic class methods in Nest.
+  - Explicit return types on route handlers and shared utilities.
+  - Prefer declarative mapping helpers over long chains of field-by-field `if`s.
+
+  Legacy: apps/api/src/entities/item.entity.ts, packages/types dtos/instructor.dto.ts
+  and dtos/item.dto.ts, and packages/utils money.ts are leftovers from the original
+  template and are not part of the product.
+
+rules:
+  proposal:
+    - State what is out of scope explicitly.
+    - Name the impacted layers (DB/migrations, API routes, packages/types contracts, web BFF routes, web UI).
+  design:
+    - For scoring, recommendation, filtering, or aggregation logic, define the exact calculation, ordering/tie-break strategy, and fallback behavior.
+    - For user-facing derived/aggregated output, define behavior for no data, over-restrictive filters, transient backend errors, and unauthorized access (empty-success vs error, message intent, recovery CTA).
+    - Include rollback notes for migrations.
+    - Call out any deviation from the engineering conventions with its tradeoff.
+  specs:
+    - Scenarios for API behavior include error cases with expected HTTP status codes.
+  tasks:
+    - Write tests first for domain/business logic, API behavior, scoring/filtering/aggregation, and bug fixes (bug fixes need a regression test). Docs, config, purely visual UI, and inert scaffolding may skip this.
+    - End each task group with a verification task listing the commands to run, e.g. pnpm --dir packages/types build, pnpm --dir apps/api build, pnpm --dir apps/web build, and targeted vitest runs.
+
+operations:
+  apply:
+    guidance:
+      - Never commit .env.local, *.sqlite, or other local data files.
