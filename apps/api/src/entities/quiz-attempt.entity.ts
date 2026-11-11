@@ -16,6 +16,7 @@ import { QuizAttemptQuestionEntity } from './quiz-attempt-question.entity';
 
 export type QuizMode = 'topic' | 'mixed' | 'exam';
 export type QuizAttemptStatus = 'in_progress' | 'completed';
+export type QuizFinishReason = 'manual' | 'expired';
 
 @Entity('quiz_attempts')
 @Index(['userId', 'status'])
@@ -51,6 +52,15 @@ export class QuizAttemptEntity {
 
     @Column({ type: 'datetime', nullable: true })
     finishedAt: Date | null;
+
+    @Column({ type: 'integer', nullable: true })
+    timeLimitSeconds: number | null;
+
+    @Column({ type: 'datetime', nullable: true })
+    expiresAt: Date | null;
+
+    @Column({ type: 'simple-enum', enum: ['manual', 'expired'], nullable: true })
+    finishReason: QuizFinishReason | null;
 
     @OneToMany(() => QuizAttemptAnswerEntity, (answer) => answer.attempt)
     answers: QuizAttemptAnswerEntity[];

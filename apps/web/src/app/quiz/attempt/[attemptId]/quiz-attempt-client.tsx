@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ExamCountdown } from './exam-countdown';
 import { QuizQuestionCard } from './quiz-question-card';
 import { QuizSummary } from './quiz-summary';
 import { useQuizAttemptSession } from './use-quiz-attempt-session';
@@ -20,12 +21,17 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
             finishSummary,
         },
         view: {
+            isExam,
             currentIndex,
             totalQuestions,
+            answeredCount,
+            remainingSeconds,
             question,
             selectedOptionIds,
             questionFeedback,
             isQuestionAnswered,
+            isQuestionLocked,
+            canSubmit,
             isSubmitting,
             isFinishing,
         },
@@ -38,6 +44,9 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
     } = useQuizAttemptSession(attemptId);
 
     const error = bootstrapError ?? actionError;
+    const submitLabel = isExam
+        ? (isSubmitting ? 'Saving...' : isQuestionAnswered && !canSubmit ? 'Saved' : 'Save answer')
+        : (isSubmitting ? 'Submitting...' : isQuestionAnswered ? 'Answered' : 'Submit answer');
 
     if (isLoading) {
         return (
@@ -47,6 +56,10 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                 </div>
             </main>
         );
+    }
+
+    if (finishSummary) {
+        return <QuizSummary summary={finishSummary} />;
     }
 
     if (error) {
@@ -84,10 +97,6 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
         );
     }
 
-    if (finishSummary) {
-        return <QuizSummary summary={finishSummary} />;
-    }
-
     return (
         <main className="app-shell">
             <Link href="/quiz/start" className="text-sm text-blue-600 hover:underline">
@@ -99,9 +108,22 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                 <p className="page-subtitle">
                     Attempt {payload.attempt.id} · {payload.attempt.mode} · {payload.attempt.totalQuestions} question(s)
                 </p>
-                <p className="mt-1 inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
-                    Question {currentIndex + 1} of {totalQuestions}
-                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <p className="inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                        Question {currentIndex + 1} of {totalQuestions}
+                    </p>
+                    {isExam ? (
+                        <p className="inline-flex rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/70 dark:bg-slate-900/50 dark:text-slate-300">
+                            {answeredCount} of {totalQuestions} answered
+                        </p>
+                    ) : null}
+                    {remainingSeconds !== null ? <ExamCountdown remainingSeconds={remainingSeconds} /> : null}
+                </div>
+                {isExam ? (
+                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        Exam mode: answers are checked when the exam ends. You can change a saved answer until then.
+                    </p>
+                ) : null}
 
                 {status === 'unauthenticated' ? (
                     <p className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
@@ -113,7 +135,9 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                     question={question}
                     selectedOptionIds={selectedOptionIds}
                     questionFeedback={questionFeedback}
-                    isQuestionAnswered={isQuestionAnswered}
+                    isQuestionLocked={isQuestionLocked}
+                    answeredCount={answeredCount}
+                    totalQuestions={totalQuestions}
                     onSelect={setSelection}
                 />
 
@@ -125,12 +149,12 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                         onClick={submitCurrentAnswer}
                         disabled={
                             isSubmitting
-                            || isQuestionAnswered
+                            || !canSubmit
                             || status !== 'authenticated'
                         }
                         className="btn-primary"
                     >
-                        {isSubmitting ? 'Submitting...' : isQuestionAnswered ? 'Answered' : 'Submit answer'}
+                        {submitLabel}
                     </button>
 
                     <button

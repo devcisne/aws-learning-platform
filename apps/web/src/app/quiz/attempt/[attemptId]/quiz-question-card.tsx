@@ -1,11 +1,14 @@
-import { QuizQuestion, SubmitQuizAttemptAnswerResponseDto } from '@aws-learning-platform/types';
+import { QuizQuestion } from '@aws-learning-platform/types';
 import { QuizFeedbackPanel } from './quiz-feedback-panel';
+import { RevealedAnswerState } from './use-quiz-attempt-session';
 
 type QuizQuestionCardProps = {
     question: QuizQuestion;
     selectedOptionIds: string[];
-    questionFeedback?: SubmitQuizAttemptAnswerResponseDto;
-    isQuestionAnswered: boolean;
+    questionFeedback?: RevealedAnswerState;
+    isQuestionLocked: boolean;
+    answeredCount: number;
+    totalQuestions: number;
     onSelect: (optionId: string, checked: boolean) => void;
 };
 
@@ -13,7 +16,9 @@ export const QuizQuestionCard = ({
     question,
     selectedOptionIds,
     questionFeedback,
-    isQuestionAnswered,
+    isQuestionLocked,
+    answeredCount,
+    totalQuestions,
     onSelect,
 }: QuizQuestionCardProps) => {
     return (
@@ -39,7 +44,7 @@ export const QuizQuestionCard = ({
                                     type={question.questionType === 'single' ? 'radio' : 'checkbox'}
                                     name={question.id}
                                     checked={isSelected}
-                                    disabled={isQuestionAnswered}
+                                    disabled={isQuestionLocked}
                                     className="mt-0.5 h-4 w-4 accent-blue-600"
                                     onChange={(event) => onSelect(option.id, event.target.checked)}
                                 />
@@ -60,7 +65,13 @@ export const QuizQuestionCard = ({
                 })}
             </ul>
 
-            {questionFeedback ? <QuizFeedbackPanel feedback={questionFeedback} /> : null}
+            {questionFeedback ? (
+                <QuizFeedbackPanel
+                    feedback={questionFeedback}
+                    answeredCount={answeredCount}
+                    totalQuestions={totalQuestions}
+                />
+            ) : null}
         </article>
     );
 };

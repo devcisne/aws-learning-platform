@@ -7,18 +7,23 @@ import {
 } from '@aws-learning-platform/types';
 import { Repository } from 'typeorm';
 import { QuizAttemptAnswerEntity } from '../entities';
+import { QuizAttemptExpiryService } from '../quiz/services/quiz-attempt-expiry.service';
 
 @Injectable()
 export class RecommendationsService {
     constructor(
         @InjectRepository(QuizAttemptAnswerEntity)
         private readonly quizAttemptAnswerRepository: Repository<QuizAttemptAnswerEntity>,
+        private readonly quizAttemptExpiryService: QuizAttemptExpiryService,
     ) { }
 
     async getMeRecommendations(
         userId: string,
         query: MeRecommendationsQueryDto = {},
     ): Promise<MeRecommendationsResponseDto> {
+        // Abandoned exams past their deadline count as completed attempts.
+        await this.quizAttemptExpiryService.finalizeExpiredForUser(userId);
+
         const limit = this.clamp(query.limit ?? 5, 1, 20);
         const minAnswered = this.clamp(query.minAnswered ?? 3, 1, 100);
 

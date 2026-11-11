@@ -1,11 +1,32 @@
 import { FinishQuizAttemptResponseDto } from '@aws-learning-platform/types';
 import Link from 'next/link';
+import { formatCountdown } from './exam-countdown';
 
 type QuizSummaryProps = {
     summary: FinishQuizAttemptResponseDto;
 };
 
+type ReviewEntry = FinishQuizAttemptResponseDto['review'][number];
+
+const reviewBadge = (entry: ReviewEntry): { label: string; className: string } => {
+    if (!entry.isAnswered) {
+        return {
+            label: 'Not answered',
+            className: 'bg-slate-100 text-slate-600 dark:bg-slate-700/40 dark:text-slate-300',
+        };
+    }
+
+    return entry.isCorrect
+        ? { label: 'Correct', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' }
+        : { label: 'Incorrect', className: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300' };
+};
+
+const getTimeUsedSeconds = ({ startedAt, finishedAt }: FinishQuizAttemptResponseDto['attempt']): number =>
+    Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 1000));
+
 export const QuizSummary = ({ summary }: QuizSummaryProps) => {
+    const { attempt, summary: totals, review } = summary;
+
     return (
         <main className="app-shell">
             <Link href="/quiz/start" className="text-sm text-blue-600 hover:underline">
@@ -15,29 +36,64 @@ export const QuizSummary = ({ summary }: QuizSummaryProps) => {
             <section className="glass-card mt-3 p-6 md:p-8">
                 <h1 className="page-title">Quiz Summary</h1>
                 <p className="page-subtitle">
-                    Score: {summary.summary.correctCount}/{summary.attempt.totalQuestions} ({summary.summary.scorePercent}%)
+                    Score: {totals.correctCount}/{attempt.totalQuestions} ({totals.scorePercent}%)
                 </p>
 
-                <div className="mt-3 inline-flex rounded-full border border-emerald-200/70 bg-emerald-50/70 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
-                    {summary.summary.correctCount} correct out of {summary.summary.answeredCount} answered
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex rounded-full border border-emerald-200/70 bg-emerald-50/70 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                        {totals.correctCount} correct out of {totals.answeredCount} answered
+                    </span>
+                    <span className="inline-flex rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/70 dark:bg-slate-900/50 dark:text-slate-300">
+                        Time used: {formatCountdown(getTimeUsedSeconds(attempt))}
+                    </span>
+                    {attempt.finishReason === 'expired' ? (
+                        <span className="inline-flex rounded-full border border-amber-300/70 bg-amber-50/70 px-3 py-1 text-xs font-semibold text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+                            Ended: time ran out
+                        </span>
+                    ) : null}
                 </div>
 
+                {totals.domainBreakdown.length > 0 ? (
+                    <table aria-label="Results by domain" className="mt-6 w-full text-left text-sm">
+                        <thead className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                            <tr>
+                                <th className="py-2 pr-3 font-medium">Domain</th>
+                                <th className="py-2 pr-3 font-medium">Correct</th>
+                                <th className="py-2 font-medium">Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {totals.domainBreakdown.map((row) => (
+                                <tr key={row.domainId} className="border-t border-slate-200/80 dark:border-slate-700/70">
+                                    <td className="py-2 pr-3">{row.domainTitle}</td>
+                                    <td className="py-2 pr-3 tabular-nums">{row.correctCount}/{row.totalQuestions}</td>
+                                    <td className="py-2 tabular-nums">{row.accuracyPercent}%</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                ) : null}
+
                 <div className="mt-6 space-y-4">
-                    {summary.review.map((entry, index) => (
-                        <article
-                            key={entry.questionId}
-                            className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
-                        >
-                            <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                Q{index + 1}
-                            </p>
-                            <h2 className="mt-1 text-base font-semibold">{entry.prompt}</h2>
-                            <p className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${entry.isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300'}`}>
-                                {entry.isCorrect ? 'Correct' : 'Incorrect'}
-                            </p>
-                            <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{entry.explanation}</p>
-                        </article>
-                    ))}
+                    {review.map((entry, index) => {
+                        const badge = reviewBadge(entry);
+
+                        return (
+                            <article
+                                key={entry.questionId}
+                                className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
+                            >
+                                <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                    Q{index + 1}
+                                </p>
+                                <h2 className="mt-1 text-base font-semibold">{entry.prompt}</h2>
+                                <p className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}>
+                                    {badge.label}
+                                </p>
+                                <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{entry.explanation}</p>
+                            </article>
+                        );
+                    })}
                 </div>
             </section>
         </main>

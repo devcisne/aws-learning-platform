@@ -1,11 +1,14 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
 const MIN_LIMIT = 1;
 const MAX_LIMIT = 65;
+const DEFAULT_LIMIT = 10;
+const DEFAULT_EXAM_LIMIT = 65;
 
 const quizStartSchema = z
     .object({
@@ -40,9 +43,26 @@ export const useQuizStartForm = (presetTopicId?: string) => {
         defaultValues: {
             mode: 'topic',
             topicId: presetTopicId ?? '',
-            limit: 10,
+            limit: DEFAULT_LIMIT,
         },
     });
+
+    // Exam mode mirrors the real exam length; leaving it restores the default unless the user changed it.
+    useEffect(() => {
+        const subscription = form.watch((values, { name }) => {
+            if (name !== 'mode') {
+                return;
+            }
+
+            if (values.mode === 'exam') {
+                form.setValue('limit', DEFAULT_EXAM_LIMIT, { shouldValidate: true });
+            } else if (values.limit === DEFAULT_EXAM_LIMIT) {
+                form.setValue('limit', DEFAULT_LIMIT, { shouldValidate: true });
+            }
+        });
+
+        return () => subscription.unsubscribe();
+    }, [form]);
 
     return {
         form,

@@ -11,6 +11,7 @@ import {
     QuizAttemptQuestionEntity,
 } from '../../entities';
 import { SubmitQuizAttemptAnswerDto } from '../dto/submit-quiz-attempt-answer.dto';
+import { QuizAttemptExpiryService } from './quiz-attempt-expiry.service';
 
 @Injectable()
 export class SubmitQuizAttemptAnswerService {
@@ -25,8 +26,7 @@ export class SubmitQuizAttemptAnswerService {
         private readonly quizAttemptQuestionRepository: Repository<QuizAttemptQuestionEntity>,
         @InjectRepository(QuizAttemptAnswerEntity)
         private readonly quizAttemptAnswerRepository: Repository<QuizAttemptAnswerEntity>,
-        @InjectRepository(QuizAttemptAnswerOptionEntity)
-        private readonly quizAttemptAnswerOptionRepository: Repository<QuizAttemptAnswerOptionEntity>,
+        private readonly quizAttemptExpiryService: QuizAttemptExpiryService,
     ) { }
 
     async execute(
@@ -34,17 +34,24 @@ export class SubmitQuizAttemptAnswerService {
         attemptId: string,
         dto: SubmitQuizAttemptAnswerDto,
     ): Promise<SubmitQuizAttemptAnswerResponseDto> {
-        const attempt = await this.quizAttemptRepository.findOne({
+        const storedAttempt = await this.quizAttemptRepository.findOne({
             where: { id: attemptId, userId },
         });
 
-        if (!attempt) {
+        if (!storedAttempt) {
             throw new NotFoundException(`Quiz attempt ${attemptId} not found`);
         }
 
-        if (attempt.status !== 'in_progress') {
+        if (storedAttempt.status !== 'in_progress') {
             throw new ConflictException('Quiz attempt is already completed');
         }
+
+        const attempt = await this.quizAttemptExpiryService.finalizeIfExpired(storedAttempt);
+        if (attempt.status !== 'in_progress') {
+            throw new ConflictException('Exam time has expired');
+        }
+
+        const isExam = attempt.mode === 'exam';
 
         const existingAnswer = await this.quizAttemptAnswerRepository.findOne({
             where: {
@@ -53,7 +60,8 @@ export class SubmitQuizAttemptAnswerService {
             },
         });
 
-        if (existingAnswer) {
+        // Exam answers can be changed until the attempt ends; other modes lock after the first answer.
+        if (existingAnswer && !isExam) {
             throw new ConflictException('Question already answered for this attempt');
         }
 
@@ -121,41 +129,70 @@ export class SubmitQuizAttemptAnswerService {
 
         const scoreAwarded = isCorrect ? 1 : 0;
 
-        const answer = await this.quizAttemptAnswerRepository.save(
-            this.quizAttemptAnswerRepository.create({
-                attemptId,
-                questionId: question.id,
-                isCorrect,
-                scoreAwarded,
-                answeredAt: new Date(),
-            }),
-        );
+        await this.quizAttemptAnswerRepository.manager.transaction(async (manager) => {
+            const answerRepository = manager.getRepository(QuizAttemptAnswerEntity);
+            const answerOptionRepository = manager.getRepository(QuizAttemptAnswerOptionEntity);
 
-        await this.quizAttemptAnswerOptionRepository.save(
-            dto.selectedOptionIds.map((optionId) =>
-                this.quizAttemptAnswerOptionRepository.create({
-                    attemptAnswerId: answer.id,
-                    optionId,
-                }),
-            ),
-        );
+            let answerId: string;
+            if (existingAnswer) {
+                await answerOptionRepository.delete({ attemptAnswerId: existingAnswer.id });
+                await answerRepository.update(
+                    { id: existingAnswer.id },
+                    { isCorrect, scoreAwarded, answeredAt: new Date() },
+                );
+                answerId = existingAnswer.id;
+            } else {
+                const answer = await answerRepository.save(
+                    answerRepository.create({
+                        attemptId,
+                        questionId: question.id,
+                        isCorrect,
+                        scoreAwarded,
+                        answeredAt: new Date(),
+                    }),
+                );
+                answerId = answer.id;
+            }
+
+            await answerOptionRepository.save(
+                dto.selectedOptionIds.map((optionId) =>
+                    answerOptionRepository.create({
+                        attemptAnswerId: answerId,
+                        optionId,
+                    }),
+                ),
+            );
+        });
 
         const answeredCount = await this.quizAttemptAnswerRepository.count({
             where: { attemptId },
         });
 
+        const progress = {
+            answeredCount,
+            totalQuestions: attempt.totalQuestions,
+        };
+
+        if (isExam) {
+            return {
+                attemptId,
+                questionId: question.id,
+                selectedOptionIds: dto.selectedOptionIds,
+                feedbackWithheld: true,
+                progress,
+            };
+        }
+
         return {
             attemptId,
             questionId: question.id,
+            selectedOptionIds: dto.selectedOptionIds,
+            feedbackWithheld: false,
             isCorrect,
             scoreAwarded,
-            selectedOptionIds: dto.selectedOptionIds,
             correctOptionIds,
             explanation: question.explanation,
-            progress: {
-                answeredCount,
-                totalQuestions: attempt.totalQuestions,
-            },
+            progress,
         };
     }
 }

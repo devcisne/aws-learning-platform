@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { MeProgressQueryDto, MeProgressResponseDto } from '@aws-learning-platform/types';
 import { Repository, SelectQueryBuilder } from 'typeorm';
 import { QuizAttemptEntity, QuizAttemptAnswerEntity } from '../entities';
+import { QuizAttemptExpiryService } from '../quiz/services/quiz-attempt-expiry.service';
 
 @Injectable()
 export class ProgressService {
@@ -11,9 +12,13 @@ export class ProgressService {
         private readonly quizAttemptRepository: Repository<QuizAttemptEntity>,
         @InjectRepository(QuizAttemptAnswerEntity)
         private readonly quizAttemptAnswerRepository: Repository<QuizAttemptAnswerEntity>,
+        private readonly quizAttemptExpiryService: QuizAttemptExpiryService,
     ) { }
 
     async getMeProgress(userId: string, filters: MeProgressQueryDto = {}): Promise<MeProgressResponseDto> {
+        // Abandoned exams past their deadline count as completed attempts.
+        await this.quizAttemptExpiryService.finalizeExpiredForUser(userId);
+
         const recentLimit = filters.recentLimit ?? 10;
 
         const attemptsCompleted = await this.applyAttemptFilters(

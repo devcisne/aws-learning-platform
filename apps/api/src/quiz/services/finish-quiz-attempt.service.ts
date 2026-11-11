@@ -1,28 +1,18 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FinishQuizAttemptResponseDto } from '@aws-learning-platform/types';
-import { In, Repository } from 'typeorm';
-import {
-    QuestionEntity,
-    QuestionOptionEntity,
-    QuizAttemptAnswerEntity,
-    QuizAttemptAnswerOptionEntity,
-    QuizAttemptEntity,
-} from '../../entities';
+import { Repository } from 'typeorm';
+import { QuizAttemptEntity } from '../../entities';
+import { QuizAttemptExpiryService } from './quiz-attempt-expiry.service';
+import { QuizAttemptResultBuilder } from './quiz-attempt-result.builder';
 
 @Injectable()
 export class FinishQuizAttemptService {
     constructor(
         @InjectRepository(QuizAttemptEntity)
         private readonly quizAttemptRepository: Repository<QuizAttemptEntity>,
-        @InjectRepository(QuestionEntity)
-        private readonly questionRepository: Repository<QuestionEntity>,
-        @InjectRepository(QuestionOptionEntity)
-        private readonly questionOptionRepository: Repository<QuestionOptionEntity>,
-        @InjectRepository(QuizAttemptAnswerEntity)
-        private readonly quizAttemptAnswerRepository: Repository<QuizAttemptAnswerEntity>,
-        @InjectRepository(QuizAttemptAnswerOptionEntity)
-        private readonly quizAttemptAnswerOptionRepository: Repository<QuizAttemptAnswerOptionEntity>,
+        private readonly quizAttemptExpiryService: QuizAttemptExpiryService,
+        private readonly quizAttemptResultBuilder: QuizAttemptResultBuilder,
     ) { }
 
     async execute(userId: string, attemptId: string): Promise<FinishQuizAttemptResponseDto> {
@@ -38,99 +28,32 @@ export class FinishQuizAttemptService {
             throw new ConflictException('Quiz attempt is already completed');
         }
 
-        const answers = await this.quizAttemptAnswerRepository.find({
-            where: { attemptId },
-            order: { answeredAt: 'ASC' },
-        });
-
-        const answerIds = answers.map((answer) => answer.id);
-        const questionIds = [...new Set(answers.map((answer) => answer.questionId))];
-
-        const selectedOptions = answerIds.length
-            ? await this.quizAttemptAnswerOptionRepository.find({
-                where: {
-                    attemptAnswerId: In(answerIds),
-                },
-            })
-            : [];
-
-        const selectedOptionIdsByAnswerId = new Map<string, string[]>();
-        for (const selectedOption of selectedOptions) {
-            const current = selectedOptionIdsByAnswerId.get(selectedOption.attemptAnswerId) ?? [];
-            current.push(selectedOption.optionId);
-            selectedOptionIdsByAnswerId.set(selectedOption.attemptAnswerId, current);
+        // An exam past its deadline ends as `expired` here rather than being rejected.
+        const finalized = await this.quizAttemptExpiryService.finalizeIfExpired(attempt);
+        if (finalized.status === 'completed') {
+            return this.quizAttemptResultBuilder.build(finalized);
         }
 
-        const questions = questionIds.length
-            ? await this.questionRepository.find({
-                where: { id: In(questionIds) },
-            })
-            : [];
+        // The grace window only exists to accept in-flight answers; finishing at or after the
+        // deadline (e.g. the client's auto-finish at zero) still ends the exam as expired.
+        const now = new Date();
+        const reachedDeadline = attempt.mode === 'exam'
+            && attempt.expiresAt !== null
+            && now.getTime() >= attempt.expiresAt.getTime();
 
-        const questionById = new Map(questions.map((question) => [question.id, question]));
+        const { affected } = await this.quizAttemptRepository.update(
+            { id: attempt.id, status: 'in_progress' },
+            reachedDeadline
+                ? { status: 'completed', finishReason: 'expired', finishedAt: attempt.expiresAt }
+                : { status: 'completed', finishReason: 'manual', finishedAt: now },
+        );
 
-        const correctOptions = questionIds.length
-            ? await this.questionOptionRepository.find({
-                where: {
-                    questionId: In(questionIds),
-                    isCorrect: true,
-                },
-                order: {
-                    sortOrder: 'ASC',
-                },
-            })
-            : [];
-
-        const correctOptionIdsByQuestionId = new Map<string, string[]>();
-        for (const correctOption of correctOptions) {
-            const current = correctOptionIdsByQuestionId.get(correctOption.questionId) ?? [];
-            current.push(correctOption.id);
-            correctOptionIdsByQuestionId.set(correctOption.questionId, current);
+        if (!affected) {
+            throw new ConflictException('Quiz attempt is already completed');
         }
 
-        const correctCount = answers.reduce((sum, answer) => sum + answer.scoreAwarded, 0);
-        const answeredCount = answers.length;
-        const scorePercent = attempt.totalQuestions > 0
-            ? Math.round((correctCount / attempt.totalQuestions) * 100)
-            : 0;
-
-        const finishedAt = new Date();
-        attempt.status = 'completed';
-        attempt.finishedAt = finishedAt;
-        await this.quizAttemptRepository.save(attempt);
-
-        return {
-            attempt: {
-                id: attempt.id,
-                status: attempt.status,
-                startedAt: attempt.startedAt.toISOString(),
-                finishedAt: finishedAt.toISOString(),
-                totalQuestions: attempt.totalQuestions,
-            },
-            summary: {
-                correctCount,
-                answeredCount,
-                scorePercent,
-            },
-            review: answers
-                .map((answer) => {
-                    const question = questionById.get(answer.questionId);
-                    if (!question) {
-                        return null;
-                    }
-
-                    return {
-                        questionId: question.id,
-                        topicId: question.topicId,
-                        prompt: question.prompt,
-                        questionType: question.questionType,
-                        isCorrect: answer.isCorrect,
-                        selectedOptionIds: selectedOptionIdsByAnswerId.get(answer.id) ?? [],
-                        correctOptionIds: correctOptionIdsByQuestionId.get(question.id) ?? [],
-                        explanation: question.explanation,
-                    };
-                })
-                .filter((entry): entry is NonNullable<typeof entry> => entry !== null),
-        };
+        return this.quizAttemptResultBuilder.build(
+            await this.quizAttemptRepository.findOneByOrFail({ id: attempt.id }),
+        );
     }
 }

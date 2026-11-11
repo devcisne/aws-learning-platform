@@ -1,5 +1,6 @@
 export type QuizMode = 'topic' | 'mixed' | 'exam';
 export type QuizAttemptStatus = 'in_progress' | 'completed';
+export type QuizFinishReason = 'manual' | 'expired';
 export type QuestionType = 'single' | 'multi';
 export type QuestionDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -25,8 +26,29 @@ export type StartQuizAttemptRequestDto = {
     limit?: number;
 };
 
+export type QuizAttemptTiming = {
+    timeLimitSeconds: number | null;
+    expiresAt: string | null;
+};
+
+export type QuizAnswerState =
+    | {
+        questionId: string;
+        selectedOptionIds: string[];
+        feedbackWithheld: true;
+    }
+    | {
+        questionId: string;
+        selectedOptionIds: string[];
+        feedbackWithheld: false;
+        isCorrect: boolean;
+        scoreAwarded: number;
+        correctOptionIds: string[];
+        explanation: string;
+    };
+
 export type StartQuizAttemptResponseDto = {
-    attempt: {
+    attempt: QuizAttemptTiming & {
         id: string;
         mode: QuizMode;
         topicId: string | null;
@@ -35,10 +57,11 @@ export type StartQuizAttemptResponseDto = {
         startedAt: string;
     };
     questions: QuizQuestion[];
+    serverTime: string;
 };
 
 export type GetQuizAttemptResponseDto = {
-    attempt: {
+    attempt: QuizAttemptTiming & {
         id: string;
         mode: QuizMode;
         topicId: string | null;
@@ -46,20 +69,16 @@ export type GetQuizAttemptResponseDto = {
         totalQuestions: number;
         startedAt: string;
         finishedAt: string | null;
+        finishReason: QuizFinishReason | null;
     };
     questions: QuizQuestion[];
     progress: {
         answeredCount: number;
         totalQuestions: number;
     };
-    answers: Array<{
-        questionId: string;
-        isCorrect: boolean;
-        scoreAwarded: number;
-        selectedOptionIds: string[];
-        correctOptionIds: string[];
-        explanation: string;
-    }>;
+    answers: QuizAnswerState[];
+    result: FinishQuizAttemptResponseDto | null;
+    serverTime: string;
 };
 
 export type SubmitQuizAttemptAnswerRequestDto = {
@@ -67,14 +86,8 @@ export type SubmitQuizAttemptAnswerRequestDto = {
     selectedOptionIds: string[];
 };
 
-export type SubmitQuizAttemptAnswerResponseDto = {
+export type SubmitQuizAttemptAnswerResponseDto = QuizAnswerState & {
     attemptId: string;
-    questionId: string;
-    isCorrect: boolean;
-    scoreAwarded: number;
-    selectedOptionIds: string[];
-    correctOptionIds: string[];
-    explanation: string;
     progress: {
         answeredCount: number;
         totalQuestions: number;
@@ -88,15 +101,25 @@ export type FinishQuizAttemptResponseDto = {
         startedAt: string;
         finishedAt: string;
         totalQuestions: number;
+        finishReason: QuizFinishReason;
     };
     summary: {
         correctCount: number;
         answeredCount: number;
         scorePercent: number;
+        domainBreakdown: Array<{
+            domainId: string;
+            domainTitle: string;
+            totalQuestions: number;
+            correctCount: number;
+            accuracyPercent: number;
+        }>;
     };
     review: Array<{
         questionId: string;
         topicId: string;
+        domainId: string;
+        isAnswered: boolean;
         prompt: string;
         questionType: QuestionType;
         isCorrect: boolean;
