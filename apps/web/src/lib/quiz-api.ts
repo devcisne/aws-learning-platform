@@ -6,45 +6,11 @@ import {
     SubmitQuizAttemptAnswerRequestDto,
     SubmitQuizAttemptAnswerResponseDto,
 } from '@aws-learning-platform/types';
+import { FetchLike, throwApiError } from './api-error';
 import { getAppBaseUrl } from './app-base-url';
 
-type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
-
-type ApiErrorPayload = {
-    message?: string;
-    [key: string]: unknown;
-};
-
-export class ApiError extends Error {
-    readonly status: number;
-    readonly payload?: ApiErrorPayload;
-
-    constructor(message: string, status: number, payload?: ApiErrorPayload) {
-        super(message);
-        this.name = 'ApiError';
-        this.status = status;
-        this.payload = payload;
-    }
-}
-
-const throwApiError = async (apiResponse: Response, fallbackMessage: string): Promise<never> => {
-    const contentType = apiResponse.headers.get('content-type') ?? '';
-
-    if (contentType.includes('application/json')) {
-        const errorPayload = (await apiResponse.json()) as ApiErrorPayload;
-        throw new ApiError(
-            errorPayload.message || `${fallbackMessage} (${apiResponse.status})`,
-            apiResponse.status,
-            errorPayload,
-        );
-    }
-
-    const errorText = await apiResponse.text();
-    throw new ApiError(
-        errorText || `${fallbackMessage} (${apiResponse.status})`,
-        apiResponse.status,
-    );
-};
+// ApiError lives in ./api-error; re-exported so existing imports keep working.
+export { ApiError } from './api-error';
 
 export const startQuizAttempt = async (
     payload: StartQuizAttemptRequestDto,

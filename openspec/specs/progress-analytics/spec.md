@@ -27,9 +27,17 @@ The endpoint SHALL accept optional query filters: `mode` (`topic` | `mixed` | `e
 - **WHEN** `mode` is not an allowed value, a date is not ISO-formatted, or `recentLimit` is outside 1-50
 - **THEN** the API responds 400
 
-### Requirement: Progress UI
-The web app SHALL render progress widgets on `/progress` (with `mode`, `from`, `to`, `recentLimit` filter controls) and on `/study`. Server-side fetches SHALL forward the incoming request's cookies to the BFF.
+### Requirement: Progress dashboard UI
+The web app SHALL render progress widgets on `/progress` (with `mode`, `from`, `to`, `recentLimit` filter controls) and on `/study`. The signed-in user's progress SHALL be fetched in the browser with their in-memory access token, not during server rendering, and the panel SHALL show distinct loading, signed-out, and error states.
 
-#### Scenario: Server-rendered progress page
+#### Scenario: Signed-in user opens the dashboard
 - **WHEN** an authenticated user loads `/progress`
-- **THEN** the page renders their progress, with the session derived from forwarded cookies
+- **THEN** their progress is fetched in the browser and rendered, honouring the filters in the URL
+
+#### Scenario: Signed-out user opens the dashboard
+- **WHEN** a user without a session loads `/progress`
+- **THEN** the page asks them to log in instead of showing an error
+
+#### Scenario: Progress request fails
+- **WHEN** the progress request fails with a non-401 error
+- **THEN** the panel shows an error message and the rest of the page still renders

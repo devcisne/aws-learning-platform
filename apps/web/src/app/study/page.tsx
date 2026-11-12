@@ -1,16 +1,11 @@
 import Link from 'next/link';
 import { ExamCode } from '@aws-learning-platform/types';
-import { fetchExamDomains, fetchMeProgress, fetchMeRecommendations } from '../../lib/content-api';
+import { fetchExamDomains } from '../../lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
-import { ProgressWidgets } from '@/components/progress-widgets';
-import { RecommendationCards } from '@/components/recommendation-cards';
+import { StudyProgressPanel, StudyRecommendationsPanel } from '@/components/me-panels';
 
 const StudyPage = async () => {
-    const [data, progress, recommendations] = await Promise.all([
-        fetchExamDomains(ExamCode.DVA_C02),
-        fetchMeProgress(),
-        fetchMeRecommendations(),
-    ]);
+    const data = await fetchExamDomains(ExamCode.DVA_C02);
 
     if (data.domains.length === 0) {
         return (
@@ -36,17 +31,8 @@ const StudyPage = async () => {
                     Open full progress dashboard →
                 </Link>
 
-                {progress ? (
-                    <div className="mt-6">
-                        <ProgressWidgets progress={progress} recentAttemptsLimit={5} />
-                    </div>
-                ) : null}
-
-                {recommendations ? (
-                    <div className="mt-6">
-                        <RecommendationCards data={recommendations} />
-                    </div>
-                ) : null}
+                <StudyProgressPanel />
+                <StudyRecommendationsPanel />
 
                 <div className="mt-6 space-y-4">
                     {data.domains.map((domain) => (

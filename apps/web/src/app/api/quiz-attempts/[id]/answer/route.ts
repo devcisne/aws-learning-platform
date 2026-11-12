@@ -3,7 +3,7 @@ import {
     SubmitQuizAttemptAnswerRequestDto,
 } from '@aws-learning-platform/types';
 import { getApiBaseUrl } from '@/lib/api-base-url';
-import { refreshAccessToken } from '@/lib/refresh-access-token';
+import { resolveAccessToken } from '@/lib/resolve-access-token';
 
 export const POST = async (
     request: NextRequest,
@@ -19,7 +19,7 @@ export const POST = async (
         return NextResponse.json({ message: 'Invalid JSON body' }, { status: 400 });
     }
 
-    const refreshResult = await refreshAccessToken();
+    const refreshResult = await resolveAccessToken(request);
 
     if ('errorResponse' in refreshResult) {
         return refreshResult.errorResponse;

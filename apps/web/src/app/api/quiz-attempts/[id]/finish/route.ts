@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiBaseUrl } from '@/lib/api-base-url';
-import { refreshAccessToken } from '@/lib/refresh-access-token';
+import { resolveAccessToken } from '@/lib/resolve-access-token';
 
 export const POST = async (
-    _request: NextRequest,
+    request: NextRequest,
     { params }: { params: Promise<{ id: string }> },
 ) => {
     const { id } = await params;
 
-    const refreshResult = await refreshAccessToken();
+    const refreshResult = await resolveAccessToken(request);
     if ('errorResponse' in refreshResult) {
         return refreshResult.errorResponse;
     }

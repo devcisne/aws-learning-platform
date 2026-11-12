@@ -7,7 +7,7 @@ import {
 } from '@/lib/auth-cookie';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 
-type RefreshTokenResult =
+export type RefreshTokenResult =
     | { accessToken: string }
     | { errorResponse: NextResponse };
 

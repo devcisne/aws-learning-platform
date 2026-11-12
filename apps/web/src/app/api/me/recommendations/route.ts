@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getApiBaseUrl } from '@/lib/api-base-url';
-import { refreshAccessToken } from '@/lib/refresh-access-token';
+import { resolveAccessToken } from '@/lib/resolve-access-token';
 import { toDefinedStringEntries } from '@/lib/object-mapping';
 
 const ALLOWED_QUERY_KEYS = ['limit', 'mode', 'minAnswered'] as const;
 
 export const GET = async (request: Request) => {
-    const refreshResult = await refreshAccessToken();
+    const refreshResult = await resolveAccessToken(request);
     if ('errorResponse' in refreshResult) {
         return refreshResult.errorResponse;
     }

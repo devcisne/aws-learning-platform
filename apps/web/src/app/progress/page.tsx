@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import { QuizMode } from '@aws-learning-platform/types';
-import { fetchMeProgress } from '@/lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
-import { ProgressWidgets } from '@/components/progress-widgets';
+import { ProgressDashboardPanel } from '@/components/me-panels';
 
 type ProgressPageProps = {
     searchParams: Promise<{
@@ -16,13 +15,12 @@ type ProgressPageProps = {
 const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
     const query = await searchParams;
     const recentLimit = Number(query.recentLimit ?? 10);
-
-    const progress = await fetchMeProgress({
+    const filters = {
         mode: query.mode,
         from: query.from,
         to: query.to,
         recentLimit: Number.isFinite(recentLimit) ? recentLimit : 10,
-    });
+    };
 
     return (
         <main className="app-shell">
@@ -99,15 +97,9 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
                     </div>
                 </form>
 
-                {progress ? (
-                    <div className="mt-6">
-                        <ProgressWidgets progress={progress} recentAttemptsLimit={Number.isFinite(recentLimit) ? recentLimit : 10} />
-                    </div>
-                ) : (
-                    <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
-                        Please log in to view your progress.
-                    </p>
-                )}
+                <div className="mt-6">
+                    <ProgressDashboardPanel filters={filters} />
+                </div>
             </section>
         </main>
     );
