@@ -5,10 +5,7 @@ type ProgressWidgetsProps = {
     recentAttemptsLimit?: number;
 };
 
-export const ProgressWidgets = ({
-    progress,
-    recentAttemptsLimit = 5,
-}: ProgressWidgetsProps) => {
+export const ProgressWidgets = ({ progress, recentAttemptsLimit = 5 }: ProgressWidgetsProps) => {
     const displayedAttempts = progress.recentAttempts.slice(0, recentAttemptsLimit);
     const latestWindow = displayedAttempts.slice(0, 3);
     const previousWindow = displayedAttempts.slice(3, 6);
@@ -18,9 +15,7 @@ export const ProgressWidgets = ({
             return null;
         }
 
-        return Math.round(
-            attempts.reduce((total, attempt) => total + attempt.scorePercent, 0) / attempts.length,
-        );
+        return Math.round(attempts.reduce((total, attempt) => total + attempt.scorePercent, 0) / attempts.length);
     };
 
     const latestAverage = getAverageScore(latestWindow);
@@ -42,23 +37,35 @@ export const ProgressWidgets = ({
         <section className="space-y-4">
             <div className="grid gap-3 md:grid-cols-4">
                 <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Completed attempts</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Completed attempts
+                    </p>
                     <p className="mt-1 text-2xl font-semibold">{progress.summary.attemptsCompleted}</p>
                 </article>
                 <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Questions answered</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Questions answered
+                    </p>
                     <p className="mt-1 text-2xl font-semibold">{progress.summary.questionsAnswered}</p>
                 </article>
                 <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Correct answers</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Correct answers
+                    </p>
                     <p className="mt-1 text-2xl font-semibold">{progress.summary.correctAnswers}</p>
                 </article>
                 <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Accuracy</p>
-                    <p className="mt-1 text-2xl font-semibold text-blue-700 dark:text-blue-300">{progress.summary.accuracyPercent}%</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Accuracy
+                    </p>
+                    <p className="mt-1 text-2xl font-semibold text-blue-700 dark:text-blue-300">
+                        {progress.summary.accuracyPercent}%
+                    </p>
                 </article>
                 <article className="rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50 md:col-span-2">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Trend (recent window)</p>
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Trend (recent window)
+                    </p>
                     <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">{trendLabel}</p>
                     {latestAverage !== null ? (
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -71,7 +78,9 @@ export const ProgressWidgets = ({
 
             <div className="grid gap-4 lg:grid-cols-2">
                 <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent attempts</h2>
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Recent attempts
+                    </h2>
                     {progress.recentAttempts.length === 0 ? (
                         <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No completed attempts yet.</p>
                     ) : (
@@ -82,7 +91,8 @@ export const ProgressWidgets = ({
                                     className="rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60"
                                 >
                                     <p className="font-medium">
-                                        {attempt.mode} · {attempt.correctCount}/{attempt.totalQuestions} · {attempt.scorePercent}%
+                                        {attempt.mode} · {attempt.correctCount}/{attempt.totalQuestions} ·{' '}
+                                        {attempt.scorePercent}%
                                     </p>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
                                         Finished {new Date(attempt.finishedAt).toLocaleString()}
@@ -94,7 +104,9 @@ export const ProgressWidgets = ({
                 </section>
 
                 <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Accuracy by domain</h2>
+                    <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        Accuracy by domain
+                    </h2>
                     {progress.domainPerformance.length === 0 ? (
                         <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No domain stats yet.</p>
                     ) : (

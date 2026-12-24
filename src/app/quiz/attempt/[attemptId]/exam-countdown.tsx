@@ -10,7 +10,9 @@ export const formatCountdown = (totalSeconds: number): string => {
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
-    return [hours, minutes, seconds].map((part, index) => (index === 0 ? String(part) : String(part).padStart(2, '0'))).join(':');
+    return [hours, minutes, seconds]
+        .map((part, index) => (index === 0 ? String(part) : String(part).padStart(2, '0')))
+        .join(':');
 };
 
 export const ExamCountdown = ({ remainingSeconds }: ExamCountdownProps) => {

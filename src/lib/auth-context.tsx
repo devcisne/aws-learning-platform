@@ -1,15 +1,7 @@
 'use client';
 
 import type { AuthSessionResponseDto, AuthUser } from '@/types/auth';
-import {
-    createContext,
-    ReactNode,
-    useCallback,
-    useContext,
-    useEffect,
-    useMemo,
-    useState,
-} from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { createAuthedFetch } from './auth-http';
 
 type LoginPayload = {
@@ -85,35 +77,41 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         void refreshSession();
     }, [refreshSession]);
 
-    const login = useCallback(async (payload: LoginPayload) => {
-        const response = await fetch('/api/auth/login', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(payload),
-        });
+    const login = useCallback(
+        async (payload: LoginPayload) => {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
 
-        const data = await readJson(response);
-        if (!response.ok || !data.accessToken || !data.user) {
-            throw new Error(data.message || 'Login failed');
-        }
+            const data = await readJson(response);
+            if (!response.ok || !data.accessToken || !data.user) {
+                throw new Error(data.message || 'Login failed');
+            }
 
-        applySession({ accessToken: data.accessToken, user: data.user });
-    }, [applySession]);
+            applySession({ accessToken: data.accessToken, user: data.user });
+        },
+        [applySession],
+    );
 
-    const register = useCallback(async (payload: RegisterPayload) => {
-        const response = await fetch('/api/auth/register', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(payload),
-        });
+    const register = useCallback(
+        async (payload: RegisterPayload) => {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
 
-        const data = await readJson(response);
-        if (!response.ok || !data.accessToken || !data.user) {
-            throw new Error(data.message || 'Registration failed');
-        }
+            const data = await readJson(response);
+            if (!response.ok || !data.accessToken || !data.user) {
+                throw new Error(data.message || 'Registration failed');
+            }
 
-        applySession({ accessToken: data.accessToken, user: data.user });
-    }, [applySession]);
+            applySession({ accessToken: data.accessToken, user: data.user });
+        },
+        [applySession],
+    );
 
     const logout = useCallback(async () => {
         await fetch('/api/auth/logout', { method: 'POST' });
@@ -121,10 +119,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, [clearSession]);
 
     const authedFetch = useMemo(
-        () => createAuthedFetch({
-            getAccessToken: () => accessToken,
-            refreshSession,
-        }),
+        () =>
+            createAuthedFetch({
+                getAccessToken: () => accessToken,
+                refreshSession,
+            }),
         [accessToken, refreshSession],
     );
 

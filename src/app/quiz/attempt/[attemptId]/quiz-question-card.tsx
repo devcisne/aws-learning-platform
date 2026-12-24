@@ -49,15 +49,21 @@ export const QuizQuestionCard = ({
                                     onChange={(event) => onSelect(option.id, event.target.checked)}
                                 />
                                 <span>
-                                    <span className="font-medium text-slate-500 dark:text-slate-400">{option.sortOrder}.</span>{' '}
+                                    <span className="font-medium text-slate-500 dark:text-slate-400">
+                                        {option.sortOrder}.
+                                    </span>{' '}
                                     {option.content}
-                                    {questionFeedback
-                                        ? isCorrectOption
-                                            ? <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">✓ correct</span>
-                                            : isWrongSelected
-                                                ? <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-500/20 dark:text-red-300">✕ selected</span>
-                                                : null
-                                        : null}
+                                    {questionFeedback ? (
+                                        isCorrectOption ? (
+                                            <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                                                ✓ correct
+                                            </span>
+                                        ) : isWrongSelected ? (
+                                            <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-500/20 dark:text-red-300">
+                                                ✕ selected
+                                            </span>
+                                        ) : null
+                                    ) : null}
                                 </span>
                             </label>
                         </li>

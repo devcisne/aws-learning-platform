@@ -31,11 +31,7 @@ export const AuthActions = () => {
             <Link href="/progress" className="text-sm text-blue-600 hover:underline">
                 Progress
             </Link>
-            <button
-                type="button"
-                onClick={() => void logout()}
-                className="btn-secondary px-3 py-1.5"
-            >
+            <button type="button" onClick={() => void logout()} className="btn-secondary px-3 py-1.5">
                 Logout
             </button>
         </div>

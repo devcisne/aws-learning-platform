@@ -1,8 +1,4 @@
-import type {
-    FinishQuizAttemptResponseDto,
-    GetQuizAttemptResponseDto,
-    QuizMode,
-} from '@/types/quiz';
+import type { FinishQuizAttemptResponseDto, GetQuizAttemptResponseDto, QuizMode } from '@/types/quiz';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { ReactNode } from 'react';
@@ -62,7 +58,11 @@ const buildPayload = (
         prompt: `Prompt ${id}`,
         difficulty: 'easy',
         tags: [],
-        options: ['a', 'b', 'c', 'd'].map((option, sortOrder) => ({ id: `${id}-${option}`, content: option, sortOrder })),
+        options: ['a', 'b', 'c', 'd'].map((option, sortOrder) => ({
+            id: `${id}-${option}`,
+            content: option,
+            sortOrder,
+        })),
     })),
     progress: { answeredCount: 0, totalQuestions: 2 },
     answers: [],
@@ -92,9 +92,11 @@ describe('useQuizAttemptSession', () => {
 
     describe('exam mode', () => {
         it('restores saved selections without revealing feedback', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(buildPayload('exam', {
-                answers: [{ questionId: 'q1', selectedOptionIds: ['q1-b'], feedbackWithheld: true }],
-            }));
+            vi.mocked(getQuizAttempt).mockResolvedValue(
+                buildPayload('exam', {
+                    answers: [{ questionId: 'q1', selectedOptionIds: ['q1-b'], feedbackWithheld: true }],
+                }),
+            );
 
             const { result } = await renderSession();
 
@@ -110,9 +112,11 @@ describe('useQuizAttemptSession', () => {
         });
 
         it('lets the user change and re-save an answer', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(buildPayload('exam', {
-                answers: [{ questionId: 'q1', selectedOptionIds: ['q1-b'], feedbackWithheld: true }],
-            }));
+            vi.mocked(getQuizAttempt).mockResolvedValue(
+                buildPayload('exam', {
+                    answers: [{ questionId: 'q1', selectedOptionIds: ['q1-b'], feedbackWithheld: true }],
+                }),
+            );
             vi.mocked(submitQuizAttemptAnswer).mockResolvedValue({
                 attemptId: 'attempt-1',
                 questionId: 'q1',
@@ -137,9 +141,11 @@ describe('useQuizAttemptSession', () => {
         });
 
         it('finishes the attempt when the countdown runs out', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(buildPayload('exam', {
-                attempt: { ...buildPayload('exam').attempt, expiresAt: new Date(Date.now() - 1000).toISOString() },
-            }));
+            vi.mocked(getQuizAttempt).mockResolvedValue(
+                buildPayload('exam', {
+                    attempt: { ...buildPayload('exam').attempt, expiresAt: new Date(Date.now() - 1000).toISOString() },
+                }),
+            );
             vi.mocked(finishQuizAttempt).mockResolvedValue(buildResult('expired'));
 
             const { result } = await renderSession();
@@ -151,10 +157,12 @@ describe('useQuizAttemptSession', () => {
         it('shows the stored result when finishing races with server-side finalization', async () => {
             vi.mocked(getQuizAttempt)
                 .mockResolvedValueOnce(buildPayload('exam'))
-                .mockResolvedValueOnce(buildPayload('exam', {
-                    attempt: { ...buildPayload('exam').attempt, status: 'completed', finishReason: 'expired' },
-                    result: buildResult('expired'),
-                }));
+                .mockResolvedValueOnce(
+                    buildPayload('exam', {
+                        attempt: { ...buildPayload('exam').attempt, status: 'completed', finishReason: 'expired' },
+                        result: buildResult('expired'),
+                    }),
+                );
             vi.mocked(finishQuizAttempt).mockRejectedValue(new ApiError('Quiz attempt is already completed', 409));
             const { result } = await renderSession();
 
@@ -191,10 +199,12 @@ describe('useQuizAttemptSession', () => {
     });
 
     it('opens a completed attempt straight to its summary', async () => {
-        vi.mocked(getQuizAttempt).mockResolvedValue(buildPayload('mixed', {
-            attempt: { ...buildPayload('mixed').attempt, status: 'completed', finishReason: 'manual' },
-            result: buildResult('manual'),
-        }));
+        vi.mocked(getQuizAttempt).mockResolvedValue(
+            buildPayload('mixed', {
+                attempt: { ...buildPayload('mixed').attempt, status: 'completed', finishReason: 'manual' },
+                result: buildResult('manual'),
+            }),
+        );
 
         const { result } = await renderSession();
 

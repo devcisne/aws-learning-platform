@@ -54,19 +54,19 @@ const isSameSelection = (left: string[], right: string[]): boolean =>
 const toAnswerState = (response: SubmitQuizAttemptAnswerResponseDto): QuizAnswerState =>
     response.feedbackWithheld
         ? {
-            questionId: response.questionId,
-            selectedOptionIds: response.selectedOptionIds,
-            feedbackWithheld: true,
-        }
+              questionId: response.questionId,
+              selectedOptionIds: response.selectedOptionIds,
+              feedbackWithheld: true,
+          }
         : {
-            questionId: response.questionId,
-            selectedOptionIds: response.selectedOptionIds,
-            feedbackWithheld: false,
-            isCorrect: response.isCorrect,
-            scoreAwarded: response.scoreAwarded,
-            correctOptionIds: response.correctOptionIds,
-            explanation: response.explanation,
-        };
+              questionId: response.questionId,
+              selectedOptionIds: response.selectedOptionIds,
+              feedbackWithheld: false,
+              isCorrect: response.isCorrect,
+              scoreAwarded: response.scoreAwarded,
+              correctOptionIds: response.correctOptionIds,
+              explanation: response.explanation,
+          };
 
 const indexByQuestionId = <T extends { questionId: string }>(entries: T[]): Record<string, T> =>
     Object.fromEntries(entries.map((entry) => [entry.questionId, entry]));
@@ -85,9 +85,9 @@ export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionR
     const applyAttemptPayload = useCallback((attemptPayload: GetQuizAttemptResponseDto) => {
         setPayload(attemptPayload);
         setAnswerStateByQuestionId(indexByQuestionId(attemptPayload.answers));
-        setSelectedOptionIdsByQuestionId(Object.fromEntries(
-            attemptPayload.answers.map((answer) => [answer.questionId, answer.selectedOptionIds]),
-        ));
+        setSelectedOptionIdsByQuestionId(
+            Object.fromEntries(attemptPayload.answers.map((answer) => [answer.questionId, answer.selectedOptionIds])),
+        );
         if (attemptPayload.result) {
             setFinishSummary(attemptPayload.result);
         }
@@ -113,21 +113,24 @@ export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionR
     }, [applyAttemptPayload, attemptId, authedFetch, status]);
 
     // The server may have completed the attempt first (deadline passed); show its stored result.
-    const recoverCompletedAttempt = useCallback(async (error: unknown, fallback: string): Promise<void> => {
-        if (error instanceof ApiError && error.status === 409) {
-            try {
-                const attemptPayload = await getQuizAttempt(attemptId, authedFetch);
-                if (attemptPayload.result) {
-                    applyAttemptPayload(attemptPayload);
-                    setActionError(null);
-                    return;
+    const recoverCompletedAttempt = useCallback(
+        async (error: unknown, fallback: string): Promise<void> => {
+            if (error instanceof ApiError && error.status === 409) {
+                try {
+                    const attemptPayload = await getQuizAttempt(attemptId, authedFetch);
+                    if (attemptPayload.result) {
+                        applyAttemptPayload(attemptPayload);
+                        setActionError(null);
+                        return;
+                    }
+                } catch {
+                    // Fall through to the original error.
                 }
-            } catch {
-                // Fall through to the original error.
             }
-        }
-        setActionError(toErrorMessage(error, fallback));
-    }, [applyAttemptPayload, attemptId, authedFetch]);
+            setActionError(toErrorMessage(error, fallback));
+        },
+        [applyAttemptPayload, attemptId, authedFetch],
+    );
 
     const isExam = payload?.attempt.mode === 'exam';
 
@@ -174,31 +177,32 @@ export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionR
         onError: (finishError) => recoverCompletedAttempt(finishError, 'Failed to finish quiz attempt'),
     });
 
-    const setSelection = useCallback((optionId: string, checked: boolean) => {
-        if (!question) {
-            return;
-        }
-
-        setSelectedOptionIdsByQuestionId((previous) => {
-            const current = previous[question.id] ?? [];
-
-            if (question.questionType === 'single') {
-                return {
-                    ...previous,
-                    [question.id]: checked ? [optionId] : [],
-                };
+    const setSelection = useCallback(
+        (optionId: string, checked: boolean) => {
+            if (!question) {
+                return;
             }
 
-            const next = checked
-                ? [...current, optionId]
-                : current.filter((id) => id !== optionId);
+            setSelectedOptionIdsByQuestionId((previous) => {
+                const current = previous[question.id] ?? [];
 
-            return {
-                ...previous,
-                [question.id]: next,
-            };
-        });
-    }, [question]);
+                if (question.questionType === 'single') {
+                    return {
+                        ...previous,
+                        [question.id]: checked ? [optionId] : [],
+                    };
+                }
+
+                const next = checked ? [...current, optionId] : current.filter((id) => id !== optionId);
+
+                return {
+                    ...previous,
+                    [question.id]: next,
+                };
+            });
+        },
+        [question],
+    );
 
     const submitCurrentAnswer = useCallback(async () => {
         if (!question) {
@@ -216,10 +220,12 @@ export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionR
         }
 
         setActionError(null);
-        await submitAnswerMutation.mutateAsync({
-            questionId: question.id,
-            selectedOptionIds,
-        }).catch(() => undefined);
+        await submitAnswerMutation
+            .mutateAsync({
+                questionId: question.id,
+                selectedOptionIds,
+            })
+            .catch(() => undefined);
     }, [question, selectedOptionIds, status, submitAnswerMutation]);
 
     const finishAttempt = useCallback(async () => {

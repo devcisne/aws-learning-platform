@@ -1,9 +1,7 @@
 import type { ExamCode, ExamDomainsResponseDto, TopicLessonsResponseDto } from '@/types/exam';
 import { getAppBaseUrl } from './app-base-url';
 
-export const fetchExamDomains = async (
-    code: ExamCode,
-): Promise<ExamDomainsResponseDto> => {
+export const fetchExamDomains = async (code: ExamCode): Promise<ExamDomainsResponseDto> => {
     const apiResponse = await fetch(`${getAppBaseUrl()}/api/exam/${code}/domains`, {
         cache: 'no-store',
     });
@@ -15,9 +13,7 @@ export const fetchExamDomains = async (
     return apiResponse.json() as Promise<ExamDomainsResponseDto>;
 };
 
-export const fetchTopicLessons = async (
-    topicId: string,
-): Promise<TopicLessonsResponseDto> => {
+export const fetchTopicLessons = async (topicId: string): Promise<TopicLessonsResponseDto> => {
     const apiResponse = await fetch(`${getAppBaseUrl()}/api/topics/${topicId}/lessons`, {
         cache: 'no-store',
     });

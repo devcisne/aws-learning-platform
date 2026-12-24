@@ -60,7 +60,12 @@ describe('study panels', () => {
     it('render nothing for a signed-out user', () => {
         progressState({ status: 'signed-out' });
         recommendationsState({ status: 'signed-out' });
-        const { container } = render(<><StudyProgressPanel /><StudyRecommendationsPanel /></>);
+        const { container } = render(
+            <>
+                <StudyProgressPanel />
+                <StudyRecommendationsPanel />
+            </>,
+        );
 
         expect(container).toBeEmptyDOMElement();
     });
@@ -68,7 +73,12 @@ describe('study panels', () => {
     it('render progress (last 5 attempts) and recommendations when loaded', () => {
         progressState({ status: 'success', data: {} });
         recommendationsState({ status: 'success', data: {} });
-        render(<><StudyProgressPanel /><StudyRecommendationsPanel /></>);
+        render(
+            <>
+                <StudyProgressPanel />
+                <StudyRecommendationsPanel />
+            </>,
+        );
 
         expect(screen.getByTestId('progress-widgets')).toHaveTextContent('limit 5');
         expect(screen.getByTestId('recommendation-cards')).toBeInTheDocument();
@@ -77,7 +87,12 @@ describe('study panels', () => {
     it('show an error message when recommendations fail', () => {
         progressState({ status: 'loading' });
         recommendationsState({ status: 'error', error: 'Failed to load recommendations (500)' });
-        render(<><StudyProgressPanel /><StudyRecommendationsPanel /></>);
+        render(
+            <>
+                <StudyProgressPanel />
+                <StudyRecommendationsPanel />
+            </>,
+        );
 
         expect(screen.getByRole('alert')).toHaveTextContent('Failed to load recommendations (500)');
         expect(screen.getByText(/loading your progress/i)).toBeInTheDocument();

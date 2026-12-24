@@ -45,17 +45,24 @@ export const RecommendationCards = ({ data }: RecommendationCardsProps) => {
                         <div className="flex items-start justify-between gap-3">
                             <div>
                                 <p className="font-medium">{recommendation.topicTitle}</p>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">{recommendation.domainTitle}</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    {recommendation.domainTitle}
+                                </p>
                             </div>
                             <div className="text-right">
-                                <p className="text-blue-700 dark:text-blue-300">Priority {recommendation.priorityScore}</p>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">{recommendation.confidence} confidence</p>
+                                <p className="text-blue-700 dark:text-blue-300">
+                                    Priority {recommendation.priorityScore}
+                                </p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    {recommendation.confidence} confidence
+                                </p>
                             </div>
                         </div>
 
                         <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">{recommendation.rationale}</p>
                         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                            Accuracy {recommendation.stats.accuracyPercent}% · {recommendation.stats.correctCount}/{recommendation.stats.answeredCount} correct
+                            Accuracy {recommendation.stats.accuracyPercent}% · {recommendation.stats.correctCount}/
+                            {recommendation.stats.answeredCount} correct
                         </p>
 
                         <div className="mt-3 flex gap-2">

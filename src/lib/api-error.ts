@@ -30,8 +30,5 @@ export const throwApiError = async (apiResponse: Response, fallbackMessage: stri
     }
 
     const errorText = await apiResponse.text();
-    throw new ApiError(
-        errorText || `${fallbackMessage} (${apiResponse.status})`,
-        apiResponse.status,
-    );
+    throw new ApiError(errorText || `${fallbackMessage} (${apiResponse.status})`, apiResponse.status);
 };

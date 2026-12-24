@@ -12,14 +12,7 @@ type QuizAttemptClientProps = {
 
 export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
     const {
-        state: {
-            status,
-            isLoading,
-            bootstrapError,
-            actionError,
-            payload,
-            finishSummary,
-        },
+        state: { status, isLoading, bootstrapError, actionError, payload, finishSummary },
         view: {
             isExam,
             currentIndex,
@@ -35,18 +28,21 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
             isSubmitting,
             isFinishing,
         },
-        actions: {
-            setCurrentIndex,
-            setSelection,
-            submitCurrentAnswer,
-            finishAttempt,
-        },
+        actions: { setCurrentIndex, setSelection, submitCurrentAnswer, finishAttempt },
     } = useQuizAttemptSession(attemptId);
 
     const error = bootstrapError ?? actionError;
     const submitLabel = isExam
-        ? (isSubmitting ? 'Saving...' : isQuestionAnswered && !canSubmit ? 'Saved' : 'Save answer')
-        : (isSubmitting ? 'Submitting...' : isQuestionAnswered ? 'Answered' : 'Submit answer');
+        ? isSubmitting
+            ? 'Saving...'
+            : isQuestionAnswered && !canSubmit
+              ? 'Saved'
+              : 'Save answer'
+        : isSubmitting
+          ? 'Submitting...'
+          : isQuestionAnswered
+            ? 'Answered'
+            : 'Submit answer';
 
     if (isLoading) {
         return (
@@ -81,7 +77,9 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
         return (
             <main className="app-shell">
                 <div className="glass-card p-6 md:p-8">
-                    <p className="text-sm text-slate-600 dark:text-slate-300">No questions available for this attempt.</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-300">
+                        No questions available for this attempt.
+                    </p>
                 </div>
             </main>
         );
@@ -127,7 +125,11 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
 
                 {status === 'unauthenticated' ? (
                     <p className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
-                        Please <Link href="/auth/login" className="underline">log in</Link> to submit and finish this attempt.
+                        Please{' '}
+                        <Link href="/auth/login" className="underline">
+                            log in
+                        </Link>{' '}
+                        to submit and finish this attempt.
                     </p>
                 ) : null}
 
@@ -147,11 +149,7 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                     <button
                         type="button"
                         onClick={submitCurrentAnswer}
-                        disabled={
-                            isSubmitting
-                            || !canSubmit
-                            || status !== 'authenticated'
-                        }
+                        disabled={isSubmitting || !canSubmit || status !== 'authenticated'}
                         className="btn-primary"
                     >
                         {submitLabel}

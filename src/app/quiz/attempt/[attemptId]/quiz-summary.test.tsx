@@ -17,7 +17,13 @@ const buildSummary = (finishReason: 'manual' | 'expired'): FinishQuizAttemptResp
         answeredCount: 1,
         scorePercent: 50,
         domainBreakdown: [
-            { domainId: 'd1', domainTitle: 'Development with AWS Services', totalQuestions: 1, correctCount: 1, accuracyPercent: 100 },
+            {
+                domainId: 'd1',
+                domainTitle: 'Development with AWS Services',
+                totalQuestions: 1,
+                correctCount: 1,
+                accuracyPercent: 100,
+            },
             { domainId: 'd2', domainTitle: 'Security', totalQuestions: 1, correctCount: 0, accuracyPercent: 0 },
         ],
     },

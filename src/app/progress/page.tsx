@@ -36,7 +36,9 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
 
                 <form className="mt-4 grid gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 md:grid-cols-4 dark:border-slate-700/70 dark:bg-slate-900/50">
                     <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Mode</span>
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                            Mode
+                        </span>
                         <select
                             name="mode"
                             defaultValue={query.mode ?? ''}
@@ -50,7 +52,9 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
                     </label>
 
                     <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">From</span>
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                            From
+                        </span>
                         <input
                             type="date"
                             name="from"
@@ -60,7 +64,9 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
                     </label>
 
                     <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">To</span>
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                            To
+                        </span>
                         <input
                             type="date"
                             name="to"
@@ -70,7 +76,9 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
                     </label>
 
                     <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent attempts</span>
+                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                            Recent attempts
+                        </span>
                         <input
                             type="number"
                             min={1}

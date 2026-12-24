@@ -1,10 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { AuthSessionResponseDto, AuthTokensResponseDto } from '@/types/auth';
-import {
-    clearRefreshTokenCookie,
-    getRefreshTokenFromCookie,
-    setRefreshTokenCookie,
-} from '@/lib/auth-cookie';
+import { clearRefreshTokenCookie, getRefreshTokenFromCookie, setRefreshTokenCookie } from '@/lib/auth-cookie';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 
 export const POST = async () => {

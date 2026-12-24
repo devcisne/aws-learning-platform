@@ -18,7 +18,7 @@ export type MeDataState<T> =
     | { status: 'success'; data: T };
 
 // authedFetch already refreshes and retries once on 401, so a 401 reaching here means no session.
-const toMeDataState = <T,>(
+const toMeDataState = <T>(
     authStatus: ReturnType<typeof useAuth>['status'],
     query: UseQueryResult<T>,
 ): MeDataState<T> => {
@@ -49,9 +49,7 @@ export const useMeProgress = (filters: MeProgressQueryDto): MeDataState<MeProgre
     return toMeDataState(status, query);
 };
 
-export const useMeRecommendations = (
-    filters: MeRecommendationsQueryDto,
-): MeDataState<MeRecommendationsResponseDto> => {
+export const useMeRecommendations = (filters: MeRecommendationsQueryDto): MeDataState<MeRecommendationsResponseDto> => {
     const { authedFetch, status } = useAuth();
     const query = useQuery({
         queryKey: ['me', 'recommendations', filters],

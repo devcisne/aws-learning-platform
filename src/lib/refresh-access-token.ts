@@ -1,15 +1,9 @@
 import type { AuthTokensResponseDto } from '@/types/auth';
 import { NextResponse } from 'next/server';
-import {
-    clearRefreshTokenCookie,
-    getRefreshTokenFromCookie,
-    setRefreshTokenCookie,
-} from '@/lib/auth-cookie';
+import { clearRefreshTokenCookie, getRefreshTokenFromCookie, setRefreshTokenCookie } from '@/lib/auth-cookie';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 
-export type RefreshTokenResult =
-    | { accessToken: string }
-    | { errorResponse: NextResponse };
+export type RefreshTokenResult = { accessToken: string } | { errorResponse: NextResponse };
 
 export const refreshAccessToken = async (): Promise<RefreshTokenResult> => {
     const refreshToken = await getRefreshTokenFromCookie();

@@ -63,9 +63,17 @@ export const StudyProgressPanel = () => {
         case 'signed-out':
             return null;
         case 'loading':
-            return <div className="mt-6"><LoadingLine label="Loading your progress..." /></div>;
+            return (
+                <div className="mt-6">
+                    <LoadingLine label="Loading your progress..." />
+                </div>
+            );
         case 'error':
-            return <div className="mt-6"><ErrorMessage message={progress.error} /></div>;
+            return (
+                <div className="mt-6">
+                    <ErrorMessage message={progress.error} />
+                </div>
+            );
         case 'success':
             return (
                 <div className="mt-6">
@@ -82,9 +90,17 @@ export const StudyRecommendationsPanel = () => {
         case 'signed-out':
             return null;
         case 'loading':
-            return <div className="mt-6"><LoadingLine label="Loading recommendations..." /></div>;
+            return (
+                <div className="mt-6">
+                    <LoadingLine label="Loading recommendations..." />
+                </div>
+            );
         case 'error':
-            return <div className="mt-6"><ErrorMessage message={recommendations.error} /></div>;
+            return (
+                <div className="mt-6">
+                    <ErrorMessage message={recommendations.error} />
+                </div>
+            );
         case 'success':
             return (
                 <div className="mt-6">

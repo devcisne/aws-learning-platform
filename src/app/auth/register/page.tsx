@@ -32,7 +32,11 @@ const RegisterPage = () => {
     };
 
     if (status === 'loading') {
-        return <main className="app-shell"><section className="glass-card max-w-md p-6">Checking session...</section></main>;
+        return (
+            <main className="app-shell">
+                <section className="glass-card max-w-md p-6">Checking session...</section>
+            </main>
+        );
     }
 
     return (
@@ -78,11 +82,7 @@ const RegisterPage = () => {
 
                     {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
-                    <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="btn-primary"
-                    >
+                    <button type="submit" disabled={isSubmitting} className="btn-primary">
                         {isSubmitting ? 'Creating account...' : 'Create account'}
                     </button>
                 </form>

@@ -15,8 +15,7 @@ describe('useExamCountdown', () => {
     });
 
     it('returns null when the attempt has no deadline', () => {
-        const { result } = renderHook(() =>
-            useExamCountdown({ expiresAt: null, serverTime: null, onExpire: vi.fn() }));
+        const { result } = renderHook(() => useExamCountdown({ expiresAt: null, serverTime: null, onExpire: vi.fn() }));
 
         expect(result.current.remainingSeconds).toBeNull();
     });
@@ -28,7 +27,8 @@ describe('useExamCountdown', () => {
                 expiresAt: '2026-11-11T10:02:30.000Z',
                 serverTime: '2026-11-11T10:00:30.000Z',
                 onExpire: vi.fn(),
-            }));
+            }),
+        );
 
         expect(result.current.remainingSeconds).toBe(120);
     });
@@ -39,7 +39,8 @@ describe('useExamCountdown', () => {
                 expiresAt: '2026-11-11T10:00:10.000Z',
                 serverTime: CLIENT_NOW.toISOString(),
                 onExpire: vi.fn(),
-            }));
+            }),
+        );
 
         act(() => {
             vi.advanceTimersByTime(3000);
@@ -64,7 +65,8 @@ describe('useExamCountdown', () => {
                 expiresAt: '2026-11-11T10:00:02.000Z',
                 serverTime: CLIENT_NOW.toISOString(),
                 onExpire,
-            }));
+            }),
+        );
 
         act(() => {
             vi.advanceTimersByTime(5000);
@@ -81,7 +83,8 @@ describe('useExamCountdown', () => {
                 expiresAt: '2026-11-11T09:59:00.000Z',
                 serverTime: CLIENT_NOW.toISOString(),
                 onExpire,
-            }));
+            }),
+        );
 
         expect(onExpire).toHaveBeenCalledTimes(1);
     });

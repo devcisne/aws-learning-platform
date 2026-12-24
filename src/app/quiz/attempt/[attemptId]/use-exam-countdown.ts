@@ -10,8 +10,7 @@ type UseExamCountdownResult = {
     remainingSeconds: number | null;
 };
 
-const getClockOffsetMs = (serverTime: string | null): number =>
-    serverTime ? Date.parse(serverTime) - Date.now() : 0;
+const getClockOffsetMs = (serverTime: string | null): number => (serverTime ? Date.parse(serverTime) - Date.now() : 0);
 
 const getRemainingSeconds = (expiresAt: string | null, clockOffsetMs: number): number | null => {
     if (!expiresAt) {
@@ -23,12 +22,17 @@ const getRemainingSeconds = (expiresAt: string | null, clockOffsetMs: number): n
 
 // Counts down to the server deadline. The client/server clock offset is captured once per
 // server snapshot, so a skewed device clock does not shift the countdown.
-export const useExamCountdown = ({ expiresAt, serverTime, onExpire }: UseExamCountdownInput): UseExamCountdownResult => {
+export const useExamCountdown = ({
+    expiresAt,
+    serverTime,
+    onExpire,
+}: UseExamCountdownInput): UseExamCountdownResult => {
     const onExpireRef = useRef(onExpire);
     onExpireRef.current = onExpire;
 
     const [remainingSeconds, setRemainingSeconds] = useState<number | null>(() =>
-        getRemainingSeconds(expiresAt, getClockOffsetMs(serverTime)));
+        getRemainingSeconds(expiresAt, getClockOffsetMs(serverTime)),
+    );
 
     useEffect(() => {
         const clockOffsetMs = getClockOffsetMs(serverTime);

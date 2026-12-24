@@ -32,10 +32,7 @@ const TopicPage = async ({ params }: TopicPageProps) => {
             <section className="glass-card mt-3 p-6 md:p-8">
                 <h1 className="page-title">{data.topic.title}</h1>
 
-                <Link
-                    href={`/quiz/start?topicId=${data.topic.id}`}
-                    className="btn-primary mt-4"
-                >
+                <Link href={`/quiz/start?topicId=${data.topic.id}`} className="btn-primary mt-4">
                     Start quiz for this topic
                 </Link>
 

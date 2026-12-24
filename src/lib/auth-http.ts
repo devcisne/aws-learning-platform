@@ -19,10 +19,7 @@ const resolveRefresh = async (
     return inFlightRefresh;
 };
 
-export const createAuthedFetch = ({
-    getAccessToken,
-    refreshSession,
-}: CreateAuthedFetchOptions) => {
+export const createAuthedFetch = ({ getAccessToken, refreshSession }: CreateAuthedFetchOptions) => {
     return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
         const execute = (token: string) => {
             const headers = new Headers(init?.headers);

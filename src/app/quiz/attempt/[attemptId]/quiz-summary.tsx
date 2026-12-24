@@ -17,7 +17,10 @@ const reviewBadge = (entry: ReviewEntry): { label: string; className: string } =
     }
 
     return entry.isCorrect
-        ? { label: 'Correct', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' }
+        ? {
+              label: 'Correct',
+              className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+          }
         : { label: 'Incorrect', className: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300' };
 };
 
@@ -64,9 +67,14 @@ export const QuizSummary = ({ summary }: QuizSummaryProps) => {
                         </thead>
                         <tbody>
                             {totals.domainBreakdown.map((row) => (
-                                <tr key={row.domainId} className="border-t border-slate-200/80 dark:border-slate-700/70">
+                                <tr
+                                    key={row.domainId}
+                                    className="border-t border-slate-200/80 dark:border-slate-700/70"
+                                >
                                     <td className="py-2 pr-3">{row.domainTitle}</td>
-                                    <td className="py-2 pr-3 tabular-nums">{row.correctCount}/{row.totalQuestions}</td>
+                                    <td className="py-2 pr-3 tabular-nums">
+                                        {row.correctCount}/{row.totalQuestions}
+                                    </td>
                                     <td className="py-2 tabular-nums">{row.accuracyPercent}%</td>
                                 </tr>
                             ))}
@@ -87,7 +95,9 @@ export const QuizSummary = ({ summary }: QuizSummaryProps) => {
                                     Q{index + 1}
                                 </p>
                                 <h2 className="mt-1 text-base font-semibold">{entry.prompt}</h2>
-                                <p className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}>
+                                <p
+                                    className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}
+                                >
                                     {badge.label}
                                 </p>
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{entry.explanation}</p>
