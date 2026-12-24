@@ -1,0 +1,43 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: Content hierarchy
+The system SHALL model content as Exam -> Domains (unique `slug`, `weightPercent`) -> Topics (`slug` unique across the exam) -> Lessons (`slug` unique per topic, Markdown body, optional summary and AWS docs link). Content SHALL be read from files in the repository, and every level SHALL have a defined order.
+
+#### Scenario: Ordered structure
+- **WHEN** content is read at any level
+- **THEN** items are returned in their defined order
+
+#### Scenario: Two topics share a slug
+- **WHEN** two topics in different domains use the same slug
+- **THEN** content validation fails naming the slug
+
+### Requirement: List exam domains with topics
+The system SHALL list the exam's domains and their topics.
+
+#### Scenario: Known exam
+- **WHEN** a signed-in user opens `/study`
+- **THEN** all four DVA-C02 domains are listed with their topics
+
+#### Scenario: Unknown exam
+- **WHEN** the domain slug in a study URL does not exist
+- **THEN** a not-found page is shown
+
+### Requirement: List topic lessons
+The system SHALL list a topic's lessons.
+
+#### Scenario: Topic with lessons
+- **WHEN** a signed-in user opens an existing topic
+- **THEN** its lessons are shown in order
+
+#### Scenario: Unknown topic
+- **WHEN** the topic does not exist
+- **THEN** a not-found page is shown
+
+### Requirement: Study UI
+The web app SHALL provide `/study`, `/study/domain/[domainSlug]`, and `/study/topic/[topicSlug]` pages with loading, empty, and error states.
+
+#### Scenario: Navigate to a lesson
+- **WHEN** a user picks a domain, then a topic
+- **THEN** the topic page renders that topic's lesson content
