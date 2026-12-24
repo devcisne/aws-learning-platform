@@ -4,6 +4,7 @@ import { ExamCode } from '@/types/exam';
 import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import type { JSX } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { ApiError, startQuizAttempt } from '../../../lib/quiz-api';
@@ -14,7 +15,7 @@ type QuizStartClientProps = {
     presetTopicId?: string;
 };
 
-export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
+export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps): JSX.Element => {
     const router = useRouter();
     const { authedFetch, status } = useAuth();
     const [startError, setStartError] = useState<string | null>(null);
@@ -47,8 +48,9 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
     );
 
     useEffect(() => {
-        if (mode === 'topic' && !topicId && topics.length > 0) {
-            setValue('topicId', topics[0].id, { shouldValidate: true });
+        const [firstTopic] = topics;
+        if (mode === 'topic' && !topicId && firstTopic) {
+            setValue('topicId', firstTopic.id, { shouldValidate: true });
         }
     }, [mode, setValue, topicId, topics]);
 
@@ -98,7 +100,7 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps) => {
                     </p>
                 ) : null}
 
-                <form onSubmit={handleStart} className="mt-6 space-y-5">
+                <form onSubmit={(event) => void handleStart(event)} className="mt-6 space-y-5">
                     <label className="block text-sm">
                         <span className="mb-1 block font-medium">Mode</span>
                         <select

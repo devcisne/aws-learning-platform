@@ -6,7 +6,8 @@ import type {
     SubmitQuizAttemptAnswerRequestDto,
     SubmitQuizAttemptAnswerResponseDto,
 } from '@/types/quiz';
-import { FetchLike, throwApiError } from './api-error';
+import type { FetchLike } from './api-error';
+import { throwApiError } from './api-error';
 import { getAppBaseUrl } from './app-base-url';
 
 // ApiError lives in ./api-error; re-exported so existing imports keep working.

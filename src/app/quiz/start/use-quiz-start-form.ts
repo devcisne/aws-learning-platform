@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect } from 'react';
+import type { UseFormReturn } from 'react-hook-form';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -19,7 +20,7 @@ const quizStartSchema = z
     .superRefine((value, context) => {
         if (value.mode === 'topic' && !value.topicId) {
             context.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: 'custom',
                 message: 'Please select a topic',
                 path: ['topicId'],
             });
@@ -37,7 +38,13 @@ const normalizeQuestionLimit = (value: unknown): number => {
     return Math.max(MIN_LIMIT, Math.min(MAX_LIMIT, parsed));
 };
 
-export const useQuizStartForm = (presetTopicId?: string) => {
+type UseQuizStartFormResult = {
+    form: UseFormReturn<QuizStartFormValues>;
+    normalizeQuestionLimit: (value: unknown) => number;
+    bounds: { minLimit: number; maxLimit: number };
+};
+
+export const useQuizStartForm = (presetTopicId?: string): UseQuizStartFormResult => {
     const form = useForm<QuizStartFormValues>({
         resolver: zodResolver(quizStartSchema),
         defaultValues: {
@@ -49,19 +56,18 @@ export const useQuizStartForm = (presetTopicId?: string) => {
 
     // Exam mode mirrors the real exam length; leaving it restores the default unless the user changed it.
     useEffect(() => {
-        const subscription = form.watch((values, { name }) => {
-            if (name !== 'mode') {
-                return;
-            }
-
-            if (values.mode === 'exam') {
-                form.setValue('limit', DEFAULT_EXAM_LIMIT, { shouldValidate: true });
-            } else if (values.limit === DEFAULT_EXAM_LIMIT) {
-                form.setValue('limit', DEFAULT_LIMIT, { shouldValidate: true });
-            }
+        // `subscribe` is used instead of `watch(callback)`, which React Compiler cannot memoize safely.
+        return form.subscribe({
+            name: 'mode',
+            formState: { values: true },
+            callback: ({ values }) => {
+                if (values.mode === 'exam') {
+                    form.setValue('limit', DEFAULT_EXAM_LIMIT, { shouldValidate: true });
+                } else if (values.limit === DEFAULT_EXAM_LIMIT) {
+                    form.setValue('limit', DEFAULT_LIMIT, { shouldValidate: true });
+                }
+            },
         });
-
-        return () => subscription.unsubscribe();
     }, [form]);
 
     return {

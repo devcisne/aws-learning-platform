@@ -1,4 +1,6 @@
-const StudyLoading = () => {
+import type { JSX } from 'react';
+
+const StudyLoading = (): JSX.Element => {
     return (
         <main className="app-shell">
             <section className="glass-card p-6 md:p-8">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { JSX } from 'react';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
@@ -22,7 +23,7 @@ const RootLayout = ({
     children,
 }: Readonly<{
     children: React.ReactNode;
-}>) => {
+}>): JSX.Element => {
     return (
         <html lang="en">
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { ExamCode } from '@/types/exam';
 import { fetchExamDomains } from '../../../../lib/content-api';
 
@@ -6,7 +7,7 @@ type DomainPageProps = {
     params: Promise<{ domainId: string }>;
 };
 
-const DomainPage = async ({ params }: DomainPageProps) => {
+const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => {
     const { domainId } = await params;
     const data = await fetchExamDomains(ExamCode.DVA_C02);
 

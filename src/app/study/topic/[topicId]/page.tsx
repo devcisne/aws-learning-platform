@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { fetchTopicLessons } from '../../../../lib/content-api';
 
 type TopicPageProps = {
     params: Promise<{ topicId: string }>;
 };
 
-const TopicPage = async ({ params }: TopicPageProps) => {
+const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
     const { topicId } = await params;
     const data = await fetchTopicLessons(topicId);
 

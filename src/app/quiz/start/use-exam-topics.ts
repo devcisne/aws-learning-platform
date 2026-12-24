@@ -23,11 +23,11 @@ const fetchExamDomains = async (examCode: ExamCode, signal?: AbortSignal): Promi
         throw new Error(`Failed to load domains (${response.status})`);
     }
 
-    const payload = (await response.json()) as DomainsPayload;
+    const payload = (await response.json()) as Partial<DomainsPayload>;
     return payload.domains ?? [];
 };
 
-export const useExamTopics = (examCode: ExamCode) => {
+export const useExamTopics = (examCode: ExamCode): TopicsState => {
     const query = useQuery({
         queryKey: ['exam-domains', examCode],
         queryFn: ({ signal }) => fetchExamDomains(examCode, signal),
@@ -39,6 +39,6 @@ export const useExamTopics = (examCode: ExamCode) => {
     return {
         domains: query.data ?? [],
         status,
-        error: query.error instanceof Error ? query.error.message : query.error ? 'Failed to load quiz topics' : null,
-    } satisfies TopicsState;
+        error: query.error?.message ?? null,
+    };
 };

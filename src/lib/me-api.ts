@@ -4,7 +4,8 @@ import type {
     MeRecommendationsQueryDto,
     MeRecommendationsResponseDto,
 } from '@/types/progress';
-import { FetchLike, throwApiError } from './api-error';
+import type { FetchLike } from './api-error';
+import { throwApiError } from './api-error';
 import { getAppBaseUrl } from './app-base-url';
 import { toDefinedStringEntries } from './object-mapping';
 

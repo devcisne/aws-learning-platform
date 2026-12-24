@@ -1,6 +1,7 @@
+import type { JSX } from 'react';
 import type { QuizQuestion } from '@/types/quiz';
 import { QuizFeedbackPanel } from './quiz-feedback-panel';
-import { RevealedAnswerState } from './use-quiz-attempt-session';
+import type { RevealedAnswerState } from './use-quiz-attempt-session';
 
 type QuizQuestionCardProps = {
     question: QuizQuestion;
@@ -20,7 +21,7 @@ export const QuizQuestionCard = ({
     answeredCount,
     totalQuestions,
     onSelect,
-}: QuizQuestionCardProps) => {
+}: QuizQuestionCardProps): JSX.Element => {
     return (
         <article className="mt-6 rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">

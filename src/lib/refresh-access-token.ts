@@ -23,7 +23,7 @@ export const refreshAccessToken = async (): Promise<RefreshTokenResult> => {
 
     if (!refreshResponse.ok) {
         await clearRefreshTokenCookie();
-        const refreshError = await refreshResponse.json();
+        const refreshError: unknown = await refreshResponse.json();
         return {
             errorResponse: NextResponse.json(refreshError, { status: refreshResponse.status }),
         };

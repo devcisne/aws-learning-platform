@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 type UseExamCountdownInput = {
     expiresAt: string | null;
@@ -27,8 +27,8 @@ export const useExamCountdown = ({
     serverTime,
     onExpire,
 }: UseExamCountdownInput): UseExamCountdownResult => {
-    const onExpireRef = useRef(onExpire);
-    onExpireRef.current = onExpire;
+    // Always calls the latest `onExpire` without restarting the timer when its identity changes.
+    const handleExpire = useEffectEvent(onExpire);
 
     const [remainingSeconds, setRemainingSeconds] = useState<number | null>(() =>
         getRemainingSeconds(expiresAt, getClockOffsetMs(serverTime)),
@@ -43,7 +43,7 @@ export const useExamCountdown = ({
             setRemainingSeconds(next);
             if (next === 0 && !hasExpired) {
                 hasExpired = true;
-                onExpireRef.current();
+                handleExpire();
             }
         };
 

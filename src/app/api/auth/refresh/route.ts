@@ -3,7 +3,7 @@ import type { AuthSessionResponseDto, AuthTokensResponseDto } from '@/types/auth
 import { clearRefreshTokenCookie, getRefreshTokenFromCookie, setRefreshTokenCookie } from '@/lib/auth-cookie';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 
-export const POST = async () => {
+export const POST = async (): Promise<NextResponse> => {
     const refreshToken = await getRefreshTokenFromCookie();
     if (!refreshToken) {
         return NextResponse.json({ message: 'Missing refresh token cookie' }, { status: 401 });

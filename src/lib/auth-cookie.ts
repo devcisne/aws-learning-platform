@@ -10,7 +10,7 @@ const getRefreshCookieMaxAgeSeconds = () => {
     return Number(process.env.REFRESH_TOKEN_EXPIRES_IN_SECONDS ?? '2592000');
 };
 
-export const setRefreshTokenCookie = async (refreshToken: string) => {
+export const setRefreshTokenCookie = async (refreshToken: string): Promise<void> => {
     const cookieStore = await cookies();
     cookieStore.set(AUTH_REFRESH_COOKIE_NAME, refreshToken, {
         httpOnly: true,
@@ -21,7 +21,7 @@ export const setRefreshTokenCookie = async (refreshToken: string) => {
     });
 };
 
-export const clearRefreshTokenCookie = async () => {
+export const clearRefreshTokenCookie = async (): Promise<void> => {
     const cookieStore = await cookies();
     cookieStore.set(AUTH_REFRESH_COOKIE_NAME, '', {
         httpOnly: true,

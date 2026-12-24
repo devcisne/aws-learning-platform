@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { AuthActions } from '@/components/auth-actions';
 
-const Home = () => {
+const Home = (): JSX.Element => {
     return (
         <main className="app-shell flex min-h-screen flex-col justify-center gap-6">
             <div className="glass-card p-6 md:p-8">

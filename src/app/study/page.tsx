@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { ExamCode } from '@/types/exam';
 import { fetchExamDomains } from '../../lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
 import { StudyProgressPanel, StudyRecommendationsPanel } from '@/components/me-panels';
 
-const StudyPage = async () => {
+const StudyPage = async (): Promise<JSX.Element> => {
     const data = await fetchExamDomains(ExamCode.DVA_C02);
 
     if (data.domains.length === 0) {

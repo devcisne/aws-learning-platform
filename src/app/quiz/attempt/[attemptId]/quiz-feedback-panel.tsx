@@ -1,4 +1,5 @@
-import { RevealedAnswerState } from './use-quiz-attempt-session';
+import type { JSX } from 'react';
+import type { RevealedAnswerState } from './use-quiz-attempt-session';
 
 type QuizFeedbackPanelProps = {
     feedback: RevealedAnswerState;
@@ -6,7 +7,7 @@ type QuizFeedbackPanelProps = {
     totalQuestions: number;
 };
 
-export const QuizFeedbackPanel = ({ feedback, answeredCount, totalQuestions }: QuizFeedbackPanelProps) => {
+export const QuizFeedbackPanel = ({ feedback, answeredCount, totalQuestions }: QuizFeedbackPanelProps): JSX.Element => {
     return (
         <div className="mt-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 text-sm dark:border-slate-700/70 dark:bg-slate-900/50">
             <p

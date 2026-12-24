@@ -1,4 +1,5 @@
-import { refreshAccessToken, RefreshTokenResult } from '@/lib/refresh-access-token';
+import type { RefreshTokenResult } from '@/lib/refresh-access-token';
+import { refreshAccessToken } from '@/lib/refresh-access-token';
 
 const BEARER_PREFIX = 'bearer ';
 

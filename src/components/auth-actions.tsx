@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { useAuth } from '@/lib/auth-context';
 
-export const AuthActions = () => {
+export const AuthActions = (): JSX.Element => {
     const { status, user, logout } = useAuth();
 
     if (status === 'loading') {

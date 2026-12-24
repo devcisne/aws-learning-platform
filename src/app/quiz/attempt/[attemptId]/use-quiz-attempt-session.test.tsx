@@ -1,8 +1,9 @@
 import type { FinishQuizAttemptResponseDto, GetQuizAttemptResponseDto, QuizMode } from '@/types/quiz';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as QuizApiModule from '@/lib/quiz-api';
 import { ApiError, finishQuizAttempt, getQuizAttempt, submitQuizAttemptAnswer } from '@/lib/quiz-api';
 import { useQuizAttemptSession } from './use-quiz-attempt-session';
 
@@ -13,7 +14,7 @@ vi.mock('@/lib/auth-context', () => ({
 }));
 
 vi.mock('@/lib/quiz-api', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('@/lib/quiz-api')>()),
+    ...(await importOriginal<typeof QuizApiModule>()),
     getQuizAttempt: vi.fn(),
     submitQuizAttemptAnswer: vi.fn(),
     finishQuizAttempt: vi.fn(),

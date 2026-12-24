@@ -6,7 +6,8 @@ import type {
     MeRecommendationsQueryDto,
     MeRecommendationsResponseDto,
 } from '@/types/progress';
-import { useQuery, UseQueryResult } from '@tanstack/react-query';
+import type { UseQueryResult } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { ApiError } from './api-error';
 import { useAuth } from './auth-context';
 import { fetchMeProgress, fetchMeRecommendations } from './me-api';

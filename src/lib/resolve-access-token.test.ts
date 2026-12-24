@@ -8,7 +8,7 @@ const cookieStore = {
 };
 
 vi.mock('next/headers', () => ({
-    cookies: async () => cookieStore,
+    cookies: () => Promise.resolve(cookieStore),
 }));
 
 const fetchMock = vi.fn();

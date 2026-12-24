@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import type { AuthSessionResponseDto, AuthTokensResponseDto } from '@/types/auth';
 import { clearRefreshTokenCookie, setRefreshTokenCookie } from '@/lib/auth-cookie';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 
-export const POST = async (request: NextRequest) => {
-    const payload = await request.json();
+export const POST = async (request: NextRequest): Promise<NextResponse> => {
+    const payload: unknown = await request.json();
 
     const apiResponse = await fetch(`${getApiBaseUrl()}/auth/login`, {
         method: 'POST',

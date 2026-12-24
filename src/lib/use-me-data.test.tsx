@@ -1,12 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { QuizMode } from '@/types/quiz';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from './api-error';
 import { fetchMeProgress, fetchMeRecommendations } from './me-api';
 import { useMeProgress, useMeRecommendations } from './use-me-data';
 
-const auth = vi.hoisted(() => ({ status: 'authenticated' as string, authedFetch: vi.fn() }));
+const auth = vi.hoisted(() => ({ status: 'authenticated', authedFetch: vi.fn() }));
 vi.mock('./auth-context', () => ({ useAuth: () => auth }));
 vi.mock('./me-api', () => ({ fetchMeProgress: vi.fn(), fetchMeRecommendations: vi.fn() }));
 
@@ -53,9 +54,10 @@ describe('useMeProgress', () => {
 
     it('refetches when the query changes', async () => {
         vi.mocked(fetchMeProgress).mockResolvedValue({} as never);
+        const initialProps: { mode: QuizMode } = { mode: 'exam' };
         const { rerender, result } = renderHook(({ mode }) => useMeProgress({ mode }), {
             wrapper,
-            initialProps: { mode: 'exam' as const } as { mode: 'exam' | 'topic' },
+            initialProps,
         });
         await waitFor(() => expect(result.current.status).toBe('success'));
 

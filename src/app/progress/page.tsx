@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { JSX } from 'react';
 import type { QuizMode } from '@/types/quiz';
 import { AuthActions } from '@/components/auth-actions';
 import { ProgressDashboardPanel } from '@/components/me-panels';
@@ -12,7 +13,7 @@ type ProgressPageProps = {
     }>;
 };
 
-const ProgressPage = async ({ searchParams }: ProgressPageProps) => {
+const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.Element> => {
     const query = await searchParams;
     const recentLimit = Number(query.recentLimit ?? 10);
     const filters = {

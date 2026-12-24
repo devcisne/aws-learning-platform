@@ -2,6 +2,7 @@
 
 import type { MeProgressQueryDto } from '@/types/progress';
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { useMeProgress, useMeRecommendations } from '@/lib/use-me-data';
 import { ProgressWidgets } from './progress-widgets';
 import { RecommendationCards } from './recommendation-cards';
@@ -29,7 +30,7 @@ type ProgressDashboardPanelProps = {
     filters: MeProgressQueryDto;
 };
 
-export const ProgressDashboardPanel = ({ filters }: ProgressDashboardPanelProps) => {
+export const ProgressDashboardPanel = ({ filters }: ProgressDashboardPanelProps): JSX.Element => {
     const progress = useMeProgress(filters);
 
     switch (progress.status) {
@@ -56,7 +57,7 @@ export const ProgressDashboardPanel = ({ filters }: ProgressDashboardPanelProps)
     }
 };
 
-export const StudyProgressPanel = () => {
+export const StudyProgressPanel = (): JSX.Element | null => {
     const progress = useMeProgress({});
 
     switch (progress.status) {
@@ -83,7 +84,7 @@ export const StudyProgressPanel = () => {
     }
 };
 
-export const StudyRecommendationsPanel = () => {
+export const StudyRecommendationsPanel = (): JSX.Element | null => {
     const recommendations = useMeRecommendations({});
 
     switch (recommendations.status) {

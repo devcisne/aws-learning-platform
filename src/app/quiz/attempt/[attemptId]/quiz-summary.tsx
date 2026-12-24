@@ -1,5 +1,6 @@
 import type { FinishQuizAttemptResponseDto } from '@/types/quiz';
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { formatCountdown } from './exam-countdown';
 
 type QuizSummaryProps = {
@@ -27,7 +28,7 @@ const reviewBadge = (entry: ReviewEntry): { label: string; className: string } =
 const getTimeUsedSeconds = ({ startedAt, finishedAt }: FinishQuizAttemptResponseDto['attempt']): number =>
     Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 1000));
 
-export const QuizSummary = ({ summary }: QuizSummaryProps) => {
+export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
     const { attempt, summary: totals, review } = summary;
 
     return (

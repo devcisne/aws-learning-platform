@@ -1,9 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import type { StartQuizAttemptRequestDto } from '@/types/quiz';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 import { resolveAccessToken } from '@/lib/resolve-access-token';
 
-export const POST = async (request: NextRequest) => {
+export const POST = async (request: NextRequest): Promise<NextResponse> => {
     let body: StartQuizAttemptRequestDto;
 
     try {
@@ -32,6 +33,6 @@ export const POST = async (request: NextRequest) => {
         body: JSON.stringify(payload),
     });
 
-    const apiResponseBody = await apiResponse.json();
+    const apiResponseBody: unknown = await apiResponse.json();
     return NextResponse.json(apiResponseBody, { status: apiResponse.status });
 };

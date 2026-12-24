@@ -11,7 +11,7 @@ describe('fetchMeProgress', () => {
 
         const result = await fetchMeProgress({ mode: 'exam', recentLimit: 5, from: undefined }, fetcher);
 
-        const url = new URL(fetcher.mock.calls[0][0] as string);
+        const url = new URL(String(fetcher.mock.calls[0]?.[0]));
         expect(url.pathname).toBe('/api/me/progress');
         expect(Object.fromEntries(url.searchParams)).toEqual({ mode: 'exam', recentLimit: '5' });
         expect(result).toEqual({ summary: { attemptsCompleted: 1 } });
@@ -33,7 +33,7 @@ describe('fetchMeRecommendations', () => {
 
         const result = await fetchMeRecommendations({ limit: 3, minAnswered: 2 }, fetcher);
 
-        const url = new URL(fetcher.mock.calls[0][0] as string);
+        const url = new URL(String(fetcher.mock.calls[0]?.[0]));
         expect(url.pathname).toBe('/api/me/recommendations');
         expect(Object.fromEntries(url.searchParams)).toEqual({ limit: '3', minAnswered: '2' });
         expect(result).toEqual({ recommendations: [] });

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
+import type { FormEvent, JSX } from 'react';
+import { useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 
-const RegisterPage = () => {
+const RegisterPage = (): JSX.Element => {
     const router = useRouter();
     const { register, status } = useAuth();
 
@@ -45,7 +46,7 @@ const RegisterPage = () => {
                 <h1 className="page-title">Create account</h1>
                 <p className="page-subtitle">Start your AWS learning journey.</p>
 
-                <form className="mt-6 space-y-4" onSubmit={onSubmit}>
+                <form className="mt-6 space-y-4" onSubmit={(event) => void onSubmit(event)}>
                     <label className="block text-sm">
                         <span className="mb-1 block font-medium">Name</span>
                         <input

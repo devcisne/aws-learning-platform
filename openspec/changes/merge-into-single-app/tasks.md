@@ -4,10 +4,10 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 1. App skeleton
 
-- [ ] 1.1 On branch `merge-into-single-app`, move `apps/web` to the repo root with `git mv`, pin Node 24, upgrade to Next 16.5, and make the root `package.json` self-contained while `apps/api` still builds for comparison; verify `pnpm build`, `pnpm lint` and `pnpm test` pass at the root
-- [ ] 1.2 Add Drizzle, `better-sqlite3` and `server-only`, the `src/server` layout and the import restriction; verify that a browser component importing `src/server/db` fails the build and that lint rejects a page importing it
-- [ ] 1.3 Add `pnpm check` and the Prettier and ESLint setup from design §12, format the moved code in its own commit, and fix the remaining findings; verify it passes with zero warnings and fails on an `any`, an unhandled promise and a misformatted file
-- [ ] 1.4 Gate for group 1
+- [x] 1.1 On branch `merge-into-single-app`, move `apps/web` to the repo root with `git mv`, pin Node 24, upgrade to Next 16.5, and make the root `package.json` self-contained while `apps/api` still builds for comparison; verify `pnpm build`, `pnpm lint` and `pnpm test` pass at the root
+- [x] 1.2 Add Drizzle, `better-sqlite3` and `server-only`, the `src/server` layout and the import restriction; verify that a browser component importing `src/server/db` fails the build and that lint rejects a page importing it
+- [x] 1.3 Add `pnpm check` and the Prettier and ESLint setup from design §12, format the moved code in its own commit, and fix the remaining findings; verify it passes with zero warnings and fails on an `any`, an unhandled promise and a misformatted file
+- [x] 1.4 Gate for group 1
 
 ## 2. Content
 

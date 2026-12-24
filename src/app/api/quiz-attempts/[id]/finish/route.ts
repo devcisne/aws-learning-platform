@@ -1,8 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getApiBaseUrl } from '@/lib/api-base-url';
 import { resolveAccessToken } from '@/lib/resolve-access-token';
 
-export const POST = async (request: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
+export const POST = async (
+    request: NextRequest,
+    { params }: { params: Promise<{ id: string }> },
+): Promise<NextResponse> => {
     const { id } = await params;
 
     const refreshResult = await resolveAccessToken(request);
@@ -17,6 +21,6 @@ export const POST = async (request: NextRequest, { params }: { params: Promise<{
         },
     });
 
-    const apiResponseBody = await apiResponse.json();
+    const apiResponseBody: unknown = await apiResponse.json();
     return NextResponse.json(apiResponseBody, { status: apiResponse.status });
 };

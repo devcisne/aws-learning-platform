@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import type { JSX } from 'react';
 
 const WARNING_THRESHOLD_SECONDS = 5 * 60;
 
@@ -15,7 +16,7 @@ export const formatCountdown = (totalSeconds: number): string => {
         .join(':');
 };
 
-export const ExamCountdown = ({ remainingSeconds }: ExamCountdownProps) => {
+export const ExamCountdown = ({ remainingSeconds }: ExamCountdownProps): JSX.Element => {
     const isWarning = remainingSeconds <= WARNING_THRESHOLD_SECONDS;
 
     return (

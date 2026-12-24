@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import type { MeProgressResponseDto } from '@/types/progress';
 
 type ProgressWidgetsProps = {
@@ -5,7 +6,7 @@ type ProgressWidgetsProps = {
     recentAttemptsLimit?: number;
 };
 
-export const ProgressWidgets = ({ progress, recentAttemptsLimit = 5 }: ProgressWidgetsProps) => {
+export const ProgressWidgets = ({ progress, recentAttemptsLimit = 5 }: ProgressWidgetsProps): JSX.Element => {
     const displayedAttempts = progress.recentAttempts.slice(0, recentAttemptsLimit);
     const latestWindow = displayedAttempts.slice(0, 3);
     const previousWindow = displayedAttempts.slice(3, 6);

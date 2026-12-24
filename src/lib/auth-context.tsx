@@ -1,7 +1,8 @@
 'use client';
 
 import type { AuthSessionResponseDto, AuthUser } from '@/types/auth';
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type { JSX, ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { createAuthedFetch } from './auth-http';
 
 type LoginPayload = {
@@ -34,7 +35,7 @@ const readJson = async (response: Response): Promise<{ message?: string } & Part
     return (await response.json()) as { message?: string } & Partial<AuthSessionResponseDto>;
 };
 
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
+export const AuthProvider = ({ children }: { children: ReactNode }): JSX.Element => {
     const [status, setStatus] = useState<AuthStatus>('loading');
     const [accessToken, setAccessToken] = useState<string | null>(null);
     const [user, setUser] = useState<AuthUser | null>(null);
@@ -74,6 +75,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, [applySession, clearSession]);
 
     useEffect(() => {
+        // False positive: refreshSession awaits a fetch before it sets any state. This context is removed in task 4.3.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         void refreshSession();
     }, [refreshSession]);
 
@@ -144,7 +147,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
-export const useAuth = () => {
+export const useAuth = (): AuthContextValue => {
     const context = useContext(AuthContext);
     if (!context) {
         throw new Error('useAuth must be used inside AuthProvider');

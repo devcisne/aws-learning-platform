@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { JSX } from 'react';
 import { ExamCountdown } from './exam-countdown';
 import { QuizQuestionCard } from './quiz-question-card';
 import { QuizSummary } from './quiz-summary';
@@ -10,7 +11,7 @@ type QuizAttemptClientProps = {
     attemptId: string;
 };
 
-export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
+export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps): JSX.Element => {
     const {
         state: { status, isLoading, bootstrapError, actionError, payload, finishSummary },
         view: {
@@ -148,7 +149,7 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
                 <div className="mt-5 flex flex-wrap gap-2">
                     <button
                         type="button"
-                        onClick={submitCurrentAnswer}
+                        onClick={() => void submitCurrentAnswer()}
                         disabled={isSubmitting || !canSubmit || status !== 'authenticated'}
                         className="btn-primary"
                     >
@@ -175,7 +176,7 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps) => {
 
                     <button
                         type="button"
-                        onClick={finishAttempt}
+                        onClick={() => void finishAttempt()}
                         disabled={isFinishing || status !== 'authenticated'}
                         className="btn-danger"
                     >

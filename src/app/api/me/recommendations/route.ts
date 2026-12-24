@@ -5,7 +5,7 @@ import { toDefinedStringEntries } from '@/lib/object-mapping';
 
 const ALLOWED_QUERY_KEYS = ['limit', 'mode', 'minAnswered'] as const;
 
-export const GET = async (request: Request) => {
+export const GET = async (request: Request): Promise<NextResponse> => {
     const refreshResult = await resolveAccessToken(request);
     if ('errorResponse' in refreshResult) {
         return refreshResult.errorResponse;
@@ -30,6 +30,6 @@ export const GET = async (request: Request) => {
         cache: 'no-store',
     });
 
-    const apiResponseBody = await apiResponse.json();
+    const apiResponseBody: unknown = await apiResponse.json();
     return NextResponse.json(apiResponseBody, { status: apiResponse.status });
 };

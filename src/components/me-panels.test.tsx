@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MeDataState, useMeProgress, useMeRecommendations } from '@/lib/use-me-data';
+import type { MeDataState } from '@/lib/use-me-data';
+import { useMeProgress, useMeRecommendations } from '@/lib/use-me-data';
 import { ProgressDashboardPanel, StudyProgressPanel, StudyRecommendationsPanel } from './me-panels';
 
 vi.mock('@/lib/use-me-data', () => ({ useMeProgress: vi.fn(), useMeRecommendations: vi.fn() }));

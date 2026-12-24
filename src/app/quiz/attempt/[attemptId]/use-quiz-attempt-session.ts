@@ -238,7 +238,7 @@ export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionR
         await finishAttemptMutation.mutateAsync().catch(() => undefined);
     }, [finishAttemptMutation, status]);
 
-    const isTimedAndRunning = isExam && payload?.attempt.status === 'in_progress' && !finishSummary;
+    const isTimedAndRunning = isExam && payload.attempt.status === 'in_progress' && !finishSummary;
     const { remainingSeconds } = useExamCountdown({
         expiresAt: isTimedAndRunning ? payload.attempt.expiresAt : null,
         serverTime: payload?.serverTime ?? null,

@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import type { JSX } from 'react';
 import type { MeRecommendationsResponseDto } from '@/types/progress';
 
 type RecommendationCardsProps = {
     data: MeRecommendationsResponseDto;
 };
 
-export const RecommendationCards = ({ data }: RecommendationCardsProps) => {
+export const RecommendationCards = ({ data }: RecommendationCardsProps): JSX.Element => {
     if (data.recommendations.length === 0) {
         return (
             <section className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
