@@ -47,6 +47,24 @@ export class QuestionEntity {
     @Column({ default: true })
     isActive: boolean;
 
+    // Stable id from the content bank (apps/api/content); null for questions created before keys existed.
+    @Index('IDX_questions_seedKey', { unique: true })
+    @Column({ type: 'varchar', nullable: true })
+    seedKey: string | null;
+
+    @Column({ type: 'varchar', nullable: true })
+    taskStatement: string | null;
+
+    @Column({ type: 'simple-json', default: '[]' })
+    sourceRefs: Array<{ sourceId: string; anchor: string; sha256: string }>;
+
+    // Set when a cited documentation section changed after the question was written; it stays active.
+    @Column({ default: false })
+    needsReview: boolean;
+
+    @Column({ type: 'text', nullable: true })
+    reviewReason: string | null;
+
     @OneToMany(() => QuestionOptionEntity, (option) => option.question)
     options: QuestionOptionEntity[];
 

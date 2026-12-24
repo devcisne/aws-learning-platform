@@ -72,3 +72,6 @@ logs/
 # Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
+
+# Local cache of fetched AWS documentation (not redistributed; only hashes are committed)
+apps/api/content/.cache/

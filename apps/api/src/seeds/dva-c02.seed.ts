@@ -4,10 +4,11 @@ import {
     DomainEntity,
     ExamEntity,
     LessonEntity,
-    QuestionEntity,
-    QuestionOptionEntity,
     TopicEntity,
 } from '../entities';
+import { loadQuestionBankContent } from '../question-bank/load-content';
+import { seedQuestionBank, SeedQuestionBankSummary } from '../question-bank/seed-question-bank';
+import { Blueprint, QuestionBankContent } from '../question-bank/types';
 
 type LessonSeed = {
     slug: string;
@@ -26,37 +27,17 @@ type TopicSeed = {
     lessons: LessonSeed[];
 };
 
-type DomainSeed = {
+// Title, weight, and order come from the exam blueprint; this only adds study structure.
+type DomainStructureSeed = {
     slug: string;
-    title: string;
     description: string;
-    weightPercent: number;
-    sortOrder: number;
     topics: TopicSeed[];
 };
 
-type QuestionOptionSeed = {
-    content: string;
-    isCorrect: boolean;
-    sortOrder: number;
-};
-
-type QuestionSeed = {
-    questionType: 'single' | 'multi';
-    prompt: string;
-    explanation: string;
-    difficulty: 'easy' | 'medium' | 'hard';
-    tags: string[];
-    options: QuestionOptionSeed[];
-};
-
-const DVA_C02_STRUCTURE: DomainSeed[] = [
+const DVA_C02_STRUCTURE: DomainStructureSeed[] = [
     {
         slug: 'development-with-aws-services',
-        title: 'Development with AWS Services',
         description: 'Core AWS services and application integration patterns.',
-        weightPercent: 32,
-        sortOrder: 1,
         topics: [
             {
                 slug: 'lambda-fundamentals',
@@ -96,10 +77,7 @@ const DVA_C02_STRUCTURE: DomainSeed[] = [
     },
     {
         slug: 'security',
-        title: 'Security',
         description: 'Identity, permissions, and secure development practices.',
-        weightPercent: 26,
-        sortOrder: 2,
         topics: [
             {
                 slug: 'iam-policy-evaluation',
@@ -120,105 +98,34 @@ const DVA_C02_STRUCTURE: DomainSeed[] = [
             },
         ],
     },
+    {
+        slug: 'deployment',
+        description: 'Packaging, testing, and shipping applications with AWS CI/CD services.',
+        topics: [],
+    },
+    {
+        slug: 'troubleshooting-and-optimization',
+        description: 'Root cause analysis, observability, and performance tuning.',
+        topics: [],
+    },
 ];
 
-const DVA_C02_QUESTION_BANK: Record<string, QuestionSeed[]> = {
-    'lambda-fundamentals': [
-        {
-            questionType: 'single',
-            prompt:
-                'A Lambda function is invoked by an SQS queue and occasionally receives duplicate messages. Which approach should be used?',
-            explanation:
-                'SQS and Lambda integrations can be at-least-once. Idempotent processing prevents duplicate side effects.',
-            difficulty: 'easy',
-            tags: ['lambda', 'sqs', 'idempotency'],
-            options: [
-                { content: 'Store processed message IDs and skip duplicates', isCorrect: true, sortOrder: 1 },
-                { content: 'Increase Lambda memory to avoid duplicates', isCorrect: false, sortOrder: 2 },
-                { content: 'Disable retries in Lambda service settings', isCorrect: false, sortOrder: 3 },
-                { content: 'Set queue retention to 1 minute', isCorrect: false, sortOrder: 4 },
-            ],
-        },
-        {
-            questionType: 'multi',
-            prompt:
-                'A team wants to improve cold start performance for a Java Lambda function. Which actions help? (Select TWO.)',
-            explanation:
-                'Provisioned concurrency and reducing initialization/package size are common ways to reduce cold-start impact.',
-            difficulty: 'medium',
-            tags: ['lambda', 'performance', 'cold-start'],
-            options: [
-                { content: 'Enable provisioned concurrency', isCorrect: true, sortOrder: 1 },
-                { content: 'Reduce dependency/package size and init work', isCorrect: true, sortOrder: 2 },
-                { content: 'Increase SQS visibility timeout', isCorrect: false, sortOrder: 3 },
-                { content: 'Disable CloudWatch logs', isCorrect: false, sortOrder: 4 },
-                { content: 'Use larger EBS volumes for Lambda runtime', isCorrect: false, sortOrder: 5 },
-            ],
-        },
-    ],
-    'api-gateway-integration': [
-        {
-            questionType: 'single',
-            prompt:
-                'Which API Gateway integration type passes the entire HTTP request to Lambda with minimal transformation?',
-            explanation:
-                'Lambda proxy integration forwards the full request context and expects a specific response schema.',
-            difficulty: 'easy',
-            tags: ['api-gateway', 'lambda', 'integration'],
-            options: [
-                { content: 'Lambda proxy integration', isCorrect: true, sortOrder: 1 },
-                { content: 'Mock integration', isCorrect: false, sortOrder: 2 },
-                { content: 'VPC link integration', isCorrect: false, sortOrder: 3 },
-                { content: 'HTTP custom integration with mapping templates only', isCorrect: false, sortOrder: 4 },
-            ],
-        },
-    ],
-    'iam-policy-evaluation': [
-        {
-            questionType: 'multi',
-            prompt:
-                'A developer has an Allow in an IAM policy but still gets AccessDenied. Which conditions could cause this? (Select TWO.)',
-            explanation:
-                'Explicit deny anywhere in the evaluation chain and restrictive SCPs can override identity-based allows.',
-            difficulty: 'medium',
-            tags: ['iam', 'authorization', 'policy-evaluation'],
-            options: [
-                { content: 'A service control policy denies the action', isCorrect: true, sortOrder: 1 },
-                { content: 'Another applicable policy has an explicit Deny', isCorrect: true, sortOrder: 2 },
-                { content: 'CloudTrail is disabled in the region', isCorrect: false, sortOrder: 3 },
-                { content: 'The role session name is too long', isCorrect: false, sortOrder: 4 },
-                { content: 'The IAM user has MFA enabled', isCorrect: false, sortOrder: 5 },
-            ],
-        },
-    ],
-};
+export const DVA_C02_TOPIC_SLUGS: string[] = DVA_C02_STRUCTURE.flatMap((domain) => domain.topics.map((topic) => topic.slug));
 
-const assertQuestionFormat = (question: QuestionSeed) => {
-    const correctCount = question.options.filter((option) => option.isCorrect).length;
-
-    if (question.questionType === 'single') {
-        if (question.options.length !== 4) {
-            throw new Error(`[seed] single question must have exactly 4 options: "${question.prompt}"`);
-        }
-        if (correctCount !== 1) {
-            throw new Error(`[seed] single question must have exactly 1 correct option: "${question.prompt}"`);
-        }
-        return;
-    }
-
-    if (question.options.length !== 5) {
-        throw new Error(`[seed] multi question must have exactly 5 options: "${question.prompt}"`);
-    }
-    if (correctCount < 2) {
-        throw new Error(`[seed] multi question must have at least 2 correct options: "${question.prompt}"`);
-    }
-};
-
-export const seedDvaC02Structure = async (dataSource: DataSource): Promise<void> => {
+export const seedDvaC02Structure = async (
+    dataSource: DataSource,
+    blueprint: Blueprint = loadQuestionBankContent().blueprint,
+): Promise<void> => {
     const examRepo = dataSource.getRepository(ExamEntity);
     const domainRepo = dataSource.getRepository(DomainEntity);
     const topicRepo = dataSource.getRepository(TopicEntity);
     const lessonRepo = dataSource.getRepository(LessonEntity);
+
+    const blueprintSlugs = new Set(blueprint.domains.map((domain) => domain.slug));
+    const unknownDomain = DVA_C02_STRUCTURE.find((domainSeed) => !blueprintSlugs.has(domainSeed.slug));
+    if (unknownDomain) {
+        throw new Error(`[seed] Structure domain "${unknownDomain.slug}" is not in the exam blueprint`);
+    }
 
     let exam = await examRepo.findOne({ where: { code: ExamCode.DVA_C02 } });
 
@@ -232,22 +139,25 @@ export const seedDvaC02Structure = async (dataSource: DataSource): Promise<void>
         exam = await examRepo.save(exam);
     }
 
-    for (const domainSeed of DVA_C02_STRUCTURE) {
-        let domain = await domainRepo.findOne({ where: { examId: exam.id, slug: domainSeed.slug } });
+    const structureBySlug = new Map(DVA_C02_STRUCTURE.map((domainSeed) => [domainSeed.slug, domainSeed]));
+
+    for (const blueprintDomain of blueprint.domains) {
+        const domainSeed = structureBySlug.get(blueprintDomain.slug);
+        const fields = {
+            title: blueprintDomain.title,
+            description: domainSeed?.description ?? null,
+            weightPercent: blueprintDomain.weightPercent,
+            sortOrder: blueprintDomain.sortOrder,
+        };
+        let domain = await domainRepo.findOne({ where: { examId: exam.id, slug: blueprintDomain.slug } });
 
         if (!domain) {
-            domain = domainRepo.create({
-                examId: exam.id,
-                slug: domainSeed.slug,
-                title: domainSeed.title,
-                description: domainSeed.description,
-                weightPercent: domainSeed.weightPercent,
-                sortOrder: domainSeed.sortOrder,
-            });
-            domain = await domainRepo.save(domain);
+            domain = await domainRepo.save(domainRepo.create({ examId: exam.id, slug: blueprintDomain.slug, ...fields }));
+        } else if (Object.entries(fields).some(([key, value]) => domain![key as keyof typeof fields] !== value)) {
+            domain = await domainRepo.save(Object.assign(domain, fields));
         }
 
-        for (const topicSeed of domainSeed.topics) {
+        for (const topicSeed of domainSeed?.topics ?? []) {
             let topic = await topicRepo.findOne({ where: { domainId: domain.id, slug: topicSeed.slug } });
 
             if (!topic) {
@@ -285,60 +195,8 @@ export const seedDvaC02Structure = async (dataSource: DataSource): Promise<void>
     }
 };
 
-export const seedDvaC02QuestionBank = async (dataSource: DataSource): Promise<void> => {
-    const topicRepo = dataSource.getRepository(TopicEntity);
-    const questionRepo = dataSource.getRepository(QuestionEntity);
-    const optionRepo = dataSource.getRepository(QuestionOptionEntity);
-
-    for (const [topicSlug, questions] of Object.entries(DVA_C02_QUESTION_BANK)) {
-        const topic = await topicRepo.findOne({ where: { slug: topicSlug } });
-
-        if (!topic) {
-            throw new Error(`[seed] Topic not found for question bank seed: ${topicSlug}`);
-        }
-
-        for (const questionSeed of questions) {
-            assertQuestionFormat(questionSeed);
-
-            let question = await questionRepo.findOne({
-                where: {
-                    topicId: topic.id,
-                    prompt: questionSeed.prompt,
-                },
-            });
-
-            if (!question) {
-                question = questionRepo.create({
-                    topicId: topic.id,
-                    questionType: questionSeed.questionType,
-                    prompt: questionSeed.prompt,
-                    explanation: questionSeed.explanation,
-                    difficulty: questionSeed.difficulty,
-                    tags: questionSeed.tags,
-                    isActive: true,
-                });
-                question = await questionRepo.save(question);
-            }
-
-            for (const optionSeed of questionSeed.options) {
-                const existingOption = await optionRepo.findOne({
-                    where: {
-                        questionId: question.id,
-                        sortOrder: optionSeed.sortOrder,
-                    },
-                });
-
-                if (!existingOption) {
-                    const option = optionRepo.create({
-                        questionId: question.id,
-                        content: optionSeed.content,
-                        isCorrect: optionSeed.isCorrect,
-                        sortOrder: optionSeed.sortOrder,
-                    });
-
-                    await optionRepo.save(option);
-                }
-            }
-        }
-    }
-};
+// Questions live in apps/api/content/dva-c02/questions and are upserted by stable key.
+export const seedDvaC02QuestionBank = async (
+    dataSource: DataSource,
+    content: QuestionBankContent = loadQuestionBankContent(),
+): Promise<SeedQuestionBankSummary> => seedQuestionBank(dataSource, content);

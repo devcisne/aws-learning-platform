@@ -1,0 +1,25 @@
+[
+  {
+    "key": "iam-allow-still-access-denied",
+    "topicSlug": "iam-policy-evaluation",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A developer signs in as an IAM user with long-term credentials in an account that belongs to an AWS Organizations organization. An identity-based policy attached to the user contains an Allow for an S3 action, yet the request fails with AccessDenied. Which conditions could explain this? (Select TWO.)",
+    "explanation": "A permissions boundary limits the user to the intersection of the boundary and the identity-based policies, so a boundary whose policy does not allow the action produces an implicit deny despite the Allow. A Deny statement in a resource-based policy that matches the request is an explicit deny; AWS looks for a matching Deny in every applicable policy type, and one match gives a final Deny that overrides any Allow. A group policy that does not mention the action is not a cause, because identity-based permissions combine and a single statement in any applicable policy that allows the action is enough to continue evaluation. An SCP that contains an Allow for the action does not block the request; evaluation only stops at an SCP when it lacks an applicable Allow. A session policy is irrelevant here: session policies apply to session principals such as role sessions or federated users, and for a principal that is not a session principal the evaluation does not deny at that step.",
+    "tags": ["iam", "authorization", "policy-evaluation"],
+    "options": [
+      { "content": "A group the user belongs to has an identity-based policy that does not mention the action", "isCorrect": false },
+      { "content": "The user has a permissions boundary whose policy does not allow the action", "isCorrect": true },
+      { "content": "A service control policy attached to the account contains an Allow statement for the action", "isCorrect": false },
+      { "content": "A resource-based policy on the bucket contains a Deny statement that matches the request", "isCorrect": true },
+      { "content": "A session policy restricts the permissions of the IAM user", "isCorrect": false }
+    ],
+    "sources": [
+      { "sourceId": "iam-policy-evaluation-deny-allow", "anchor": "reference_policies_evaluation-logic_policy-eval-denyallow", "sha256": "f447fdd1f52f5773a780ca893fa485f194142ad5a6b8368e80a2bccf619fb121" },
+      { "sourceId": "iam-policy-evaluation-logic", "anchor": "policy-eval-basics-id-rdp", "sha256": "2185ce5f13b6664175882dfe3612b08b525342f69b4c94fecd8ac3389e1ae62a" },
+      { "sourceId": "iam-policy-evaluation-logic", "anchor": "policy-eval-basics-id-bound", "sha256": "3abbb6ebe7f27956bedb98fdfcc95bf0e450e6df5c0ff19e005a40c0cd4096f5" },
+      { "sourceId": "iam-policy-evaluation-logic", "anchor": "policy-eval-basics-id-scp", "sha256": "79afec4a58c0fa8cac24ddcba7548d05d420618015353239f03799241ff57e96" }
+    ]
+  }
+]

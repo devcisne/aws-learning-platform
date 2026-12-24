@@ -1,0 +1,138 @@
+[
+  {
+    "key": "lambda-sqs-duplicate-messages",
+    "topicSlug": "lambda-fundamentals",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A developer uses an Amazon SQS queue as an event source for a Lambda function that charges customer orders. Occasionally the same order is charged twice. What should the developer do to prevent duplicate charges?",
+    "explanation": "Lambda event source mappings process each event at least once, so the same message can be processed more than once; AWS recommends making the function code idempotent, for example by recording processed message IDs and skipping repeats. A longer visibility timeout only hides messages while a batch is being processed and does not remove at-least-once delivery. More memory or a batch size of 1 changes how fast or how much is processed per invocation, not the delivery guarantee.",
+    "tags": [
+      "lambda",
+      "sqs",
+      "idempotency"
+    ],
+    "options": [
+      {
+        "content": "Increase the queue's visibility timeout so that messages are never delivered more than once",
+        "isCorrect": false
+      },
+      {
+        "content": "Make the function idempotent, for example by recording each processed message ID and skipping messages it has already handled",
+        "isCorrect": true
+      },
+      {
+        "content": "Increase the function's memory so that each batch finishes before it can be redelivered",
+        "isCorrect": false
+      },
+      {
+        "content": "Set the event source mapping batch size to 1",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-with-sqs",
+        "anchor": "sqs-polling-behavior",
+        "sha256": "866bbc46d3f3c229e0013653e086695ffa62be048d48d753e19c0bb8974d48ed"
+      }
+    ]
+  },
+  {
+    "key": "lambda-java-cold-start",
+    "topicSlug": "lambda-fundamentals",
+    "taskStatement": "1.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A company runs a latency-sensitive API on a Java Lambda function that bundles many third-party libraries and opens several connections when it starts. Users notice slow responses on requests that arrive after quiet periods. Which actions reduce the cold-start latency? (Select TWO.)",
+    "explanation": "Configuring provisioned concurrency is the recommended way to get predictable start times, because Lambda pre-initializes execution environments before requests arrive. Initialization code is the largest contributor to latency before the handler runs, and its cost grows with package size (libraries, dependencies, layers) and with the amount of initialization work, so removing unused libraries and trimming startup work shortens every cold start. Eagerly loading every library and creating every client during initialization, including those only rare code paths use, is wrong: it lengthens static initialization, and the guidance for objects used only in certain execution paths is to load them lazily. Attaching extra layers with libraries the function might use later is wrong because layers and dependencies add to the package size that slows initialization. Merging the separate functions into one larger function that carries all of their libraries and initialization code is wrong too: it increases the initialization work in every new environment, whereas splitting a function with many objects and connections into smaller specialized functions is the direction that reduces it.",
+    "tags": [
+      "lambda",
+      "performance",
+      "cold-start"
+    ],
+    "options": [
+      {
+        "content": "Load every library and create every SDK client in initialization code, including those that only rarely executed code paths use",
+        "isCorrect": false
+      },
+      {
+        "content": "Attach additional Lambda layers that contain extra libraries the function might need in the future",
+        "isCorrect": false
+      },
+      {
+        "content": "Configure provisioned concurrency for the function",
+        "isCorrect": true
+      },
+      {
+        "content": "Merge the API's separate functions into one larger function that carries all of their libraries and initialization code",
+        "isCorrect": false
+      },
+      {
+        "content": "Remove unused libraries from the deployment package and trim the work done in initialization code",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "cold-start-latency",
+        "sha256": "31e054f33753289522ebf3c2ca9b421e9136ae31941ccf430f472ba4862478c8"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "cold-starts-pc",
+        "sha256": "53d5e69e047b44aa83c92ccfaea556879a8b2c6786e1711fae722783063f9357"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "static-initialization",
+        "sha256": "eb3a23402950d48078a1545ba117550a48a92eda8fda1896bb01f7bc530fa0d4"
+      }
+    ]
+  },
+  {
+    "key": "apigateway-lambda-proxy-integration",
+    "topicSlug": "api-gateway-integration",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A developer exposes a Lambda function through a Lambda proxy integration in an API Gateway REST API. The function must return two values for the same response header name to the client. How should the function return them?",
+    "explanation": "With a Lambda proxy integration API Gateway intervenes very little, so the function itself must return its result in the required JSON format. In that format the multiValueHeaders key accepts a list of values per header name, so returning both values there is correct (it can also carry single-value headers). The headers key can only hold single-value headers, so repeating a name in it or putting a list of values in it does not work. The body field is the payload returned to the client as the method response, not a place for header values. Output that departs from the required format makes API Gateway return a 502 Bad Gateway error.",
+    "tags": [
+      "api-gateway",
+      "lambda",
+      "integration"
+    ],
+    "options": [
+      {
+        "content": "Repeat the header name twice inside the headers object of the returned result",
+        "isCorrect": false
+      },
+      {
+        "content": "Return a list of values for that header name under the headers key",
+        "isCorrect": false
+      },
+      {
+        "content": "Place the second value in the body field and let the client move it into a header",
+        "isCorrect": false
+      },
+      {
+        "content": "Return the values as a list under that header name in the multiValueHeaders key of the result",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "apigateway-lambda-proxy-integration",
+        "anchor": "api-gateway-create-api-as-simple-proxy",
+        "sha256": "b8f8d67d58966ae54d3bda8fa0154be02727296e50b51e756cf807be7677873e"
+      },
+      {
+        "sourceId": "apigateway-lambda-proxy-integration",
+        "anchor": "api-gateway-simple-proxy-for-lambda-output-format",
+        "sha256": "7aa904c68d48d31afde0b9aa00749c4c83ae6fee3e1da24e47f7b6811c3bfa46"
+      }
+    ]
+  }
+]
