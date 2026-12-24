@@ -17,6 +17,10 @@
         "test": "vitest run",
         "test:watch": "vitest",
         "test:cov": "vitest run --coverage",
+        "content:fetch": "tsx src/content-tools/cli.ts fetch",
+        "content:hashes": "tsx src/content-tools/cli.ts hashes",
+        "content:validate": "tsx src/content-tools/cli.ts validate",
+        "content:check": "tsx src/content-tools/cli.ts check",
         "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
     },
     "dependencies": {

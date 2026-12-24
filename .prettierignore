@@ -5,4 +5,5 @@
 /.claude
 /.hermes
 /openspec
+# Content is authored data: its JSON layout is chosen by hand and the cache holds AWS pages as fetched.
 /content

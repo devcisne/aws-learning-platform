@@ -21,7 +21,7 @@ export default defineConfig({
                 test: {
                     name: 'server',
                     environment: 'node',
-                    include: ['src/server/**/*.{spec,test}.ts'],
+                    include: ['src/server/**/*.{spec,test}.ts', 'src/content-tools/**/*.{spec,test}.ts'],
                 },
             },
             {
@@ -31,7 +31,7 @@ export default defineConfig({
                     environment: 'jsdom',
                     setupFiles: ['./src/setupTests.ts'],
                     include: ['src/**/*.{spec,test}.{ts,tsx}'],
-                    exclude: ['src/server/**'],
+                    exclude: ['src/server/**', 'src/content-tools/**'],
                 },
             },
         ],

@@ -11,12 +11,12 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 2. Content
 
-- [ ] 2.1 Move `apps/api/content` to `content/`, move topics and lessons from the seed file to `structure.json` and Markdown files, and add option ids `a`-`e` to the 4 questions; verify a test shows the same 4 domains, 3 topics and 3 lessons as the seed file
-- [ ] 2.2 Port the question-bank tools and their tests; verify `pnpm content:validate`, `content:check` and `content:hashes` give the same results as before and `sources.lock.json` is unchanged
-- [ ] 2.3 Write failing tests for option ids, unique topic slugs and structure references, then add the rules; verify they pass
-- [ ] 2.4 Load and validate the catalog in `instrumentation.ts`; verify `pnpm start` exits with the question key and rule when a question is broken, and starts when a question is only stale
-- [ ] 2.5 Update STYLE.md and `/content:derive-questions` for the new paths, option ids and removed seeding; verify every command and path they mention exists
-- [ ] 2.6 Gate for group 2: `pnpm check`, `pnpm content:validate`, `pnpm content:check`
+- [x] 2.1 Move `apps/api/content` to `content/`, move topics and lessons from the seed file to `structure.json` and Markdown files, and add option ids `a`-`e` to the 4 questions; verify a test shows the same 4 domains, 3 topics and 3 lessons as the seed file
+- [x] 2.2 Port the question-bank tools and their tests; verify `pnpm content:validate`, `content:check` and `content:hashes` give the same results as before and `sources.lock.json` is unchanged
+- [x] 2.3 Write failing tests for option ids, unique topic slugs and structure references, then add the rules; verify they pass
+- [x] 2.4 Load and validate the catalog in `instrumentation.ts`; verify `pnpm start` exits with the question key and rule when a question is broken, and starts when a question is only stale
+- [x] 2.5 Update STYLE.md and `/content:derive-questions` for the new paths, option ids and removed seeding; verify every command and path they mention exists
+- [x] 2.6 Gate for group 2: `pnpm check`, `pnpm content:validate`, `pnpm content:check`
 
 ## 3. Database
 
