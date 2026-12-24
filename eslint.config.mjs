@@ -41,10 +41,10 @@ export default defineConfig([
         rules: jsxA11y.flatConfigs.recommended.rules,
     },
 
-    // Only the server layer may touch the database.
+    // Only the server layer may touch the database, plus the command-line scripts that run migrations on it.
     {
         files: ['**/*.{ts,tsx}'],
-        ignores: ['src/server/**'],
+        ignores: ['src/server/**', 'scripts/db-migrate.ts'],
         rules: {
             'no-restricted-imports': [
                 'error',

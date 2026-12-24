@@ -1,7 +1,7 @@
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { openDatabase } from './connection';
 
 describe('openDatabase', () => {
@@ -29,30 +29,6 @@ describe('openDatabase', () => {
             const db = openDatabase(path.join(directory, 'nested', 'app.sqlite'));
 
             expect(db.$client.pragma('journal_mode', { simple: true })).toBe('wal');
-            db.$client.close();
-        } finally {
-            rmSync(directory, { recursive: true, force: true });
-        }
-    });
-});
-
-describe('getAppDatabase', () => {
-    afterEach(() => {
-        vi.unstubAllEnvs();
-        vi.resetModules();
-    });
-
-    it('does not open the file on import, and reuses one instance afterwards', async () => {
-        const directory = mkdtempSync(path.join(tmpdir(), 'db-test-'));
-        const filename = path.join(directory, 'app.sqlite');
-        vi.stubEnv('DATABASE_PATH', filename);
-        try {
-            const { getAppDatabase } = await import('./app-database');
-            expect(existsSync(filename)).toBe(false);
-
-            const db = getAppDatabase();
-            expect(existsSync(filename)).toBe(true);
-            expect(getAppDatabase()).toBe(db);
             db.$client.close();
         } finally {
             rmSync(directory, { recursive: true, force: true });

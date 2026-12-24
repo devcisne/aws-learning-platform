@@ -1,4 +1,5 @@
 import 'server-only';
+import { globalSlot } from '../global-slot';
 import { buildCatalog, type Catalog } from './catalog';
 import { findStaleQuestions, type StaleCitation } from './freshness';
 import { checkContent, readContentFiles, type ContentFileTexts } from './load-content';
@@ -22,10 +23,7 @@ export const loadCatalog = (files: ContentFileTexts): CatalogLoad => {
 export const describeErrors = (errors: readonly ValidationError[]): string =>
     errors.map((error) => `  ${error.subject}\t${error.rule}\t${error.detail}`).join('\n');
 
-// Next.js bundles instrumentation.ts apart from the pages, so a module-level variable would not be shared
-// between the startup check and request handling. The global object is.
-const catalogSlot = Symbol.for('aws-learning-platform.catalog');
-const slots = globalThis as typeof globalThis & { [catalogSlot]?: Catalog };
+const catalogSlot = globalSlot<Catalog>('aws-learning-platform.catalog');
 
 // Called once when the server starts: refuses to start on invalid content, so mistakes surface at deploy
 // time instead of on a request.
@@ -38,7 +36,7 @@ export const initializeCatalog = (): void => {
         process.exit(1);
     }
 
-    slots[catalogSlot] = loaded.catalog;
+    catalogSlot.set(loaded.catalog);
     console.info(`Content loaded: ${loaded.catalog.questions.length} questions.`);
     if (loaded.stale.length > 0) {
         const staleQuestions = new Set(loaded.stale.map((citation) => citation.key)).size;
@@ -49,11 +47,11 @@ export const initializeCatalog = (): void => {
 // Requests use the catalog loaded at startup. Loading here covers `next dev`, where code reloads, and any
 // process that did not run the startup hook.
 export const getCatalog = (): Catalog => {
-    const existing = slots[catalogSlot];
+    const existing = catalogSlot.get();
     if (existing) return existing;
 
     const loaded = loadCatalog(readContentFiles());
     if (!loaded.ok) throw new Error(`Content is invalid:\n${describeErrors(loaded.errors)}`);
-    slots[catalogSlot] = loaded.catalog;
+    catalogSlot.set(loaded.catalog);
     return loaded.catalog;
 };

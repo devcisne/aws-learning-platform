@@ -20,8 +20,8 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 3. Database
 
-- [ ] 3.1 Define the 4 tables, the initial migration and `pnpm db:migrate`; verify it creates an empty database, is safe to run twice, and enforces the unique and foreign keys in a test
-- [ ] 3.2 Gate for group 3: `pnpm check`, and `pnpm db:migrate` on a new file
+- [x] 3.1 Define the 4 tables, the initial migration and `pnpm db:migrate`; verify it creates an empty database, is safe to run twice, and enforces the unique and foreign keys in a test
+- [x] 3.2 Gate for group 3: `pnpm check`, and `pnpm db:migrate` on a new file
 
 ## 4. Auth
 

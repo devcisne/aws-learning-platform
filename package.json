@@ -21,6 +21,8 @@
         "content:hashes": "tsx src/content-tools/cli.ts hashes",
         "content:validate": "tsx src/content-tools/cli.ts validate",
         "content:check": "tsx src/content-tools/cli.ts check",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "tsx --conditions=react-server scripts/db-migrate.ts",
         "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
     },
     "dependencies": {
