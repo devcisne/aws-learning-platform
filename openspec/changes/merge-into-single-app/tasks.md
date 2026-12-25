@@ -25,9 +25,9 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 4. Auth
 
-- [ ] 4.1 Write failing tests for registration, login, logout, session expiry, unknown tokens, several concurrent requests with one session, and `ALLOW_SIGNUP` enforcement; implement `src/server/auth` and verify they pass
-- [ ] 4.2 Add the account command (create, or reset a password and end sessions); verify by test, and that the password is neither echoed nor accepted as an argument
-- [ ] 4.3 Rewire the login, registration and logout UI to Server Actions with React Hook Form and a shared Zod schema, require a session on every other page, and remove the auth context and token code; verify signed-out visits to each page redirect to login
+- [x] 4.1 Write failing tests for registration, login, logout, session expiry, unknown tokens, several concurrent requests with one session, and `ALLOW_SIGNUP` enforcement; implement `src/server/auth` and verify they pass
+- [x] 4.2 Add the account command (create, or reset a password and end sessions); verify by test, and that the password is neither echoed nor accepted as an argument
+- [ ] 4.3 Rewire the login, registration and logout UI to Server Actions with React Hook Form and a shared Zod schema, require a session on every other page, and remove the old login route handlers (the auth context and token code go with their last users in groups 5 and 6); verify signed-out visits to each page redirect to login
 - [ ] 4.4 Gate for group 4
 
 ## 5. Quiz
@@ -41,7 +41,7 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 ## 6. Progress and recommendations
 
 - [ ] 6.1 Port the progress and recommendation tests, add failing tests for the inclusive `to` date, invalid filters and removed topics, then implement `src/server/progress`; verify they pass
-- [ ] 6.2 Rewire `/study` and `/progress` to server rendering with loading, empty and error states; verify an error in the progress panel leaves the rest of `/study` visible
+- [ ] 6.2 Rewire `/study` and `/progress` to server rendering with loading, empty and error states, and remove the remaining auth context and token code; verify an error in the progress panel leaves the rest of `/study` visible
 - [ ] 6.3 Gate for group 6
 
 ## 7. Remove the old stack

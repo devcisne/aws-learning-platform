@@ -21,7 +21,11 @@ export default defineConfig({
                 test: {
                     name: 'server',
                     environment: 'node',
-                    include: ['src/server/**/*.{spec,test}.ts', 'src/content-tools/**/*.{spec,test}.ts'],
+                    include: [
+                        'src/server/**/*.{spec,test}.ts',
+                        'src/content-tools/**/*.{spec,test}.ts',
+                        'scripts/**/*.{spec,test}.ts',
+                    ],
                 },
             },
             {

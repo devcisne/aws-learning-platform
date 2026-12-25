@@ -1,7 +1,9 @@
 import { openDatabase } from '@/server/db/connection';
 import { databasePath } from '@/server/db/database-path';
 import { migrateDatabase } from '@/server/db/migrate';
+import { loadProjectEnv } from './load-env';
 
+loadProjectEnv();
 const filename = databasePath();
 
 const db = openDatabase(filename);
