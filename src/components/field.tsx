@@ -3,7 +3,7 @@ import { useId } from 'react';
 
 // How an input or a select looks, shared by the fields built on `Field`.
 export const FIELD_CONTROL_CLASS =
-    'w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40';
+    'w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-hidden transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40';
 
 export type FieldProps = {
     label: string;
@@ -33,12 +33,12 @@ export const Field = ({
                 {children({ 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy || undefined })}
             </label>
             {hint ? (
-                <p id={hintId} className="mt-1 text-sm text-gray-600">
+                <p id={hintId} className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                     {hint}
                 </p>
             ) : null}
             {error ? (
-                <p id={errorId} className="mt-1 text-sm text-red-600">
+                <p id={errorId} className="mt-1 text-sm text-red-700 dark:text-red-300">
                     {error}
                 </p>
             ) : null}

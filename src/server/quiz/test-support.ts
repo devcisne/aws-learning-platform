@@ -152,7 +152,7 @@ export const storedQuestions = (db: AppDatabase, attemptId: string): AttemptQues
 export const questionKeysOf = (attempt: AttemptDto): string[] => attempt.questions.map(({ question }) => question.key);
 
 const optionsOf = (catalog: Catalog, questionKey: string): readonly { id: string; isCorrect: boolean }[] => {
-    const question = catalog.questionByKey(questionKey);
+    const question = catalog.questions.find((candidate) => candidate.key === questionKey);
     if (!question) throw new Error(`No question ${questionKey}`);
     return question.options;
 };

@@ -8,7 +8,7 @@ import { finishedAtRange, type ProgressFilters } from './filters';
 type Reader = Pick<AppDatabase, 'select'>;
 
 // Which of the user's completed attempts count.
-export type AttemptScope = Partial<Pick<ProgressFilters, 'mode' | 'from' | 'to'>>;
+type AttemptScope = Partial<Pick<ProgressFilters, 'mode' | 'from' | 'to'>>;
 
 export type CompletedAttempt = { id: string; mode: QuizMode; totalQuestions: number; finishedAt: number };
 

@@ -1,13 +1,10 @@
 import { z } from 'zod';
 
-// This module has no server-only code on purpose: the login and registration forms validate with the very
-// schemas the server applies again.
-
 // bcrypt only reads the first 72 bytes of a password. Longer ones are refused, because accepting them would
 // silently ignore the rest.
 export const MAX_PASSWORD_BYTES = 72;
-export const MIN_PASSWORD_LENGTH = 8;
-export const MIN_NAME_LENGTH = 2;
+const MIN_PASSWORD_LENGTH = 8;
+const MIN_NAME_LENGTH = 2;
 
 const text = (field: string): z.ZodString => z.string({ error: `${field} is required.` });
 

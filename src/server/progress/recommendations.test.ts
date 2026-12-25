@@ -13,7 +13,7 @@ import {
     wrongIds,
 } from '../quiz/test-support';
 import type { QuizDeps } from '../quiz/types';
-import { InvalidFilterError } from './filters';
+import { DomainError } from '../errors';
 import { getRecommendations } from './recommendations';
 import { DAY, playAttempt, statementsOf, withoutDomain, withoutTopic, type Play } from './test-support';
 import type { Recommendations } from './types';
@@ -285,8 +285,8 @@ describe('getRecommendations', () => {
                 (error: unknown) => error,
             );
 
-            expect(failure).toBeInstanceOf(InvalidFilterError);
-            expect(failure).toMatchObject({ code: 'invalid', fields: { [name]: aMessage } });
+            expect(failure).toBeInstanceOf(DomainError);
+            expect(failure).toMatchObject({ code: 'invalid', message: aMessage });
         });
     });
 

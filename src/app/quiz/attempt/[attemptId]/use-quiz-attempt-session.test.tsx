@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ActionResult } from '@/server/action-result';
 import type { AnswerResultDto } from '@/server/quiz/dto';
 import type { AnswerInput, AttemptRefInput } from '@/server/quiz/schemas';
-import { completed, inProgress, questionOf, revealed, withheld } from './test-attempts';
+import { inProgress, questionOf, revealed, withheld } from './test-attempts';
 
 const submitAnswer = vi.hoisted(() => vi.fn<(input: AnswerInput) => Promise<ActionResult<AnswerResultDto>>>());
 const finishQuiz = vi.hoisted(() => vi.fn<(input: AttemptRefInput) => Promise<ActionResult>>());
@@ -471,12 +471,6 @@ describe('useQuizAttemptSession', () => {
             renderHook(() => useQuizAttemptSession(inProgress()));
 
             expect(router.refresh).toHaveBeenCalledTimes(1);
-        });
-
-        it('does not refresh an attempt that has ended', () => {
-            renderHook(() => useQuizAttemptSession(completed()));
-
-            expect(router.refresh).not.toHaveBeenCalled();
         });
 
         it('keeps the selection made while the fresh attempt was on its way, and the open question', () => {

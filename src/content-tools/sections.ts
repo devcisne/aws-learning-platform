@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-export type DocSection = {
+type DocSection = {
     anchor: string;
     text: string;
 };
@@ -8,7 +8,7 @@ export type DocSection = {
 const HEADING = /^#{1,6}\s+(.+?)\s*#*\s*$/;
 const ANCHOR = /^\s*<a name="([^"]+)"><\/a>\s*$/;
 const FENCE = /^\s*(```|~~~)/;
-export const INTRO_ANCHOR = '_intro';
+const INTRO_ANCHOR = '_intro';
 
 const slugify = (heading: string): string =>
     heading

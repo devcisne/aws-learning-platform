@@ -33,7 +33,7 @@ describe('what reaches the browser', () => {
 
     // Exactly the fields of a question that has not been answered, with its options as the catalog has them.
     const expectedQuestion = (key: string, shown: QuestionDto): QuestionDto => {
-        const original = deps.catalog.questionByKey(key);
+        const original = deps.catalog.questions.find((candidate) => candidate.key === key);
         if (!original) throw new Error(`No question ${key}`);
         return {
             key,

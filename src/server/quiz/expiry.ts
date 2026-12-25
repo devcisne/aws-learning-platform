@@ -1,14 +1,15 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, lt, sql } from 'drizzle-orm';
 import { attempts } from '../db/schema';
-import type { AttemptRow, Transaction } from './attempt-store';
+import type { Transaction } from '../db/transaction';
+import type { AttemptRow } from './attempt-store';
 import type { FinishReason } from './attempt-values';
+import type { AttemptDeps } from './types';
 
 // Real DVA-C02: 130 minutes for 65 questions.
 export const SECONDS_PER_EXAM_QUESTION = 120;
 
 // Absorbs network latency for answers sent in the last moments before the deadline.
-export const EXAM_DEADLINE_GRACE_SECONDS = 5;
-export const EXAM_DEADLINE_GRACE_MS = EXAM_DEADLINE_GRACE_SECONDS * 1000;
+const EXAM_DEADLINE_GRACE_MS = 5000;
 
 // Past the deadline and the grace window. Until then an answer is still accepted.
 export const isPastGrace = (attempt: Pick<AttemptRow, 'mode' | 'status' | 'expiresAt'>, now: number): boolean =>
@@ -42,4 +43,25 @@ export const completeIfPastGrace = (tx: Transaction, attempt: AttemptRow, now: n
     if (!isPastGrace(attempt, now)) return false;
     completeAttempt(tx, attempt, now);
     return true;
+};
+
+// The same rule as `isPastGrace` and `completeAttempt`, for every exam of one user at once: progress and
+// recommendations call it first, so an abandoned exam counts as completed. Unanswered questions score as incorrect
+// without further work. One statement decides and writes, so it is atomic without a transaction, and an attempt
+// finished meanwhile does not match it. The indexed (userId, status) columns narrow the rows.
+export const finalizeOverdueExams = async ({ db, now }: AttemptDeps, userId: string): Promise<void> => {
+    await Promise.try(() =>
+        db
+            .update(attempts)
+            .set({ status: 'completed', finishReason: 'expired', finishedAt: sql`${attempts.expiresAt}` })
+            .where(
+                and(
+                    eq(attempts.userId, userId),
+                    eq(attempts.status, 'in_progress'),
+                    eq(attempts.mode, 'exam'),
+                    lt(attempts.expiresAt, now() - EXAM_DEADLINE_GRACE_MS),
+                ),
+            )
+            .run(),
+    );
 };

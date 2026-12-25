@@ -1,7 +1,7 @@
 import type { Catalog } from '../content/catalog';
 import { toPercent } from '../percent';
-import { inTransaction } from '../quiz/attempt-store';
-import { finalizeOverdueExams } from '../quiz/finalize-overdue-exams';
+import { inTransaction } from '../db/transaction';
+import { finalizeOverdueExams } from '../quiz/expiry';
 import {
     loadAnswers,
     loadCompletedAttempts,
@@ -9,7 +9,8 @@ import {
     type AnswerRow,
     type CompletedAttempt,
 } from './attempt-queries';
-import { parseFilters, progressFiltersSchema, requireValid } from './filters';
+import { parseInput } from '../parse-input';
+import { progressFiltersSchema } from './filters';
 import { tallyBy } from './tally';
 import type { DomainPerformance, Progress, ProgressDeps, RecentAttempt } from './types';
 
@@ -94,7 +95,7 @@ const buildProgress = ({ attempts, answers, catalog, removedDomainTitles, recent
 // it, never a result for the rest. Titles come from the catalog, so a domain that was renamed shows its current name;
 // one that was removed keeps the title its attempts were taken under.
 export const getProgress = async (deps: ProgressDeps, userId: string, input: unknown = {}): Promise<Progress> => {
-    const filters = requireValid(parseFilters(progressFiltersSchema, input));
+    const filters = parseInput(progressFiltersSchema, input);
     await finalizeOverdueExams(deps, userId);
 
     // One consistent view, in a fixed number of reads. Only rows of the user's own attempts are ever selected.

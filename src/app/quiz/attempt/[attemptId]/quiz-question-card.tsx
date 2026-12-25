@@ -1,6 +1,8 @@
 import type { JSX } from 'react';
 import { useEffect, useId, useRef } from 'react';
+import { Card } from '@/components/card';
 import type { AnswerDto, QuestionDto } from '@/server/quiz/dto';
+import { optionLetter } from './option-letter';
 import { QuizFeedbackPanel } from './quiz-feedback-panel';
 
 type QuizQuestionCardProps = {
@@ -18,8 +20,6 @@ type QuizQuestionCardProps = {
     focusFeedback: boolean;
     onSelect: (optionId: string, checked: boolean) => void;
 };
-
-export const optionLetter = (index: number): string => String.fromCharCode('A'.charCodeAt(0) + index);
 
 export const QuizQuestionCard = ({
     question,
@@ -43,22 +43,22 @@ export const QuizQuestionCard = ({
     const isMulti = question.questionType === 'multi';
 
     return (
-        <article className="mt-6 rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50">
+        <Card as="article" className="mt-6">
             <h2
                 ref={heading}
                 tabIndex={-1}
-                className="inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 outline-none focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
+                className="inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 outline-hidden focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
             >
                 Question {index + 1} of {totalQuestions}
             </h2>
-            <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 {question.questionType} · {question.difficulty}
             </p>
 
             <fieldset className="mt-1" aria-describedby={isMulti ? hintId : undefined} disabled={isLocked}>
                 <legend className="text-lg font-semibold leading-snug">{question.prompt}</legend>
                 {isMulti ? (
-                    <p id={hintId} className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p id={hintId} className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                         Select all that apply (at least 2).
                     </p>
                 ) : null}
@@ -84,7 +84,7 @@ export const QuizQuestionCard = ({
                                         onChange={(event) => onSelect(option.id, event.target.checked)}
                                     />
                                     <span>
-                                        <span className="font-medium text-slate-500 dark:text-slate-400">
+                                        <span className="font-medium text-slate-600 dark:text-slate-400">
                                             {optionLetter(optionIndex)}.
                                         </span>{' '}
                                         {option.content}
@@ -113,6 +113,6 @@ export const QuizQuestionCard = ({
                     focusOnMount={focusFeedback}
                 />
             ) : null}
-        </article>
+        </Card>
     );
 };

@@ -6,7 +6,7 @@ import { requireUserForAction } from '@/server/auth/request-session';
 import { answerQuestion } from '@/server/quiz/answer';
 import type { AnswerResultDto } from '@/server/quiz/dto';
 import { finishAttempt } from '@/server/quiz/finish';
-import { attemptPath } from '@/server/paths';
+import { attemptPath } from '@/lib/paths';
 import { quizDeps } from '@/server/quiz/quiz-deps';
 import type { AnswerInput, FinishAttemptInput, StartAttemptInput } from '@/server/quiz/schemas';
 import { startAttempt } from '@/server/quiz/start';
@@ -15,8 +15,7 @@ import { startAttempt } from '@/server/quiz/start';
 // the domain functions validate the input again: the types here describe what the page sends, not what arrives.
 // Each takes the user's id from the session, never from the input, so nobody can act on another user's attempt.
 
-// A failure is returned. Success never returns: the user is sent to the attempt, and `redirect()` works by
-// throwing, so it stays outside `toActionResult`, which would otherwise rethrow it as if it were a bug.
+// A failure is returned. Success never returns: the user is sent to the attempt, after `toActionResult` (see there).
 export const startQuiz = async (input: StartAttemptInput): Promise<ActionFailure> => {
     const session = await requireUserForAction();
     if (!session.ok) return session;
@@ -25,7 +24,8 @@ export const startQuiz = async (input: StartAttemptInput): Promise<ActionFailure
     return redirect(attemptPath(result.data.id));
 };
 
-// The page shows what the answer revealed by reading the attempt again, so only the confirmation is returned.
+// Returns the stored answer and the progress. What it revealed (the feedback of a topic or mixed question) is shown
+// from the attempt the page reads again after it, so the screen never holds a copy of the truth.
 export const submitAnswer = async (input: AnswerInput): Promise<ActionResult<AnswerResultDto>> => {
     const session = await requireUserForAction();
     if (!session.ok) return session;

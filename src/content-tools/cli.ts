@@ -49,6 +49,6 @@ const run = async (): Promise<number> => command(args);
 run()
     .then((code) => process.exit(code))
     .catch((error: unknown) => {
-        console.error('[question-bank]', error);
+        console.error(error);
         process.exit(1);
     });

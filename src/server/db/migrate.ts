@@ -5,12 +5,12 @@ import path from 'node:path';
 import type { AppDatabase } from './connection';
 
 // pnpm scripts, Vitest and `next start` all run from the repository root, as the content loader also assumes.
-export const migrationsFolder = (): string => path.resolve(process.cwd(), 'drizzle');
+const migrationsFolder = (): string => path.resolve(process.cwd(), 'drizzle');
 
 // Drizzle records each applied migration as a row in this table.
 const MIGRATIONS_TABLE = '__drizzle_migrations';
 
-export type MigrationStatus = { applied: number; total: number };
+type MigrationStatus = { applied: number; total: number };
 
 export const totalMigrations = (): number => readMigrationFiles({ migrationsFolder: migrationsFolder() }).length;
 

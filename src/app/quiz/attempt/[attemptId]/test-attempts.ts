@@ -1,8 +1,8 @@
 import type {
     AnswerDto,
-    AttemptDto,
     AttemptQuestionDto,
     CompletedAttemptDto,
+    InProgressAttemptDto,
     QuestionDto,
     ReviewEntryDto,
 } from '@/server/quiz/dto';
@@ -48,7 +48,7 @@ export const inProgress = ({
     ],
     expiresAt = mode === 'exam' ? STARTED_AT + 3_600_000 : null,
     serverTime = STARTED_AT,
-}: AttemptOptions = {}): AttemptDto => ({
+}: AttemptOptions = {}): InProgressAttemptDto => ({
     id: 'attempt-1',
     mode,
     topicSlug: null,

@@ -66,7 +66,7 @@ export const playAttempt = async (deps: QuizDeps, userId: string, play: Play = {
 
     const keys = started.questions.map(({ question }) => question.key);
     for (const [index, key] of keys.slice(0, correct + wrong).entries()) {
-        const question = deps.catalog.questionByKey(key);
+        const question = deps.catalog.questions.find((candidate) => candidate.key === key);
         if (!question) throw new Error(`No question ${key}`);
         const selectedOptionIds =
             index < correct

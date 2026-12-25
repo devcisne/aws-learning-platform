@@ -1,8 +1,9 @@
 import type { Catalog } from '../content/catalog';
-import { finalizeOverdueExams } from '../quiz/finalize-overdue-exams';
-import { studyTopicPath, topicQuizPath } from '../paths';
+import { finalizeOverdueExams } from '../quiz/expiry';
+import { studyTopicPath, topicQuizPath } from '@/lib/paths';
 import { loadAnswers, type AnswerRow } from './attempt-queries';
-import { parseFilters, recommendationOptionsSchema, requireValid, type RecommendationOptions } from './filters';
+import { parseInput } from '../parse-input';
+import { recommendationOptionsSchema, type RecommendationOptions } from './filters';
 import { scoreTopic } from './recommendation-scoring';
 import { tallyBy } from './tally';
 import type { ProgressDeps, Recommendation, Recommendations } from './types';
@@ -76,7 +77,7 @@ export const getRecommendations = async (
     userId: string,
     input: unknown = {},
 ): Promise<Recommendations> => {
-    const options = requireValid(parseFilters(recommendationOptionsSchema, input));
+    const options = parseInput(recommendationOptionsSchema, input);
     await finalizeOverdueExams(deps, userId);
     // A single statement is a consistent read on its own.
     const answers = loadAnswers(deps.db, userId, { mode: options.mode });

@@ -1,16 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
-    InvalidFilterError,
     parseFilters,
     progressFiltersSchema,
     recommendationOptionsSchema,
-    requireValid,
     type Parsed,
     type ProgressFilters,
     type RecommendationOptions,
 } from './filters';
-
-const aMessage: unknown = expect.any(String);
 
 const parseProgress = (input: unknown): Parsed<ProgressFilters> => parseFilters(progressFiltersSchema, input);
 
@@ -140,24 +136,5 @@ describe('recommendation options', () => {
 
         expect(parsed.ok).toBe(false);
         expect(parsed.ok ? [] : Object.keys(parsed.errors)).toEqual([name]);
-    });
-});
-
-describe('requireValid', () => {
-    it('returns what was parsed', () => {
-        expect(requireValid(parseProgress({ mode: 'topic' }))).toEqual({ mode: 'topic', recentLimit: 10 });
-    });
-
-    it('throws an invalid-input error that names the filters, never results for the rest', () => {
-        const act = (): unknown => requireValid(parseProgress({ mode: 'daily', recentLimit: '0' }));
-
-        expect(act).toThrow(InvalidFilterError);
-        try {
-            act();
-        } catch (error) {
-            expect(error).toMatchObject({ code: 'invalid', fields: { mode: aMessage } });
-            expect(error).toHaveProperty('fields.recentLimit');
-            expect(error).toHaveProperty('message', expect.stringContaining('mode'));
-        }
     });
 });

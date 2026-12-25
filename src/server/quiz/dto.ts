@@ -1,8 +1,7 @@
 import type { FinishReason, QuizMode } from './attempt-values';
 
-// Everything the browser receives about an attempt. This module has no server-only code on purpose, so client
-// components can import the types. All of it is built by `toAttemptDto` and `toAnswerResultDto`, which decide what
-// may be revealed. Timestamps are milliseconds since the Unix epoch.
+// Everything the browser receives about an attempt. All of it is built by `toAttemptDto` and `toAnswerResultDto`,
+// which decide what may be revealed. Timestamps are milliseconds since the Unix epoch.
 
 // An option as shown while answering: there is no correctness here.
 export type OptionDto = { id: string; content: string };
@@ -87,6 +86,9 @@ export type AttemptDto = AttemptBaseDto &
 
 // An attempt that has ended, which is what the summary shows.
 export type CompletedAttemptDto = Extract<AttemptDto, { status: 'completed' }>;
+
+// An attempt still being answered, which is what the screen with the questions shows.
+export type InProgressAttemptDto = Extract<AttemptDto, { status: 'in_progress' }>;
 
 // A topic on the start form. A topic without questions is listed so the form can say why it cannot be chosen.
 export type TopicChoiceDto = { slug: string; title: string; domainTitle: string; hasQuestions: boolean };

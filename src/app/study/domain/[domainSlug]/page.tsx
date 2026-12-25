@@ -1,42 +1,44 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
-import { AuthActions } from '@/components/auth-actions';
+import { Card } from '@/components/card';
+import { PageFrame } from '@/components/page-frame';
+import { STUDY_PATH, studyTopicPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
+import type { Catalog } from '@/server/content/catalog';
 import { getCatalog } from '@/server/content/current-catalog';
-import { studyTopicPath } from '@/server/paths';
 
 type DomainPageProps = {
     params: Promise<{ domainSlug: string }>;
 };
 
+const findDomain = (slug: string): Catalog['domains'][number] | undefined =>
+    getCatalog().domains.find((candidate) => candidate.slug === slug);
+
+// The catalog is public content, so the title can be read before the session is checked.
+export const generateMetadata = async ({ params }: DomainPageProps): Promise<Metadata> => {
+    const { domainSlug } = await params;
+    return { title: findDomain(domainSlug)?.title ?? 'Domain not found' };
+};
+
 const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => {
     const user = await requireUser();
     const { domainSlug } = await params;
-    const domain = getCatalog().domains.find((candidate) => candidate.slug === domainSlug);
+    const domain = findDomain(domainSlug);
     if (!domain) notFound();
 
     return (
-        <main className="app-shell">
-            <div className="mb-3">
-                <AuthActions user={user} />
-            </div>
-            <Link href="/study" className="text-sm text-blue-600 hover:underline">
-                ← Back to study
-            </Link>
+        <PageFrame user={user} back={{ href: STUDY_PATH, to: 'study' }}>
+            <h1 className="page-title">{domain.title}</h1>
 
-            <section className="glass-card mt-3 p-6 md:p-8">
-                <h1 className="page-title">{domain.title}</h1>
-
-                {domain.topics.length === 0 ? (
-                    <p className="page-subtitle">No topics available yet.</p>
-                ) : (
-                    <ul className="mt-5 space-y-3">
-                        {domain.topics.map((topic, index) => (
-                            <li
-                                key={topic.slug}
-                                className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
-                            >
+            {domain.topics.length === 0 ? (
+                <p className="page-subtitle">No topics available yet.</p>
+            ) : (
+                <ul className="mt-5 space-y-3">
+                    {domain.topics.map((topic, index) => (
+                        <li key={topic.slug}>
+                            <Card as="div">
                                 <Link
                                     href={studyTopicPath(topic.slug)}
                                     className="inline-flex items-center gap-2 text-blue-700 hover:underline dark:text-blue-300"
@@ -46,12 +48,12 @@ const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => 
                                     </span>
                                     {topic.title}
                                 </Link>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </section>
-        </main>
+                            </Card>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </PageFrame>
     );
 };
 

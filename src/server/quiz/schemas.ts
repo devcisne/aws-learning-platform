@@ -1,9 +1,6 @@
 import { z } from 'zod';
 import { QUIZ_MODES, type QuizMode } from './attempt-values';
 
-// This module has no server-only code on purpose: the quiz start form validates with the very schema the server
-// applies again.
-
 export const MAX_QUESTION_LIMIT = 65;
 export const DEFAULT_QUESTION_LIMIT = 10;
 // The real exam has 65 questions.

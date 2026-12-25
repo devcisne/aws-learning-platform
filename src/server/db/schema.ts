@@ -12,7 +12,7 @@ import {
 import type { Question } from '@/server/content/schemas';
 import { FINISH_REASONS, QUIZ_MODES } from '@/server/quiz/attempt-values';
 
-export const ATTEMPT_STATUSES = ['in_progress', 'completed'] as const;
+const ATTEMPT_STATUSES = ['in_progress', 'completed'] as const;
 
 // A full copy of a question as it was when the attempt started, so history never depends on current content.
 // Options are in the order shown to the user. Topic and domain titles are copied too, because either may be

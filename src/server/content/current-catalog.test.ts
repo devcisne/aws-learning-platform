@@ -1,7 +1,18 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { globalSlot } from '../global-slot';
+import type { Catalog } from './catalog';
 import { getCatalog, initializeCatalog, loadCatalog } from './current-catalog';
 import { baseContent, single } from './fixtures';
-import type { ContentFileTexts } from './load-content';
+import type * as LoadContent from './load-content';
+import { readContentFiles as readFromDisk, type ContentFileTexts } from './load-content';
+
+// The files come from the test, not from the content directory.
+vi.mock('./load-content', async (importOriginal) => ({
+    ...(await importOriginal<typeof LoadContent>()),
+    readContentFiles: vi.fn(),
+}));
+const readContentFiles = vi.mocked(readFromDisk);
+const catalogSlot = globalSlot<Catalog>('aws-learning-platform.catalog');
 
 const filesOf = (content = baseContent()): ContentFileTexts => ({
     'blueprint.json': JSON.stringify(content.blueprint),
@@ -25,7 +36,7 @@ describe('loadCatalog', () => {
         const loaded = loadCatalog(filesOf({ ...baseContent(), questions: [stale] }));
 
         expect(loaded.ok && loaded.stale.map((citation) => citation.key)).toEqual([stale.key]);
-        expect(loaded.ok && loaded.catalog.questionByKey(stale.key)).toBeTruthy();
+        expect(loaded.ok && loaded.catalog.questions.map((question) => question.key)).toEqual([stale.key]);
     });
 
     it('returns every problem instead of a catalog when content is invalid', () => {
@@ -41,16 +52,46 @@ describe('loadCatalog', () => {
 });
 
 describe('initializeCatalog and getCatalog', () => {
+    beforeEach(() => {
+        catalogSlot.set(undefined);
+        readContentFiles.mockReset().mockReturnValue(filesOf({ ...baseContent(), questions: [single()] }));
+        vi.spyOn(console, 'info').mockImplementation(() => undefined);
+        vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    });
+
     afterEach(() => {
         vi.restoreAllMocks();
     });
 
-    it('serves requests the catalog loaded at startup, without loading again', () => {
-        vi.spyOn(console, 'info').mockImplementation(() => undefined);
-        vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-
+    it('loads the content at startup, and serves requests that catalog without loading again', () => {
         initializeCatalog();
+        expect(readContentFiles).toHaveBeenCalledTimes(1);
 
-        expect(getCatalog()).toBe(getCatalog());
+        const catalog = getCatalog();
+
+        expect(catalog.questions).toHaveLength(1);
+        expect(getCatalog()).toBe(catalog);
+        expect(readContentFiles).toHaveBeenCalledTimes(1);
+    });
+
+    it('loads the content on the first request when the startup hook did not run', () => {
+        const catalog = getCatalog();
+
+        expect(catalog.questions).toHaveLength(1);
+        expect(getCatalog()).toBe(catalog);
+        expect(readContentFiles).toHaveBeenCalledTimes(1);
+    });
+
+    it('refuses to start on invalid content', () => {
+        // `process.exit` does not return, so the stand-in throws to stop the code after it too.
+        const exit = vi.spyOn(process, 'exit').mockImplementation(() => {
+            throw new Error('exit');
+        });
+        vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        readContentFiles.mockReturnValue(filesOf({ ...baseContent(), questions: [single({ prompt: ' ' })] }));
+
+        expect(() => initializeCatalog()).toThrow('exit');
+
+        expect(exit).toHaveBeenCalledWith(1);
     });
 });

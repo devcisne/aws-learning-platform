@@ -33,7 +33,6 @@ type CatalogData = {
 
 export type Catalog = DeepReadonly<CatalogData> & {
     topicBySlug: (slug: string) => DeepReadonly<CatalogTopic> | undefined;
-    questionByKey: (key: string) => DeepReadonly<Question> | undefined;
 };
 
 // Freezes every object and array reachable from the value, so the catalog cannot be changed by accident.
@@ -82,11 +81,6 @@ export const buildCatalog = (content: ContentFiles): Catalog => {
         questions,
     });
     const topics = new Map(data.domains.flatMap((domain) => domain.topics).map((topic) => [topic.slug, topic]));
-    const questionsByKey = new Map(data.questions.map((question) => [question.key, question]));
 
-    return Object.freeze({
-        ...data,
-        topicBySlug: (slug) => topics.get(slug),
-        questionByKey: (key) => questionsByKey.get(key),
-    });
+    return Object.freeze({ ...data, topicBySlug: (slug) => topics.get(slug) });
 };

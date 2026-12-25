@@ -148,7 +148,7 @@ export const parseContent = (files: ContentFileTexts): Parsed<ContentFiles> => {
     };
 };
 
-export type ContentCheck =
+type ContentCheck =
     | { valid: true; content: ContentFiles }
     // `content` is null when a file could not be parsed, so there is nothing to apply the rules to.
     | { valid: false; errors: ValidationError[]; content: ContentFiles | null };

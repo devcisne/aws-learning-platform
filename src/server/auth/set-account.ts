@@ -1,13 +1,14 @@
 import { eq } from 'drizzle-orm';
 import { sessions, users } from '../db/schema';
 import type { AppDatabase } from '../db/connection';
+import { inTransaction } from '../db/transaction';
 import { parseInput } from '../parse-input';
 import { hashPassword } from './password';
 import { emailSchema, nameSchema, newPasswordSchema } from './schemas';
 import type { AuthDeps, AuthUser } from './types';
 import { newUserRow, userColumns } from './users';
 
-export type SetAccountInput = {
+type SetAccountInput = {
     email: string;
     password: string;
     // Only used, and then required, when the email has no account yet.
@@ -33,10 +34,8 @@ export const setAccountPassword = async (deps: AuthDeps, input: SetAccountInput)
     const password = parseInput(newPasswordSchema, input.password);
     const passwordHash = await hashPassword(password, deps.bcryptCost);
 
-    // Hashing is asynchronous, so it happens before the transaction, which better-sqlite3 runs synchronously.
-    // "Immediate" takes the write lock at the start: the command may run while the server is writing, and a read
-    // that later upgrades to a write would fail instead of waiting.
-    return deps.db.transaction(
+    return inTransaction(
+        deps.db,
         (tx): SetAccountOutcome => {
             const [existing] = tx.select(userColumns).from(users).where(eq(users.email, email)).all();
             if (existing) {
@@ -52,6 +51,6 @@ export const setAccountPassword = async (deps: AuthDeps, input: SetAccountInput)
                 .get();
             return { kind: 'created', user };
         },
-        { behavior: 'immediate' },
+        'immediate',
     );
 };

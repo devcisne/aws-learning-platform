@@ -49,14 +49,14 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 - [x] 7.1 Delete `apps/`, `packages/`, Turborepo and unused dependencies; verify a clean install, `pnpm build`, `pnpm lint` and `pnpm test` pass and a search finds no reference to the removed packages or port 4000
 - [ ] 7.2 Write a README with setup, commands and settings, and update `.env.example`; verify by following it from a fresh clone to a logged-in session
 - [x] 7.3 Update AGENTS.md and `openspec/config.yaml` to describe the result instead of the migration; verify the listed commands run
-- [ ] 7.4 Gate for group 7 from a clean install
+- [x] 7.4 Gate for group 7 from a clean install
 
 ## 8. Acceptance
 
-- [ ] 8.0 Independent review of the complete branch for correctness, security, duplication, needless complexity and convention breaches; verify every finding is fixed or listed for the owner with a reason
-- [ ] 8.1 Compare every scenario in `openspec/specs` and this change with a test or a recorded manual check; verify none is uncovered
+- [x] 8.0 Independent review of the complete branch for correctness, security, duplication, needless complexity and convention breaches; verify every finding is fixed or listed for the owner with a reason
+- [x] 8.1 Compare every scenario in `openspec/specs` and this change with a test or a recorded manual check; verify none is uncovered
 - [ ] 8.2 Run the production build in a real browser: log in, study, take a topic quiz, take an exam with a reload in the middle, let an exam expire, view progress; verify against the specs and record the result
-- [ ] 8.3 Run `pnpm audit --prod` and `openspec validate --all --strict`; verify no critical or high advisories and no validation errors
+- [x] 8.3 Run `pnpm audit --prod` and `openspec validate --all --strict`; verify no critical or high advisories and no validation errors
 
 ## Workflow follow-up
 

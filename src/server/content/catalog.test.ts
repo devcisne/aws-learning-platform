@@ -84,11 +84,9 @@ describe('buildCatalog', () => {
         expect(catalog.topicBySlug('nope')).toBeUndefined();
     });
 
-    it('finds a question by key and lists them in file order', () => {
+    it('lists the questions in file order', () => {
         const catalog = buildCatalog(twoDomainContent());
 
-        expect(catalog.questionByKey('iam-question')?.topicSlug).toBe('iam-policy-evaluation');
-        expect(catalog.questionByKey('nope')).toBeUndefined();
         expect(catalog.questions.map((question) => question.key)).toEqual([
             'lambda-provisioned-concurrency',
             'iam-question',
@@ -108,7 +106,7 @@ describe('buildCatalog', () => {
 
     it('is frozen at every level', () => {
         const catalog = buildCatalog(twoDomainContent());
-        const question = catalog.questionByKey('iam-question');
+        const question = catalog.questions.find((candidate) => candidate.key === 'iam-question');
 
         expect(Object.isFrozen(catalog)).toBe(true);
         expect(Object.isFrozen(catalog.domains)).toBe(true);

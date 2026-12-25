@@ -12,7 +12,7 @@ import {
     USER_ID,
 } from '../quiz/test-support';
 import type { QuizDeps } from '../quiz/types';
-import { InvalidFilterError } from './filters';
+import { DomainError } from '../errors';
 import { getProgress } from './progress';
 import { DAY, playAttempt, statementsOf, withDomainTitle, withoutDomain, type Play } from './test-support';
 
@@ -286,8 +286,8 @@ describe('getProgress', () => {
                 (error: unknown) => error,
             );
 
-            expect(failure).toBeInstanceOf(InvalidFilterError);
-            expect(failure).toMatchObject({ code: 'invalid', fields: { [name]: aMessage } });
+            expect(failure).toBeInstanceOf(DomainError);
+            expect(failure).toMatchObject({ code: 'invalid', message: aMessage });
         });
     });
 

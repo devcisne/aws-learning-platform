@@ -4,8 +4,9 @@
     --background: #f6f8ff;
     --foreground: #0f172a;
     --surface: #ffffff;
-    --surface-soft: #f8fafc;
     --border: #dbe5f4;
+    /* The button's text is white in both schemes, so both ends of its gradient stay dark enough for it: white on
+       #2563eb is 5.17:1 and on #1d4ed8 6.70:1, and 4.69:1 at the lightest of the hover. */
     --primary: #2563eb;
     --primary-strong: #1d4ed8;
     --danger: #dc2626;
@@ -23,10 +24,7 @@
         --background: #070b16;
         --foreground: #e7eefc;
         --surface: #0f172a;
-        --surface-soft: #111c34;
         --border: #223255;
-        --primary: #60a5fa;
-        --primary-strong: #3b82f6;
         --danger: #f87171;
     }
 }

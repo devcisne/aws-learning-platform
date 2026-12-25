@@ -1,12 +1,12 @@
 import { act, render, screen, within } from '@testing-library/react';
 import { use, type JSX, type ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { register } from '@/server/auth/register';
-import { createTestAuthDeps, validRegistration } from '@/server/auth/test-support';
+import { createTestAuthDeps } from '@/server/auth/test-support';
 import type { AuthDeps } from '@/server/auth/types';
 import type { Catalog } from '@/server/content/catalog';
 import { catalogOf } from '@/server/quiz/test-support';
 import { cookieJar, Redirected } from '@/test/next-mocks';
+import { signIn as signInTo } from '@/test/sign-in';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
@@ -41,11 +41,7 @@ vi.mock('@/components/recommendations-panel', () => ({
 
 const { default: StudyPage } = await import('./page');
 
-const signIn = async (): Promise<string> => {
-    const { user, session } = await register({ ...auth, allowSignup: true }, validRegistration);
-    cookieJar.values.set('session', session.token);
-    return user.id;
-};
+const signIn = (): Promise<string> => signInTo(auth);
 
 const showPage = async (): Promise<void> => {
     const page: ReactElement = await StudyPage();

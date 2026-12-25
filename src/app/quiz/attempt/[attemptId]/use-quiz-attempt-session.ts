@@ -1,12 +1,12 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
-import { LOGIN_PATH } from '@/server/paths';
+import { LOGIN_PATH } from '@/lib/paths';
+import { UNEXPECTED_ERROR_MESSAGE } from '@/lib/use-action-form';
 import type { ActionResult } from '@/server/action-result';
-import type { AttemptDto, AttemptQuestionDto } from '@/server/quiz/dto';
+import type { AttemptQuestionDto, InProgressAttemptDto } from '@/server/quiz/dto';
 import { finishQuiz, submitAnswer } from '../../actions';
 import { useExamCountdown } from './use-exam-countdown';
 
-const UNEXPECTED_ERROR_MESSAGE = 'Something went wrong. Please try again.';
 // A multiple-choice question has at least two correct options, so one selected option is never an answer.
 const MIN_MULTI_SELECTION = 2;
 const RETRY_BASE_MS = 2000;
@@ -47,11 +47,12 @@ type UseQuizAttemptSessionResult = {
     finish: () => void;
 };
 
-// The state of one screen of an attempt. What is stored comes in as `attempt` and is never copied: after an action,
-// `router.refresh()` brings a new `attempt`, so feedback, progress and the summary always come from the server. Only
-// what the server cannot know is kept here: which question is open, selections not yet saved, and the countdown.
+// The state of one screen of an attempt being answered. What is stored comes in as `attempt` and is never copied:
+// after an action, `router.refresh()` brings a new `attempt`, so feedback and progress always come from the server,
+// and the page swaps this screen for the summary once the attempt has ended. Only what the server cannot know is kept
+// here: which question is open, selections not yet saved, and the countdown.
 // Expects an attempt that has at least one question, which starting one guarantees.
-export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessionResult => {
+export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAttemptSessionResult => {
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const inFlight = useRef(false);
@@ -64,7 +65,6 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
     const [pendingAction, setPendingAction] = useState<PendingAction>('answer');
 
     const isExam = attempt.mode === 'exam';
-    const isRunning = attempt.status === 'in_progress';
     const current = attempt.questions[currentIndex] ?? attempt.questions[0];
     if (!current) {
         throw new Error('An attempt always has questions.');
@@ -77,20 +77,20 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
     const selectedOptionIds = (isLocked ? undefined : unsaved[key]) ?? stored?.selectedOptionIds ?? [];
 
     const { remainingSeconds } = useExamCountdown({
-        expiresAt: isExam && isRunning ? attempt.expiresAt : null,
+        expiresAt: isExam ? attempt.expiresAt : null,
         serverTime: attempt.serverTime,
     });
 
     // Back and forward navigation can bring this screen back with the attempt as it was when the page was last
-    // rendered: the countdown would be off by the time spent away and answers might be outdated. So a running attempt
-    // asks the server for a fresh one when it appears, once. It is not part of `run`: nothing is disabled meanwhile,
+    // rendered: the countdown would be off by the time spent away and answers might be outdated. So the screen asks
+    // the server for a fresh attempt when it appears, once. It is not part of `run`: nothing is disabled meanwhile,
     // and the state kept here (open question, unsaved selections) survives the new props.
     const hasAskedForFresh = useRef(false);
     useEffect(() => {
-        if (!isRunning || hasAskedForFresh.current) return;
+        if (hasAskedForFresh.current) return;
         hasAskedForFresh.current = true;
         router.refresh();
-    }, [isRunning, router]);
+    }, [router]);
 
     // Runs one action. A second call while one is under way is ignored; `isPending` also keeps the buttons disabled
     // until the refreshed attempt has arrived.
@@ -128,7 +128,7 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
 
     const minimum = current.question.questionType === 'multi' ? MIN_MULTI_SELECTION : 1;
     const isChanged = stored === null || !isSameSelection(stored.selectedOptionIds, selectedOptionIds);
-    const canSubmit = isRunning && !isPending && !isLocked && selectedOptionIds.length >= minimum && isChanged;
+    const canSubmit = !isPending && !isLocked && selectedOptionIds.length >= minimum && isChanged;
 
     const submit = (): void => {
         if (!canSubmit) return;
@@ -138,7 +138,6 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
     };
 
     const endAttempt = (automatic: boolean): void => {
-        if (!isRunning) return;
         run(
             'finish',
             () => finishQuiz(automatic ? { attemptId: attempt.id, automatic } : { attemptId: attempt.id }),
@@ -156,7 +155,7 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
         setAutoFinishTries((tries) => tries + 1);
         endAttempt(true);
     });
-    const isTimeUp = isExam && isRunning && remainingSeconds === 0;
+    const isTimeUp = isExam && remainingSeconds === 0;
     useEffect(() => {
         if (!isTimeUp || isPending) return undefined;
         const timer = setTimeout(() => finishWhenTimeIsUp(), finishRetryDelayMs(autoFinishTries));

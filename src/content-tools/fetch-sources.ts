@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import type { SourceEntry, SourceLockEntry, SourcesLock } from '@/server/content/schemas';
 import { sectionHashes } from './sections';
 
-export const MIN_REQUEST_INTERVAL_MS = 1000;
+const MIN_REQUEST_INTERVAL_MS = 1000;
 
 export type FetchSourcesOptions = {
     sources: SourceEntry[];
@@ -17,14 +17,14 @@ export type FetchSourcesOptions = {
     minIntervalMs?: number;
 };
 
-export type SourceFetchResult = {
+type SourceFetchResult = {
     sourceId: string;
     status: 'updated' | 'unchanged' | 'skipped' | 'failed';
     httpStatus?: number;
     detail?: string;
 };
 
-export type GuideFetchResult = {
+type GuideFetchResult = {
     status: 'unchanged' | 'changed' | 'skipped' | 'failed';
     sha256?: string;
     detail?: string;

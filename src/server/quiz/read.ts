@@ -1,6 +1,7 @@
 import { parseInput } from '../parse-input';
 import { toAttemptDto } from './attempt-dto';
-import { inTransaction, loadAttempt, loadOwnedAttempt, type LoadedAttempt } from './attempt-store';
+import { inTransaction } from '../db/transaction';
+import { loadAttempt, loadOwnedAttempt, type LoadedAttempt } from './attempt-store';
 import type { AttemptDto } from './dto';
 import { completeIfPastGrace, isPastGrace } from './expiry';
 import { attemptRefSchema } from './schemas';

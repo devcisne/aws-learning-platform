@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ActionResult } from '../action-result';
 import { authDeps } from './auth-deps';
-import { LOGIN_PATH, STUDY_PATH } from '../paths';
+import { LOGIN_PATH, STUDY_PATH } from '@/lib/paths';
 import { resolveSession } from './session';
 import type { AuthSession, AuthUser } from './types';
 

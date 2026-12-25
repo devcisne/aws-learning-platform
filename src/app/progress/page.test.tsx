@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import type { JSX, ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { register } from '@/server/auth/register';
-import { createTestAuthDeps, validRegistration } from '@/server/auth/test-support';
+import { createTestAuthDeps } from '@/server/auth/test-support';
 import type { AuthDeps } from '@/server/auth/types';
 import { cookieJar, Redirected } from '@/test/next-mocks';
+import { signIn as signInTo } from '@/test/sign-in';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
@@ -23,11 +23,7 @@ const { default: ProgressPage } = await import('./page');
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-const signIn = async (): Promise<string> => {
-    const { user, session } = await register({ ...auth, allowSignup: true }, validRegistration);
-    cookieJar.values.set('session', session.token);
-    return user.id;
-};
+const signIn = (): Promise<string> => signInTo(auth);
 
 const openPage = (searchParams: SearchParams = {}): Promise<ReactElement> =>
     ProgressPage({ searchParams: Promise.resolve(searchParams) });

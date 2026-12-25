@@ -1,16 +1,12 @@
 import { z } from 'zod';
-import { DomainError } from '../errors';
 import { QUIZ_MODES } from '../quiz/attempt-values';
-
-// This module has no server-only code on purpose: the progress page validates the address with the very schema the
-// domain functions apply again.
 
 export const DEFAULT_RECENT_LIMIT = 10;
 export const MAX_RECENT_LIMIT = 50;
-export const DEFAULT_RECOMMENDATION_LIMIT = 5;
-export const MAX_RECOMMENDATION_LIMIT = 20;
-export const DEFAULT_MIN_ANSWERED = 3;
-export const MAX_MIN_ANSWERED = 100;
+const DEFAULT_RECOMMENDATION_LIMIT = 5;
+const MAX_RECOMMENDATION_LIMIT = 20;
+const DEFAULT_MIN_ANSWERED = 3;
+const MAX_MIN_ANSWERED = 100;
 
 const MODE_MESSAGE = 'Choose topic, mixed or exam.';
 const DATE_MESSAGE = 'Use a real calendar date such as 2026-12-24.';
@@ -71,7 +67,8 @@ export type FilterErrors = Readonly<Partial<Record<string, string>>>;
 
 export type Parsed<Value> = { ok: true; value: Value } | { ok: false; errors: FilterErrors };
 
-// The first problem of each filter. Nothing is dropped silently, so no invalid filter can end as unfiltered results.
+// For the page, which marks each invalid control: the first problem of each filter. The domain functions validate
+// with the same schemas through `parseInput`, so an invalid filter never ends as unfiltered results.
 export const parseFilters = <Schema extends z.ZodType>(schema: Schema, input: unknown): Parsed<z.output<Schema>> => {
     const result = schema.safeParse(input);
     if (result.success) return { ok: true, value: result.data };
@@ -82,24 +79,6 @@ export const parseFilters = <Schema extends z.ZodType>(schema: Schema, input: un
         errors[name] ??= issue.message;
     }
     return { ok: false, errors };
-};
-
-// The expected failure of the domain functions. `fields` is what the page puts next to each control.
-export class InvalidFilterError extends DomainError {
-    constructor(readonly fields: FilterErrors) {
-        super(
-            'invalid',
-            `Invalid filter: ${Object.entries(fields)
-                .map(([name, message]) => `${name} (${message})`)
-                .join(', ')}`,
-        );
-        this.name = 'InvalidFilterError';
-    }
-}
-
-export const requireValid = <Value>(parsed: Parsed<Value>): Value => {
-    if (!parsed.ok) throw new InvalidFilterError(parsed.errors);
-    return parsed.value;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;

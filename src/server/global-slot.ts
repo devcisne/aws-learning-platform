@@ -1,6 +1,6 @@
 import 'server-only';
 
-export type GlobalSlot<T> = { get: () => T | undefined; set: (value: T | undefined) => void };
+type GlobalSlot<T> = { get: () => T | undefined; set: (value: T | undefined) => void };
 
 // Next.js bundles instrumentation.ts apart from the pages, so a module-level variable would not be shared
 // between the startup hook and request handling. A slot on the global object is.

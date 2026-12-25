@@ -3,7 +3,8 @@ import { attemptQuestions } from '../db/schema';
 import { DomainError } from '../errors';
 import { parseInput } from '../parse-input';
 import { toAnswerResultDto } from './attempt-dto';
-import { assertInProgress, countAnswered, inTransaction, loadOwnedAttempt } from './attempt-store';
+import { inTransaction } from '../db/transaction';
+import { assertInProgress, countAnswered, loadOwnedAttempt } from './attempt-store';
 import type { AnswerResultDto } from './dto';
 import { completeIfPastGrace } from './expiry';
 import { answerSchema } from './schemas';
@@ -14,8 +15,7 @@ type AnswerOutcome = { kind: 'expired' } | { kind: 'stored'; result: AnswerResul
 
 // Stores the user's answer to one question of their attempt and scores it against the attempt's own copy of the
 // question. In a topic or mixed quiz the first answer is final; in an exam it can be changed until the attempt
-// ends. The checks and the write are one immediate transaction, so a finish or another answer cannot slip in
-// between them.
+// ends. The checks and the write are one transaction, so a finish or another answer cannot slip in between them.
 export const answerQuestion = async (deps: AttemptDeps, userId: string, input: unknown): Promise<AnswerResultDto> => {
     const { attemptId, questionKey, selectedOptionIds } = parseInput(answerSchema, input);
     const now = deps.now();

@@ -22,7 +22,7 @@ export const confidenceOf = (answeredCount: number): RecommendationConfidence =>
     return 'low';
 };
 
-export type TopicStats = { answeredCount: number; correctCount: number; daysSinceLastAttempt: number };
+type TopicStats = { answeredCount: number; correctCount: number; daysSinceLastAttempt: number };
 
 export const scoreTopic = ({
     answeredCount,

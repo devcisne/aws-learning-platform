@@ -7,7 +7,8 @@ import type { DefaultValues, FieldValues, Resolver, UseFormReturn } from 'react-
 import { useForm } from 'react-hook-form';
 import type { ActionFailure } from '@/server/action-result';
 
-const UNEXPECTED_ERROR_MESSAGE = 'Something went wrong. Please try again.';
+// What the person sees when something unexpected happened. The details are for the server log.
+export const UNEXPECTED_ERROR_MESSAGE = 'Something went wrong. Please try again.';
 
 type UseActionFormOptions<Values extends FieldValues> = {
     resolver: Resolver<Values>;
@@ -16,7 +17,7 @@ type UseActionFormOptions<Values extends FieldValues> = {
     submit: (values: Values) => Promise<ActionFailure>;
 };
 
-type UseActionFormResult<Values extends FieldValues> = {
+export type UseActionFormResult<Values extends FieldValues> = {
     form: UseFormReturn<Values>;
     // About the form as a whole: what the server refused with, or that something unexpected happened.
     formError: string | null;
@@ -40,7 +41,6 @@ export const useActionForm = <Values extends FieldValues>({
         } catch (error) {
             // A successful action navigates by throwing a redirect, which Next.js must be allowed to see.
             unstable_rethrow(error);
-            // The message of an unexpected error is for the server log, not for the person at the form.
             setFormError(UNEXPECTED_ERROR_MESSAGE);
         }
     });

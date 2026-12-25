@@ -1,27 +1,13 @@
 import { and, asc, count, eq, isNotNull } from 'drizzle-orm';
-import type { AppDatabase } from '../db/connection';
 import { attemptQuestions, attempts } from '../db/schema';
+import type { Transaction } from '../db/transaction';
 import { DomainError } from '../errors';
 
 export type AttemptRow = typeof attempts.$inferSelect;
 export type AttemptQuestionRow = typeof attemptQuestions.$inferSelect;
-export type Transaction = Parameters<Parameters<AppDatabase['transaction']>[0]>[0];
 
 // Another user's attempt and one that does not exist look the same on purpose.
 const ATTEMPT_NOT_FOUND = 'Quiz attempt not found.';
-
-// The driver is synchronous, so the transaction runs to completion in one go and nothing else can interleave on
-// this connection. The function is still asynchronous so callers would not change with another driver.
-// A failure inside rolls everything back, so work that must persist before an error is reported has to return a
-// result instead of throwing.
-//   immediate: takes the write lock before the first read, so the checks and the writes that follow them cannot be
-//   separated by a write from another connection. Use it whenever the reads decide what is written.
-//   deferred: a consistent read, which does not block writers.
-export const inTransaction = <Result>(
-    db: AppDatabase,
-    work: (tx: Transaction) => Result,
-    behavior: 'immediate' | 'deferred',
-): Promise<Result> => Promise.try(() => db.transaction(work, { behavior }));
 
 export const loadOwnedAttempt = (tx: Transaction, userId: string, attemptId: string): AttemptRow => {
     const attempt = tx

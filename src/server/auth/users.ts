@@ -7,7 +7,7 @@ import type { AuthDeps, AuthUser } from './types';
 // out of every AuthUser.
 export const userColumns = { id: users.id, email: users.email, name: users.name };
 
-export const EMAIL_TAKEN_MESSAGE = 'An account with this email already exists.';
+const EMAIL_TAKEN_MESSAGE = 'An account with this email already exists.';
 
 type NewUser = { email: string; name: string; passwordHash: string };
 

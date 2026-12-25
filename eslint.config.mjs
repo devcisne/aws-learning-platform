@@ -19,9 +19,6 @@ export default defineConfig([
         rules: {
             '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/explicit-module-boundary-types': 'error',
-            '@typescript-eslint/no-explicit-any': 'error',
-            '@typescript-eslint/no-floating-promises': 'error',
-            '@typescript-eslint/no-non-null-assertion': 'error',
             // Numbers in template strings are safe and common in UI text.
             '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
             // `onClick={() => doSomething()}` is idiomatic in React.

@@ -3,13 +3,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import type { BaseSyntheticEvent } from 'react';
-import type { UseFormReturn } from 'react-hook-form';
-import { useActionForm } from '@/lib/use-action-form';
-import { LOGIN_PATH } from '@/server/paths';
+import { LOGIN_PATH } from '@/lib/paths';
+import { useActionForm, type UseActionFormResult } from '@/lib/use-action-form';
 import {
+    defaultLimitFor,
     DEFAULT_EXAM_QUESTION_LIMIT,
-    DEFAULT_QUESTION_LIMIT,
     MAX_QUESTION_LIMIT,
     startAttemptSchema,
     type StartAttemptInput,
@@ -28,13 +26,7 @@ export const normalizeQuestionLimit = (value: unknown): number => {
     return Math.max(MIN_LIMIT, Math.min(MAX_QUESTION_LIMIT, parsed));
 };
 
-type UseQuizStartFormResult = {
-    form: UseFormReturn<StartAttemptInput>;
-    formError: string | null;
-    onSubmit: (event?: BaseSyntheticEvent) => Promise<void>;
-};
-
-export const useQuizStartForm = (preset: StartPreset): UseQuizStartFormResult => {
+export const useQuizStartForm = (preset: StartPreset): UseActionFormResult<StartAttemptInput> => {
     const router = useRouter();
     const { form, formError, onSubmit } = useActionForm<StartAttemptInput>({
         // The very schema the Server Action applies again.
@@ -42,7 +34,7 @@ export const useQuizStartForm = (preset: StartPreset): UseQuizStartFormResult =>
         defaultValues: {
             mode: preset.mode,
             topicSlug: preset.mode === 'topic' ? preset.topicSlug : undefined,
-            limit: preset.mode === 'exam' ? DEFAULT_EXAM_QUESTION_LIMIT : DEFAULT_QUESTION_LIMIT,
+            limit: defaultLimitFor(preset.mode),
         },
         submit: async (values) => {
             const failure = await startQuiz(values);
@@ -61,10 +53,8 @@ export const useQuizStartForm = (preset: StartPreset): UseQuizStartFormResult =>
             name: 'mode',
             formState: { values: true },
             callback: ({ values }) => {
-                if (values.mode === 'exam') {
-                    form.setValue('limit', DEFAULT_EXAM_QUESTION_LIMIT, { shouldValidate: true });
-                } else if (values.limit === DEFAULT_EXAM_QUESTION_LIMIT) {
-                    form.setValue('limit', DEFAULT_QUESTION_LIMIT, { shouldValidate: true });
+                if (values.mode === 'exam' || values.limit === DEFAULT_EXAM_QUESTION_LIMIT) {
+                    form.setValue('limit', defaultLimitFor(values.mode), { shouldValidate: true });
                 }
                 const topicSlug = values.mode === 'topic' ? preset.topicSlug : undefined;
                 if (values.topicSlug !== topicSlug) {

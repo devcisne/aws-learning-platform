@@ -1,15 +1,16 @@
 import { DomainError } from '../errors';
 import { parseInput } from '../parse-input';
 import { toAttemptDto } from './attempt-dto';
-import { assertInProgress, inTransaction, loadAttempt, loadOwnedAttempt } from './attempt-store';
+import { inTransaction } from '../db/transaction';
+import { assertInProgress, loadAttempt, loadOwnedAttempt } from './attempt-store';
 import type { AttemptDto } from './dto';
 import { completeAttempt, hasReachedDeadline } from './expiry';
 import { finishAttemptSchema } from './schemas';
 import type { AttemptDeps } from './types';
 
 // Ends the user's attempt and returns it with its result. An exam that has reached its deadline ends as expired,
-// at the deadline, instead of being refused. The check and the write are one immediate transaction, so two
-// finishes, or a finish and an answer, cannot both succeed.
+// at the deadline, instead of being refused. The check and the write are one transaction, so two finishes, or a
+// finish and an answer, cannot both succeed.
 // An automatic finish is the page's countdown reaching zero on the device clock, which may be wrong. It is only
 // accepted at the deadline; before that it is a conflict that changes nothing, and the page asks for the real time.
 export const finishAttempt = async (deps: AttemptDeps, userId: string, input: unknown): Promise<AttemptDto> => {

@@ -1,7 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { InvalidFilterError } from '@/server/progress/filters';
 import { playAttempt } from '@/server/progress/test-support';
 import {
     catalogOf,
@@ -122,9 +121,9 @@ describe('ProgressPanel', () => {
     });
 
     it('lets an invalid filter reach the page instead of showing unfiltered results', async () => {
-        await expect(ProgressPanel({ userId: USER_ID, filters: { recentLimit: 99 } })).rejects.toBeInstanceOf(
-            InvalidFilterError,
-        );
+        await expect(ProgressPanel({ userId: USER_ID, filters: { recentLimit: 99 } })).rejects.toMatchObject({
+            code: 'invalid',
+        });
     });
 
     it('does not swallow a failure, so Next.js logs it and the boundary around the panel shows the error', async () => {

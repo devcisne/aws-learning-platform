@@ -2,6 +2,9 @@ import Link from 'next/link';
 import type { JSX } from 'react';
 import { SelectField } from '@/components/select-field';
 import { TextField } from '@/components/text-field';
+import { capitalize } from '@/lib/capitalize';
+import { PROGRESS_PATH } from '@/lib/paths';
+import { QUIZ_MODES } from '@/server/quiz/attempt-values';
 import { MAX_RECENT_LIMIT, type FilterErrors } from '@/server/progress/filters';
 
 // What is in the address, as text, so the form shows what was typed even where it was not valid.
@@ -21,14 +24,16 @@ export const ProgressFilterForm = ({ values, errors }: ProgressFilterFormProps):
     <form
         key={JSON.stringify(values)}
         method="get"
-        action="/progress"
+        action={PROGRESS_PATH}
         className="mt-4 grid gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 md:grid-cols-4 dark:border-slate-700/70 dark:bg-slate-900/50"
     >
         <SelectField label="Mode" name="mode" defaultValue={values.mode} error={errors.mode}>
             <option value="">All modes</option>
-            <option value="topic">Topic</option>
-            <option value="mixed">Mixed</option>
-            <option value="exam">Exam</option>
+            {QUIZ_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                    {capitalize(mode)}
+                </option>
+            ))}
         </SelectField>
         {/* The days are UTC days, whatever time zone the visitor is in. */}
         <TextField label="From (UTC)" type="date" name="from" defaultValue={values.from} error={errors.from} />
@@ -51,7 +56,7 @@ export const ProgressFilterForm = ({ values, errors }: ProgressFilterFormProps):
                 Apply filters
             </button>
             <Link
-                href="/progress"
+                href={PROGRESS_PATH}
                 className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
             >
                 Reset

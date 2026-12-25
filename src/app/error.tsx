@@ -1,7 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, type JSX } from 'react';
+import { BackLink } from '@/components/back-link';
+import { STUDY_PATH } from '@/lib/paths';
 
 type ErrorPageProps = {
     // What was thrown. Its message is not shown: in production the browser receives only a generic one for errors
@@ -20,6 +21,7 @@ const ErrorPage = ({ error, retry }: ErrorPageProps): JSX.Element => {
 
     return (
         <main className="app-shell">
+            <title>Something went wrong</title>
             <section role="alert" className="glass-card mt-3 p-6 md:p-8">
                 <h1 className="page-title">Something went wrong</h1>
                 <p className="page-subtitle">
@@ -29,9 +31,7 @@ const ErrorPage = ({ error, retry }: ErrorPageProps): JSX.Element => {
                     <button type="button" onClick={() => retry()} className="btn-primary">
                         Try again
                     </button>
-                    <Link href="/study" className="text-sm text-blue-600 hover:underline">
-                        ← Back to study
-                    </Link>
+                    <BackLink href={STUDY_PATH} to="study" />
                 </div>
             </section>
         </main>

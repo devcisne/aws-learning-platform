@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { answerQuestion } from './answer';
-import { finalizeOverdueExams } from './finalize-overdue-exams';
+import { finalizeOverdueExams } from './expiry';
 import { finishAttempt } from './finish';
 import { readAttempt } from './read';
 import { startAttempt } from './start';

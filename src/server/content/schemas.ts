@@ -53,8 +53,8 @@ const questionOptionSchema = z.strictObject({
     isCorrect: z.boolean(),
 });
 
-export const QUESTION_TYPES = ['single', 'multi'] as const;
-export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+const QUESTION_TYPES = ['single', 'multi'] as const;
+const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 
 export const questionSchema = z.strictObject({
     key: z.string(),
@@ -104,7 +104,6 @@ export type QuestionCitation = z.infer<typeof questionCitationSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type Structure = z.infer<typeof structureSchema>;
 export type LessonStructure = z.infer<typeof lessonStructureSchema>;
-export type TopicStructure = z.infer<typeof topicStructureSchema>;
 
 // Everything the content directory holds, parsed. Lesson Markdown is keyed "<topic-slug>/<lesson-slug>".
 export type ContentFiles = {

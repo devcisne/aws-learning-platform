@@ -9,13 +9,12 @@ import { clearSessionCookie, readSessionToken, setSessionCookie } from '@/server
 import { endSession } from '@/server/auth/session';
 import type { LoginInput, RegistrationInput } from '@/server/auth/schemas';
 import type { SignedIn } from '@/server/auth/types';
-import { LOGIN_PATH, STUDY_PATH } from '@/server/paths';
+import { LOGIN_PATH, STUDY_PATH } from '@/lib/paths';
 
 // These three are public by nature: logging in and registering are what a visitor without a session does, and
 // logging out must work whatever state the session is in. The domain functions validate the input again.
 
-// A failure is returned. Success never returns: the user is sent on, and `redirect()` works by throwing, so it
-// stays outside `toActionResult`, which would otherwise rethrow it as if it were a bug.
+// A failure is returned. Success never returns: the user is sent on, after `toActionResult` (see there).
 const startSession = async (signIn: () => Promise<SignedIn>): Promise<ActionFailure> => {
     const result = await toActionResult(async () => {
         const { session } = await signIn();

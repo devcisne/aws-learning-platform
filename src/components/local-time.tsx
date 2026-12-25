@@ -3,7 +3,7 @@
 import type { JSX } from 'react';
 import { useSyncExternalStore } from 'react';
 
-export type LocalTimeProps = {
+type LocalTimeProps = {
     // Milliseconds since the Unix epoch.
     at: number;
 };

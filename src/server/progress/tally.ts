@@ -1,6 +1,6 @@
 import type { AnswerRow } from './attempt-queries';
 
-export type Tally = { answeredCount: number; correctCount: number; lastAnsweredAt: number };
+type Tally = { answeredCount: number; correctCount: number; lastAnsweredAt: number };
 
 // Answers counted by whatever `keyOf` says they belong to: an attempt, a domain, a topic.
 export const tallyBy = (answers: readonly AnswerRow[], keyOf: (answer: AnswerRow) => string): Map<string, Tally> => {

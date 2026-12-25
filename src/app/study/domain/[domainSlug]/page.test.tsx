@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { register } from '@/server/auth/register';
-import { createTestAuthDeps, validRegistration } from '@/server/auth/test-support';
+import { createTestAuthDeps } from '@/server/auth/test-support';
 import type { AuthDeps } from '@/server/auth/types';
 import type { Catalog } from '@/server/content/catalog';
 import { catalogOf } from '@/server/quiz/test-support';
 import { cookieJar, NotFoundSignal, Redirected } from '@/test/next-mocks';
+import { signIn as signInTo } from '@/test/sign-in';
 import DomainNotFound from './not-found';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
@@ -19,10 +19,7 @@ vi.mock('@/server/content/current-catalog', () => ({ getCatalog: (): Catalog => 
 
 const { default: DomainPage } = await import('./page');
 
-const signIn = async (): Promise<void> => {
-    const { session } = await register({ ...auth, allowSignup: true }, validRegistration);
-    cookieJar.values.set('session', session.token);
-};
+const signIn = (): Promise<string> => signInTo(auth);
 
 const openPage = (domainSlug: string): Promise<ReactElement> => DomainPage({ params: Promise.resolve({ domainSlug }) });
 

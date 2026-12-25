@@ -5,8 +5,7 @@ import { quizDeps } from '@/server/quiz/quiz-deps';
 import { ProgressWidgets } from './progress-widgets';
 
 type ProgressPanelProps = {
-    // The page has already checked the session and passes who is signed in. The panel must not check it itself: it
-    // renders after the page has started streaming, when a redirect is no longer possible.
+    // From the page, which has already checked the session (see `StreamedPanel`).
     userId: string;
     filters: ProgressFilters;
 };

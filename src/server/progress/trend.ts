@@ -1,6 +1,6 @@
 import type { RecentAttempt } from './types';
 
-export type Trend = {
+type Trend = {
     label: string;
     latestAverage: number | null;
     previousAverage: number | null;
