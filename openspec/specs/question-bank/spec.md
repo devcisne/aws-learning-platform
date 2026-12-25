@@ -1,20 +1,20 @@
 # question-bank Specification
 
 ## Purpose
-Keeps the DVA-C02 question bank grounded in current official AWS documentation: every question is traceable to the exam blueprint and to the documentation sections it was written from, its format is validated, changes in those sections are detected, and reseeding never loses attempt history.
+Keeps the DVA-C02 question bank grounded in current official AWS documentation: every question is traceable to the exam blueprint and to the documentation sections it was written from, its format is validated, changes in those sections are detected, and invalid content never reaches a running app.
 
 ## Requirements
 
 ### Requirement: Exam blueprint
-The repository SHALL contain a blueprint derived from the official DVA-C02 exam guide listing each domain (slug, title, weight percent) and its task statements, together with the guide's URL and content hash. Domains and their weights SHALL be seeded from this blueprint.
+The repository SHALL contain a blueprint derived from the official DVA-C02 exam guide listing each domain (slug, title, weight percent) and its task statements, together with the guide's URL and content hash. The app SHALL take its domains, their weights and their order from this blueprint.
 
 #### Scenario: Seeding domains
-- **WHEN** the seed runs against an empty database
-- **THEN** every blueprint domain exists with the blueprint's title, weight, and order
+- **WHEN** the app starts
+- **THEN** every blueprint domain is available with the blueprint's title, weight, and order
 
 #### Scenario: Weight changed in the blueprint
-- **WHEN** a domain's weight is changed in the blueprint and the seed runs again
-- **THEN** the existing domain row is updated in place
+- **WHEN** a domain's weight is changed in the blueprint and the app restarts
+- **THEN** new exam attempts use the new weight
 
 ### Requirement: Documentation source manifest
 The repository SHALL list every documentation page questions may cite in a source manifest, each with a stable id, its AWS Markdown URL, and title. Only manifest sources SHALL be fetched or cited.
@@ -112,36 +112,24 @@ The check command SHALL report every question with a cited section whose current
 - **WHEN** all cited hashes match the lock file
 - **THEN** the command reports no stale questions and exits zero
 
-### Requirement: Review flags on stale questions
-When seeding, the system SHALL mark a stale question `needsReview` with a reason naming the changed sections, keep it active in quizzes, and clear the flag once its citations match the lock file again.
+### Requirement: Permanent option ids
+Every option SHALL have an id that is unique within its question. An id SHALL keep identifying the same option when options are edited or reordered.
 
-#### Scenario: Stale question seeded
-- **WHEN** the seed runs while a question's cited section has changed
-- **THEN** the question row has `needsReview` set with the reason and is still selectable in quizzes
+#### Scenario: Missing or repeated option id
+- **WHEN** an option has no id, or two options of a question share one
+- **THEN** validation fails naming the question key
 
-#### Scenario: Question re-derived
-- **WHEN** the question's citations are updated to the current hashes and the seed runs
-- **THEN** `needsReview` is cleared
+#### Scenario: Options reordered in the file
+- **WHEN** a question's options are reordered without changing their ids
+- **THEN** validation passes and earlier attempts are unaffected
 
-### Requirement: Safe reseeding
-The seeder SHALL upsert questions by key, updating prompt, explanation, difficulty, tags, options, and citations in place so question and option ids are preserved; deactivate questions removed from the seed instead of deleting them; and refuse a change in a question's option count unless the key changes.
+### Requirement: Invalid content stops the app
+The app SHALL validate the content when it starts and SHALL refuse to start when any validation rule fails.
 
-#### Scenario: Edited question
-- **WHEN** a question's explanation and an option's text are edited and the seed runs
-- **THEN** the same question and option rows are updated and earlier attempt answers still reference them
+#### Scenario: Invalid question
+- **WHEN** the app starts with a question that breaks a validation rule
+- **THEN** it exits with an error naming the question key and the rule
 
-#### Scenario: Removed question
-- **WHEN** a question is removed from the seed and the seed runs
-- **THEN** its row is kept with `isActive` false, so it no longer appears in new quizzes
-
-#### Scenario: Seeding twice
-- **WHEN** the seed runs twice without content changes
-- **THEN** no rows are added or changed the second time
-
-#### Scenario: Existing database without keys
-- **WHEN** the seed runs against a database whose questions predate keys
-- **THEN** each existing question is matched by topic and prompt, assigned its key, and updated in place rather than duplicated
-
-#### Scenario: Option count changed under the same key
-- **WHEN** a question's option count changes but its key does not
-- **THEN** the seed fails with an error naming the key and no rows are changed
+#### Scenario: Stale question
+- **WHEN** the app starts with a question whose cited documentation has changed
+- **THEN** it starts normally and the question remains available in quizzes
