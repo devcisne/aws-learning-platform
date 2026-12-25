@@ -6,15 +6,19 @@ Turn a user's answer history into deterministic, explainable "study next" recomm
 ## Requirements
 
 ### Requirement: Recommendations endpoint
-The system SHALL expose authenticated `GET /me/recommendations` with optional `limit` (1-20, default 5), `mode` (`topic` | `mixed` | `exam`), and `minAnswered` (1-100, default 3). It SHALL aggregate the caller's answers from completed attempts by topic (optionally filtered by attempt mode) and return `generatedAt`, a summary (`consideredTopics`, `returnedTopics`, applied filtering), and the recommendations.
+The system SHALL produce recommendations for the signed-in user with optional `limit` (1-20, default 5), `mode` (`topic` | `mixed` | `exam`), and `minAnswered` (1-100, default 3). It SHALL aggregate the user's answers from completed attempts by topic (optionally filtered by attempt mode) and return `generatedAt`, a summary (`consideredTopics`, `returnedTopics`, applied filtering), and the recommendations.
 
 #### Scenario: Invalid query values
 - **WHEN** `limit`, `minAnswered`, or `mode` is outside its allowed range or values
-- **THEN** the API responds 400
+- **THEN** the request is refused as invalid
 
 #### Scenario: Unauthenticated request
-- **WHEN** no valid access token is provided
-- **THEN** the API responds 401
+- **WHEN** there is no valid session
+- **THEN** no recommendations are returned
+
+#### Scenario: Topic no longer in the catalog
+- **WHEN** a user has answers for a topic that was removed from the content
+- **THEN** that topic is not recommended
 
 ### Requirement: Priority scoring
 For each topic, the system SHALL compute:
@@ -35,10 +39,10 @@ The system SHALL exclude topics with fewer than `minAnswered` answers, sort by `
 
 #### Scenario: Insufficient history
 - **WHEN** no topic meets `minAnswered`
-- **THEN** the API responds 200 with an empty `recommendations` list (empty-success, not an error)
+- **THEN** the recommendations list is empty and this is not treated as an error
 
 ### Requirement: Explainable output with actions
-Each recommendation SHALL include topic/domain ids and titles, `priorityScore`, `confidence`, a human-readable `rationale` (e.g. "42% accuracy over 19 questions; last attempted 6 days ago."), stats, and actions `reviewTopicHref = /study/topic/<topicId>` and `retryQuizHref = /quiz/start?mode=topic&topicId=<topicId>`.
+Each recommendation SHALL include topic and domain slugs and titles, `priorityScore`, `confidence`, a human-readable `rationale` (e.g. "42% accuracy over 19 questions; last attempted 6 days ago."), stats, and links to review the topic (`/study/topic/<topicSlug>`) and retry it (`/quiz/start?mode=topic&topic=<topicSlug>`).
 
 #### Scenario: Retry from a recommendation card
 - **WHEN** a user clicks retry on a recommendation card

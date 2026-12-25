@@ -1,6 +1,3 @@
-packages:
-  - apps/*
-  - packages/*
-
+# better-sqlite3 compiles its native module in an install script, which pnpm only runs when allowed here.
 onlyBuiltDependencies:
-  - sqlite3
+    - better-sqlite3
