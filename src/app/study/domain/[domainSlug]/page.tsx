@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { Card } from '@/components/card';
-import { PageFrame } from '@/components/page-frame';
-import { STUDY_PATH, studyTopicPath } from '@/lib/paths';
+import { studyTopicPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import type { Catalog } from '@/server/content/catalog';
 import { getCatalog } from '@/server/content/current-catalog';
@@ -29,7 +29,7 @@ const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => 
     if (!domain) notFound();
 
     return (
-        <PageFrame user={user} back={{ href: STUDY_PATH, to: 'study' }}>
+        <AppShell user={user}>
             <h1 className="page-title">{domain.title}</h1>
 
             {domain.topics.length === 0 ? (
@@ -53,7 +53,7 @@ const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => 
                     ))}
                 </ul>
             )}
-        </PageFrame>
+        </AppShell>
     );
 };
 

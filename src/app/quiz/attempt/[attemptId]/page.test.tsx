@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { PageFrame } from '@/components/page-frame';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { createTestAuthDeps } from '@/server/auth/test-support';
 import type { AuthDeps } from '@/server/auth/types';
 import { finishAttempt } from '@/server/quiz/finish';
@@ -76,7 +76,7 @@ describe('the quiz attempt page', () => {
 
         const { frame } = await openPage(started.id);
 
-        expect(frame.type).toBe(PageFrame);
+        expect(frame.type).toBe(AppShell);
         expect(frame.props.user).toMatchObject({ name: 'Ada Lovelace' });
     });
 

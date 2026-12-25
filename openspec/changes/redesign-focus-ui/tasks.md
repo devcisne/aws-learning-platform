@@ -4,10 +4,10 @@ Each group is delegated separately and reviewed before the next starts. "Gate" m
 
 ## 1. Foundation
 
-- [ ] 1.1 Add the tokens, fonts and the contrast test; verify the test fails when a text color is made too light
-- [ ] 1.2 Write failing tests for `topicAccuracies` (no answers, several attempts, unfinished attempt ignored, overdue exam included, removed topic ignored, another user's answers ignored), then implement it
-- [ ] 1.3 Write failing tests for reading the `sidebar` cookie (missing, valid, malformed, unknown domain), then build `AppShell` with the sidebar, both kinds of collapsing and the phone menu; verify by component tests for `aria-expanded`, focus staying on the toggle, hidden links leaving the tab order, and scores failing without losing the links
-- [ ] 1.4 Gate for group 1
+- [x] 1.1 Add the tokens, fonts and the contrast test; verify the test fails when a text color is made too light
+- [x] 1.2 Write failing tests for `topicAccuracies` (no answers, several attempts, unfinished attempt ignored, overdue exam included, removed topic ignored, another user's answers ignored), then implement it
+- [x] 1.3 Write failing tests for reading the `sidebar` cookie (missing, valid, malformed, unknown domain), then build `AppShell` with the sidebar, both kinds of collapsing and the phone menu; verify by component tests for `aria-expanded`, focus staying on the toggle, hidden links leaving the tab order, and scores failing without losing the links
+- [x] 1.4 Gate for group 1
 
 ## 2. Study, progress and login
 

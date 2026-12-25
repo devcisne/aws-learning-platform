@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { Card } from '@/components/card';
-import { PageFrame } from '@/components/page-frame';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { ProgressPanel } from '@/components/progress-panel';
 import { RecommendationsPanel } from '@/components/recommendations-panel';
 import { StreamedPanel } from '@/components/streamed-panel';
-import { PROGRESS_PATH, studyDomainPath, studyTopicPath } from '@/lib/paths';
+import { PROGRESS_PATH, STUDY_PATH, studyDomainPath, studyTopicPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
 
@@ -20,7 +20,7 @@ const StudyPage = async (): Promise<JSX.Element> => {
     const { exam, domains } = getCatalog();
 
     return (
-        <PageFrame user={user}>
+        <AppShell user={user} currentPath={STUDY_PATH}>
             {domains.length === 0 ? (
                 <>
                     <h1 className="page-title">Study</h1>
@@ -51,7 +51,7 @@ const StudyPage = async (): Promise<JSX.Element> => {
                     <div className="mt-6 space-y-4">
                         {domains.map((domain) => (
                             <Card key={domain.slug}>
-                                <h2 className="text-lg font-semibold">
+                                <h2 className="text-lg font-medium">
                                     {domain.sortOrder}. {domain.title}
                                 </h2>
                                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
@@ -80,7 +80,7 @@ const StudyPage = async (): Promise<JSX.Element> => {
                     </div>
                 </>
             )}
-        </PageFrame>
+        </AppShell>
     );
 };
 

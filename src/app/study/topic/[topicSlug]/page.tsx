@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { Card } from '@/components/card';
 import { LessonMarkdown } from '@/components/lesson-markdown';
-import { PageFrame } from '@/components/page-frame';
-import { STUDY_PATH, topicQuizPath } from '@/lib/paths';
+import { studyTopicPath, topicQuizPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
 
@@ -26,7 +26,7 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
     if (!topic) notFound();
 
     return (
-        <PageFrame user={user} back={{ href: STUDY_PATH, to: 'study' }}>
+        <AppShell user={user} currentPath={studyTopicPath(topic.slug)}>
             <h1 className="page-title">{topic.title}</h1>
 
             {topic.lessons.length === 0 ? (
@@ -40,7 +40,7 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
                     <div className="mt-6 space-y-5">
                         {topic.lessons.map((lesson) => (
                             <Card key={lesson.slug} as="article">
-                                <h2 className="text-lg font-semibold">{lesson.title}</h2>
+                                <h2 className="text-lg font-medium">{lesson.title}</h2>
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{lesson.summary}</p>
 
                                 <LessonMarkdown body={lesson.body} />
@@ -58,7 +58,7 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
                     </div>
                 </>
             )}
-        </PageFrame>
+        </AppShell>
     );
 };
 

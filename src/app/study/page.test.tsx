@@ -10,6 +10,7 @@ import { signIn as signInTo } from '@/test/sign-in';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
+vi.mock('@/components/app-shell/app-shell', async () => (await import('@/test/app-shell-mock')).appShellMock());
 
 let auth: AuthDeps = createTestAuthDeps();
 let catalog: Catalog = catalogOf([0, 0, 0, 0]);
@@ -112,6 +113,16 @@ describe('the study page', () => {
         ]);
     });
 
+    it('is the page of the signed-in user, in the shell with this page marked in the sidebar', async () => {
+        await signIn();
+
+        await showPage();
+
+        const shell = screen.getByTestId('app-shell');
+        expect(shell).toHaveTextContent('Page of Ada Lovelace');
+        expect(shell).toHaveAttribute('data-current-path', '/study');
+    });
+
     it('shows the progress and the recommendations of the signed-in user', async () => {
         const userId = await signIn();
 
@@ -154,7 +165,7 @@ describe('the study page', () => {
             expect(screen.getByRole('alert')).toHaveTextContent('We could not load your progress.');
             expect(screen.getByText(`Recommendations panel of ${userId}`)).toBeInTheDocument();
             expect(screen.getAllByRole('link', { name: 'Browse topics →' })).toHaveLength(4);
-            expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+            expect(screen.getByTestId('app-shell')).toHaveTextContent('Page of Ada Lovelace');
         });
 
         it('fails the two panels independently', async () => {

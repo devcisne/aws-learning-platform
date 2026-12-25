@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { JSX } from 'react';
-import { PageFrame } from '@/components/page-frame';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { QUIZ_START_PATH, STUDY_PATH } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 
@@ -12,7 +12,7 @@ const Home = async (): Promise<JSX.Element> => {
     const user = await requireUser();
 
     return (
-        <PageFrame user={user} centered>
+        <AppShell user={user}>
             <h1 className="page-title">AWS Learning Platform</h1>
             <p className="page-subtitle max-w-2xl">
                 Study smarter for AWS certifications with structured domains, curated topics, and hands-on quiz flows
@@ -27,7 +27,7 @@ const Home = async (): Promise<JSX.Element> => {
                     Start Quiz
                 </Link>
             </div>
-        </PageFrame>
+        </AppShell>
     );
 };
 

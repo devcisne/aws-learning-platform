@@ -12,7 +12,7 @@ type ProgressWidgetsProps = {
 };
 
 const FIGURE_CLASS = 'mt-1 text-2xl font-semibold';
-const CARD_TITLE_CLASS = 'text-sm font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400';
+const CARD_TITLE_CLASS = 'text-sm font-medium tracking-wide text-slate-600 uppercase dark:text-slate-400';
 const ROW_CLASS =
     'rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60';
 

@@ -11,6 +11,7 @@ import DomainNotFound from './not-found';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
+vi.mock('@/components/app-shell/app-shell', async () => (await import('@/test/app-shell-mock')).appShellMock());
 
 let auth: AuthDeps = createTestAuthDeps();
 let catalog: Catalog = catalogOf([0, 0, 0, 0]);
@@ -34,13 +35,12 @@ describe('the domain page', () => {
         await expect(openPage('security')).rejects.toEqual(new Redirected('/auth/login'));
     });
 
-    it('shows who is signed in, with a way to log out', async () => {
+    it('is the page of the signed-in user, in the shell with the sidebar', async () => {
         await signIn();
 
         render(await openPage('security'));
 
-        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+        expect(screen.getByTestId('app-shell')).toHaveTextContent('Page of Ada Lovelace');
     });
 
     it('lists the topics of the domain in order, each linking to the topic by its slug', async () => {
@@ -52,7 +52,8 @@ describe('the domain page', () => {
         const topic = screen.getByRole('link', { name: /Security topic/ });
         expect(topic).toHaveAttribute('href', '/study/topic/security-topic');
         expect(topic).toHaveTextContent('2.1');
-        expect(screen.getByRole('link', { name: '← Back to study' })).toHaveAttribute('href', '/study');
+        // The sidebar leads back, so the page has no link of its own for it.
+        expect(screen.queryByRole('link', { name: /back to/i })).not.toBeInTheDocument();
     });
 
     it('says so when the domain has no topics yet', async () => {

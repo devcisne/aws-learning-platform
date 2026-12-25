@@ -15,6 +15,7 @@ vi.mock('next/navigation', async () => ({
     useRouter: () => ({ replace: vi.fn() }),
 }));
 vi.mock('../actions', () => ({ startQuiz: vi.fn() }));
+vi.mock('@/components/app-shell/app-shell', async () => (await import('@/test/app-shell-mock')).appShellMock());
 
 let auth: AuthDeps = createTestAuthDeps();
 let catalog: Catalog = catalogOf([1, 1, 1, 1]);
@@ -41,13 +42,15 @@ describe('the quiz start page', () => {
         await expect(openPage()).rejects.toEqual(new Redirected('/auth/login'));
     });
 
-    it('shows who is signed in, with a way to log out', async () => {
+    it('is the page of the signed-in user, in the shell with this page marked in the sidebar', async () => {
         await signIn();
 
         render(await openPage());
 
-        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+        const shell = screen.getByTestId('app-shell');
+        expect(shell).toHaveTextContent('Page of Ada Lovelace');
+        expect(shell).toHaveAttribute('data-current-path', '/quiz/start');
+        expect(screen.queryByRole('link', { name: /back to/i })).not.toBeInTheDocument();
     });
 
     it('opens the topic quiz of the topic asked for in the address, as the topic page links to it', async () => {

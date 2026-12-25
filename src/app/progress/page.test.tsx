@@ -8,6 +8,7 @@ import { signIn as signInTo } from '@/test/sign-in';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
+vi.mock('@/components/app-shell/app-shell', async () => (await import('@/test/app-shell-mock')).appShellMock());
 
 let auth: AuthDeps = createTestAuthDeps();
 vi.mock('@/server/auth/auth-deps', () => ({ authDeps: (): AuthDeps => auth }));
@@ -43,6 +44,17 @@ beforeEach(() => {
 describe('the progress page', () => {
     it('sends a visitor without a session to the login page', async () => {
         await expect(openPage()).rejects.toEqual(new Redirected('/auth/login'));
+    });
+
+    it('is the page of the signed-in user, in the shell with this page marked in the sidebar', async () => {
+        await signIn();
+
+        await showPage();
+
+        const shell = screen.getByTestId('app-shell');
+        expect(shell).toHaveTextContent('Page of Ada Lovelace');
+        expect(shell).toHaveAttribute('data-current-path', '/progress');
+        expect(screen.queryByRole('link', { name: /back to/i })).not.toBeInTheDocument();
     });
 
     describe('with no filters', () => {

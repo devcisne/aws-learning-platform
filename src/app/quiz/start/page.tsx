@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
-import { PageFrame } from '@/components/page-frame';
-import { STUDY_PATH } from '@/lib/paths';
+import { AppShell } from '@/components/app-shell/app-shell';
+import { QUIZ_START_PATH } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
 import { topicChoices } from '@/server/quiz/topic-choices';
@@ -20,9 +20,9 @@ const QuizStartPage = async ({ searchParams }: QuizStartPageProps): Promise<JSX.
     const preset = resolveStartPreset(await searchParams, topics);
 
     return (
-        <PageFrame user={user} back={{ href: STUDY_PATH, to: 'study' }}>
+        <AppShell user={user} currentPath={QUIZ_START_PATH}>
             <QuizStartClient topics={topics} preset={preset} />
-        </PageFrame>
+        </AppShell>
     );
 };
 

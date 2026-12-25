@@ -15,7 +15,7 @@ export const RecommendationCards = ({ data }: RecommendationCardsProps): JSX.Ele
     return (
         <Card>
             <div className="flex items-center justify-between gap-3">
-                <h2 className="text-sm font-semibold tracking-wide text-slate-600 uppercase dark:text-slate-400">
+                <h2 className="text-sm font-medium tracking-wide text-slate-600 uppercase dark:text-slate-400">
                     Study next recommendations
                 </h2>
                 {isEmpty ? null : (

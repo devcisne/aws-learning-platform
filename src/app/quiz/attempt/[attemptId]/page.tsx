@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
-import { PageFrame } from '@/components/page-frame';
-import { QUIZ_START_PATH } from '@/lib/paths';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { toActionResult } from '@/server/action-result';
 import { requireUser } from '@/server/auth/request-session';
 import { quizDeps } from '@/server/quiz/quiz-deps';
@@ -33,7 +32,7 @@ const QuizAttemptPage = async ({ params }: QuizAttemptPageProps): Promise<JSX.El
 
     // An attempt that has ended shows its summary, never a question, and only the questions need the browser.
     return (
-        <PageFrame user={user} back={{ href: QUIZ_START_PATH, to: 'quiz start' }}>
+        <AppShell user={user}>
             <AttemptView running={attempt.status === 'in_progress'}>
                 {attempt.status === 'completed' ? (
                     <QuizSummary attempt={attempt} />
@@ -41,7 +40,7 @@ const QuizAttemptPage = async ({ params }: QuizAttemptPageProps): Promise<JSX.El
                     <QuizAttemptClient attempt={attempt} />
                 )}
             </AttemptView>
-        </PageFrame>
+        </AppShell>
     );
 };
 

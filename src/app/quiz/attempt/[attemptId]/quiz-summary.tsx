@@ -92,7 +92,7 @@ export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
                             <p className="text-xs font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">
                                 Q{index + 1}
                             </p>
-                            <h2 className="mt-1 text-base font-semibold">{entry.prompt}</h2>
+                            <h2 className="mt-1 text-base font-medium">{entry.prompt}</h2>
                             <p className="mt-2">
                                 <Badge tone={badge.tone}>{badge.label}</Badge>
                             </p>

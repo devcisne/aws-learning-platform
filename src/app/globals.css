@@ -1,41 +1,86 @@
 @import 'tailwindcss';
 
+/* The Focus palette, one set of values per color scheme (design §1). Components use only the Tailwind names below, so
+   they need no `dark:` variants. src/app/contrast.test.ts reads these two blocks: write colors as #rrggbb, and give
+   the dark scheme its own value for each one.
+   `line` is decoration (dividers, card edges) and too faint for an input: the border of a control is `control`. */
 :root {
-    --background: #f6f8ff;
-    --foreground: #0f172a;
-    --surface: #ffffff;
-    --border: #dbe5f4;
-    /* The button's text is white in both schemes, so both ends of its gradient stay dark enough for it: white on
-       #2563eb is 5.17:1 and on #1d4ed8 6.70:1, and 4.69:1 at the lightest of the hover. */
+    color-scheme: light dark;
+    --bg: #f6f4ee;
+    --panel: #fffefb;
+    --ink: #24211b;
+    --muted: #6b6557;
+    --line: #e2ddd0;
+    --control: #857e6c;
+    --soft: #ece8dc;
+    --code: #efebe0;
+    --positive: #2c6a3f;
+    --positive-bg: #e3efdf;
+    --negative: #a1402a;
+    --negative-bg: #f7e5dd;
+    /* Only the screens that groups 2 and 3 of redesign-focus-ui have not restyled yet use these two. */
     --primary: #2563eb;
     --primary-strong: #1d4ed8;
-    --danger: #dc2626;
-}
-
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #070b16;
-        --foreground: #e7eefc;
-        --surface: #0f172a;
-        --border: #223255;
-        --danger: #f87171;
+        --bg: #1c1a16;
+        --panel: #252219;
+        --ink: #f0ebdf;
+        --muted: #aca48f;
+        --line: #3a352a;
+        --control: #7f7863;
+        --soft: #322e24;
+        --code: #2d291f;
+        --positive: #9ccf9f;
+        --positive-bg: #26351f;
+        --negative: #eba48e;
+        --negative-bg: #3f251c;
     }
 }
 
-body {
-    min-height: 100vh;
-    color: var(--foreground);
-    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-    background:
-        radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.1), transparent 30%),
-        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.1), transparent 28%), var(--background);
+@theme inline {
+    --color-bg: var(--bg);
+    --color-panel: var(--panel);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-control: var(--control);
+    --color-soft: var(--soft);
+    --color-code: var(--code);
+    --color-positive: var(--positive);
+    --color-positive-bg: var(--positive-bg);
+    --color-negative: var(--negative);
+    --color-negative-bg: var(--negative-bg);
+    --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+    --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@layer base {
+    body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    /* Headings, and later the text of a question, are set in the serif family. Newsreader is loaded in 400 and 500
+       only, so serif headings use font-medium at most: a bolder weight would be faked by the browser. These rules name
+       the next/font variables, not --font-sans and --font-serif, which Tailwind emits only when a utility uses them. */
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
 }
 
 .app-shell {
@@ -43,7 +88,7 @@ body {
 }
 
 .page-title {
-    @apply text-3xl font-semibold tracking-tight;
+    @apply text-3xl font-medium tracking-tight;
 }
 
 .page-subtitle {
@@ -51,8 +96,8 @@ body {
 }
 
 .glass-card {
-    background: color-mix(in oklab, var(--surface) 94%, transparent);
-    border: 1px solid var(--border);
+    background: var(--panel);
+    border: 1px solid var(--line);
     box-shadow:
         0 12px 30px rgba(15, 23, 42, 0.08),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -60,6 +105,8 @@ body {
     @apply rounded-2xl;
 }
 
+/* The button's text is white in both schemes, so both ends of its gradient stay dark enough for it: white on #2563eb
+   is 5.17:1 and on #1d4ed8 6.70:1, and 4.69:1 at the lightest of the hover. */
 .btn-primary {
     @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-white transition;
     background: linear-gradient(135deg, var(--primary), var(--primary-strong));
@@ -71,14 +118,14 @@ body {
 
 .btn-secondary {
     @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
-    border-color: var(--border);
-    background: color-mix(in oklab, var(--surface) 94%, transparent);
+    border-color: var(--control);
+    background: var(--panel);
 }
 
 .btn-danger {
     @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
-    border-color: color-mix(in oklab, var(--danger) 55%, var(--border));
-    color: var(--danger);
+    border-color: var(--negative);
+    color: var(--negative);
 }
 
 .btn-primary:disabled,
@@ -99,7 +146,7 @@ body {
 }
 
 .lesson-prose h3 {
-    @apply mt-6 text-base font-semibold;
+    @apply mt-6 text-base font-medium;
 }
 
 .lesson-prose h4,
