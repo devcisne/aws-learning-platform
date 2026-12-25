@@ -37,6 +37,15 @@ describe('the topic page', () => {
         await expect(openPage('security-topic')).rejects.toEqual(new Redirected('/auth/login'));
     });
 
+    it('shows who is signed in, with a way to log out', async () => {
+        await signIn();
+
+        render(await openPage('security-topic'));
+
+        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+    });
+
     it("shows the topic's lessons with their text and a link to the AWS documentation", async () => {
         await signIn();
 
@@ -51,6 +60,45 @@ describe('the topic page', () => {
             'href',
             'https://docs.aws.amazon.com/lesson',
         );
+    });
+
+    it('shows several lessons in the order of the structure, not sorted by title or slug', async () => {
+        await signIn();
+        const complete = catalog;
+        const lessonOf = (slug: string, title: string) => ({
+            slug,
+            title,
+            summary: `About ${title}.`,
+            awsDocsUrl: `https://docs.aws.amazon.com/${slug}`,
+            body: `# ${title}\n`,
+        });
+        catalog = {
+            ...complete,
+            topicBySlug: (slug) => {
+                const topic = complete.topicBySlug(slug);
+                return (
+                    topic && {
+                        ...topic,
+                        lessons: [lessonOf('zones', 'Zones'), lessonOf('alpha', 'Alpha'), lessonOf('middle', 'Middle')],
+                    }
+                );
+            },
+        };
+
+        render(await openPage('security-topic'));
+
+        expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
+            'Zones',
+            'Alpha',
+            'Middle',
+        ]);
+        expect(
+            screen.getAllByRole('link', { name: 'Open AWS docs ↗' }).map((link) => link.getAttribute('href')),
+        ).toEqual([
+            'https://docs.aws.amazon.com/zones',
+            'https://docs.aws.amazon.com/alpha',
+            'https://docs.aws.amazon.com/middle',
+        ]);
     });
 
     it('offers a quiz for the topic that opens the start form preset to it', async () => {
@@ -79,6 +127,7 @@ describe('the topic page', () => {
 
         expect(screen.getByText('No lessons available yet.')).toBeInTheDocument();
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security topic');
+        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
     });
 
     it('shows the not-found page for a topic that does not exist', async () => {

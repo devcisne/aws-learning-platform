@@ -34,9 +34,14 @@ export const startAttemptSchema = z
     });
 export type StartAttemptInput = z.input<typeof startAttemptSchema>;
 
-// Reading and finishing an attempt need nothing but its id.
+// Reading an attempt needs nothing but its id.
 export const attemptRefSchema = z.object({ attemptId: attemptIdSchema });
 export type AttemptRefInput = z.input<typeof attemptRefSchema>;
+
+// `automatic` marks a finish the page sent because its countdown reached zero, not one the person asked for. The
+// countdown runs on the device clock, so the server only accepts such a finish once the deadline has passed.
+export const finishAttemptSchema = attemptRefSchema.extend({ automatic: z.boolean().optional() });
+export type FinishAttemptInput = z.input<typeof finishAttemptSchema>;
 
 // Whether the selection fits the question (one option for `single`, at least two for `multi`, all of them the
 // question's own) is checked against the attempt's copy of the question, which the browser does not have.

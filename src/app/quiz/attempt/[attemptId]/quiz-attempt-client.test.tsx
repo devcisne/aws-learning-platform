@@ -12,6 +12,9 @@ vi.mock('next/navigation', () => ({ useRouter: () => router }));
 
 const { QuizAttemptClient } = await import('./quiz-attempt-client');
 
+// What the page builds on the server and hands over.
+const AUTH_BAR = <p>Signed in as Ada</p>;
+
 const SAVED: ActionResult<AnswerResultDto> = {
     ok: true,
     data: { questionKey: 'q1', answer: withheld('q1-a'), answeredCount: 1, totalQuestions: 2 },
@@ -24,8 +27,19 @@ beforeEach(() => {
 });
 
 describe('QuizAttemptClient', () => {
+    it.each([
+        ['a quiz', inProgress()],
+        ['an exam', inProgress({ mode: 'exam' })],
+        ['a summary', completed('manual')],
+    ])('shows the bar the page gave it at the top of %s, before everything else', (_name, attempt) => {
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={attempt} />);
+
+        // First in the page, as on every other page, and not among the buttons that answer or end the attempt.
+        expect(screen.getByRole('main').firstElementChild).toContainElement(screen.getByText('Signed in as Ada'));
+    });
+
     it('opens an attempt that has ended straight to its summary, never to a question', () => {
-        render(<QuizAttemptClient attempt={completed('manual')} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         expect(screen.getByRole('heading', { name: 'Quiz Summary' })).toBeInTheDocument();
         expect(screen.queryByRole('group', { name: /prompt/i })).not.toBeInTheDocument();
@@ -33,7 +47,7 @@ describe('QuizAttemptClient', () => {
     });
 
     it('shows a single-choice question as radio buttons in a group named by the question', () => {
-        render(<QuizAttemptClient attempt={inProgress()} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={inProgress()} />);
 
         const group = screen.getByRole('group', { name: 'Prompt q1' });
         const options = within(group).getAllByRole('radio');
@@ -44,7 +58,7 @@ describe('QuizAttemptClient', () => {
 
     it('shows a multiple-choice question as checkboxes and says how many to choose', () => {
         const attempt = inProgress({ questions: [{ question: questionOf('q1', 'multi'), answer: null }] });
-        render(<QuizAttemptClient attempt={attempt} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={attempt} />);
 
         const group = screen.getByRole('group', { name: 'Prompt q1' });
         expect(within(group).getAllByRole('checkbox')).toHaveLength(4);
@@ -52,7 +66,7 @@ describe('QuizAttemptClient', () => {
     });
 
     it('does not move focus when the page opens, and moves it to the question heading when the person navigates', () => {
-        render(<QuizAttemptClient attempt={inProgress()} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={inProgress()} />);
         expect(document.body).toHaveFocus();
 
         fireEvent.click(screen.getByRole('button', { name: 'Next' }));
@@ -62,7 +76,7 @@ describe('QuizAttemptClient', () => {
 
     it('cannot submit a multiple-choice answer with one option, and can with two', () => {
         const attempt = inProgress({ questions: [{ question: questionOf('q1', 'multi'), answer: null }] });
-        render(<QuizAttemptClient attempt={attempt} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={attempt} />);
         const submit = screen.getByRole('button', { name: 'Submit answer' });
 
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
@@ -74,7 +88,7 @@ describe('QuizAttemptClient', () => {
     it('moves focus to the feedback once the answer is in and the page has the stored result', async () => {
         submitAnswer.mockResolvedValue(SAVED);
         const before = inProgress({ mode: 'topic' });
-        const { rerender } = render(<QuizAttemptClient attempt={before} />);
+        const { rerender } = render(<QuizAttemptClient authBar={AUTH_BAR} attempt={before} />);
 
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
         fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));
@@ -83,6 +97,7 @@ describe('QuizAttemptClient', () => {
         // What `router.refresh()` brings: the same attempt with the answer stored and its feedback revealed.
         rerender(
             <QuizAttemptClient
+                authBar={AUTH_BAR}
                 attempt={inProgress({
                     mode: 'topic',
                     questions: [
@@ -111,7 +126,7 @@ describe('QuizAttemptClient', () => {
                 { question: questionOf('q2'), answer: null },
             ],
         });
-        render(<QuizAttemptClient attempt={attempt} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={attempt} />);
 
         expect(screen.getByRole('group', { name: 'Feedback' })).not.toHaveFocus();
     });
@@ -129,23 +144,42 @@ describe('QuizAttemptClient', () => {
                     { question: questionOf('q2'), answer: null },
                 ],
             });
-        const { rerender } = render(<QuizAttemptClient attempt={exam(null)} />);
+        const { rerender } = render(<QuizAttemptClient authBar={AUTH_BAR} attempt={exam(null)} />);
 
         expect(await screen.findByRole('timer')).toHaveTextContent('1:00:0');
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
         fireEvent.click(screen.getByRole('button', { name: 'Save answer' }));
         await waitFor(() => expect(router.refresh).toHaveBeenCalled());
         // What `router.refresh()` brings: the answer stored, with nothing revealed.
-        rerender(<QuizAttemptClient attempt={exam(withheld('q1-a'))} />);
+        rerender(<QuizAttemptClient authBar={AUTH_BAR} attempt={exam(withheld('q1-a'))} />);
 
         expect(screen.getByText('Answer saved.')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Saved' })).toBeDisabled();
         expect(screen.queryByRole('group', { name: 'Feedback' })).not.toBeInTheDocument();
     });
 
+    it('ends in the summary, with no error, when the answer arrives after the exam was ended elsewhere', async () => {
+        submitAnswer.mockResolvedValue({
+            ok: false,
+            code: 'conflict',
+            message: 'This quiz attempt is already finished.',
+        });
+        const { rerender } = render(<QuizAttemptClient authBar={AUTH_BAR} attempt={inProgress({ mode: 'exam' })} />);
+
+        fireEvent.click(screen.getByLabelText('A. Option a of q1'));
+        fireEvent.click(screen.getByRole('button', { name: 'Save answer' }));
+        await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(2)); // when it appeared, and for the conflict
+        // What `router.refresh()` brings: the attempt as the server ended it.
+        rerender(<QuizAttemptClient authBar={AUTH_BAR} attempt={completed('expired', 'exam')} />);
+
+        expect(screen.getByRole('heading', { name: 'Quiz Summary' })).toBeInTheDocument();
+        expect(screen.queryByText('This quiz attempt is already finished.')).not.toBeInTheDocument();
+        expect(router.replace).not.toHaveBeenCalled();
+    });
+
     it('shows what went wrong and keeps the selection', async () => {
         submitAnswer.mockRejectedValue(new Error('connect ECONNREFUSED'));
-        render(<QuizAttemptClient attempt={inProgress()} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={inProgress()} />);
 
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
         fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));
@@ -161,7 +195,7 @@ describe('QuizAttemptClient', () => {
                 done = () => resolve(SAVED);
             }),
         );
-        render(<QuizAttemptClient attempt={inProgress()} />);
+        render(<QuizAttemptClient authBar={AUTH_BAR} attempt={inProgress()} />);
 
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
         fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));

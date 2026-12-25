@@ -17,14 +17,19 @@ export const isPastGrace = (attempt: Pick<AttemptRow, 'mode' | 'status' | 'expir
     attempt.expiresAt !== null &&
     now > attempt.expiresAt + EXAM_DEADLINE_GRACE_MS;
 
+export const hasReachedDeadline = <Attempt extends Pick<AttemptRow, 'mode' | 'expiresAt'>>(
+    attempt: Attempt,
+    now: number,
+): attempt is Attempt & { expiresAt: number } =>
+    attempt.mode === 'exam' && attempt.expiresAt !== null && now >= attempt.expiresAt;
+
 // The one rule for how an attempt ends. Reaching the deadline ends an exam as expired, at the deadline, even
 // inside the grace window (the page finishes the exam when its countdown hits zero). Anything else is the user
 // finishing.
 export const completeAttempt = (tx: Transaction, attempt: AttemptRow, now: number): void => {
-    const ending: { finishReason: FinishReason; finishedAt: number } =
-        attempt.mode === 'exam' && attempt.expiresAt !== null && now >= attempt.expiresAt
-            ? { finishReason: 'expired', finishedAt: attempt.expiresAt }
-            : { finishReason: 'manual', finishedAt: now };
+    const ending: { finishReason: FinishReason; finishedAt: number } = hasReachedDeadline(attempt, now)
+        ? { finishReason: 'expired', finishedAt: attempt.expiresAt }
+        : { finishReason: 'manual', finishedAt: now };
     tx.update(attempts)
         .set({ status: 'completed', ...ending })
         .where(eq(attempts.id, attempt.id))

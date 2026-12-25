@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isSignupAllowed, signupAllowed } from './auth-deps';
+import { createTestDatabase } from '../db/test-database';
+import { authDeps, isSignupAllowed, signupAllowed } from './auth-deps';
 import { BCRYPT_COST } from './password';
+
+const db = createTestDatabase();
+vi.mock('../db/app-database', () => ({ getAppDatabase: () => db }));
 
 describe('isSignupAllowed', () => {
     it('is true only for the exact value `true`', () => {
@@ -26,6 +30,29 @@ describe('signupAllowed', () => {
 
         vi.stubEnv('ALLOW_SIGNUP', undefined);
         expect(signupAllowed()).toBe(false);
+    });
+});
+
+describe('authDeps', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it('uses the shared database and the production password cost', () => {
+        const deps = authDeps();
+
+        expect(deps.db).toBe(db);
+        expect(deps.bcryptCost).toBe(BCRYPT_COST);
+    });
+
+    it.each([
+        ['true', true],
+        ['false', false],
+        [undefined, false],
+    ])('allows registration when ALLOW_SIGNUP is %j: %s', (setting, allowed) => {
+        vi.stubEnv('ALLOW_SIGNUP', setting);
+
+        expect(authDeps().allowSignup).toBe(allowed);
     });
 });
 

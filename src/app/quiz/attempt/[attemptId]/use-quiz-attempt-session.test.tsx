@@ -126,8 +126,39 @@ describe('useQuizAttemptSession', () => {
             renderExamSession(-1000);
 
             await waitFor(() => expect(finishQuiz).toHaveBeenCalledTimes(1));
-            expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1' });
+            expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1', automatic: true });
             await waitFor(() => expect(router.refresh).toHaveBeenCalled());
+        });
+
+        it('sends a finish by the person without the automatic flag', async () => {
+            finishQuiz.mockResolvedValue(FINISHED);
+            const { result } = renderExamSession(3_600_000);
+
+            await perform(() => result.current.finish());
+
+            expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1' });
+        });
+
+        it('refreshes for the real time when the server says the time is not up, and asks again only after a pause', async () => {
+            vi.useFakeTimers();
+            finishQuiz.mockResolvedValue({ ok: false, code: 'conflict', message: 'The time is not up yet.' });
+
+            // The device clock jumped ahead: the countdown says zero while the server's deadline is still to come.
+            const { result } = renderExamSession(-1000);
+            const advance = (ms: number) =>
+                act(async () => {
+                    await vi.advanceTimersByTimeAsync(ms);
+                });
+
+            await advance(1);
+            expect(finishQuiz).toHaveBeenCalledTimes(1);
+            expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1', automatic: true });
+            expect(router.refresh).toHaveBeenCalledTimes(2); // once when the page appeared, once for the conflict
+            expect(result.current.error).toBeNull();
+            await advance(1500);
+            expect(finishQuiz).toHaveBeenCalledTimes(1);
+            await advance(600);
+            expect(finishQuiz).toHaveBeenCalledTimes(2);
         });
 
         it('does not finish before the time is up', async () => {
@@ -209,6 +240,43 @@ describe('useQuizAttemptSession', () => {
 
             expect(submitAnswer).toHaveBeenCalledTimes(1);
             expect(router.refresh).toHaveBeenCalledTimes(1);
+        });
+
+        // What the server says once `key` has been answered with `optionId`.
+        const answeredWith = (optionId: string): ReturnType<typeof inProgress> =>
+            inProgress({
+                mode: 'topic',
+                questions: [
+                    { question: questionOf('q1'), answer: revealed([optionId], ['q1-a']) },
+                    { question: questionOf('q2'), answer: null },
+                ],
+            });
+
+        it('shows what was stored, not a later click, once the answer being sent has arrived', async () => {
+            const saving = slowSave();
+            const { result, rerender } = renderHook((attempt) => useQuizAttemptSession(attempt), {
+                initialProps: inProgress({ mode: 'topic' }),
+            });
+            act(() => result.current.select('q1-a', true));
+            await perform(() => result.current.submit());
+            act(() => result.current.select('q1-b', true));
+
+            saving.done();
+            await settled();
+            rerender(answeredWith('q1-a'));
+
+            expect(result.current).toMatchObject({ isLocked: true, selectedOptionIds: ['q1-a'] });
+        });
+
+        it('shows what another tab stored, not the selection made here', () => {
+            const { result, rerender } = renderHook((attempt) => useQuizAttemptSession(attempt), {
+                initialProps: inProgress({ mode: 'mixed' }),
+            });
+            act(() => result.current.select('q1-b', true));
+
+            rerender(answeredWith('q1-c'));
+
+            expect(result.current).toMatchObject({ isLocked: true, selectedOptionIds: ['q1-c'] });
         });
 
         it('keeps one option for a single-choice question', () => {
@@ -294,6 +362,19 @@ describe('useQuizAttemptSession', () => {
 
             expect(router.replace).toHaveBeenCalledWith('/auth/login');
             expect(router.refresh).not.toHaveBeenCalled();
+        });
+
+        it('shows the stored attempt, with no error, when answering races with the exam ending', async () => {
+            submitAnswer.mockResolvedValue(CONFLICT);
+            const { result } = renderExamSession(3_600_000);
+            act(() => result.current.select('q1-a', true));
+
+            router.refresh.mockClear();
+            await perform(() => result.current.submit());
+
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+            expect(result.current.error).toBeNull();
+            expect(router.replace).not.toHaveBeenCalled();
         });
 
         it('shows what the server refused with and keeps the selection', async () => {

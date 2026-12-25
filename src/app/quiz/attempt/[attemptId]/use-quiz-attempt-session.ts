@@ -71,7 +71,10 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
     }
     const key = current.question.key;
     const stored = current.answer;
-    const selectedOptionIds = unsaved[key] ?? stored?.selectedOptionIds ?? [];
+    // An answered topic or mixed question is final, so what is stored is shown, whatever was clicked while it was
+    // being sent or in another tab. An exam keeps its unsaved selection until it is saved.
+    const isLocked = !isExam && stored !== null;
+    const selectedOptionIds = (isLocked ? undefined : unsaved[key]) ?? stored?.selectedOptionIds ?? [];
 
     const { remainingSeconds } = useExamCountdown({
         expiresAt: isExam && isRunning ? attempt.expiresAt : null,
@@ -123,7 +126,6 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
         });
     };
 
-    const isLocked = !isExam && stored !== null;
     const minimum = current.question.questionType === 'multi' ? MIN_MULTI_SELECTION : 1;
     const isChanged = stored === null || !isSameSelection(stored.selectedOptionIds, selectedOptionIds);
     const canSubmit = isRunning && !isPending && !isLocked && selectedOptionIds.length >= minimum && isChanged;
@@ -135,16 +137,24 @@ export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessio
         });
     };
 
-    const finish = (): void => {
+    const endAttempt = (automatic: boolean): void => {
         if (!isRunning) return;
-        run('finish', () => finishQuiz({ attemptId: attempt.id }), {});
+        run(
+            'finish',
+            () => finishQuiz(automatic ? { attemptId: attempt.id, automatic } : { attemptId: attempt.id }),
+            {},
+        );
     };
 
+    const finish = (): void => endAttempt(false);
+
     // When the time is up, the exam is ended for the person. While the attempt still shows as running afterwards,
-    // whether the call failed or the new attempt has not arrived, try again with growing pauses.
+    // whether the call failed or the new attempt has not arrived, try again with growing pauses. The countdown
+    // follows the device clock, so the call says it is automatic: if the clock was wrong, the server refuses, the
+    // refresh that follows brings the real time, and the pauses keep this from becoming a loop.
     const finishWhenTimeIsUp = useEffectEvent(() => {
         setAutoFinishTries((tries) => tries + 1);
-        finish();
+        endAttempt(true);
     });
     const isTimeUp = isExam && isRunning && remainingSeconds === 0;
     useEffect(() => {

@@ -14,8 +14,12 @@ type ProgressFilterFormProps = {
 
 // A plain GET form: it works without JavaScript, and the filters live in the address, so a filtered view can be
 // reloaded, shared and reached with the back button. Each invalid filter is marked next to its control.
+// The fields are uncontrolled, and React does not change what a field shows when only its default changes, so a
+// navigation that does not load the page (Reset, the back button) would leave the old text in them. Keying the form
+// on the values makes it start over from the address.
 export const ProgressFilterForm = ({ values, errors }: ProgressFilterFormProps): JSX.Element => (
     <form
+        key={JSON.stringify(values)}
         method="get"
         action="/progress"
         className="mt-4 grid gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 md:grid-cols-4 dark:border-slate-700/70 dark:bg-slate-900/50"

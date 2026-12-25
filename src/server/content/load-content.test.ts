@@ -72,6 +72,17 @@ describe('parseContent', () => {
         expect(errors[0]?.detail).toMatch(/^structure\.json domains\.0\.topics\.0\.title: /);
     });
 
+    // The exam split is worked out with whole-number arithmetic, so a fraction must be refused where it is read.
+    it.each([32.5, -1])('rejects a domain weight of %s in the blueprint', (weightPercent) => {
+        const blueprint = baseContent().blueprint;
+        const broken = { ...blueprint, domains: [{ ...blueprint.domains[0], weightPercent }] };
+
+        const errors = errorsOf({ ...filesOf(), 'blueprint.json': json(broken) });
+
+        expect(errors).toMatchObject([{ subject: 'blueprint.json', rule: 'schema' }]);
+        expect(errors[0]?.detail).toMatch(/^blueprint\.json domains\.0\.weightPercent: /);
+    });
+
     it('rejects a misspelled field instead of ignoring it', () => {
         const blueprint = { ...baseContent().blueprint, examcode: 'x' };
 

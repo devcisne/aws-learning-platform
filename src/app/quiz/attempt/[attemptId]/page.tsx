@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
+import { AuthActions } from '@/components/auth-actions';
 import { toActionResult } from '@/server/action-result';
 import { requireUser } from '@/server/auth/request-session';
 import { quizDeps } from '@/server/quiz/quiz-deps';
@@ -21,7 +22,7 @@ const QuizAttemptPage = async ({ params }: QuizAttemptPageProps): Promise<JSX.El
         throw new Error(result.message);
     }
 
-    return <QuizAttemptClient attempt={result.data} />;
+    return <QuizAttemptClient attempt={result.data} authBar={<AuthActions user={user} />} />;
 };
 
 export default QuizAttemptPage;

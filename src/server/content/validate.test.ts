@@ -243,6 +243,64 @@ describe('validateContent', () => {
             expect(errors[0]?.detail).toContain('lessons/lambda-fundamentals/lambda-execution-model.md');
         });
 
+        // Pages compare a slug with the address as it arrives, undecoded, so a slug that is not plain kebab-case
+        // (spaces, capitals, accents) could never be reached.
+        describe('slug format', () => {
+            const slugErrors = (change: (content: ContentFiles) => void) =>
+                run([], change).filter((error) => error.rule === 'slug-format');
+
+            it('accepts the slugs of the fixture', () => {
+                expect(slugErrors(() => undefined)).toEqual([]);
+            });
+
+            it('rejects a domain slug in the blueprint and in the structure, each naming its file', () => {
+                const errors = slugErrors((content) => {
+                    for (const domain of [...content.blueprint.domains, ...content.structure.domains]) {
+                        domain.slug = 'Development with AWS';
+                    }
+                });
+
+                expect(errors.map((error) => error.subject)).toEqual(['Development with AWS', 'Development with AWS']);
+                expect(errors.map((error) => error.detail)).toEqual([
+                    expect.stringContaining('blueprint.json'),
+                    expect.stringContaining('structure.json'),
+                ]);
+            });
+
+            it('rejects a topic slug', () => {
+                const errors = slugErrors((content) => {
+                    const topic = content.structure.domains[0]?.topics[0];
+                    if (!topic) throw new Error('fixture has a topic');
+                    content.lessonBodies = { 'Lambda_Basics/lambda-execution-model': '# Lesson\n' };
+                    topic.slug = 'Lambda_Basics';
+                });
+
+                expect(errors).toMatchObject([{ subject: 'Lambda_Basics', rule: 'slug-format' }]);
+                expect(errors[0]?.detail).toContain('topic');
+            });
+
+            it('rejects a lesson slug', () => {
+                const errors = slugErrors((content) => {
+                    const lesson = content.structure.domains[0]?.topics[0]?.lessons[0];
+                    if (!lesson) throw new Error('fixture has a lesson');
+                    content.lessonBodies = { 'lambda-fundamentals/Execution Model': '# Lesson\n' };
+                    lesson.slug = 'Execution Model';
+                });
+
+                expect(errors).toMatchObject([{ subject: 'lambda-fundamentals/Execution Model', rule: 'slug-format' }]);
+                expect(errors[0]?.detail).toContain('lesson');
+            });
+
+            it.each(['-leading', 'trailing-', 'double--dash', 'ünïcode', 'with space', ''])('rejects %j', (slug) => {
+                const errors = slugErrors((content) => {
+                    const domain = content.structure.domains[0];
+                    if (domain) domain.slug = slug;
+                });
+
+                expect(errors).toHaveLength(1);
+            });
+        });
+
         it('rejects a Markdown file no lesson refers to', () => {
             const errors = run([], (content) => {
                 content.lessonBodies['lambda-fundamentals/forgotten'] = '# Forgotten\n';

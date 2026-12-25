@@ -231,6 +231,110 @@ describe('fetchSources', () => {
         expect(result.lock[LAMBDA.id]).toEqual(previous[LAMBDA.id]);
     });
 
+    it('keeps the cached text, and writes nothing, when the server answers 304', async () => {
+        const previous: SourcesLock = {
+            [LAMBDA.id]: {
+                url: LAMBDA.url,
+                fetchedAt: '2026-01-01T00:00:00.000Z',
+                etag: '"v1"',
+                lastModified: null,
+                sections: { intro: 'aaa' },
+            },
+        };
+        const writeCache = vi.fn<(sourceId: string, text: string) => void>();
+        const { options, cache } = setup(
+            {
+                'https://docs.aws.amazon.com/robots.txt': robots,
+                [LAMBDA.url]: () => new Response(null, { status: 304 }),
+            },
+            { lock: previous, writeCache },
+        );
+        cache.set(LAMBDA.id, PAGE);
+
+        await fetchSources(options);
+
+        expect(writeCache).not.toHaveBeenCalled();
+        expect(cache.get(LAMBDA.id)).toBe(PAGE);
+    });
+
+    it('reports a request that fails outright, keeps the previous entry and is not ok', async () => {
+        const previous: SourcesLock = {
+            [LAMBDA.id]: {
+                url: LAMBDA.url,
+                fetchedAt: '2026-01-01T00:00:00.000Z',
+                etag: null,
+                lastModified: null,
+                sections: { intro: 'aaa' },
+            },
+        };
+        const { options, cache } = setup(
+            {
+                'https://docs.aws.amazon.com/robots.txt': robots,
+                [LAMBDA.url]: () => {
+                    throw new TypeError('fetch failed');
+                },
+            },
+            { lock: previous },
+        );
+
+        const result = await fetchSources(options);
+
+        expect(result.ok).toBe(false);
+        expect(result.results).toEqual([{ sourceId: LAMBDA.id, status: 'failed', detail: 'TypeError: fetch failed' }]);
+        expect(result.lock[LAMBDA.id]).toEqual(previous[LAMBDA.id]);
+        expect(cache.size).toBe(0);
+    });
+
+    describe('the exam guide', () => {
+        const GUIDE_URL = 'https://d1.awsstatic.com/guide.pdf';
+        const guide = { url: GUIDE_URL, sha256: 'old-hash' };
+
+        it('is not requested when robots.txt disallows it, and is reported as skipped', async () => {
+            const { options, requests } = setup(
+                {
+                    'https://d1.awsstatic.com/robots.txt': () =>
+                        new Response('User-agent: *\nDisallow: /guide', { status: 200 }),
+                },
+                { sources: [], guide },
+            );
+
+            const result = await fetchSources(options);
+
+            expect(result.guide).toEqual({ status: 'skipped', detail: 'disallowed by robots.txt' });
+            expect(requests.map((request) => request.url)).toEqual(['https://d1.awsstatic.com/robots.txt']);
+            expect(result.ok).toBe(true);
+        });
+
+        it('is not requested when robots.txt cannot be read, and is reported as failed', async () => {
+            const { options, requests } = setup(
+                { 'https://d1.awsstatic.com/robots.txt': () => new Response('', { status: 503 }) },
+                { sources: [], guide },
+            );
+
+            const result = await fetchSources(options);
+
+            expect(result.guide).toEqual({ status: 'failed', detail: 'robots.txt unavailable' });
+            expect(requests.map((request) => request.url)).toEqual(['https://d1.awsstatic.com/robots.txt']);
+            expect(result.ok).toBe(false);
+        });
+
+        it('is requested, and compared, when robots.txt allows it', async () => {
+            const { options, requests } = setup(
+                {
+                    'https://d1.awsstatic.com/robots.txt': () =>
+                        new Response('User-agent: *\nDisallow: /other', { status: 200 }),
+                    [GUIDE_URL]: () => new Response(new Uint8Array([1, 2, 3]), { status: 200 }),
+                },
+                { sources: [], guide },
+            );
+
+            const result = await fetchSources(options);
+
+            expect(requests.map((request) => request.url)).toEqual(['https://d1.awsstatic.com/robots.txt', GUIDE_URL]);
+            expect(result.guide).toMatchObject({ status: 'changed' });
+        });
+    });
+
     it('reports an exam guide whose bytes no longer match the blueprint hash', async () => {
         const guideUrl = 'https://d1.awsstatic.com/guide.pdf';
         const { options } = setup(

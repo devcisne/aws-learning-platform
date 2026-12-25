@@ -6,6 +6,8 @@ import { optionLetter } from './quiz-question-card';
 
 type QuizSummaryProps = {
     attempt: CompletedAttemptDto;
+    // Who is signed in, built on the server by the page.
+    authBar: JSX.Element;
 };
 
 const reviewBadge = (entry: ReviewEntryDto): { label: string; className: string } => {
@@ -57,12 +59,13 @@ const ReviewOptions = ({ question, entry }: { question: QuestionDto; entry: Revi
     </ul>
 );
 
-export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
+export const QuizSummary = ({ attempt, authBar }: QuizSummaryProps): JSX.Element => {
     const { result } = attempt;
     const questions = new Map(attempt.questions.map(({ question }) => [question.key, question]));
 
     return (
         <main className="app-shell">
+            <div className="mb-3">{authBar}</div>
             <Link href="/quiz/start" className="text-sm text-blue-600 hover:underline">
                 ← Back to quiz start
             </Link>

@@ -13,6 +13,10 @@ The system SHALL model content as Exam -> Domains (unique `slug`, `weightPercent
 - **WHEN** two topics in different domains use the same slug
 - **THEN** content validation fails naming the slug
 
+#### Scenario: Slug that is not kebab-case
+- **WHEN** a domain, topic or lesson slug contains anything but lowercase letters, digits and single hyphens
+- **THEN** content validation fails naming the slug and the file
+
 ### Requirement: List exam domains with topics
 The system SHALL list the exam's domains and their topics.
 

@@ -55,6 +55,21 @@ describe('allocateDomainQuotas', () => {
         expect(Object.fromEntries(quotas)).toEqual({ first: 2, second: 1 });
     });
 
+    // 10 × 1/6, 10 × 1/6 and 10 × 4/6 all leave a remainder of exactly 4/6, but in floating point the share 6.666…
+    // and the share 1.666… have different fractional parts, which would let the heaviest domain win the tie.
+    it('breaks ties that floating point would not see as ties, by sortOrder', () => {
+        const quotas = allocateDomainQuotas(
+            [
+                { slug: 'a', weightPercent: 1, sortOrder: 0 },
+                { slug: 'b', weightPercent: 1, sortOrder: 1 },
+                { slug: 'c', weightPercent: 4, sortOrder: 2 },
+            ],
+            10,
+        );
+
+        expect(Object.fromEntries(quotas)).toEqual({ a: 2, b: 2, c: 6 });
+    });
+
     it('always sums to the requested count', () => {
         for (let count = 0; count <= 65; count += 1) {
             expect(total(allocateDomainQuotas(dvaDomains, count))).toBe(count);

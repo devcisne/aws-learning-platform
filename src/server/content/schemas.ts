@@ -14,7 +14,8 @@ const blueprintTaskStatementSchema = z.strictObject({
 const blueprintDomainSchema = z.strictObject({
     slug: z.string(),
     title: z.string(),
-    weightPercent: z.number(),
+    // Whole numbers: the exam's question split is computed with integer arithmetic.
+    weightPercent: z.int().min(0),
     sortOrder: z.number(),
     taskStatements: z.array(blueprintTaskStatementSchema),
 });

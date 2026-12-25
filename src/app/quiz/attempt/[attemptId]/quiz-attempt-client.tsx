@@ -10,14 +10,16 @@ import { useQuizAttemptSession } from './use-quiz-attempt-session';
 
 type QuizAttemptClientProps = {
     attempt: AttemptDto;
+    // Who is signed in, built on the server by the page.
+    authBar: JSX.Element;
 };
 
-export const QuizAttemptClient = ({ attempt }: QuizAttemptClientProps): JSX.Element => {
+export const QuizAttemptClient = ({ attempt, authBar }: QuizAttemptClientProps): JSX.Element => {
     const session = useQuizAttemptSession(attempt);
 
     // Whatever else happened, an attempt that has ended shows its summary, never a question.
     if (attempt.status === 'completed') {
-        return <QuizSummary attempt={attempt} />;
+        return <QuizSummary attempt={attempt} authBar={authBar} />;
     }
 
     const { isExam, currentIndex, totalQuestions, current } = session;
@@ -35,6 +37,8 @@ export const QuizAttemptClient = ({ attempt }: QuizAttemptClientProps): JSX.Elem
 
     return (
         <main className="app-shell">
+            {/* At the top, away from the answer buttons, as on every other page. */}
+            <div className="mb-3">{authBar}</div>
             <Link href="/quiz/start" className="text-sm text-blue-600 hover:underline">
                 ← Back to quiz start
             </Link>

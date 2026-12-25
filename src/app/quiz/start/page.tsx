@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { AuthActions } from '@/components/auth-actions';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
 import { topicChoices } from '@/server/quiz/topic-choices';
@@ -10,11 +11,11 @@ type QuizStartPageProps = {
 };
 
 const QuizStartPage = async ({ searchParams }: QuizStartPageProps): Promise<JSX.Element> => {
-    await requireUser();
+    const user = await requireUser();
     const topics = topicChoices(getCatalog());
     const preset = resolveStartPreset(await searchParams, topics);
 
-    return <QuizStartClient topics={topics} preset={preset} />;
+    return <QuizStartClient topics={topics} preset={preset} authBar={<AuthActions user={user} />} />;
 };
 
 export default QuizStartPage;

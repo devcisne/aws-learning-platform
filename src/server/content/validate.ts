@@ -5,6 +5,7 @@ export type ValidationRule =
     | 'format'
     | 'duplicate-key'
     | 'key-format'
+    | 'slug-format'
     | 'unknown-topic'
     | 'unknown-task-statement'
     | 'missing-citation'
@@ -32,7 +33,8 @@ export type ValidationError = {
     detail: string;
 };
 
-const KEY_FORMAT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// For question keys and for slugs: both end up in addresses and are compared with them as they arrive.
+const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const correctCount = (question: Question): number => question.options.filter((option) => option.isCorrect).length;
 
@@ -92,7 +94,7 @@ const validateQuestions = ({ blueprint, structure, sources, lock, questions }: C
 
         if (seenKeys.has(question.key)) fail('duplicate-key', `key "${question.key}" is used more than once`);
         seenKeys.add(question.key);
-        if (!KEY_FORMAT.test(question.key)) fail('key-format', `key "${question.key}" must be lowercase kebab-case`);
+        if (!KEBAB_CASE.test(question.key)) fail('key-format', `key "${question.key}" must be lowercase kebab-case`);
 
         const format = formatError(question);
         if (format) fail('format', format);
@@ -137,9 +139,36 @@ const validateQuestions = ({ blueprint, structure, sources, lock, questions }: C
 
 const lessonFilePath = (lessonId: string): string => `lessons/${lessonId}.md`;
 
+// Pages compare a slug with the address as it arrives, undecoded, so a slug must survive the trip through a URL
+// unchanged: kebab-case, like question keys.
+const slugFormatErrors = (
+    entries: readonly { kind: string; slug: string; subject: string; file: string }[],
+): ValidationError[] =>
+    entries
+        .filter(({ slug }) => !KEBAB_CASE.test(slug))
+        .map(({ kind, slug, subject, file }) => ({
+            subject,
+            rule: 'slug-format',
+            detail: `${kind} slug "${slug}" in ${file} must be lowercase kebab-case`,
+        }));
+
 // Topic slugs are unique across the exam and lesson slugs per topic, because URLs and attempts refer to them.
 const validateStructure = ({ blueprint, structure, lessonBodies }: ContentFiles): ValidationError[] => {
-    const errors: ValidationError[] = [];
+    const errors: ValidationError[] = slugFormatErrors([
+        ...blueprint.domains.map(({ slug }) => ({ kind: 'domain', slug, subject: slug, file: 'blueprint.json' })),
+        ...structure.domains.flatMap((domain) => [
+            { kind: 'domain', slug: domain.slug, subject: domain.slug, file: 'structure.json' },
+            ...domain.topics.flatMap((topic) => [
+                { kind: 'topic', slug: topic.slug, subject: topic.slug, file: 'structure.json' },
+                ...topic.lessons.map((lesson) => ({
+                    kind: 'lesson',
+                    slug: lesson.slug,
+                    subject: `${topic.slug}/${lesson.slug}`,
+                    file: 'structure.json',
+                })),
+            ]),
+        ]),
+    ]);
     const blueprintDomains = new Set(blueprint.domains.map((domain) => domain.slug));
     const seenDomains = new Set<string>();
     const domainOfTopic = new Map<string, string>();

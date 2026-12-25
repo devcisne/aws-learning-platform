@@ -8,7 +8,7 @@ import type { AnswerResultDto } from '@/server/quiz/dto';
 import { finishAttempt } from '@/server/quiz/finish';
 import { attemptPath } from '@/server/paths';
 import { quizDeps } from '@/server/quiz/quiz-deps';
-import type { AnswerInput, AttemptRefInput, StartAttemptInput } from '@/server/quiz/schemas';
+import type { AnswerInput, FinishAttemptInput, StartAttemptInput } from '@/server/quiz/schemas';
 import { startAttempt } from '@/server/quiz/start';
 
 // A Server Action is a public endpoint however it is called, so each one starts by checking the session itself, and
@@ -32,7 +32,7 @@ export const submitAnswer = async (input: AnswerInput): Promise<ActionResult<Ans
     return toActionResult(() => answerQuestion(quizDeps(), session.data.id, input));
 };
 
-export const finishQuiz = async (input: AttemptRefInput): Promise<ActionResult> => {
+export const finishQuiz = async (input: FinishAttemptInput): Promise<ActionResult> => {
     const session = await requireUserForAction();
     if (!session.ok) return session;
     return toActionResult(async (): Promise<undefined> => {

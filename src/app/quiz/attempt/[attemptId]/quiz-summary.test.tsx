@@ -3,9 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { QuizSummary } from './quiz-summary';
 import { completed } from './test-attempts';
 
+const AUTH_BAR = <p>Signed in as Ada</p>;
+
 describe('QuizSummary', () => {
+    it('shows the bar the page gave it', () => {
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
+
+        expect(screen.getByText('Signed in as Ada')).toBeInTheDocument();
+    });
+
     it('renders the per-domain breakdown', () => {
-        render(<QuizSummary attempt={completed('manual')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         const table = screen.getByRole('table', { name: /results by domain/i });
         const rows = within(table).getAllByRole('row').slice(1);
@@ -18,26 +26,26 @@ describe('QuizSummary', () => {
     });
 
     it('marks an attempt that ended because time ran out', () => {
-        render(<QuizSummary attempt={completed('expired')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('expired')} />);
 
         expect(screen.getByText(/time ran out/i)).toBeInTheDocument();
     });
 
     it('does not show the time-out badge for a manual finish', () => {
-        render(<QuizSummary attempt={completed('manual')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         expect(screen.queryByText(/time ran out/i)).not.toBeInTheDocument();
     });
 
     it('shows the score and the time used', () => {
-        render(<QuizSummary attempt={completed('manual')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         expect(screen.getByText(/score: 1\/2 \(50%\)/i)).toBeInTheDocument();
         expect(screen.getByText(/time used: 0:04:00/i)).toBeInTheDocument();
     });
 
     it('labels unanswered questions in the review', () => {
-        render(<QuizSummary attempt={completed('manual')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         const skipped = screen.getByText('Skipped question').closest('article');
         expect(skipped).not.toBeNull();
@@ -47,7 +55,7 @@ describe('QuizSummary', () => {
     });
 
     it('shows the texts of the options in the order of the attempt, not only their ids', () => {
-        render(<QuizSummary attempt={completed('manual')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         const answered = screen.getByText('Answered question').closest('article') as HTMLElement;
         const options = within(answered).getAllByRole('listitem');
@@ -60,7 +68,7 @@ describe('QuizSummary', () => {
     });
 
     it('says in words which option was chosen and which was correct', () => {
-        render(<QuizSummary attempt={completed('manual')} />);
+        render(<QuizSummary authBar={AUTH_BAR} attempt={completed('manual')} />);
 
         const answered = screen.getByText('Answered question').closest('article') as HTMLElement;
         const [first, second] = within(answered).getAllByRole('listitem');

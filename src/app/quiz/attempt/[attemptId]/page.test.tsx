@@ -1,5 +1,6 @@
 // @vitest-environment node
 import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { register } from '@/server/auth/register';
 import { createTestAuthDeps, validRegistration } from '@/server/auth/test-support';
@@ -26,7 +27,9 @@ const signIn = async (): Promise<string> => {
     return user.id;
 };
 
-const openPage = (attemptId: string): Promise<ReactElement<{ attempt: { id: string; status: string } }>> =>
+type PageProps = { attempt: { id: string; status: string }; authBar: ReactElement };
+
+const openPage = (attemptId: string): Promise<ReactElement<PageProps>> =>
     QuizAttemptPage({ params: Promise.resolve({ attemptId }) }) as never;
 
 beforeEach(() => {
@@ -54,6 +57,23 @@ describe('the quiz attempt page', () => {
 
         expect(page.props.attempt).toMatchObject({ id: started.id, status: 'completed' });
     });
+
+    it.each(['running', 'finished'])(
+        'hands over the bar that shows who is signed in for a %s attempt',
+        async (state) => {
+            const userId = await signIn();
+            const started = await startAttempt(quiz, userId, { mode: 'mixed', limit: 2 });
+            if (state === 'finished') await finishAttempt(quiz, userId, { attemptId: started.id });
+
+            const page = await openPage(started.id);
+
+            const bar = renderToStaticMarkup(page.props.authBar);
+            expect(bar).toContain('Signed in as Ada Lovelace');
+            expect(bar).toContain('Logout');
+            // The user is not handed to the client component: the bar is built on the server, so only its markup is sent.
+            expect(page.props).not.toHaveProperty('user');
+        },
+    );
 
     it('shows the not-found page for an attempt that does not exist', async () => {
         await signIn();

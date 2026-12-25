@@ -37,6 +37,15 @@ describe('the domain page', () => {
         await expect(openPage('security')).rejects.toEqual(new Redirected('/auth/login'));
     });
 
+    it('shows who is signed in, with a way to log out', async () => {
+        await signIn();
+
+        render(await openPage('security'));
+
+        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+    });
+
     it('lists the topics of the domain in order, each linking to the topic by its slug', async () => {
         await signIn();
 

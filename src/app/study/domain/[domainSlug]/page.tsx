@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
+import { AuthActions } from '@/components/auth-actions';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
 import { studyTopicPath } from '@/server/paths';
@@ -10,13 +11,16 @@ type DomainPageProps = {
 };
 
 const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => {
-    await requireUser();
+    const user = await requireUser();
     const { domainSlug } = await params;
     const domain = getCatalog().domains.find((candidate) => candidate.slug === domainSlug);
     if (!domain) notFound();
 
     return (
         <main className="app-shell">
+            <div className="mb-3">
+                <AuthActions user={user} />
+            </div>
             <Link href="/study" className="text-sm text-blue-600 hover:underline">
                 ← Back to study
             </Link>

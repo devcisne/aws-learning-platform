@@ -5,6 +5,7 @@ import {
     DEFAULT_EXAM_QUESTION_LIMIT,
     DEFAULT_QUESTION_LIMIT,
     defaultLimitFor,
+    finishAttemptSchema,
     startAttemptSchema,
 } from './schemas';
 
@@ -81,6 +82,15 @@ describe('answerSchema', () => {
             expect(answerSchema.safeParse({ ...valid, ...override }).success).toBe(false);
         },
     );
+});
+
+describe('finishAttemptSchema', () => {
+    it('needs an attempt id, and takes an optional automatic flag', () => {
+        expect(finishAttemptSchema.safeParse({ attemptId: 'x' }).success).toBe(true);
+        expect(finishAttemptSchema.safeParse({ attemptId: 'x', automatic: true }).success).toBe(true);
+        expect(finishAttemptSchema.safeParse({ attemptId: '' }).success).toBe(false);
+        expect(finishAttemptSchema.safeParse({ attemptId: 'x', automatic: 'yes' }).success).toBe(false);
+    });
 });
 
 describe('attemptRefSchema', () => {

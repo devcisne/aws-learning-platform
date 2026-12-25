@@ -25,10 +25,13 @@ export type SourceFetchResult = {
 };
 
 export type GuideFetchResult = {
-    status: 'unchanged' | 'changed' | 'failed';
+    status: 'unchanged' | 'changed' | 'skipped' | 'failed';
     sha256?: string;
     detail?: string;
 };
+
+// Why a URL was not requested.
+type RobotsRefusal = { status: 'failed' | 'skipped'; detail: string };
 
 export type FetchSourcesResult = {
     lock: SourcesLock;
@@ -89,16 +92,21 @@ export const fetchSources = async (options: FetchSourcesOptions): Promise<FetchS
         return disallowsByHost.get(url.host) ?? null;
     };
 
-    for (const source of options.sources) {
-        const url = new URL(source.url);
+    // The one rule for every URL this tool requests, sources and exam guide alike: why it must not be requested, or
+    // null when it may be.
+    const robotsRefusal = async (url: URL): Promise<RobotsRefusal | null> => {
         const disallows = await getDisallows(url);
-
-        if (disallows === null) {
-            results.push({ sourceId: source.id, status: 'failed', detail: 'robots.txt unavailable' });
-            continue;
-        }
+        if (disallows === null) return { status: 'failed', detail: 'robots.txt unavailable' };
         if (disallows.some((prefix) => url.pathname.startsWith(prefix))) {
-            results.push({ sourceId: source.id, status: 'skipped', detail: 'disallowed by robots.txt' });
+            return { status: 'skipped', detail: 'disallowed by robots.txt' };
+        }
+        return null;
+    };
+
+    for (const source of options.sources) {
+        const refusal = await robotsRefusal(new URL(source.url));
+        if (refusal) {
+            results.push({ sourceId: source.id, ...refusal });
             continue;
         }
 
@@ -145,21 +153,28 @@ export const fetchSources = async (options: FetchSourcesOptions): Promise<FetchS
     let guide: GuideFetchResult | undefined;
     if (options.guide) {
         try {
-            await getDisallows(new URL(options.guide.url));
-            const response = await request(options.guide.url);
-            if (!response.ok) {
-                guide = { status: 'failed', detail: `HTTP ${response.status}` };
+            const refusal = await robotsRefusal(new URL(options.guide.url));
+            if (refusal) {
+                guide = refusal;
             } else {
-                const sha256 = createHash('sha256')
-                    .update(Buffer.from(await response.arrayBuffer()))
-                    .digest('hex');
-                guide = { status: sha256 === options.guide.sha256 ? 'unchanged' : 'changed', sha256 };
+                const response = await request(options.guide.url);
+                if (!response.ok) {
+                    guide = { status: 'failed', detail: `HTTP ${response.status}` };
+                } else {
+                    const sha256 = createHash('sha256')
+                        .update(Buffer.from(await response.arrayBuffer()))
+                        .digest('hex');
+                    guide = { status: sha256 === options.guide.sha256 ? 'unchanged' : 'changed', sha256 };
+                }
             }
         } catch (error) {
             guide = { status: 'failed', detail: String(error) };
         }
     }
 
-    const ok = results.every((result) => result.status !== 'failed') && (!guide || guide.status === 'unchanged');
+    // A skipped page is not a failure, for a source or for the guide: the site asked not to be fetched.
+    const ok =
+        results.every((result) => result.status !== 'failed') &&
+        (!guide || guide.status === 'unchanged' || guide.status === 'skipped');
     return { lock, results, guide, ok };
 };

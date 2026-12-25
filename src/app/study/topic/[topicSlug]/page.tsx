@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
+import { AuthActions } from '@/components/auth-actions';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
 import { topicQuizPath } from '@/server/paths';
@@ -10,7 +11,7 @@ type TopicPageProps = {
 };
 
 const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
-    await requireUser();
+    const user = await requireUser();
     const { topicSlug } = await params;
     const topic = getCatalog().topicBySlug(topicSlug);
     if (!topic) notFound();
@@ -18,6 +19,9 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
     if (topic.lessons.length === 0) {
         return (
             <main className="app-shell">
+                <div className="mb-3">
+                    <AuthActions user={user} />
+                </div>
                 <Link href="/study" className="text-sm text-blue-600 hover:underline">
                     ← Back to study
                 </Link>
@@ -31,6 +35,9 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
 
     return (
         <main className="app-shell">
+            <div className="mb-3">
+                <AuthActions user={user} />
+            </div>
             <Link href="/study" className="text-sm text-blue-600 hover:underline">
                 ← Back to study
             </Link>

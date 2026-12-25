@@ -96,6 +96,26 @@ describe('the study page', () => {
         );
     });
 
+    it('lists the topics of each domain as links to their pages, in the domain they belong to', async () => {
+        await signIn();
+
+        await showPage();
+
+        const cards = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.closest('section'));
+        expect(
+            cards.map((card) =>
+                within(card ?? document.body)
+                    .getAllByRole('link', { name: /topic$/ })
+                    .map((link) => [link.textContent, link.getAttribute('href')]),
+            ),
+        ).toEqual([
+            [['Development topic', '/study/topic/development-topic']],
+            [['Security topic', '/study/topic/security-topic']],
+            [['Deployment topic', '/study/topic/deployment-topic']],
+            [['Troubleshooting topic', '/study/topic/troubleshooting-topic']],
+        ]);
+    });
+
     it('shows the progress and the recommendations of the signed-in user', async () => {
         const userId = await signIn();
 

@@ -13,6 +13,8 @@ import { normalizeQuestionLimit, useQuizStartForm } from './use-quiz-start-form'
 type QuizStartClientProps = {
     topics: TopicChoiceDto[];
     preset: StartPreset;
+    // Who is signed in, built on the server by the page.
+    authBar: JSX.Element;
 };
 
 // The topics grouped under their domain, in the order they came in.
@@ -24,7 +26,7 @@ const groupByDomain = (topics: TopicChoiceDto[]): { domainTitle: string; topics:
     return [...groups].map(([domainTitle, inDomain]) => ({ domainTitle, topics: inDomain }));
 };
 
-export const QuizStartClient = ({ topics, preset }: QuizStartClientProps): JSX.Element => {
+export const QuizStartClient = ({ topics, preset, authBar }: QuizStartClientProps): JSX.Element => {
     const {
         form: {
             register,
@@ -46,7 +48,8 @@ export const QuizStartClient = ({ topics, preset }: QuizStartClientProps): JSX.E
 
     return (
         <main className="app-shell">
-            <div className="glass-card p-6 md:p-8">
+            {authBar}
+            <div className="glass-card mt-4 p-6 md:p-8">
                 <Link href="/study" className="text-sm text-blue-600 hover:underline">
                     ← Back to study
                 </Link>

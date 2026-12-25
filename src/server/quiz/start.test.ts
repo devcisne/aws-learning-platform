@@ -89,6 +89,38 @@ describe('startAttempt', () => {
             expect(countByDomain(questionKeysOf(attempt))).toEqual([3, 3, 2, 2]);
         });
 
+        it('follows the weights of the blueprint, not fixed ones', async () => {
+            const reweighted = catalogOf([10, 10, 10, 10]);
+            const weights = [10, 10, 10, 70];
+            const deps = createTestQuizDeps({
+                catalog: {
+                    ...reweighted,
+                    domains: reweighted.domains.map((domain, index) => ({
+                        ...domain,
+                        weightPercent: weights[index] ?? 0,
+                    })),
+                },
+            });
+
+            const attempt = await startAttempt(deps, USER_ID, { mode: 'exam', limit: 10 });
+
+            expect(countByDomain(questionKeysOf(attempt))).toEqual([1, 1, 1, 7]);
+        });
+
+        it('picks at random within a domain, so each question has a chance', async () => {
+            const developmentQuestions = new Set<string>();
+            for (let seed = 1; seed <= 40; seed += 1) {
+                const deps = createTestQuizDeps({ random: seededRandom(seed) });
+                const attempt = await startAttempt(deps, USER_ID, { mode: 'exam', limit: 10 });
+                for (const key of questionKeysOf(attempt)) {
+                    if (key.startsWith('development-')) developmentQuestions.add(key);
+                }
+            }
+
+            // The domain has 10 questions and each exam takes 3: taking the first 3 every time would show only 3.
+            expect(developmentQuestions.size).toBe(10);
+        });
+
         it('tops up a domain that runs short from the other domains', async () => {
             const deps = createTestQuizDeps({ catalog: catalogOf([1, 10, 10, 10]) });
 

@@ -125,6 +125,10 @@ The system SHALL let a user finish their attempt. It SHALL mark the attempt `com
 - **WHEN** a user finishes an attempt before any deadline
 - **THEN** `finishReason` is `manual`
 
+#### Scenario: Countdown reaches zero too early
+- **WHEN** the page finishes an exam automatically because the device clock is wrong, before `expiresAt`
+- **THEN** the finish is refused as a conflict, the attempt stays in progress, and the page shows the corrected remaining time
+
 #### Scenario: Finish twice
 - **WHEN** the attempt is already completed
 - **THEN** the request is refused as a conflict and the stored result is unchanged

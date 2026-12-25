@@ -81,6 +81,37 @@ describe('ProgressPanel', () => {
         expect(within(recent ?? document.body).getAllByRole('listitem')).toHaveLength(2);
     });
 
+    describe('with filters', () => {
+        // A topic attempt on 1 December, a mixed one on 10 December and an exam on 20 December, with 1, 2 and 3 answers.
+        const playThreeAttempts = async (): Promise<void> => {
+            clock.set(Date.UTC(2026, 11, 1, 12));
+            await playAttempt(quiz, USER_ID, { mode: 'topic', correct: 1 });
+            clock.set(Date.UTC(2026, 11, 10, 12));
+            await playAttempt(quiz, USER_ID, { mode: 'mixed', correct: 2 });
+            clock.set(Date.UTC(2026, 11, 20, 12));
+            await playAttempt(quiz, USER_ID, { mode: 'exam', questions: 3, correct: 3 });
+        };
+        const answered = (): string | null => screen.getByText('Questions answered').parentElement?.textContent ?? null;
+
+        it('counts only the attempts of the chosen mode', async () => {
+            await playThreeAttempts();
+
+            await open(USER_ID, { mode: 'mixed', recentLimit: 10 });
+
+            expect(answered()).toContain('2');
+            expect(screen.getByText('Completed attempts').parentElement).toHaveTextContent('1');
+        });
+
+        it('counts only the attempts from the first day and up to the last day, both included', async () => {
+            await playThreeAttempts();
+
+            await open(USER_ID, { from: '2026-12-10', to: '2026-12-10', recentLimit: 10 });
+
+            expect(answered()).toContain('2');
+            expect(screen.getByText('Completed attempts').parentElement).toHaveTextContent('1');
+        });
+    });
+
     it('writes the time of an attempt in UTC for a browser that never runs scripts', async () => {
         clock.set(Date.UTC(2026, 11, 24, 15, 0));
         await playAttempt(quiz, USER_ID, { correct: 1 });

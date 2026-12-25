@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { answerQuestion } from './answer';
 import { finalizeOverdueExams } from './finalize-overdue-exams';
 import { finishAttempt } from './finish';
+import { readAttempt } from './read';
 import { startAttempt } from './start';
 import {
     catalogOf,
@@ -61,6 +62,53 @@ describe('finishAttempt', () => {
         const attempt = await finish(id);
 
         expect(attempt).toMatchObject({ status: 'completed', finishReason: 'expired', finishedAt: DEADLINE });
+    });
+
+    describe('an automatic finish, sent by the page when its countdown reaches zero', () => {
+        const finishAutomatically = (attemptId: string) => finishAttempt(deps, USER_ID, { attemptId, automatic: true });
+
+        it('ends the exam as expired once the deadline has been reached', async () => {
+            const { id } = await startAttempt(deps, USER_ID, { mode: 'exam' });
+            clock.set(DEADLINE + SECOND);
+
+            const attempt = await finishAutomatically(id);
+
+            expect(attempt).toMatchObject({ status: 'completed', finishReason: 'expired', finishedAt: DEADLINE });
+        });
+
+        it('is refused as a conflict before the deadline, and changes nothing', async () => {
+            const { id } = await startAttempt(deps, USER_ID, { mode: 'exam' });
+            clock.set(DEADLINE - SECOND);
+            const stored = storedAttempt(deps.db, id);
+
+            const failure = await failureOf(finishAutomatically(id));
+
+            expect(failure.code).toBe('conflict');
+            expect(storedAttempt(deps.db, id)).toEqual(stored);
+            expect(stored.status).toBe('in_progress');
+        });
+
+        it('is refused for a quiz that has no deadline', async () => {
+            const { id } = await startAttempt(deps, USER_ID, { mode: 'mixed' });
+            clock.set(START + 24 * 60 * MINUTE);
+
+            const failure = await failureOf(finishAutomatically(id));
+
+            expect(failure.code).toBe('conflict');
+            expect(storedAttempt(deps.db, id).status).toBe('in_progress');
+        });
+    });
+
+    it('shows the options of every question in the order they had during the attempt', async () => {
+        const { id, questions } = await startAttempt(deps, USER_ID, { mode: 'exam' });
+        const optionOrder = (attempt: { questions: typeof questions }): string[][] =>
+            attempt.questions.map(({ question }) => question.options.map((option) => option.id));
+        const during = optionOrder({ questions });
+
+        const finished = await finish(id);
+
+        expect(optionOrder(finished)).toEqual(during);
+        expect(optionOrder(await readAttempt(deps, USER_ID, { attemptId: id }))).toEqual(during);
     });
 
     it('records a manual finish just before the deadline', async () => {
