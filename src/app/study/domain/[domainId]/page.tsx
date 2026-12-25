@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { JSX } from 'react';
 import { ExamCode } from '@/types/exam';
+import { requireUser } from '@/server/auth/request-session';
 import { fetchExamDomains } from '../../../../lib/content-api';
 
 type DomainPageProps = {
@@ -8,6 +9,7 @@ type DomainPageProps = {
 };
 
 const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => {
+    await requireUser();
     const { domainId } = await params;
     const data = await fetchExamDomains(ExamCode.DVA_C02);
 

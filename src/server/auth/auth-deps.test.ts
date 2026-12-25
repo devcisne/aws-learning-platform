@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isSignupAllowed } from './auth-deps';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isSignupAllowed, signupAllowed } from './auth-deps';
 import { BCRYPT_COST } from './password';
 
 describe('isSignupAllowed', () => {
@@ -9,6 +9,23 @@ describe('isSignupAllowed', () => {
 
     it.each([undefined, '', 'false', 'TRUE', 'True', '1', 'yes', ' true', 'true '])('is false for %j', (setting) => {
         expect(isSignupAllowed(setting)).toBe(false);
+    });
+});
+
+describe('signupAllowed', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
+    it('reads the setting each time it is called, so changing it needs no rebuild', () => {
+        vi.stubEnv('ALLOW_SIGNUP', 'true');
+        expect(signupAllowed()).toBe(true);
+
+        vi.stubEnv('ALLOW_SIGNUP', 'false');
+        expect(signupAllowed()).toBe(false);
+
+        vi.stubEnv('ALLOW_SIGNUP', undefined);
+        expect(signupAllowed()).toBe(false);
     });
 });
 

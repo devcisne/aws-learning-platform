@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import type { QuizMode } from '@/types/quiz';
 import { AuthActions } from '@/components/auth-actions';
 import { ProgressDashboardPanel } from '@/components/me-panels';
+import { requireUser } from '@/server/auth/request-session';
 
 type ProgressPageProps = {
     searchParams: Promise<{
@@ -14,6 +15,7 @@ type ProgressPageProps = {
 };
 
 const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.Element> => {
+    const user = await requireUser();
     const query = await searchParams;
     const recentLimit = Number(query.recentLimit ?? 10);
     const filters = {
@@ -25,7 +27,7 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.El
 
     return (
         <main className="app-shell">
-            <AuthActions />
+            <AuthActions user={user} />
 
             <section className="glass-card mt-4 p-6 md:p-8">
                 <Link href="/study" className="text-sm text-blue-600 hover:underline">

@@ -4,8 +4,10 @@ import { ExamCode } from '@/types/exam';
 import { fetchExamDomains } from '../../lib/content-api';
 import { AuthActions } from '@/components/auth-actions';
 import { StudyProgressPanel, StudyRecommendationsPanel } from '@/components/me-panels';
+import { requireUser } from '@/server/auth/request-session';
 
 const StudyPage = async (): Promise<JSX.Element> => {
+    const user = await requireUser();
     const data = await fetchExamDomains(ExamCode.DVA_C02);
 
     if (data.domains.length === 0) {
@@ -21,7 +23,7 @@ const StudyPage = async (): Promise<JSX.Element> => {
 
     return (
         <main className="app-shell">
-            <AuthActions />
+            <AuthActions user={user} />
             <section className="glass-card mt-4 p-6 md:p-8">
                 <h1 className="page-title">{data.exam.title}</h1>
                 <p className="page-subtitle">Exam code: {data.exam.code}</p>

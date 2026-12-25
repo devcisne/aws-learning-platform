@@ -2,45 +2,27 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { register } from './register';
 import { createTestAuthDeps, START, validRegistration } from './test-support';
 import type { AuthDeps } from './types';
+import { cookieJar as jar } from '@/test/next-mocks';
 
-type CookieOptions = { httpOnly?: boolean; sameSite?: string; path?: string; secure?: boolean; expires?: Date };
-
-// A stand-in for the request's cookie jar, which only exists inside Next.js.
-const jar = vi.hoisted(() => ({
-    values: new Map<string, string>(),
-    set: vi.fn<(name: string, value: string, options: CookieOptions) => void>(),
-    delete: vi.fn<(name: string) => void>(),
-}));
-
-// `redirect` never returns: it throws, which Next.js turns into a redirect response.
-class Redirected extends Error {
-    constructor(readonly path: string) {
-        super(`redirected to ${path}`);
-    }
-}
+vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
+vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
 
 // Replaced before each test. The mock below reads it only when `authDeps` is called, after it is assigned.
 let deps: AuthDeps = createTestAuthDeps();
 
-vi.mock('next/headers', () => ({
-    cookies: (): Promise<unknown> =>
-        Promise.resolve({
-            get: (name: string) => (jar.values.has(name) ? { name, value: jar.values.get(name) } : undefined),
-            set: jar.set,
-            delete: jar.delete,
-        }),
-}));
-vi.mock('next/navigation', () => ({
-    redirect: (path: string): never => {
-        throw new Redirected(path);
-    },
-}));
 vi.mock('./auth-deps', () => ({
     authDeps: (): AuthDeps => deps,
 }));
 
-const { clearSessionCookie, getCurrentUser, requireUser, requireUserForAction, setSessionCookie, SESSION_COOKIE } =
-    await import('./request-session');
+const {
+    clearSessionCookie,
+    getCurrentUser,
+    redirectIfSignedIn,
+    requireUser,
+    requireUserForAction,
+    setSessionCookie,
+    SESSION_COOKIE,
+} = await import('./request-session');
 
 const signedInUser = async (): Promise<{ token: string; expiresAt: number }> => {
     const { session } = await register(deps, validRegistration);
@@ -50,9 +32,7 @@ const signedInUser = async (): Promise<{ token: string; expiresAt: number }> => 
 
 beforeEach(() => {
     deps = createTestAuthDeps({ allowSignup: true });
-    jar.values.clear();
-    jar.set.mockClear();
-    jar.delete.mockClear();
+    jar.reset();
 });
 
 afterEach(() => {
@@ -130,6 +110,21 @@ describe('requireUser', () => {
 
         jar.values.set(SESSION_COOKIE, 'unknown-token');
         await expect(requireUser()).rejects.toMatchObject({ path: '/auth/login' });
+    });
+});
+
+describe('redirectIfSignedIn', () => {
+    it('sends a signed-in user to the study page', async () => {
+        await signedInUser();
+
+        await expect(redirectIfSignedIn()).rejects.toMatchObject({ path: '/study' });
+    });
+
+    it('lets a visitor without a valid session through', async () => {
+        await expect(redirectIfSignedIn()).resolves.toBeUndefined();
+
+        jar.values.set(SESSION_COOKIE, 'unknown-token');
+        await expect(redirectIfSignedIn()).resolves.toBeUndefined();
     });
 });
 

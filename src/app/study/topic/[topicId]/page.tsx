@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { JSX } from 'react';
+import { requireUser } from '@/server/auth/request-session';
 import { fetchTopicLessons } from '../../../../lib/content-api';
 
 type TopicPageProps = {
@@ -7,6 +8,7 @@ type TopicPageProps = {
 };
 
 const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
+    await requireUser();
     const { topicId } = await params;
     const data = await fetchTopicLessons(topicId);
 

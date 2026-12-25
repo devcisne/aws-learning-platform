@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { sessions, users } from '../db/schema';
 import { createTestDatabase } from '../db/test-database';
 import { DomainError } from '../errors';
 import type { AuthDeps } from './types';
@@ -14,6 +15,12 @@ export const createTestAuthDeps = (overrides: Partial<AuthDeps> = {}): AuthDeps 
     randomBytes,
     allowSignup: false,
     ...overrides,
+});
+
+// What is stored, for tests outside src/server, which may not read the database themselves.
+export const storedAccounts = async (deps: AuthDeps): Promise<{ users: number; sessionExpiries: number[] }> => ({
+    users: (await deps.db.select().from(users)).length,
+    sessionExpiries: (await deps.db.select().from(sessions)).map((session) => session.expiresAt),
 });
 
 // The DomainError an operation fails with. Anything else, or no failure, fails the test.

@@ -10,6 +10,7 @@ import type { AuthSession, AuthUser } from './types';
 // sessions are in ./session, which does not know about Next.js.
 export const SESSION_COOKIE = 'session';
 export const LOGIN_PATH = '/auth/login';
+export const STUDY_PATH = '/study';
 
 // Setting and clearing the cookie only works inside a Server Action or route handler.
 export const setSessionCookie = async ({ token, expiresAt }: AuthSession): Promise<void> => {
@@ -39,6 +40,11 @@ export const requireUser = async (): Promise<AuthUser> => {
     const user = await getCurrentUser();
     if (!user) redirect(LOGIN_PATH);
     return user;
+};
+
+// For the login and registration pages: someone who is already signed in has nothing to do there.
+export const redirectIfSignedIn = async (): Promise<void> => {
+    if (await getCurrentUser()) redirect(STUDY_PATH);
 };
 
 // For Server Actions, which must answer the caller instead of redirecting it. Every action starts with this.
