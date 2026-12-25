@@ -46,9 +46,9 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 7. Remove the old stack
 
-- [ ] 7.1 Delete `apps/`, `packages/`, Turborepo and unused dependencies; verify a clean install, `pnpm build`, `pnpm lint` and `pnpm test` pass and a search finds no reference to the removed packages or port 4000
+- [x] 7.1 Delete `apps/`, `packages/`, Turborepo and unused dependencies; verify a clean install, `pnpm build`, `pnpm lint` and `pnpm test` pass and a search finds no reference to the removed packages or port 4000
 - [ ] 7.2 Write a README with setup, commands and settings, and update `.env.example`; verify by following it from a fresh clone to a logged-in session
-- [ ] 7.3 Update AGENTS.md and `openspec/config.yaml` to describe the result instead of the migration; verify the listed commands run
+- [x] 7.3 Update AGENTS.md and `openspec/config.yaml` to describe the result instead of the migration; verify the listed commands run
 - [ ] 7.4 Gate for group 7 from a clean install
 
 ## 8. Acceptance
@@ -62,5 +62,5 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 - The owner tries the app and approves the merge to `main`.
 - Update the Purpose text of the `auth`, `study-content` and `question-bank` specs, which still describe tokens, seeding and reseeding, then archive this change.
-- Delete the old database file after approval.
+- The old database file is already deleted, with the owner's approval.
 - Next changes: CI and browser tests, content, deployment (including login throttling).

@@ -4,9 +4,9 @@ A private study app for the AWS Certified Developer – Associate exam (DVA-C02)
 
 Product context, architecture rules and roadmap: `openspec/config.yaml`. Required behavior: `openspec/specs/`.
 
-## Status
+## Architecture
 
-The repo is moving from a NestJS + Next.js monorepo to one Next.js app (change `merge-into-single-app`). Until that lands, `apps/api` and `apps/web` are the running code. Do not add features to them.
+One Next.js app at the repo root with SQLite (Drizzle) and no HTTP API. Pages call domain functions in `src/server`; Server Actions handle changes. Content lives in `content/dva-c02`. Setup, settings and commands are in `README.md`.
 
 ## Who does what
 
@@ -23,11 +23,12 @@ The repo is moving from a NestJS + Next.js monorepo to one Next.js app (change `
 
 Ask Diego before: committing, merging to `main`, pushing, deploying, spending money, or deleting data.
 
-## Commands (current code)
+## Commands
 
-- `pnpm build`, `pnpm lint`
-- `pnpm --dir apps/api test --run`, `pnpm --dir apps/web test --run`
-- `pnpm --dir apps/api content:validate`, `content:check`, `content:fetch`
+- `pnpm check`: the gate (format check, lint, type check, tests, build)
+- `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`
+- `pnpm content:validate`, `content:check`, `content:fetch`, `content:hashes`
+- `pnpm db:migrate`, `pnpm db:generate`, `pnpm account:set <email>`
 - `openspec validate --all --strict`
 
 ## Rules

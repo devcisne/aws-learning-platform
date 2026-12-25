@@ -46,19 +46,17 @@ export const startAttempt = async (deps: QuizDeps, userId: string, input: unknow
     };
     // The position is the order the user sees the questions in, and the options inside each snapshot are already
     // shuffled.
-    const rows = selected.map(
-        (scoped, position): AttemptQuestionRow => ({
-            attemptId: attempt.id,
-            position,
-            questionKey: scoped.question.key,
-            topicSlug: scoped.topic.slug,
-            domainSlug: scoped.domain.slug,
-            snapshot: buildSnapshot(scoped, deps.random),
-            selectedOptionIds: null,
-            isCorrect: null,
-            answeredAt: null,
-        }),
-    );
+    const rows = selected.map((scoped, position): AttemptQuestionRow => ({
+        attemptId: attempt.id,
+        position,
+        questionKey: scoped.question.key,
+        topicSlug: scoped.topic.slug,
+        domainSlug: scoped.domain.slug,
+        snapshot: buildSnapshot(scoped, deps.random),
+        selectedOptionIds: null,
+        isCorrect: null,
+        answeredAt: null,
+    }));
 
     // One statement for all the questions, at most 65 rows.
     await inTransaction(

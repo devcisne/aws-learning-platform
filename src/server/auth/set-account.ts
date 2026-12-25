@@ -15,8 +15,7 @@ export type SetAccountInput = {
 };
 
 export type SetAccountOutcome =
-    | { kind: 'created'; user: AuthUser }
-    | { kind: 'password_reset'; user: AuthUser; sessionsEnded: number };
+    { kind: 'created'; user: AuthUser } | { kind: 'password_reset'; user: AuthUser; sessionsEnded: number };
 
 // Lets the command ask for a name only when it is needed.
 export const accountExists = async (db: AppDatabase, email: string): Promise<boolean> => {

@@ -6,8 +6,7 @@ import { checkContent, readContentFiles, type ContentFileTexts } from './load-co
 import type { ValidationError } from './validate';
 
 export type CatalogLoad =
-    | { ok: true; catalog: Catalog; stale: StaleCitation[] }
-    | { ok: false; errors: ValidationError[] };
+    { ok: true; catalog: Catalog; stale: StaleCitation[] } | { ok: false; errors: ValidationError[] };
 
 // Stale questions are reported but still usable: only the owner can refresh them from the documentation.
 export const loadCatalog = (files: ContentFileTexts): CatalogLoad => {

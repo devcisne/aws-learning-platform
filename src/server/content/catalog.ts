@@ -61,24 +61,20 @@ export const buildCatalog = (content: ContentFiles): Catalog => {
 
     const domains = blueprint.domains
         .toSorted((left, right) => left.sortOrder - right.sortOrder)
-        .map(
-            (domain): CatalogDomain => ({
-                slug: domain.slug,
-                title: domain.title,
-                description: structureByDomain.get(domain.slug)?.description ?? null,
-                weightPercent: domain.weightPercent,
-                sortOrder: domain.sortOrder,
-                topics: (structureByDomain.get(domain.slug)?.topics ?? []).map(
-                    (topic): CatalogTopic => ({
-                        slug: topic.slug,
-                        title: topic.title,
-                        description: topic.description,
-                        domainSlug: domain.slug,
-                        lessons: topic.lessons.map((lesson) => lessonWithBody(topic.slug, lesson, lessonBodies)),
-                    }),
-                ),
-            }),
-        );
+        .map((domain): CatalogDomain => ({
+            slug: domain.slug,
+            title: domain.title,
+            description: structureByDomain.get(domain.slug)?.description ?? null,
+            weightPercent: domain.weightPercent,
+            sortOrder: domain.sortOrder,
+            topics: (structureByDomain.get(domain.slug)?.topics ?? []).map((topic): CatalogTopic => ({
+                slug: topic.slug,
+                title: topic.title,
+                description: topic.description,
+                domainSlug: domain.slug,
+                lessons: topic.lessons.map((lesson) => lessonWithBody(topic.slug, lesson, lessonBodies)),
+            })),
+        }));
 
     const data = deepFreeze<CatalogData>({
         exam: { code: blueprint.examCode, title: structure.title, description: structure.description },
