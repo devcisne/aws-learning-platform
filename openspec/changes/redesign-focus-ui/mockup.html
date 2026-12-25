@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Learning Platform: Focus with sidebar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Palette */
+[data-d=b]{--sans:'Figtree',sans-serif;--mono:'IBM Plex Mono',monospace;--head:'Newsreader',serif;--bg:#f6f4ee;--side:#f6f4ee;--panel:#fffefb;--ink:#24211b;--muted:#6b6557;--line:#e2ddd0;--accent:#24211b;--accent-ink:#24211b;--on:#fffefb;--soft:#ece8dc;--ok:#2c6a3f;--okbg:#e3efdf;--no:#a1402a;--nobg:#f7e5dd;--code:#efebe0}
+[data-d=b][data-m=dark]{--bg:#1c1a16;--side:#1c1a16;--panel:#252219;--ink:#f0ebdf;--muted:#aca48f;--line:#3a352a;--accent:#f0ebdf;--accent-ink:#f0ebdf;--on:#1c1a16;--soft:#322e24;--ok:#9ccf9f;--okbg:#26351f;--no:#eba48e;--nobg:#3f251c;--code:#2d291f}
+
+/* Switcher: not part of the designs */
+#sw{position:sticky;top:0;z-index:9;min-height:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:7px 12px;background:#111;color:#fff;font:13px/1.2 system-ui,sans-serif}
+#sw div{display:flex;gap:2px;align-items:center}
+#sw button{border:0;background:none;color:#bbb;padding:6px 8px;border-radius:5px}
+#sw button[aria-pressed=true]{background:#fff;color:#111}
+
+/* Shared parts */
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--on);border-radius:var(--r,6px);padding:9px 16px;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start;border:1px solid var(--line);background:var(--panel);border-radius:var(--r,6px);padding:13px 16px}
+.opt .k{font-family:var(--mono);color:var(--muted);font-size:14px;line-height:1.75}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.tag{white-space:nowrap;font-size:13px;font-weight:600;line-height:1.9}
+.ok .tag{color:var(--ok)}.no .tag{color:var(--no)}
+.opts{display:grid;gap:8px}
+pre{margin:0;overflow-x:auto;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:14px/1.6 var(--mono)}
+code{font-family:var(--mono);font-size:.9em}
+.prose{max-width:68ch}
+.prose>*+*{margin-top:1em}
+.prose h2{font-family:var(--head);margin-top:1.8em;font-size:1.3em;font-weight:600;line-height:1.3}
+.prose li{padding-left:1.4em;position:relative}.prose li+li{margin-top:.4em}
+.prose ol{counter-reset:n}.prose ol li{counter-increment:n}.prose ol li:before{content:counter(n) ".";position:absolute;left:0;color:var(--muted)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+
+.row{display:flex;gap:10px;margin-top:26px;align-items:center;flex-wrap:wrap}
+
+/* B: Focus */
+.b{--r:12px;min-height:100vh;padding-bottom:120px}
+.b header{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:auto;padding:22px 24px}
+.b header nav{display:flex;gap:26px}.b header nav a{color:var(--muted);text-decoration:none;font-weight:500}.b header nav a.on{color:var(--ink)}
+.b main{max-width:700px;margin:auto;padding:44px 24px}
+.b h1{font-family:var(--head);font-weight:500;font-size:46px;line-height:1.1;letter-spacing:-.02em}
+.b .lead{margin-top:16px;font-size:18px;color:var(--muted);max-width:52ch}
+.b .btn{padding:13px 24px;font-size:17px}
+.b .dom{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
+.b .dom h2{font-family:var(--head);font-weight:500;font-size:23px}
+.b .dom .bar{grid-column:1/-1;margin-top:8px}
+.b .q{font-family:var(--head);font-size:28px;line-height:1.3;margin:26px 0 28px;letter-spacing:-.01em}
+.b .opt{padding:16px 18px;font-size:17px}
+.b .foot{position:fixed;inset:auto 0 0;border-top:1px solid var(--line);background:var(--panel)}
+.b .foot>div{max-width:700px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;gap:24px;align-items:center}
+.b .why{margin-top:28px;font-size:17px}
+.b .prose{font-size:18px;line-height:1.65}.b .prose h2{font-weight:500;font-size:1.5em}
+.b .res{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+
+/* Sidebar */
+.b.with{display:grid;grid-template-columns:276px minmax(0,1fr);padding-bottom:0}
+.b.with>main{width:100%;margin-block:0;padding-block:64px 120px}
+.sb{position:sticky;top:44px;height:calc(100vh - 44px);overflow:auto;border-right:1px solid var(--line);padding:26px 16px 20px;display:flex;flex-direction:column;font-size:15px}
+.sb a{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.sb a:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.sb a.on{background:var(--soft);font-weight:600}
+.sb a span{color:var(--muted);font-weight:400}
+.sb .brand{font-weight:700;font-size:17px;padding:0 10px 18px}
+.sb h2{font-family:var(--head);font-weight:500;font-size:18px;line-height:1.25;margin:24px 10px 5px}
+.sb .none{padding:4px 10px;color:var(--muted);font-size:14px}
+.sb .me{margin-top:auto;padding-top:24px}
+.menu{display:none}
+.b.with .foot{left:276px}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:0 10px;margin-top:12px}
+.map button{height:31px;border:1px solid var(--line);border-radius:8px;background:none;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.map .done{background:var(--soft);color:var(--ink);font-weight:600}
+.map .cur{border:2px solid var(--ink);color:var(--ink);font-weight:700}
+.clock{font-family:var(--head);font-size:34px;line-height:1.1;padding:0 10px}
+button.opt{width:100%;text-align:left}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:860px){
+ .b.with{display:block}.b.with>.sb{display:none}.b.with .foot{left:0}
+ .b.with>main{padding-top:30px}
+ .menu{display:block;border-bottom:1px solid var(--line)}
+ .menu summary{padding:14px 24px;font-weight:600;cursor:pointer}
+ .menu .sb{position:static;height:auto;border:0;padding:0 14px 20px}
+ .b h1{font-size:36px}.b .q{font-size:24px}
+ .opt{grid-template-columns:auto 1fr}.opt .tag{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div id="sw" role="group" aria-label="Design switcher"></div>
+<div id="app"></div>
+<script>
+const DOMAINS=[['Development with AWS Services',32,['Lambda Fundamentals','API Gateway integration'],'67%'],['Security',26,['IAM policy evaluation'],'50%'],['Deployment',24,[],'–'],['Troubleshooting and Optimization',18,[],'–']];
+const Q='A developer uses an Amazon SQS queue as an event source for a Lambda function that charges customer orders. Occasionally the same order is charged twice. What should the developer do to prevent duplicate charges?';
+const O=[['Increase the queue’s visibility timeout so that messages are never delivered more than once','no'],['Make the function idempotent, for example by recording each processed message ID and skipping messages it has already handled','ok'],['Increase the function’s memory so that each batch finishes before it can be redelivered',''],['Set the event source mapping batch size to 1','']];
+const WHY='Lambda event source mappings process each event at least once, so the same message can arrive again. AWS recommends making the function idempotent. A longer visibility timeout only hides messages while a batch is being processed, and it does not remove at-least-once delivery. More memory or a batch size of 1 changes how much is processed per invocation, not the delivery guarantee.';
+const REVIEW=[['Lambda charges the same order twice','no'],['Return two values for one header from a proxy integration','ok'],['Reduce cold-start latency of a Java function','no'],['User is denied despite an Allow policy','ok']];
+const word={ok:'Correct answer',no:'Your answer'};
+const opts=()=>'<div class="opts">'+O.map(([t,s],i)=>`<div class="opt ${s}"><span class="k">${'ABCD'[i]}</span><span>${t}</span><span class="tag">${s?(s=='ok'?'✓ ':'✕ ')+word[s]:''}</span></div>`).join('')+'</div>';
+const LESSON=`<p>Lambda runs your code in an isolated execution environment. Knowing when that environment is created and reused explains most cold-start behavior.</p>
+<h2>The three phases</h2><ol><li><strong>Init</strong> starts the runtime and runs the code outside your handler.</li><li><strong>Invoke</strong> runs the handler, once per event.</li><li><strong>Shutdown</strong> ends the environment after it has been idle.</li></ol>
+<h2>Reuse what is expensive</h2><p>Anything created outside the handler stays available while the environment is reused, so create SDK clients there.</p>
+<pre>const client = new DynamoDBClient({});   // init: once
+
+export const handler = async (event) => { // invoke: every event
+  return client.send(toCommand(event));
+};</pre>`;
+const TOPIC={'Lambda Fundamentals':'63%','API Gateway integration':'75%','IAM policy evaluation':'50%'};
+const link=(t,to,on,x='')=>`<a href="#" data-s="${to}" ${on?'class="on" aria-current="page"':''}>${t}${x?`<span class="num">${x}</span>`:''}</a>`;
+const topics=(s)=>`<nav class="sb" aria-label="Main"><p class="brand">DVA-C02 Study</p>${link('Overview','home',s=='home')}${link('Quizzes and exams','results',s=='results')}${link('Progress','home',false)}${DOMAINS.map(([d,,t])=>`<h2>${d}</h2>`+(t.length?t.map(x=>link(x,'lesson',s=='lesson'&&x=='Lambda Fundamentals',TOPIC[x])).join(''):'<p class="none">No topics yet</p>')).join('')}<div class="me">${link('Diego','home',false,'Log out')}</div></nav>`;
+const map=()=>`<nav class="sb" aria-label="Exam questions"><p class="muted" style="padding:0 10px">Time left</p><p class="clock num">1:52:08</p><p style="padding:18px 10px 0">11 of 65 answered</p><div class="map">${Array.from({length:65},(_,i)=>{const done=i<12&&i!=7;return `<button class="${i==12?'cur':done?'done':''}" aria-label="Question ${i+1}, ${i==12?'current':done?'answered':'not answered'}">${i+1}</button>`}).join('')}</div><p class="none" style="margin-top:14px">Filled means answered. Question 8 was skipped.</p><div class="me"><button class="btn alt" data-s="results" style="width:100%;font-size:15px">Finish exam</button></div></nav>`;
+const framed=(nav,label,h)=>`<div class="b with">${nav}<details class="menu"><summary>${label}</summary>${nav}</details><main>${h}</main></div>`;
+const V={
+home:(s)=>framed(topics(s),'Topics',`<h1>IAM policy evaluation needs another look.</h1><p class="lead">You got half of these right, and it has been nine days. A short quiz takes about five minutes.</p><div class="row" style="margin-bottom:60px"><button class="btn" data-s="quiz">Start the quiz</button><button class="btn alt" data-s="exam">Take a timed exam</button></div>${DOMAINS.map(([d,w,,a])=>`<div class="dom"><h2>${d}</h2><span class="num">${a=='–'?'<span class="muted">Not started</span>':a+' correct'}</span><span class="muted num">${w}% of the exam</span><div class="bar"><i style="width:${a=='–'?0:a}"></i></div></div>`).join('')}`),
+lesson:(s)=>framed(topics(s),'Topics',`<h1>Lambda execution model</h1><div class="prose" style="margin-top:28px">${LESSON}</div><div class="row"><button class="btn" data-s="quiz">Quiz me on this topic</button><button class="btn alt">Open AWS docs ↗</button></div>`),
+quiz:()=>`<div class="b"><header><strong>DVA-C02 Study</strong><a href="#" data-s="home" style="color:var(--muted)">Leave quiz</a></header><main><p class="muted num" style="margin-bottom:10px">Question 1 of 4</p><div class="bar"><i style="width:25%"></i></div><div class="q">${Q}</div>${opts()}<p class="why">${WHY}</p><div class="foot"><div><strong style="color:var(--no)">Not quite. The answer is B.</strong><button class="btn" data-s="results">Next question</button></div></div></main></div>`,
+exam:()=>framed(map(),'Time left 1:52:08, 11 of 65 answered',`<p class="muted num">Question 13 of 65</p><div class="q" style="margin-top:12px">${Q}</div><div class="opts">${O.map(([t],i)=>`<button class="opt ${i==1?'sel':''}" aria-pressed="${i==1}"><span class="k">${'ABCD'[i]}</span><span>${t}</span><span class="tag">${i==1?'Selected':''}</span></button>`).join('')}</div><div class="foot"><div><span class="muted">Not saved yet</span><button class="btn">Save answer</button></div></div>`),
+results:(s)=>framed(topics(s),'Topics',`<h1>Two right, two to revisit.</h1><p class="lead">Mixed quiz, finished in 06:12.</p><div class="row" style="margin-bottom:44px"><button class="btn" data-s="quiz">Review the mistakes</button><button class="btn alt">New quiz</button></div>${REVIEW.map(([t,x])=>`<div class="res"><span>${t}</span><span class="tag" style="color:var(--${x})">${x=='ok'?'✓ Correct':'✕ Incorrect'}</span></div>`).join('')}`)};
+const st=()=>{const [s,m]=location.hash.slice(1).split('/');return{s:V[s]?s:'home',m:m=='dark'?'dark':'light'}};
+const go=(p)=>{const x={...st(),...p};location.hash=`${x.s}/${x.m}`};
+const draw=()=>{const {s,m}=st();document.body.dataset.d='b';document.body.dataset.m=m;document.getElementById('app').innerHTML=V[s](s);
+const g=(k,cur,items)=>'<div>'+items.map(([id,l])=>`<button data-k="${k}" data-v="${id}" aria-pressed="${id==cur}">${l}</button>`).join('')+'</div>';
+document.getElementById('sw').innerHTML=g('s',s,[['home','Overview'],['lesson','Lesson'],['quiz','Quiz question'],['exam','Exam question'],['results','Results']])+g('m',m,[['light','Light'],['dark','Dark']]);window.scrollTo(0,0)};
+document.addEventListener('click',e=>{const b=e.target.closest('#sw button');if(b)return go({[b.dataset.k]:b.dataset.v});const l=e.target.closest('#app [data-s],#app a');if(l){e.preventDefault();if(l.dataset.s)go({s:l.dataset.s})}});
+addEventListener('hashchange',draw);draw();
+</script>
+</body>
+</html>
