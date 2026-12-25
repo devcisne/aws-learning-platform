@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
 import { Card } from '@/components/card';
+import { LessonMarkdown } from '@/components/lesson-markdown';
 import { PageFrame } from '@/components/page-frame';
 import { STUDY_PATH, topicQuizPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
@@ -42,10 +43,7 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
                                 <h2 className="text-lg font-semibold">{lesson.title}</h2>
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{lesson.summary}</p>
 
-                                {/* Shown as plain text until the content change renders Markdown. */}
-                                <pre className="mt-4 overflow-x-auto rounded-xl border border-slate-200/70 bg-slate-50/80 p-3 text-sm whitespace-pre-wrap text-slate-800 dark:border-slate-700/70 dark:bg-slate-950/60 dark:text-slate-200">
-                                    {lesson.body}
-                                </pre>
+                                <LessonMarkdown body={lesson.body} />
 
                                 <a
                                     href={lesson.awsDocsUrl}

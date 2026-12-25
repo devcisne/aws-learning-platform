@@ -126,7 +126,15 @@ roadmap are in [`openspec/config.yaml`](openspec/config.yaml).
 
 Content lives in `content/dva-c02/`. `structure.json` lists domains, topics and lessons; each lesson is a Markdown file
 in `lessons/<topic>/`; questions are in `questions/*.json`, each citing sections of the AWS documentation listed in
-`sources.json`. The writing rules, the question format and the permanent option ids are in
+`sources.json`.
+
+Lessons are written in Markdown (with GitHub tables), rendered on the topic page. The page shows the lesson title as an
+h2, so a lesson file does not start with its title: start with text, and use `##` for headings, then `###` below
+them, without skipping a level. A `#` heading is refused by `pnpm content:validate`, as is a skipped level. Raw HTML is
+shown as text, not rendered. Links to other sites open in a new tab. Code blocks and tables scroll inside their own
+box. The styles are in `src/app/globals.css` under `.lesson-prose`.
+
+The writing rules, the question format and the permanent option ids are in
 [`content/dva-c02/STYLE.md`](content/dva-c02/STYLE.md).
 
 To add or change questions:
@@ -154,4 +162,5 @@ every task group. `AGENTS.md` describes who does what.
 - **No login throttling yet.** Anyone who can reach the login form can guess passwords without limit, so the app must
   not be exposed to the internet. Throttling is to be decided in the deployment change.
 - **No password reset by email.** The only reset is `pnpm account:set <email>` on the server.
-- **Lessons are shown as plain text.** Markdown is not rendered yet.
+- **Lesson Markdown is limited.** Raw HTML in a lesson is not rendered, and there are no images, syntax highlighting
+  or diagrams.

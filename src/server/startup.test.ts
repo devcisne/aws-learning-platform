@@ -23,7 +23,7 @@ const filesOf = (content = baseContent()): ContentFileTexts => ({
     'sources.json': JSON.stringify(content.sources),
     'sources.lock.json': JSON.stringify(content.lock),
     'questions/all.json': JSON.stringify(content.questions),
-    'lessons/lambda-fundamentals/lambda-execution-model.md': '# Lambda\n',
+    'lessons/lambda-fundamentals/lambda-execution-model.md': 'Lambda.\n',
 });
 
 const STALE = single({ sources: [{ sourceId: 'lambda-runtime', anchor: 'cold-starts-pc', sha256: 'old' }] });

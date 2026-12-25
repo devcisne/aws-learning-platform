@@ -1,8 +1,10 @@
 import type { JSX } from 'react';
 import { useEffect, useId, useRef } from 'react';
+import { Badge } from '@/components/badge';
 import { Card } from '@/components/card';
 import type { AnswerDto, QuestionDto } from '@/server/quiz/dto';
 import { optionLetter } from './option-letter';
+import { OptionRow } from './option-row';
 import { QuizFeedbackPanel } from './quiz-feedback-panel';
 
 type QuizQuestionCardProps = {
@@ -47,9 +49,11 @@ export const QuizQuestionCard = ({
             <h2
                 ref={heading}
                 tabIndex={-1}
-                className="inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 outline-hidden focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
+                className="w-fit rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-blue-300"
             >
-                Question {index + 1} of {totalQuestions}
+                <Badge tone="info">
+                    Question {index + 1} of {totalQuestions}
+                </Badge>
             </h2>
             <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">
                 {question.questionType} · {question.difficulty}
@@ -65,41 +69,25 @@ export const QuizQuestionCard = ({
 
                 <ul className="mt-3 space-y-2">
                     {question.options.map((option, optionIndex) => {
-                        const isSelected = selectedOptionIds.includes(option.id);
-                        const isCorrectOption = feedback?.correctOptionIds.includes(option.id) ?? false;
-                        const isWrongSelected =
-                            feedback !== null && feedback.selectedOptionIds.includes(option.id) && !isCorrectOption;
-
                         return (
-                            <li
+                            <OptionRow
                                 key={option.id}
-                                className="rounded-xl border border-slate-200/80 bg-white/90 px-3 py-2 text-sm transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700/70 dark:bg-slate-900/50 dark:hover:border-blue-500/60 dark:hover:bg-blue-500/10"
-                            >
-                                <label className="flex cursor-pointer items-start gap-2.5">
+                                letter={optionLetter(optionIndex)}
+                                control={(nameId) => (
                                     <input
                                         type={isMulti ? 'checkbox' : 'radio'}
                                         name={question.key}
-                                        checked={isSelected}
+                                        checked={selectedOptionIds.includes(option.id)}
+                                        aria-labelledby={nameId}
                                         className="mt-0.5 h-4 w-4 accent-blue-600"
                                         onChange={(event) => onSelect(option.id, event.target.checked)}
                                     />
-                                    <span>
-                                        <span className="font-medium text-slate-600 dark:text-slate-400">
-                                            {optionLetter(optionIndex)}.
-                                        </span>{' '}
-                                        {option.content}
-                                        {isCorrectOption ? (
-                                            <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                                                ✓ correct
-                                            </span>
-                                        ) : isWrongSelected ? (
-                                            <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-500/20 dark:text-red-300">
-                                                ✕ selected
-                                            </span>
-                                        ) : null}
-                                    </span>
-                                </label>
-                            </li>
+                                )}
+                                isYourAnswer={feedback?.selectedOptionIds.includes(option.id) ?? false}
+                                isCorrectAnswer={feedback?.correctOptionIds.includes(option.id) ?? false}
+                            >
+                                {option.content}
+                            </OptionRow>
                         );
                     })}
                 </ul>

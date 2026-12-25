@@ -30,8 +30,8 @@ const twoDomainContent = (): ContentFiles => {
             },
         ],
     });
-    content.lessonBodies['iam-policy-evaluation/order'] = '# Order\n';
-    content.lessonBodies['iam-policy-evaluation/boundaries'] = '# Boundaries\n';
+    content.lessonBodies['iam-policy-evaluation/order'] = 'Order.\n';
+    content.lessonBodies['iam-policy-evaluation/boundaries'] = 'Boundaries.\n';
     content.questions = [single(), single({ key: 'iam-question', topicSlug: 'iam-policy-evaluation' })];
     return content;
 };
@@ -60,8 +60,8 @@ describe('buildCatalog', () => {
         expect(security?.description).toBe('Identity and permissions.');
         expect(security?.topics.map((topic) => topic.slug)).toEqual(['iam-policy-evaluation']);
         expect(security?.topics[0]?.lessons.map((lesson) => [lesson.slug, lesson.body])).toEqual([
-            ['order', '# Order\n'],
-            ['boundaries', '# Boundaries\n'],
+            ['order', 'Order.\n'],
+            ['boundaries', 'Boundaries.\n'],
         ]);
     });
 

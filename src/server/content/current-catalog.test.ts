@@ -20,7 +20,7 @@ const filesOf = (content = baseContent()): ContentFileTexts => ({
     'sources.json': JSON.stringify(content.sources),
     'sources.lock.json': JSON.stringify(content.lock),
     'questions/all.json': JSON.stringify(content.questions),
-    'lessons/lambda-fundamentals/lambda-execution-model.md': '# Lambda\n',
+    'lessons/lambda-fundamentals/lambda-execution-model.md': 'Lambda.\n',
 });
 
 describe('loadCatalog', () => {

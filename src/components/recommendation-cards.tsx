@@ -69,7 +69,7 @@ export const RecommendationCards = ({ data }: RecommendationCardsProps): JSX.Ele
                                 {recommendation.stats.answeredCount} correct
                             </p>
 
-                            <div className="mt-3 flex gap-2">
+                            <div className="mt-3 flex flex-wrap gap-2">
                                 <Link
                                     href={recommendation.actions.reviewTopicHref}
                                     className="inline-flex rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-700"

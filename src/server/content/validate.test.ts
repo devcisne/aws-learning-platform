@@ -191,7 +191,7 @@ describe('validateContent', () => {
                     ...topic,
                     slug: 'other-topic',
                 });
-                content.lessonBodies['other-topic/lambda-execution-model'] = '# Same slug, other topic\n';
+                content.lessonBodies['other-topic/lambda-execution-model'] = 'Same slug, other topic.\n';
             });
 
             expect(errors).toEqual([]);
@@ -271,7 +271,7 @@ describe('validateContent', () => {
                 const errors = slugErrors((content) => {
                     const topic = content.structure.domains[0]?.topics[0];
                     if (!topic) throw new Error('fixture has a topic');
-                    content.lessonBodies = { 'Lambda_Basics/lambda-execution-model': '# Lesson\n' };
+                    content.lessonBodies = { 'Lambda_Basics/lambda-execution-model': 'Lesson.\n' };
                     topic.slug = 'Lambda_Basics';
                 });
 
@@ -283,7 +283,7 @@ describe('validateContent', () => {
                 const errors = slugErrors((content) => {
                     const lesson = content.structure.domains[0]?.topics[0]?.lessons[0];
                     if (!lesson) throw new Error('fixture has a lesson');
-                    content.lessonBodies = { 'lambda-fundamentals/Execution Model': '# Lesson\n' };
+                    content.lessonBodies = { 'lambda-fundamentals/Execution Model': 'Lesson.\n' };
                     lesson.slug = 'Execution Model';
                 });
 
@@ -303,12 +303,46 @@ describe('validateContent', () => {
 
         it('rejects a Markdown file no lesson refers to', () => {
             const errors = run([], (content) => {
-                content.lessonBodies['lambda-fundamentals/forgotten'] = '# Forgotten\n';
+                content.lessonBodies['lambda-fundamentals/forgotten'] = 'Forgotten.\n';
             });
 
             expect(errors).toEqual([
                 expect.objectContaining({ subject: 'lambda-fundamentals/forgotten', rule: 'orphan-lesson-file' }),
             ]);
+        });
+    });
+
+    describe('lesson heading rules', () => {
+        const LESSON = 'lambda-fundamentals/lambda-execution-model';
+        const lessonErrors = (body: string) =>
+            run([], (content) => {
+                content.lessonBodies[LESSON] = body;
+            });
+
+        it('rejects a level-1 heading, which repeats the title the page shows', () => {
+            expect(lessonErrors('# Lambda execution model\n\nText.\n')).toEqual([
+                expect.objectContaining({ subject: LESSON, rule: 'lesson-heading-level' }),
+            ]);
+        });
+
+        it('rejects an underlined level-1 heading', () => {
+            expect(lessonErrors('Lambda execution model\n======================\n\nText.\n')).toEqual([
+                expect.objectContaining({ subject: LESSON, rule: 'lesson-heading-level' }),
+            ]);
+        });
+
+        it('does not take a # line inside a code block for a heading', () => {
+            expect(lessonErrors('Text.\n\n```bash\n# install\nnpm i\n```\n\n~~~\n# also code\n~~~\n')).toEqual([]);
+        });
+
+        it('rejects a heading that skips a level', () => {
+            expect(lessonErrors('## Part\n\n#### Detail\n')).toEqual([
+                expect.objectContaining({ subject: LESSON, rule: 'lesson-heading-level' }),
+            ]);
+        });
+
+        it('accepts headings that go one level down at a time', () => {
+            expect(lessonErrors('## Part\n\n### Detail\n\n## Next part\n')).toEqual([]);
         });
     });
 });

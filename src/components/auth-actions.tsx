@@ -3,13 +3,12 @@ import type { JSX } from 'react';
 import { logOut } from '@/app/auth/actions';
 import { PROGRESS_PATH } from '@/lib/paths';
 import type { AuthUser } from '@/server/auth/types';
+import { Badge } from './badge';
 
 // Logout is a form that posts to a Server Action, so it works without any client-side code.
 export const AuthActions = ({ user }: { user: AuthUser }): JSX.Element => (
-    <div className="flex items-center gap-3">
-        <p className="rounded-full border border-slate-200/70 bg-slate-50/70 px-3 py-1 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
-            Signed in as {user.name}
-        </p>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <Badge className="px-3 py-1 text-sm font-normal">Signed in as {user.name}</Badge>
         <Link href={PROGRESS_PATH} className="text-sm text-blue-700 hover:underline dark:text-blue-300">
             Progress
         </Link>

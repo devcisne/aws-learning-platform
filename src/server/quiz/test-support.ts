@@ -85,7 +85,7 @@ export const catalogOf = (
         ],
     }));
     content.lessonBodies = Object.fromEntries(
-        DOMAINS.map((domain) => [`${topicOf(domain.slug)}/lesson`, '# Lesson\n']),
+        DOMAINS.map((domain) => [`${topicOf(domain.slug)}/lesson`, 'Lesson.\n\n## Part\n']),
     );
     content.questions = DOMAINS.flatMap((domain, index) =>
         Array.from({ length: questionsPerDomain[index] ?? 0 }, (_, number) => edit(questionOf(domain.slug, number))),

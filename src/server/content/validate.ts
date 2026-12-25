@@ -1,3 +1,4 @@
+import { headingProblemOf } from './lesson-headings';
 import type { ContentFiles, Question } from './schemas';
 
 export type ValidationRule =
@@ -23,6 +24,7 @@ export type ValidationRule =
     | 'duplicate-lesson-slug'
     | 'missing-lesson-file'
     | 'orphan-lesson-file'
+    | 'lesson-heading-level'
     | 'invalid-question-type'
     | 'invalid-difficulty';
 
@@ -226,12 +228,20 @@ const validateStructure = ({ blueprint, structure, lessonBodies }: ContentFiles)
         }
     }
 
-    for (const lessonId of Object.keys(lessonBodies)) {
+    for (const [lessonId, body] of Object.entries(lessonBodies)) {
         if (!referencedLessons.has(lessonId)) {
             errors.push({
                 subject: lessonId,
                 rule: 'orphan-lesson-file',
                 detail: `${lessonFilePath(lessonId)} is not listed in structure.json`,
+            });
+        }
+        const headingProblem = headingProblemOf(body);
+        if (headingProblem) {
+            errors.push({
+                subject: lessonId,
+                rule: 'lesson-heading-level',
+                detail: `${lessonFilePath(lessonId)}: ${headingProblem}`,
             });
         }
     }

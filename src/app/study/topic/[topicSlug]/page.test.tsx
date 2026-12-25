@@ -51,8 +51,8 @@ describe('the topic page', () => {
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security topic');
         expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Lesson');
         expect(screen.getByText('A lesson.')).toBeInTheDocument();
-        // Lessons keep showing their text as it is until Markdown is rendered.
-        expect(screen.getByText('# Lesson')).toBeInTheDocument();
+        // The body is rendered as Markdown: this one has a level-2 heading, shown as an h3 under the lesson's h2.
+        expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Part');
         expect(screen.getByRole('link', { name: 'Open AWS docs ↗' })).toHaveAttribute(
             'href',
             'https://docs.aws.amazon.com/lesson',
@@ -67,7 +67,7 @@ describe('the topic page', () => {
             title,
             summary: `About ${title}.`,
             awsDocsUrl: `https://docs.aws.amazon.com/${slug}`,
-            body: `# ${title}\n`,
+            body: `All about ${title}.\n`,
         });
         catalog = {
             ...complete,

@@ -91,8 +91,11 @@ describe('QuizAttemptClient', () => {
         expect(feedback).toHaveTextContent('Because.');
         expect(screen.getByLabelText(/A\. Option a of q1/)).toBeDisabled();
         // Not by colour alone: the right and the wrong option are named in text.
-        expect(screen.getByText('✓ correct')).toBeInTheDocument();
-        expect(screen.getByText('✕ selected')).toBeInTheDocument();
+        // The same words as the summary: the chosen wrong option says "Your answer", the right one "Correct answer".
+        expect(screen.getByText('Correct answer')).toBeInTheDocument();
+        expect(screen.getByText('Your answer')).toBeInTheDocument();
+        expect(screen.getByLabelText(/A\. Option a of q1/).closest('li')).toHaveClass('border-dashed');
+        expect(screen.getByLabelText(/B\. Option b of q1/).closest('li')).toHaveClass('border-solid');
     });
 
     it('does not move focus to feedback of a question that was answered before', () => {

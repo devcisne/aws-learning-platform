@@ -86,3 +86,76 @@ body {
 .btn-danger:disabled {
     @apply cursor-not-allowed opacity-60;
 }
+
+/* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Code blocks
+   and tables scroll inside their own box, never the page. */
+.lesson-prose {
+    @apply mt-4 text-sm leading-relaxed text-slate-800 dark:text-slate-200;
+    overflow-wrap: anywhere;
+}
+
+.lesson-prose > * + * {
+    @apply mt-3;
+}
+
+.lesson-prose h3 {
+    @apply mt-6 text-base font-semibold;
+}
+
+.lesson-prose h4,
+.lesson-prose h5,
+.lesson-prose h6 {
+    @apply mt-5 text-sm font-semibold;
+}
+
+.lesson-prose ul {
+    @apply list-disc pl-6;
+}
+
+.lesson-prose ol {
+    @apply list-decimal pl-6;
+}
+
+.lesson-prose li + li {
+    @apply mt-1;
+}
+
+.lesson-prose a {
+    @apply font-medium text-blue-700 underline dark:text-blue-300;
+}
+
+.lesson-prose :not(pre) > code {
+    @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.9em] dark:bg-slate-800;
+}
+
+.lesson-prose pre {
+    @apply overflow-x-auto rounded-xl border border-slate-200/70 bg-slate-50/80 p-3 font-mono text-[0.85em] leading-normal dark:border-slate-700/70 dark:bg-slate-950/60;
+    overflow-wrap: normal;
+}
+
+.lesson-prose blockquote {
+    @apply border-l-4 border-slate-300 pl-4 text-slate-700 dark:border-slate-600 dark:text-slate-300;
+}
+
+.lesson-table-scroll {
+    @apply overflow-x-auto;
+}
+
+.lesson-prose table {
+    @apply w-max min-w-full border-collapse text-left;
+}
+
+.lesson-prose th,
+.lesson-prose td {
+    @apply border border-slate-200 px-3 py-1.5 align-top dark:border-slate-700;
+    overflow-wrap: normal;
+}
+
+.lesson-prose th {
+    @apply bg-slate-100 font-semibold dark:bg-slate-800;
+}
+
+.lesson-prose pre:focus-visible,
+.lesson-table-scroll:focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-500;
+}

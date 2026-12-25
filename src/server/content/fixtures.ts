@@ -59,7 +59,7 @@ export const baseContent = (): ContentFiles => ({
         },
     },
     questions: [],
-    lessonBodies: { 'lambda-fundamentals/lambda-execution-model': '# Lambda execution model\n' },
+    lessonBodies: { 'lambda-fundamentals/lambda-execution-model': 'Lambda runs code in stateless environments.\n' },
 });
 
 const OPTION_IDS = ['a', 'b', 'c', 'd', 'e'];

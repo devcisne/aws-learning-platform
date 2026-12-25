@@ -1,57 +1,37 @@
 import type { JSX } from 'react';
+import { Badge, type BadgeTone } from '@/components/badge';
 import { Card } from '@/components/card';
 import type { CompletedAttemptDto, QuestionDto, ReviewEntryDto } from '@/server/quiz/dto';
 import { formatCountdown } from './exam-countdown';
 import { optionLetter } from './option-letter';
+import { OptionRow } from './option-row';
 
 type QuizSummaryProps = {
     attempt: CompletedAttemptDto;
 };
 
-const reviewBadge = (entry: ReviewEntryDto): { label: string; className: string } => {
-    if (!entry.isAnswered) {
-        return {
-            label: 'Not answered',
-            className: 'bg-slate-100 text-slate-600 dark:bg-slate-700/40 dark:text-slate-300',
-        };
-    }
-
-    return entry.isCorrect
-        ? {
-              label: 'Correct',
-              className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
-          }
-        : { label: 'Incorrect', className: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300' };
+const reviewBadge = (entry: ReviewEntryDto): { label: string; tone: BadgeTone } => {
+    if (!entry.isAnswered) return { label: 'Not answered', tone: 'neutral' };
+    return entry.isCorrect ? { label: 'Correct', tone: 'positive' } : { label: 'Incorrect', tone: 'negative' };
 };
 
 const getTimeUsedSeconds = ({ startedAt, finishedAt }: CompletedAttemptDto): number =>
     Math.max(0, Math.round((finishedAt - startedAt) / 1000));
 
-// The options of one question as they were shown, with what was chosen and what was right said in words, so the
-// review never depends on colour.
+// The options of one question as they were shown, with what was chosen and what was right said in words and by the
+// row, so the review never depends on colour.
 const ReviewOptions = ({ question, entry }: { question: QuestionDto; entry: ReviewEntryDto }): JSX.Element => (
-    <ul className="mt-3 space-y-1.5 text-sm">
+    <ul className="mt-3 space-y-1.5">
         {question.options.map((option, index) => {
-            const isSelected = entry.selectedOptionIds.includes(option.id);
-            const isCorrect = entry.correctOptionIds.includes(option.id);
             return (
-                <li
+                <OptionRow
                     key={option.id}
-                    className="rounded-lg border border-slate-200/80 px-3 py-1.5 dark:border-slate-700/70"
+                    letter={optionLetter(index)}
+                    isYourAnswer={entry.selectedOptionIds.includes(option.id)}
+                    isCorrectAnswer={entry.correctOptionIds.includes(option.id)}
                 >
-                    <span className="font-medium text-slate-600 dark:text-slate-400">{optionLetter(index)}.</span>{' '}
                     {option.content}
-                    {isSelected ? (
-                        <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-700/40 dark:text-slate-200">
-                            <span aria-hidden="true">{isCorrect ? '✓' : '✕'} </span>Your answer
-                        </span>
-                    ) : null}
-                    {isCorrect ? (
-                        <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                            <span aria-hidden="true">✓ </span>Correct answer
-                        </span>
-                    ) : null}
-                </li>
+                </OptionRow>
             );
         })}
     </ul>
@@ -72,17 +52,11 @@ export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
             </p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="inline-flex rounded-full border border-emerald-200/70 bg-emerald-50/70 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+                <Badge tone="positive">
                     {result.correctCount} correct out of {result.answeredCount} answered
-                </span>
-                <span className="inline-flex rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/70 dark:bg-slate-900/50 dark:text-slate-300">
-                    Time used: {formatCountdown(getTimeUsedSeconds(attempt))}
-                </span>
-                {attempt.finishReason === 'expired' ? (
-                    <span className="inline-flex rounded-full border border-amber-300/70 bg-amber-50/70 px-3 py-1 text-xs font-semibold text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
-                        Ended: time ran out
-                    </span>
-                ) : null}
+                </Badge>
+                <Badge>Time used: {formatCountdown(getTimeUsedSeconds(attempt))}</Badge>
+                {attempt.finishReason === 'expired' ? <Badge tone="warning">Ended: time ran out</Badge> : null}
             </div>
 
             {result.domainBreakdown.length > 0 ? (
@@ -119,10 +93,8 @@ export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
                                 Q{index + 1}
                             </p>
                             <h2 className="mt-1 text-base font-semibold">{entry.prompt}</h2>
-                            <p
-                                className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}
-                            >
-                                {badge.label}
+                            <p className="mt-2">
+                                <Badge tone={badge.tone}>{badge.label}</Badge>
                             </p>
                             {question ? <ReviewOptions question={question} entry={entry} /> : null}
                             <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{entry.explanation}</p>

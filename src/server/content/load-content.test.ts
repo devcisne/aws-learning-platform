@@ -160,7 +160,7 @@ describe('checkContent', () => {
     });
 
     it('applies the validation rules to parsed content', () => {
-        const check = checkContent({ ...filesOf(), 'lessons/lambda-fundamentals/extra.md': '# Extra\n' });
+        const check = checkContent({ ...filesOf(), 'lessons/lambda-fundamentals/extra.md': 'Extra.\n' });
 
         expect(check).toMatchObject({
             valid: false,
