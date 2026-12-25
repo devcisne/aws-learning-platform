@@ -1,84 +1,48 @@
 'use client';
 
-import { ExamCode } from '@/types/exam';
-import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type { JSX } from 'react';
-import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '@/lib/auth-context';
-import { ApiError, startQuizAttempt } from '../../../lib/quiz-api';
-import { useExamTopics } from './use-exam-topics';
-import { useQuizStartForm } from './use-quiz-start-form';
+import { FormError } from '@/components/form-error';
+import { SelectField } from '@/components/select-field';
+import { TextField } from '@/components/text-field';
+import type { TopicChoiceDto } from '@/server/quiz/dto';
+import { MAX_QUESTION_LIMIT } from '@/server/quiz/schemas';
+import type { StartPreset } from './preset';
+import { normalizeQuestionLimit, useQuizStartForm } from './use-quiz-start-form';
 
 type QuizStartClientProps = {
-    presetTopicId?: string;
+    topics: TopicChoiceDto[];
+    preset: StartPreset;
 };
 
-export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps): JSX.Element => {
-    const router = useRouter();
-    const { authedFetch, status } = useAuth();
-    const [startError, setStartError] = useState<string | null>(null);
-    const { form, normalizeQuestionLimit, bounds } = useQuizStartForm(presetTopicId);
-    const topicsState = useExamTopics(ExamCode.DVA_C02);
+// The topics grouped under their domain, in the order they came in.
+const groupByDomain = (topics: TopicChoiceDto[]): { domainTitle: string; topics: TopicChoiceDto[] }[] => {
+    const groups = new Map<string, TopicChoiceDto[]>();
+    for (const topic of topics) {
+        groups.set(topic.domainTitle, [...(groups.get(topic.domainTitle) ?? []), topic]);
+    }
+    return [...groups].map(([domainTitle, inDomain]) => ({ domainTitle, topics: inDomain }));
+};
 
+export const QuizStartClient = ({ topics, preset }: QuizStartClientProps): JSX.Element => {
     const {
-        register,
-        watch,
-        setValue,
-        handleSubmit,
-        formState: { errors },
-    } = form;
-
+        form: {
+            register,
+            watch,
+            formState: { errors, isSubmitting },
+        },
+        formError,
+        onSubmit,
+    } = useQuizStartForm(preset);
     const mode = watch('mode');
-    const topicId = watch('topicId');
-
-    const startMutation = useMutation({
-        mutationFn: (payload: Parameters<typeof startQuizAttempt>[0]) => startQuizAttempt(payload, authedFetch),
-    });
-
-    const isStarting = startMutation.isPending;
-
-    const { domains, status: topicsStatus, error: domainsError } = topicsState;
-    const isLoadingDomains = topicsStatus === 'loading';
-
-    const topics = useMemo(
-        () => domains.flatMap((domain) => domain.topics.map((topic) => ({ ...topic, domainTitle: domain.title }))),
-        [domains],
-    );
-
-    useEffect(() => {
-        const [firstTopic] = topics;
-        if (mode === 'topic' && !topicId && firstTopic) {
-            setValue('topicId', firstTopic.id, { shouldValidate: true });
-        }
-    }, [mode, setValue, topicId, topics]);
-
-    const handleStart = handleSubmit(async (values) => {
-        if (status !== 'authenticated') {
-            setStartError('You need to log in first.');
-            return;
-        }
-
-        setStartError(null);
-
-        try {
-            const data = await startMutation.mutateAsync({
-                mode: values.mode,
-                topicId: values.mode === 'topic' ? values.topicId : undefined,
-                limit: values.limit,
-            });
-
-            router.push(`/quiz/attempt/${data.attempt.id}`);
-        } catch (error) {
-            if (error instanceof ApiError) {
-                setStartError(error.message);
-            } else {
-                const message = error instanceof Error ? error.message : 'Failed to start quiz';
-                setStartError(message);
-            }
-        }
-    });
+    const hasChoosableTopic = topics.some((topic) => topic.hasQuestions);
+    const hasUnchoosableTopic = topics.some((topic) => !topic.hasQuestions);
+    const cannotStart = mode === 'topic' && !hasChoosableTopic;
+    const topicHint = !hasChoosableTopic
+        ? 'No topic has questions yet, so a topic quiz cannot be started. Try a mixed quiz.'
+        : hasUnchoosableTopic
+          ? 'Topics marked “no questions yet” cannot be chosen until questions are written for them.'
+          : null;
 
     return (
         <main className="app-shell">
@@ -90,78 +54,45 @@ export const QuizStartClient = ({ presetTopicId }: QuizStartClientProps): JSX.El
                 <h1 className="page-title mt-4">Start Quiz</h1>
                 <p className="page-subtitle">Pick a mode, tune the question count, and jump in.</p>
 
-                {status === 'unauthenticated' ? (
-                    <p className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
-                        Please{' '}
-                        <Link href="/auth/login" className="underline">
-                            log in
-                        </Link>{' '}
-                        before starting a quiz.
-                    </p>
-                ) : null}
-
-                <form onSubmit={(event) => void handleStart(event)} className="mt-6 space-y-5">
-                    <label className="block text-sm">
-                        <span className="mb-1 block font-medium">Mode</span>
-                        <select
-                            {...register('mode')}
-                            className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
-                        >
-                            <option value="topic">Topic</option>
-                            <option value="mixed">Mixed</option>
-                            <option value="exam">Exam</option>
-                        </select>
-                    </label>
+                <form className="mt-6 space-y-5" noValidate onSubmit={(event) => void onSubmit(event)}>
+                    <SelectField label="Mode" error={errors.mode?.message} {...register('mode')}>
+                        <option value="topic">Topic</option>
+                        <option value="mixed">Mixed</option>
+                        <option value="exam">Exam</option>
+                    </SelectField>
 
                     {mode === 'topic' ? (
-                        <label className="block text-sm">
-                            <span className="mb-1 block font-medium">Topic</span>
-                            {isLoadingDomains ? (
-                                <p className="text-sm text-gray-600">Loading topics...</p>
-                            ) : domainsError ? (
-                                <p className="text-sm text-red-600">{domainsError}</p>
-                            ) : topics.length === 0 ? (
-                                <p className="text-sm text-gray-600">No topics available.</p>
-                            ) : (
-                                <select
-                                    {...register('topicId')}
-                                    className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
-                                >
-                                    {topics.map((topic) => (
-                                        <option key={topic.id} value={topic.id}>
-                                            {topic.domainTitle} — {topic.title}
+                        <SelectField
+                            label="Topic"
+                            hint={topicHint}
+                            error={errors.topicSlug?.message}
+                            {...register('topicSlug')}
+                        >
+                            {groupByDomain(topics).map((group) => (
+                                <optgroup key={group.domainTitle} label={group.domainTitle}>
+                                    {group.topics.map((topic) => (
+                                        <option key={topic.slug} value={topic.slug} disabled={!topic.hasQuestions}>
+                                            {topic.hasQuestions ? topic.title : `${topic.title} (no questions yet)`}
                                         </option>
                                     ))}
-                                </select>
-                            )}
-                            {errors.topicId ? (
-                                <p className="mt-1 text-sm text-red-600">{errors.topicId.message}</p>
-                            ) : null}
-                        </label>
+                                </optgroup>
+                            ))}
+                        </SelectField>
                     ) : null}
 
-                    <label className="block text-sm">
-                        <span className="mb-1 block font-medium">Question limit</span>
-                        <input
-                            {...register('limit', {
-                                setValueAs: normalizeQuestionLimit,
-                            })}
-                            type="number"
-                            min={bounds.minLimit}
-                            max={bounds.maxLimit}
-                            className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40"
-                        />
-                        {errors.limit ? <p className="mt-1 text-sm text-red-600">{errors.limit.message}</p> : null}
-                    </label>
+                    <TextField
+                        label="Question limit"
+                        type="number"
+                        min={1}
+                        max={MAX_QUESTION_LIMIT}
+                        error={errors.limit?.message}
+                        {...register('limit', { setValueAs: normalizeQuestionLimit })}
+                    />
 
-                    {startError ? <p className="text-sm text-red-600">{startError}</p> : null}
+                    <FormError message={formError} />
 
-                    <button
-                        type="submit"
-                        disabled={isStarting || status !== 'authenticated' || (mode === 'topic' && !topicId)}
-                        className="btn-primary"
-                    >
-                        {isStarting ? 'Starting...' : 'Start quiz'}
+                    <button type="submit" disabled={isSubmitting || cannotStart} className="btn-primary">
+                        {isSubmitting ? 'Starting...' : 'Start quiz'}
                     </button>
                 </form>
             </div>

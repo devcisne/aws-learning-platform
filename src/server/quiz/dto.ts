@@ -85,6 +85,12 @@ export type AttemptDto = AttemptBaseDto &
         | { status: 'completed'; finishedAt: number; finishReason: FinishReason; result: ResultDto }
     );
 
+// An attempt that has ended, which is what the summary shows.
+export type CompletedAttemptDto = Extract<AttemptDto, { status: 'completed' }>;
+
+// A topic on the start form. A topic without questions is listed so the form can say why it cannot be chosen.
+export type TopicChoiceDto = { slug: string; title: string; domainTitle: string; hasQuestions: boolean };
+
 // The reply to one answer: the same facts as `AttemptQuestionDto.answer`, plus progress.
 export type AnswerResultDto = {
     questionKey: string;

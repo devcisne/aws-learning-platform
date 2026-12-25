@@ -42,14 +42,25 @@ export const nextHeadersMock = (): { cookies: () => Promise<unknown> } => ({
         }),
 });
 
+// `notFound` never returns either: Next.js turns what it throws into the not-found page.
+export class NotFoundSignal extends Error {
+    constructor() {
+        super('not found');
+    }
+}
+
 export const nextNavigationMock = (): {
     redirect: (path: string) => never;
+    notFound: () => never;
     unstable_rethrow: (error: unknown) => void;
 } => ({
     redirect: (path) => {
         throw new Redirected(path);
     },
+    notFound: () => {
+        throw new NotFoundSignal();
+    },
     unstable_rethrow: (error) => {
-        if (error instanceof Redirected) throw error;
+        if (error instanceof Redirected || error instanceof NotFoundSignal) throw error;
     },
 });

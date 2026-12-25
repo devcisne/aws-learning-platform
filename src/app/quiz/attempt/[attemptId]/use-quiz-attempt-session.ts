@@ -1,289 +1,198 @@
-import type {
-    FinishQuizAttemptResponseDto,
-    GetQuizAttemptResponseDto,
-    QuizAnswerState,
-    SubmitQuizAttemptAnswerRequestDto,
-    SubmitQuizAttemptAnswerResponseDto,
-} from '@/types/quiz';
-import { useMutation } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useAuth } from '@/lib/auth-context';
-import { ApiError, finishQuizAttempt, getQuizAttempt, submitQuizAttemptAnswer } from '@/lib/quiz-api';
+import { useRouter } from 'next/navigation';
+import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
+import { LOGIN_PATH } from '@/server/auth/paths';
+import type { ActionResult } from '@/server/action-result';
+import type { AttemptDto, AttemptQuestionDto } from '@/server/quiz/dto';
+import { finishQuiz, submitAnswer } from '../../actions';
 import { useExamCountdown } from './use-exam-countdown';
 
-export type RevealedAnswerState = Extract<QuizAnswerState, { feedbackWithheld: false }>;
+const UNEXPECTED_ERROR_MESSAGE = 'Something went wrong. Please try again.';
+// A multiple-choice question has at least two correct options, so one selected option is never an answer.
+const MIN_MULTI_SELECTION = 2;
+const RETRY_BASE_MS = 2000;
+const RETRY_MAX_MS = 60_000;
 
-type UseQuizAttemptSessionResult = {
-    state: {
-        status: ReturnType<typeof useAuth>['status'];
-        isLoading: boolean;
-        bootstrapError: string | null;
-        actionError: string | null;
-        payload: GetQuizAttemptResponseDto | null;
-        finishSummary: FinishQuizAttemptResponseDto | null;
-    };
-    view: {
-        isExam: boolean;
-        currentIndex: number;
-        totalQuestions: number;
-        answeredCount: number;
-        remainingSeconds: number | null;
-        question: GetQuizAttemptResponseDto['questions'][number] | null;
-        selectedOptionIds: string[];
-        questionFeedback?: RevealedAnswerState;
-        isQuestionAnswered: boolean;
-        isQuestionLocked: boolean;
-        canSubmit: boolean;
-        isSubmitting: boolean;
-        isFinishing: boolean;
-    };
-    actions: {
-        setCurrentIndex: (value: number | ((previous: number) => number)) => void;
-        setSelection: (optionId: string, checked: boolean) => void;
-        submitCurrentAnswer: () => Promise<void>;
-        finishAttempt: () => Promise<void>;
-    };
-};
+// How long to wait before the next try to end an exam whose time is up: at once the first time, then 2 s, 4 s, 8 s
+// and so on up to a minute, so a server that is down is not hammered.
+export const finishRetryDelayMs = (tries: number): number =>
+    tries === 0 ? 0 : Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** (tries - 1));
 
-const toErrorMessage = (error: unknown, fallback: string): string =>
-    error instanceof Error ? error.message : fallback;
+type PendingAction = 'answer' | 'finish';
 
 const isSameSelection = (left: string[], right: string[]): boolean =>
     left.length === right.length && left.every((id) => right.includes(id));
 
-const toAnswerState = (response: SubmitQuizAttemptAnswerResponseDto): QuizAnswerState =>
-    response.feedbackWithheld
-        ? {
-              questionId: response.questionId,
-              selectedOptionIds: response.selectedOptionIds,
-              feedbackWithheld: true,
-          }
-        : {
-              questionId: response.questionId,
-              selectedOptionIds: response.selectedOptionIds,
-              feedbackWithheld: false,
-              isCorrect: response.isCorrect,
-              scoreAwarded: response.scoreAwarded,
-              correctOptionIds: response.correctOptionIds,
-              explanation: response.explanation,
-          };
+type UseQuizAttemptSessionResult = {
+    isExam: boolean;
+    currentIndex: number;
+    totalQuestions: number;
+    answeredCount: number;
+    current: AttemptQuestionDto;
+    selectedOptionIds: string[];
+    // Whether the person has moved between questions, which is when focus should follow.
+    hasNavigated: boolean;
+    // Whether the current question was answered just now, which is when focus goes to its feedback.
+    justAnswered: boolean;
+    isLocked: boolean;
+    canSubmit: boolean;
+    // An action is under way, until the refreshed attempt has arrived.
+    isPending: boolean;
+    isSubmitting: boolean;
+    isFinishing: boolean;
+    error: string | null;
+    remainingSeconds: number | null;
+    goTo: (index: number) => void;
+    select: (optionId: string, checked: boolean) => void;
+    submit: () => void;
+    finish: () => void;
+};
 
-const indexByQuestionId = <T extends { questionId: string }>(entries: T[]): Record<string, T> =>
-    Object.fromEntries(entries.map((entry) => [entry.questionId, entry]));
-
-export const useQuizAttemptSession = (attemptId: string): UseQuizAttemptSessionResult => {
-    const { authedFetch, status } = useAuth();
-    const [isLoading, setIsLoading] = useState(true);
-    const [bootstrapError, setBootstrapError] = useState<string | null>(null);
-    const [actionError, setActionError] = useState<string | null>(null);
-    const [payload, setPayload] = useState<GetQuizAttemptResponseDto | null>(null);
+// The state of one screen of an attempt. What is stored comes in as `attempt` and is never copied: after an action,
+// `router.refresh()` brings a new `attempt`, so feedback, progress and the summary always come from the server. Only
+// what the server cannot know is kept here: which question is open, selections not yet saved, and the countdown.
+// Expects an attempt that has at least one question, which starting one guarantees.
+export const useQuizAttemptSession = (attempt: AttemptDto): UseQuizAttemptSessionResult => {
+    const router = useRouter();
+    const [isPending, startTransition] = useTransition();
+    const inFlight = useRef(false);
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [selectedOptionIdsByQuestionId, setSelectedOptionIdsByQuestionId] = useState<Record<string, string[]>>({});
-    const [answerStateByQuestionId, setAnswerStateByQuestionId] = useState<Record<string, QuizAnswerState>>({});
-    const [finishSummary, setFinishSummary] = useState<FinishQuizAttemptResponseDto | null>(null);
+    const [hasNavigated, setHasNavigated] = useState(false);
+    const [unsaved, setUnsaved] = useState<Record<string, string[]>>({});
+    const [answeredKey, setAnsweredKey] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    const [autoFinishTries, setAutoFinishTries] = useState(0);
+    const [pendingAction, setPendingAction] = useState<PendingAction>('answer');
 
-    const applyAttemptPayload = useCallback((attemptPayload: GetQuizAttemptResponseDto) => {
-        setPayload(attemptPayload);
-        setAnswerStateByQuestionId(indexByQuestionId(attemptPayload.answers));
-        setSelectedOptionIdsByQuestionId(
-            Object.fromEntries(attemptPayload.answers.map((answer) => [answer.questionId, answer.selectedOptionIds])),
-        );
-        if (attemptPayload.result) {
-            setFinishSummary(attemptPayload.result);
-        }
-    }, []);
+    const isExam = attempt.mode === 'exam';
+    const isRunning = attempt.status === 'in_progress';
+    const current = attempt.questions[currentIndex] ?? attempt.questions[0];
+    if (!current) {
+        throw new Error('An attempt always has questions.');
+    }
+    const key = current.question.key;
+    const stored = current.answer;
+    const selectedOptionIds = unsaved[key] ?? stored?.selectedOptionIds ?? [];
 
-    useEffect(() => {
-        if (status === 'loading') {
-            return;
-        }
-
-        const run = async () => {
-            try {
-                applyAttemptPayload(await getQuizAttempt(attemptId, authedFetch));
-                setBootstrapError(null);
-            } catch (loadError) {
-                setBootstrapError(toErrorMessage(loadError, 'Failed to load attempt'));
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        void run();
-    }, [applyAttemptPayload, attemptId, authedFetch, status]);
-
-    // The server may have completed the attempt first (deadline passed); show its stored result.
-    const recoverCompletedAttempt = useCallback(
-        async (error: unknown, fallback: string): Promise<void> => {
-            if (error instanceof ApiError && error.status === 409) {
-                try {
-                    const attemptPayload = await getQuizAttempt(attemptId, authedFetch);
-                    if (attemptPayload.result) {
-                        applyAttemptPayload(attemptPayload);
-                        setActionError(null);
-                        return;
-                    }
-                } catch {
-                    // Fall through to the original error.
-                }
-            }
-            setActionError(toErrorMessage(error, fallback));
-        },
-        [applyAttemptPayload, attemptId, authedFetch],
-    );
-
-    const isExam = payload?.attempt.mode === 'exam';
-
-    const question = useMemo(() => {
-        if (!payload || payload.questions.length === 0) {
-            return null;
-        }
-
-        return payload.questions[currentIndex] ?? null;
-    }, [payload, currentIndex]);
-
-    const totalQuestions = payload?.questions.length ?? 0;
-    const answeredCount = Object.keys(answerStateByQuestionId).length;
-
-    const selectedOptionIds = useMemo(
-        () => (question ? (selectedOptionIdsByQuestionId[question.id] ?? []) : []),
-        [question, selectedOptionIdsByQuestionId],
-    );
-
-    const answerState = question ? answerStateByQuestionId[question.id] : undefined;
-    const questionFeedback = answerState && !answerState.feedbackWithheld ? answerState : undefined;
-    const isQuestionAnswered = Boolean(answerState);
-    const isQuestionLocked = isQuestionAnswered && !isExam;
-    const hasUnsavedChange = !answerState || !isSameSelection(answerState.selectedOptionIds, selectedOptionIds);
-    const canSubmit = selectedOptionIds.length > 0 && !isQuestionLocked && hasUnsavedChange;
-
-    const submitAnswerMutation = useMutation({
-        mutationFn: (request: SubmitQuizAttemptAnswerRequestDto) =>
-            submitQuizAttemptAnswer(attemptId, request, authedFetch),
-        onSuccess: (response) => {
-            setAnswerStateByQuestionId((previous) => ({
-                ...previous,
-                [response.questionId]: toAnswerState(response),
-            }));
-        },
-        onError: (submitError) => recoverCompletedAttempt(submitError, 'Failed to submit answer'),
-    });
-
-    const finishAttemptMutation = useMutation({
-        mutationFn: () => finishQuizAttempt(attemptId, authedFetch),
-        onSuccess: (summary) => {
-            setFinishSummary(summary);
-        },
-        onError: (finishError) => recoverCompletedAttempt(finishError, 'Failed to finish quiz attempt'),
-    });
-
-    const setSelection = useCallback(
-        (optionId: string, checked: boolean) => {
-            if (!question) {
-                return;
-            }
-
-            setSelectedOptionIdsByQuestionId((previous) => {
-                const current = previous[question.id] ?? [];
-
-                if (question.questionType === 'single') {
-                    return {
-                        ...previous,
-                        [question.id]: checked ? [optionId] : [],
-                    };
-                }
-
-                const next = checked ? [...current, optionId] : current.filter((id) => id !== optionId);
-
-                return {
-                    ...previous,
-                    [question.id]: next,
-                };
-            });
-        },
-        [question],
-    );
-
-    const submitCurrentAnswer = useCallback(async () => {
-        if (!question) {
-            return;
-        }
-
-        if (status !== 'authenticated') {
-            setActionError('You need to log in first.');
-            return;
-        }
-
-        if (selectedOptionIds.length === 0) {
-            setActionError('Select at least one option before submitting.');
-            return;
-        }
-
-        setActionError(null);
-        await submitAnswerMutation
-            .mutateAsync({
-                questionId: question.id,
-                selectedOptionIds,
-            })
-            .catch(() => undefined);
-    }, [question, selectedOptionIds, status, submitAnswerMutation]);
-
-    const finishAttempt = useCallback(async () => {
-        if (status !== 'authenticated') {
-            setActionError('You need to log in first.');
-            return;
-        }
-
-        setActionError(null);
-        await finishAttemptMutation.mutateAsync().catch(() => undefined);
-    }, [finishAttemptMutation, status]);
-
-    const isTimedAndRunning = isExam && payload.attempt.status === 'in_progress' && !finishSummary;
     const { remainingSeconds } = useExamCountdown({
-        expiresAt: isTimedAndRunning ? payload.attempt.expiresAt : null,
-        serverTime: payload?.serverTime ?? null,
-        onExpire: () => {
-            if (!finishAttemptMutation.isPending) {
-                void finishAttempt();
-            }
-        },
+        expiresAt: isExam && isRunning ? attempt.expiresAt : null,
+        serverTime: attempt.serverTime,
     });
 
-    const state = {
-        status,
-        isLoading,
-        bootstrapError,
-        actionError,
-        payload,
-        finishSummary,
+    // Back and forward navigation can bring this screen back with the attempt as it was when the page was last
+    // rendered: the countdown would be off by the time spent away and answers might be outdated. So a running attempt
+    // asks the server for a fresh one when it appears, once. It is not part of `run`: nothing is disabled meanwhile,
+    // and the state kept here (open question, unsaved selections) survives the new props.
+    const hasAskedForFresh = useRef(false);
+    useEffect(() => {
+        if (!isRunning || hasAskedForFresh.current) return;
+        hasAskedForFresh.current = true;
+        router.refresh();
+    }, [isRunning, router]);
+
+    // Runs one action. A second call while one is under way is ignored; `isPending` also keeps the buttons disabled
+    // until the refreshed attempt has arrived.
+    const run = (
+        action: PendingAction,
+        call: () => Promise<ActionResult<unknown>>,
+        { onSuccess }: { onSuccess?: () => void },
+    ): void => {
+        if (inFlight.current) return;
+        inFlight.current = true;
+        setPendingAction(action);
+        setError(null);
+        startTransition(async () => {
+            try {
+                const result = await call();
+                if (result.ok) {
+                    onSuccess?.();
+                    router.refresh();
+                } else if (result.code === 'signed_out') {
+                    router.replace(LOGIN_PATH);
+                } else if (result.code === 'conflict') {
+                    // The attempt moved on elsewhere or the time ran out: what is stored is the truth, not an error.
+                    router.refresh();
+                } else {
+                    setError(result.message);
+                }
+            } catch {
+                // The details of an unexpected error are for the server log. Selections are kept for another try.
+                setError(UNEXPECTED_ERROR_MESSAGE);
+            } finally {
+                inFlight.current = false;
+            }
+        });
     };
 
-    const view = {
-        isExam,
-        currentIndex,
-        totalQuestions,
-        answeredCount,
-        remainingSeconds,
-        question,
-        selectedOptionIds,
-        questionFeedback,
-        isQuestionAnswered,
-        isQuestionLocked,
-        canSubmit,
-        isSubmitting: submitAnswerMutation.isPending,
-        isFinishing: finishAttemptMutation.isPending,
+    const isLocked = !isExam && stored !== null;
+    const minimum = current.question.questionType === 'multi' ? MIN_MULTI_SELECTION : 1;
+    const isChanged = stored === null || !isSameSelection(stored.selectedOptionIds, selectedOptionIds);
+    const canSubmit = isRunning && !isPending && !isLocked && selectedOptionIds.length >= minimum && isChanged;
+
+    const submit = (): void => {
+        if (!canSubmit) return;
+        run('answer', () => submitAnswer({ attemptId: attempt.id, questionKey: key, selectedOptionIds }), {
+            onSuccess: () => setAnsweredKey(key),
+        });
     };
 
-    const actions = {
-        setCurrentIndex,
-        setSelection,
-        submitCurrentAnswer,
-        finishAttempt,
+    const finish = (): void => {
+        if (!isRunning) return;
+        run('finish', () => finishQuiz({ attemptId: attempt.id }), {});
+    };
+
+    // When the time is up, the exam is ended for the person. While the attempt still shows as running afterwards,
+    // whether the call failed or the new attempt has not arrived, try again with growing pauses.
+    const finishWhenTimeIsUp = useEffectEvent(() => {
+        setAutoFinishTries((tries) => tries + 1);
+        finish();
+    });
+    const isTimeUp = isExam && isRunning && remainingSeconds === 0;
+    useEffect(() => {
+        if (!isTimeUp || isPending) return undefined;
+        const timer = setTimeout(() => finishWhenTimeIsUp(), finishRetryDelayMs(autoFinishTries));
+        return () => clearTimeout(timer);
+    }, [isTimeUp, isPending, autoFinishTries]);
+
+    const goTo = (index: number): void => {
+        setCurrentIndex(Math.max(0, Math.min(attempt.questions.length - 1, index)));
+        setHasNavigated(true);
+        setAnsweredKey(null);
+        setError(null);
+    };
+
+    const select = (optionId: string, checked: boolean): void => {
+        if (isLocked) return;
+        setUnsaved((previous) => {
+            const base = previous[key] ?? stored?.selectedOptionIds ?? [];
+            if (current.question.questionType === 'single') {
+                return { ...previous, [key]: checked ? [optionId] : [] };
+            }
+            const next = checked
+                ? [...base.filter((id) => id !== optionId), optionId]
+                : base.filter((id) => id !== optionId);
+            return { ...previous, [key]: next };
+        });
     };
 
     return {
-        state,
-        view,
-        actions,
+        isExam,
+        currentIndex,
+        totalQuestions: attempt.totalQuestions,
+        answeredCount: attempt.answeredCount,
+        current,
+        selectedOptionIds,
+        hasNavigated,
+        justAnswered: answeredKey === key,
+        isLocked,
+        canSubmit,
+        isPending,
+        isSubmitting: isPending && pendingAction === 'answer',
+        isFinishing: isPending && pendingAction === 'finish',
+        error,
+        remainingSeconds,
+        goTo,
+        select,
+        submit,
+        finish,
     };
 };

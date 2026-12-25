@@ -1,63 +1,11 @@
-import type { FinishQuizAttemptResponseDto } from '@/types/quiz';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { QuizSummary } from './quiz-summary';
-
-const buildSummary = (finishReason: 'manual' | 'expired'): FinishQuizAttemptResponseDto => ({
-    attempt: {
-        id: 'attempt-1',
-        status: 'completed',
-        startedAt: '2026-11-11T10:00:00.000Z',
-        finishedAt: '2026-11-11T10:04:00.000Z',
-        totalQuestions: 2,
-        finishReason,
-    },
-    summary: {
-        correctCount: 1,
-        answeredCount: 1,
-        scorePercent: 50,
-        domainBreakdown: [
-            {
-                domainId: 'd1',
-                domainTitle: 'Development with AWS Services',
-                totalQuestions: 1,
-                correctCount: 1,
-                accuracyPercent: 100,
-            },
-            { domainId: 'd2', domainTitle: 'Security', totalQuestions: 1, correctCount: 0, accuracyPercent: 0 },
-        ],
-    },
-    review: [
-        {
-            questionId: 'q1',
-            topicId: 't1',
-            domainId: 'd1',
-            isAnswered: true,
-            prompt: 'Answered question',
-            questionType: 'single',
-            isCorrect: true,
-            selectedOptionIds: ['a'],
-            correctOptionIds: ['a'],
-            explanation: 'Explanation 1',
-        },
-        {
-            questionId: 'q2',
-            topicId: 't2',
-            domainId: 'd2',
-            isAnswered: false,
-            prompt: 'Skipped question',
-            questionType: 'single',
-            isCorrect: false,
-            selectedOptionIds: [],
-            correctOptionIds: ['b'],
-            explanation: 'Explanation 2',
-        },
-    ],
-});
+import { completed } from './test-attempts';
 
 describe('QuizSummary', () => {
     it('renders the per-domain breakdown', () => {
-        render(<QuizSummary summary={buildSummary('manual')} />);
+        render(<QuizSummary attempt={completed('manual')} />);
 
         const table = screen.getByRole('table', { name: /results by domain/i });
         const rows = within(table).getAllByRole('row').slice(1);
@@ -70,30 +18,60 @@ describe('QuizSummary', () => {
     });
 
     it('marks an attempt that ended because time ran out', () => {
-        render(<QuizSummary summary={buildSummary('expired')} />);
+        render(<QuizSummary attempt={completed('expired')} />);
 
         expect(screen.getByText(/time ran out/i)).toBeInTheDocument();
     });
 
     it('does not show the time-out badge for a manual finish', () => {
-        render(<QuizSummary summary={buildSummary('manual')} />);
+        render(<QuizSummary attempt={completed('manual')} />);
 
         expect(screen.queryByText(/time ran out/i)).not.toBeInTheDocument();
     });
 
-    it('shows the time used', () => {
-        render(<QuizSummary summary={buildSummary('manual')} />);
+    it('shows the score and the time used', () => {
+        render(<QuizSummary attempt={completed('manual')} />);
 
+        expect(screen.getByText(/score: 1\/2 \(50%\)/i)).toBeInTheDocument();
         expect(screen.getByText(/time used: 0:04:00/i)).toBeInTheDocument();
     });
 
     it('labels unanswered questions in the review', () => {
-        render(<QuizSummary summary={buildSummary('manual')} />);
+        render(<QuizSummary attempt={completed('manual')} />);
 
         const skipped = screen.getByText('Skipped question').closest('article');
         expect(skipped).not.toBeNull();
         expect(within(skipped as HTMLElement).getByText('Not answered')).toBeInTheDocument();
         const answered = screen.getByText('Answered question').closest('article');
         expect(within(answered as HTMLElement).getByText('Correct')).toBeInTheDocument();
+    });
+
+    it('shows the texts of the options in the order of the attempt, not only their ids', () => {
+        render(<QuizSummary attempt={completed('manual')} />);
+
+        const answered = screen.getByText('Answered question').closest('article') as HTMLElement;
+        const options = within(answered).getAllByRole('listitem');
+        expect(options.map((option) => option.textContent)).toEqual([
+            expect.stringContaining('A. Option a of q1'),
+            expect.stringContaining('B. Option b of q1'),
+            expect.stringContaining('C. Option c of q1'),
+            expect.stringContaining('D. Option d of q1'),
+        ]);
+    });
+
+    it('says in words which option was chosen and which was correct', () => {
+        render(<QuizSummary attempt={completed('manual')} />);
+
+        const answered = screen.getByText('Answered question').closest('article') as HTMLElement;
+        const [first, second] = within(answered).getAllByRole('listitem');
+        expect(first).toHaveTextContent('Your answer');
+        expect(first).toHaveTextContent('Correct answer');
+        expect(second).not.toHaveTextContent('Your answer');
+        expect(second).not.toHaveTextContent('Correct answer');
+
+        const skipped = screen.getByText('Skipped question').closest('article') as HTMLElement;
+        const skippedOptions = within(skipped).getAllByRole('listitem');
+        expect(skippedOptions[1]).toHaveTextContent('Correct answer');
+        expect(within(skipped).queryByText(/your answer/i)).not.toBeInTheDocument();
     });
 });

@@ -1,15 +1,14 @@
-import type { FinishQuizAttemptResponseDto } from '@/types/quiz';
 import Link from 'next/link';
 import type { JSX } from 'react';
+import type { CompletedAttemptDto, QuestionDto, ReviewEntryDto } from '@/server/quiz/dto';
 import { formatCountdown } from './exam-countdown';
+import { optionLetter } from './quiz-question-card';
 
 type QuizSummaryProps = {
-    summary: FinishQuizAttemptResponseDto;
+    attempt: CompletedAttemptDto;
 };
 
-type ReviewEntry = FinishQuizAttemptResponseDto['review'][number];
-
-const reviewBadge = (entry: ReviewEntry): { label: string; className: string } => {
+const reviewBadge = (entry: ReviewEntryDto): { label: string; className: string } => {
     if (!entry.isAnswered) {
         return {
             label: 'Not answered',
@@ -25,11 +24,42 @@ const reviewBadge = (entry: ReviewEntry): { label: string; className: string } =
         : { label: 'Incorrect', className: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300' };
 };
 
-const getTimeUsedSeconds = ({ startedAt, finishedAt }: FinishQuizAttemptResponseDto['attempt']): number =>
-    Math.max(0, Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 1000));
+const getTimeUsedSeconds = ({ startedAt, finishedAt }: CompletedAttemptDto): number =>
+    Math.max(0, Math.round((finishedAt - startedAt) / 1000));
 
-export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
-    const { attempt, summary: totals, review } = summary;
+// The options of one question as they were shown, with what was chosen and what was right said in words, so the
+// review never depends on colour.
+const ReviewOptions = ({ question, entry }: { question: QuestionDto; entry: ReviewEntryDto }): JSX.Element => (
+    <ul className="mt-3 space-y-1.5 text-sm">
+        {question.options.map((option, index) => {
+            const isSelected = entry.selectedOptionIds.includes(option.id);
+            const isCorrect = entry.correctOptionIds.includes(option.id);
+            return (
+                <li
+                    key={option.id}
+                    className="rounded-lg border border-slate-200/80 px-3 py-1.5 dark:border-slate-700/70"
+                >
+                    <span className="font-medium text-slate-500 dark:text-slate-400">{optionLetter(index)}.</span>{' '}
+                    {option.content}
+                    {isSelected ? (
+                        <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-700/40 dark:text-slate-200">
+                            <span aria-hidden="true">{isCorrect ? '✓' : '✕'} </span>Your answer
+                        </span>
+                    ) : null}
+                    {isCorrect ? (
+                        <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                            <span aria-hidden="true">✓ </span>Correct answer
+                        </span>
+                    ) : null}
+                </li>
+            );
+        })}
+    </ul>
+);
+
+export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
+    const { result } = attempt;
+    const questions = new Map(attempt.questions.map(({ question }) => [question.key, question]));
 
     return (
         <main className="app-shell">
@@ -40,12 +70,12 @@ export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
             <section className="glass-card mt-3 p-6 md:p-8">
                 <h1 className="page-title">Quiz Summary</h1>
                 <p className="page-subtitle">
-                    Score: {totals.correctCount}/{attempt.totalQuestions} ({totals.scorePercent}%)
+                    Score: {result.correctCount}/{result.totalQuestions} ({result.scorePercent}%)
                 </p>
 
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                     <span className="inline-flex rounded-full border border-emerald-200/70 bg-emerald-50/70 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
-                        {totals.correctCount} correct out of {totals.answeredCount} answered
+                        {result.correctCount} correct out of {result.answeredCount} answered
                     </span>
                     <span className="inline-flex rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/70 dark:bg-slate-900/50 dark:text-slate-300">
                         Time used: {formatCountdown(getTimeUsedSeconds(attempt))}
@@ -57,7 +87,7 @@ export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
                     ) : null}
                 </div>
 
-                {totals.domainBreakdown.length > 0 ? (
+                {result.domainBreakdown.length > 0 ? (
                     <table aria-label="Results by domain" className="mt-6 w-full text-left text-sm">
                         <thead className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             <tr>
@@ -67,9 +97,9 @@ export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
                             </tr>
                         </thead>
                         <tbody>
-                            {totals.domainBreakdown.map((row) => (
+                            {result.domainBreakdown.map((row) => (
                                 <tr
-                                    key={row.domainId}
+                                    key={row.domainSlug}
                                     className="border-t border-slate-200/80 dark:border-slate-700/70"
                                 >
                                     <td className="py-2 pr-3">{row.domainTitle}</td>
@@ -84,12 +114,13 @@ export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
                 ) : null}
 
                 <div className="mt-6 space-y-4">
-                    {review.map((entry, index) => {
+                    {result.review.map((entry, index) => {
                         const badge = reviewBadge(entry);
+                        const question = questions.get(entry.questionKey);
 
                         return (
                             <article
-                                key={entry.questionId}
+                                key={entry.questionKey}
                                 className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50"
                             >
                                 <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -101,6 +132,7 @@ export const QuizSummary = ({ summary }: QuizSummaryProps): JSX.Element => {
                                 >
                                     {badge.label}
                                 </p>
+                                {question ? <ReviewOptions question={question} entry={entry} /> : null}
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{entry.explanation}</p>
                             </article>
                         );

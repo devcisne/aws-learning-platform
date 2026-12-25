@@ -5,7 +5,7 @@ import type { BaseSyntheticEvent } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 import { registrationSchema, type RegistrationInput } from '@/server/auth/schemas';
 import { register } from '../actions';
-import { useAuthForm } from '../use-auth-form';
+import { useActionForm } from '@/lib/use-action-form';
 
 type UseRegisterFormResult = {
     form: UseFormReturn<RegistrationInput>;
@@ -14,7 +14,7 @@ type UseRegisterFormResult = {
 };
 
 export const useRegisterForm = (): UseRegisterFormResult =>
-    useAuthForm<RegistrationInput>({
+    useActionForm<RegistrationInput>({
         resolver: zodResolver(registrationSchema),
         defaultValues: { name: '', email: '', password: '' },
         submit: register,

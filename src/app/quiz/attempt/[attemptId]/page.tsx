@@ -1,5 +1,9 @@
+import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
+import { toActionResult } from '@/server/action-result';
 import { requireUser } from '@/server/auth/request-session';
+import { quizDeps } from '@/server/quiz/quiz-deps';
+import { readAttempt } from '@/server/quiz/read';
 import { QuizAttemptClient } from './quiz-attempt-client';
 
 type QuizAttemptPageProps = {
@@ -7,10 +11,17 @@ type QuizAttemptPageProps = {
 };
 
 const QuizAttemptPage = async ({ params }: QuizAttemptPageProps): Promise<JSX.Element> => {
-    await requireUser();
+    const user = await requireUser();
     const { attemptId } = await params;
 
-    return <QuizAttemptClient attemptId={attemptId} />;
+    const result = await toActionResult(() => readAttempt(quizDeps(), user.id, { attemptId }));
+    // An attempt that is not there and one that belongs to someone else look the same on purpose.
+    if (!result.ok) {
+        if (result.code === 'not_found') notFound();
+        throw new Error(result.message);
+    }
+
+    return <QuizAttemptClient attempt={result.data} />;
 };
 
 export default QuizAttemptPage;

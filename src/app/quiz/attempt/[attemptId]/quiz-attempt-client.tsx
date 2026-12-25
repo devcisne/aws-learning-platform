@@ -2,99 +2,36 @@
 
 import Link from 'next/link';
 import type { JSX } from 'react';
+import type { AttemptDto } from '@/server/quiz/dto';
 import { ExamCountdown } from './exam-countdown';
 import { QuizQuestionCard } from './quiz-question-card';
 import { QuizSummary } from './quiz-summary';
 import { useQuizAttemptSession } from './use-quiz-attempt-session';
 
 type QuizAttemptClientProps = {
-    attemptId: string;
+    attempt: AttemptDto;
 };
 
-export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps): JSX.Element => {
-    const {
-        state: { status, isLoading, bootstrapError, actionError, payload, finishSummary },
-        view: {
-            isExam,
-            currentIndex,
-            totalQuestions,
-            answeredCount,
-            remainingSeconds,
-            question,
-            selectedOptionIds,
-            questionFeedback,
-            isQuestionAnswered,
-            isQuestionLocked,
-            canSubmit,
-            isSubmitting,
-            isFinishing,
-        },
-        actions: { setCurrentIndex, setSelection, submitCurrentAnswer, finishAttempt },
-    } = useQuizAttemptSession(attemptId);
+export const QuizAttemptClient = ({ attempt }: QuizAttemptClientProps): JSX.Element => {
+    const session = useQuizAttemptSession(attempt);
 
-    const error = bootstrapError ?? actionError;
+    // Whatever else happened, an attempt that has ended shows its summary, never a question.
+    if (attempt.status === 'completed') {
+        return <QuizSummary attempt={attempt} />;
+    }
+
+    const { isExam, currentIndex, totalQuestions, current } = session;
     const submitLabel = isExam
-        ? isSubmitting
+        ? session.isSubmitting
             ? 'Saving...'
-            : isQuestionAnswered && !canSubmit
+            : current.answer && !session.canSubmit
               ? 'Saved'
               : 'Save answer'
-        : isSubmitting
+        : session.isSubmitting
           ? 'Submitting...'
-          : isQuestionAnswered
+          : current.answer
             ? 'Answered'
             : 'Submit answer';
-
-    if (isLoading) {
-        return (
-            <main className="app-shell">
-                <div className="glass-card p-6 md:p-8">
-                    <p className="text-sm text-slate-600 dark:text-slate-300">Loading quiz attempt...</p>
-                </div>
-            </main>
-        );
-    }
-
-    if (finishSummary) {
-        return <QuizSummary summary={finishSummary} />;
-    }
-
-    if (error) {
-        return (
-            <main className="app-shell">
-                <div className="glass-card p-6 md:p-8">
-                    <p className="rounded-xl border border-red-300/70 bg-red-50/70 px-3 py-2 text-sm text-red-700 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300">
-                        {error}
-                    </p>
-                    <Link href="/quiz/start" className="mt-3 inline-block text-sm text-blue-600 hover:underline">
-                        Start a new quiz →
-                    </Link>
-                </div>
-            </main>
-        );
-    }
-
-    if (!payload || payload.questions.length === 0) {
-        return (
-            <main className="app-shell">
-                <div className="glass-card p-6 md:p-8">
-                    <p className="text-sm text-slate-600 dark:text-slate-300">
-                        No questions available for this attempt.
-                    </p>
-                </div>
-            </main>
-        );
-    }
-
-    if (!question) {
-        return (
-            <main className="app-shell">
-                <div className="glass-card p-6 md:p-8">
-                    <p className="text-sm text-slate-600 dark:text-slate-300">Question not available.</p>
-                </div>
-            </main>
-        );
-    }
 
     return (
         <main className="app-shell">
@@ -105,52 +42,51 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps): JSX.El
             <section className="glass-card mt-3 p-6 md:p-8">
                 <h1 className="page-title">Quiz Attempt</h1>
                 <p className="page-subtitle">
-                    Attempt {payload.attempt.id} · {payload.attempt.mode} · {payload.attempt.totalQuestions} question(s)
+                    {attempt.mode} · {totalQuestions} question(s)
                 </p>
-                <div className="mt-1 flex flex-wrap items-center gap-2">
-                    <p className="inline-flex rounded-full border border-blue-200/70 bg-blue-50/70 px-2.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
-                        Question {currentIndex + 1} of {totalQuestions}
-                    </p>
-                    {isExam ? (
+                {isExam ? (
+                    <div className="mt-1 flex flex-wrap items-center gap-2">
                         <p className="inline-flex rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-600 dark:border-slate-700/70 dark:bg-slate-900/50 dark:text-slate-300">
-                            {answeredCount} of {totalQuestions} answered
+                            {session.answeredCount} of {totalQuestions} answered
                         </p>
-                    ) : null}
-                    {remainingSeconds !== null ? <ExamCountdown remainingSeconds={remainingSeconds} /> : null}
-                </div>
+                        {session.remainingSeconds !== null ? (
+                            <ExamCountdown remainingSeconds={session.remainingSeconds} />
+                        ) : null}
+                    </div>
+                ) : null}
                 {isExam ? (
                     <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                         Exam mode: answers are checked when the exam ends. You can change a saved answer until then.
                     </p>
                 ) : null}
 
-                {status === 'unauthenticated' ? (
-                    <p className="mt-3 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
-                        Please{' '}
-                        <Link href="/auth/login" className="underline">
-                            log in
-                        </Link>{' '}
-                        to submit and finish this attempt.
-                    </p>
-                ) : null}
-
                 <QuizQuestionCard
-                    question={question}
-                    selectedOptionIds={selectedOptionIds}
-                    questionFeedback={questionFeedback}
-                    isQuestionLocked={isQuestionLocked}
-                    answeredCount={answeredCount}
+                    key={current.question.key}
+                    question={current.question}
+                    index={currentIndex}
                     totalQuestions={totalQuestions}
-                    onSelect={setSelection}
+                    answeredCount={session.answeredCount}
+                    answer={current.answer}
+                    selectedOptionIds={session.selectedOptionIds}
+                    isLocked={session.isLocked}
+                    focusHeading={session.hasNavigated}
+                    focusFeedback={session.justAnswered}
+                    onSelect={session.select}
                 />
 
-                {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+                {/* Always present, so a screen reader announces what is put in it. */}
+                <p role="status" className="mt-3 text-sm text-slate-600 dark:text-slate-300">
+                    {isExam && session.justAnswered && current.answer ? 'Answer saved.' : ''}
+                </p>
+                <div role="alert">
+                    {session.error ? <p className="mt-2 text-sm text-red-600">{session.error}</p> : null}
+                </div>
 
                 <div className="mt-5 flex flex-wrap gap-2">
                     <button
                         type="button"
-                        onClick={() => void submitCurrentAnswer()}
-                        disabled={isSubmitting || !canSubmit || status !== 'authenticated'}
+                        onClick={session.submit}
+                        disabled={!session.canSubmit}
                         className="btn-primary"
                     >
                         {submitLabel}
@@ -158,7 +94,7 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps): JSX.El
 
                     <button
                         type="button"
-                        onClick={() => setCurrentIndex((index) => Math.max(0, index - 1))}
+                        onClick={() => session.goTo(currentIndex - 1)}
                         disabled={currentIndex === 0}
                         className="btn-secondary"
                     >
@@ -167,20 +103,15 @@ export const QuizAttemptClient = ({ attemptId }: QuizAttemptClientProps): JSX.El
 
                     <button
                         type="button"
-                        onClick={() => setCurrentIndex((index) => Math.min(totalQuestions - 1, index + 1))}
+                        onClick={() => session.goTo(currentIndex + 1)}
                         disabled={currentIndex >= totalQuestions - 1}
                         className="btn-secondary"
                     >
                         Next
                     </button>
 
-                    <button
-                        type="button"
-                        onClick={() => void finishAttempt()}
-                        disabled={isFinishing || status !== 'authenticated'}
-                        className="btn-danger"
-                    >
-                        {isFinishing ? 'Finishing...' : 'Finish attempt'}
+                    <button type="button" onClick={session.finish} disabled={session.isPending} className="btn-danger">
+                        {session.isFinishing ? 'Finishing...' : 'Finish attempt'}
                     </button>
                 </div>
             </section>

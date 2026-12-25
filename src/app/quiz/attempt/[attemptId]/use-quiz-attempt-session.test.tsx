@@ -1,214 +1,432 @@
-import type { FinishQuizAttemptResponseDto, GetQuizAttemptResponseDto, QuizMode } from '@/types/quiz';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type * as QuizApiModule from '@/lib/quiz-api';
-import { ApiError, finishQuizAttempt, getQuizAttempt, submitQuizAttemptAnswer } from '@/lib/quiz-api';
-import { useQuizAttemptSession } from './use-quiz-attempt-session';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ActionResult } from '@/server/action-result';
+import type { AnswerResultDto } from '@/server/quiz/dto';
+import type { AnswerInput, AttemptRefInput } from '@/server/quiz/schemas';
+import { completed, inProgress, questionOf, revealed, withheld } from './test-attempts';
 
-// The real authedFetch is memoized; keep the mock's identity stable across renders too.
-const authedFetch = vi.fn();
-vi.mock('@/lib/auth-context', () => ({
-    useAuth: () => ({ authedFetch, status: 'authenticated' }),
-}));
+const submitAnswer = vi.hoisted(() => vi.fn<(input: AnswerInput) => Promise<ActionResult<AnswerResultDto>>>());
+const finishQuiz = vi.hoisted(() => vi.fn<(input: AttemptRefInput) => Promise<ActionResult>>());
+const router = vi.hoisted(() => ({ refresh: vi.fn<() => void>(), replace: vi.fn<(path: string) => void>() }));
+vi.mock('../../actions', () => ({ submitAnswer, finishQuiz }));
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
 
-vi.mock('@/lib/quiz-api', async (importOriginal) => ({
-    ...(await importOriginal<typeof QuizApiModule>()),
-    getQuizAttempt: vi.fn(),
-    submitQuizAttemptAnswer: vi.fn(),
-    finishQuizAttempt: vi.fn(),
-}));
+const { finishRetryDelayMs, useQuizAttemptSession } = await import('./use-quiz-attempt-session');
 
-const SERVER_TIME = new Date().toISOString();
-const IN_ONE_HOUR = new Date(Date.now() + 3_600_000).toISOString();
+const SAVED: ActionResult<AnswerResultDto> = {
+    ok: true,
+    data: { questionKey: 'q1', answer: withheld('q1-c'), answeredCount: 1, totalQuestions: 2 },
+};
+const FINISHED: ActionResult = { ok: true, data: undefined };
+const CONFLICT = { ok: false, code: 'conflict', message: 'Already finished.' } as const;
 
-const buildResult = (finishReason: 'manual' | 'expired'): FinishQuizAttemptResponseDto => ({
-    attempt: {
-        id: 'attempt-1',
-        status: 'completed',
-        startedAt: SERVER_TIME,
-        finishedAt: SERVER_TIME,
-        totalQuestions: 2,
-        finishReason,
-    },
-    summary: { correctCount: 0, answeredCount: 1, scorePercent: 0, domainBreakdown: [] },
-    review: [],
-});
-
-const buildPayload = (
-    mode: QuizMode,
-    overrides: Partial<GetQuizAttemptResponseDto> = {},
-): GetQuizAttemptResponseDto => ({
-    attempt: {
-        id: 'attempt-1',
-        mode,
-        topicId: null,
-        status: 'in_progress',
-        totalQuestions: 2,
-        startedAt: SERVER_TIME,
-        finishedAt: null,
-        finishReason: null,
-        timeLimitSeconds: mode === 'exam' ? 240 : null,
-        expiresAt: mode === 'exam' ? IN_ONE_HOUR : null,
-    },
-    questions: ['q1', 'q2'].map((id) => ({
-        id,
-        topicId: 'topic-1',
-        questionType: 'single',
-        prompt: `Prompt ${id}`,
-        difficulty: 'easy',
-        tags: [],
-        options: ['a', 'b', 'c', 'd'].map((option, sortOrder) => ({
-            id: `${id}-${option}`,
-            content: option,
-            sortOrder,
+// An exam whose deadline is `msFromNow` away, as the server describes it right now.
+const examEndingIn = (msFromNow: number, answers: Record<string, string> = {}): ReturnType<typeof inProgress> => {
+    const now = Date.now();
+    return inProgress({
+        mode: 'exam',
+        serverTime: now,
+        expiresAt: now + msFromNow,
+        questions: ['q1', 'q2'].map((key) => ({
+            question: questionOf(key),
+            answer: answers[key] ? withheld(answers[key]) : null,
         })),
-    })),
-    progress: { answeredCount: 0, totalQuestions: 2 },
-    answers: [],
-    result: null,
-    serverTime: SERVER_TIME,
-    ...overrides,
-});
-
-const wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { mutations: { retry: false } } })}>
-        {children}
-    </QueryClientProvider>
-);
-
-const renderSession = async () => {
-    const rendered = renderHook(() => useQuizAttemptSession('attempt-1'), { wrapper });
-    await waitFor(() => expect(rendered.result.current.state.isLoading).toBe(false));
-    return rendered;
+    });
 };
 
-describe('useQuizAttemptSession', () => {
-    beforeEach(() => {
-        vi.mocked(getQuizAttempt).mockReset();
-        vi.mocked(submitQuizAttemptAnswer).mockReset();
-        vi.mocked(finishQuizAttempt).mockReset();
+// The attempt is built once: the countdown restarts whenever the server's snapshot changes.
+const renderExamSession = (msFromNow: number, answers: Record<string, string> = {}) => {
+    const attempt = examEndingIn(msFromNow, answers);
+    return renderHook(() => useQuizAttemptSession(attempt));
+};
+
+// A save that stays under way until `done()`. A test must end it: React keeps later actions waiting behind one that
+// never settles, which would break the tests after it.
+const slowSave = (): { done: () => void } => {
+    let done = (): void => undefined;
+    submitAnswer.mockReturnValue(
+        new Promise<ActionResult<AnswerResultDto>>((resolve) => {
+            done = () => resolve(SAVED);
+        }),
+    );
+    return { done: () => done() };
+};
+
+// Starts something that calls an action, and lets what it queued run.
+const perform = (start: () => void): Promise<void> =>
+    act(async () => {
+        start();
+        await Promise.resolve();
     });
 
+// Lets an action that is under way finish and the screen settle.
+const settled = (): Promise<void> =>
+    act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+
+beforeEach(() => {
+    submitAnswer.mockReset();
+    finishQuiz.mockReset();
+    router.refresh.mockReset();
+    router.replace.mockReset();
+});
+
+afterEach(() => {
+    vi.useRealTimers();
+});
+
+describe('useQuizAttemptSession', () => {
     describe('exam mode', () => {
         it('restores saved selections without revealing feedback', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(
-                buildPayload('exam', {
-                    answers: [{ questionId: 'q1', selectedOptionIds: ['q1-b'], feedbackWithheld: true }],
-                }),
-            );
+            const { result } = renderExamSession(3_600_000, { q1: 'q1-b' });
 
-            const { result } = await renderSession();
-
-            expect(result.current.view).toMatchObject({
+            expect(result.current).toMatchObject({
                 isExam: true,
                 selectedOptionIds: ['q1-b'],
-                questionFeedback: undefined,
                 answeredCount: 1,
-                isQuestionLocked: false,
+                isLocked: false,
                 canSubmit: false,
             });
-            expect(result.current.view.remainingSeconds).toBeGreaterThan(3500);
+            await waitFor(() => expect(result.current.remainingSeconds).toBeGreaterThan(3500));
         });
 
         it('lets the user change and re-save an answer', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(
-                buildPayload('exam', {
-                    answers: [{ questionId: 'q1', selectedOptionIds: ['q1-b'], feedbackWithheld: true }],
-                }),
-            );
-            vi.mocked(submitQuizAttemptAnswer).mockResolvedValue({
+            submitAnswer.mockResolvedValue(SAVED);
+            const { result } = renderExamSession(3_600_000, { q1: 'q1-b' });
+
+            act(() => result.current.select('q1-c', true));
+            expect(result.current.canSubmit).toBe(true);
+            router.refresh.mockClear(); // the refresh when it appeared is not what is tested here
+            await perform(() => result.current.submit());
+
+            expect(submitAnswer).toHaveBeenCalledWith({
                 attemptId: 'attempt-1',
-                questionId: 'q1',
+                questionKey: 'q1',
                 selectedOptionIds: ['q1-c'],
-                feedbackWithheld: true,
-                progress: { answeredCount: 1, totalQuestions: 2 },
             });
-            const { result } = await renderSession();
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+            expect(result.current.justAnswered).toBe(true);
+        });
 
-            act(() => result.current.actions.setSelection('q1-c', true));
-            expect(result.current.view.canSubmit).toBe(true);
+        it('cannot save an answer that is the one already saved', () => {
+            const { result } = renderExamSession(3_600_000, { q1: 'q1-b' });
 
-            await act(() => result.current.actions.submitCurrentAnswer());
+            act(() => result.current.select('q1-c', true));
+            expect(result.current.canSubmit).toBe(true);
+            act(() => result.current.select('q1-b', true));
 
-            expect(submitQuizAttemptAnswer).toHaveBeenCalledWith(
-                'attempt-1',
-                { questionId: 'q1', selectedOptionIds: ['q1-c'] },
-                expect.any(Function),
-            );
-            expect(result.current.view.canSubmit).toBe(false);
-            expect(result.current.view.questionFeedback).toBeUndefined();
+            expect(result.current.selectedOptionIds).toEqual(['q1-b']);
+            expect(result.current.canSubmit).toBe(false);
         });
 
         it('finishes the attempt when the countdown runs out', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(
-                buildPayload('exam', {
-                    attempt: { ...buildPayload('exam').attempt, expiresAt: new Date(Date.now() - 1000).toISOString() },
-                }),
-            );
-            vi.mocked(finishQuizAttempt).mockResolvedValue(buildResult('expired'));
+            finishQuiz.mockResolvedValue(FINISHED);
 
-            const { result } = await renderSession();
+            renderExamSession(-1000);
 
-            await waitFor(() => expect(result.current.state.finishSummary?.attempt.finishReason).toBe('expired'));
-            expect(finishQuizAttempt).toHaveBeenCalledTimes(1);
+            await waitFor(() => expect(finishQuiz).toHaveBeenCalledTimes(1));
+            expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1' });
+            await waitFor(() => expect(router.refresh).toHaveBeenCalled());
         });
 
-        it('shows the stored result when finishing races with server-side finalization', async () => {
-            vi.mocked(getQuizAttempt)
-                .mockResolvedValueOnce(buildPayload('exam'))
-                .mockResolvedValueOnce(
-                    buildPayload('exam', {
-                        attempt: { ...buildPayload('exam').attempt, status: 'completed', finishReason: 'expired' },
-                        result: buildResult('expired'),
-                    }),
-                );
-            vi.mocked(finishQuizAttempt).mockRejectedValue(new ApiError('Quiz attempt is already completed', 409));
-            const { result } = await renderSession();
+        it('does not finish before the time is up', async () => {
+            vi.useFakeTimers();
+            renderExamSession(10_000);
 
-            await act(() => result.current.actions.finishAttempt());
-
-            await waitFor(() => expect(result.current.state.finishSummary?.attempt.finishReason).toBe('expired'));
-            expect(result.current.state.actionError).toBeNull();
-        });
-    });
-
-    describe('topic mode', () => {
-        it('shows feedback and locks the question after answering', async () => {
-            vi.mocked(getQuizAttempt).mockResolvedValue(buildPayload('topic'));
-            vi.mocked(submitQuizAttemptAnswer).mockResolvedValue({
-                attemptId: 'attempt-1',
-                questionId: 'q1',
-                selectedOptionIds: ['q1-a'],
-                feedbackWithheld: false,
-                isCorrect: true,
-                scoreAwarded: 1,
-                correctOptionIds: ['q1-a'],
-                explanation: 'Because.',
-                progress: { answeredCount: 1, totalQuestions: 2 },
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(9000);
             });
-            const { result } = await renderSession();
 
-            expect(result.current.view.remainingSeconds).toBeNull();
-            act(() => result.current.actions.setSelection('q1-a', true));
-            await act(() => result.current.actions.submitCurrentAnswer());
+            expect(finishQuiz).not.toHaveBeenCalled();
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(1000);
+            });
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(1);
+            });
+            expect(finishQuiz).toHaveBeenCalledTimes(1);
+        });
 
-            expect(result.current.view.questionFeedback).toMatchObject({ isCorrect: true, explanation: 'Because.' });
-            expect(result.current.view).toMatchObject({ isQuestionLocked: true, canSubmit: false });
+        it('shows the stored result, with no error, when finishing races with the server ending the exam', async () => {
+            finishQuiz.mockResolvedValue(CONFLICT);
+            const { result } = renderExamSession(3_600_000);
+
+            router.refresh.mockClear();
+            await perform(() => result.current.finish());
+
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+            expect(result.current.error).toBeNull();
+        });
+
+        it('retries a failed automatic finish with growing pauses instead of in a tight loop', async () => {
+            vi.useFakeTimers();
+            finishQuiz.mockRejectedValue(new Error('connect ECONNREFUSED'));
+
+            renderExamSession(-1000);
+            const advance = (ms: number) =>
+                act(async () => {
+                    await vi.advanceTimersByTimeAsync(ms);
+                });
+
+            await advance(1);
+            expect(finishQuiz).toHaveBeenCalledTimes(1);
+            await advance(1500);
+            expect(finishQuiz).toHaveBeenCalledTimes(1);
+            await advance(600);
+            expect(finishQuiz).toHaveBeenCalledTimes(2);
+            await advance(3500);
+            expect(finishQuiz).toHaveBeenCalledTimes(2);
+            await advance(600);
+            expect(finishQuiz).toHaveBeenCalledTimes(3);
         });
     });
 
-    it('opens a completed attempt straight to its summary', async () => {
-        vi.mocked(getQuizAttempt).mockResolvedValue(
-            buildPayload('mixed', {
-                attempt: { ...buildPayload('mixed').attempt, status: 'completed', finishReason: 'manual' },
-                result: buildResult('manual'),
-            }),
-        );
+    describe('topic and mixed mode', () => {
+        it('shows feedback and locks a question that was answered', () => {
+            const attempt = inProgress({
+                mode: 'topic',
+                questions: [
+                    { question: questionOf('q1'), answer: revealed(['q1-a'], ['q1-a']) },
+                    { question: questionOf('q2'), answer: null },
+                ],
+            });
 
-        const { result } = await renderSession();
+            const { result } = renderHook(() => useQuizAttemptSession(attempt));
 
-        expect(result.current.state.finishSummary?.attempt.finishReason).toBe('manual');
+            expect(result.current).toMatchObject({ isExam: false, isLocked: true, canSubmit: false });
+            expect(result.current.current.answer).toMatchObject({ isCorrect: true, explanation: 'Because.' });
+            expect(result.current.remainingSeconds).toBeNull();
+        });
+
+        it('asks the server for feedback and reloads the attempt after an answer', async () => {
+            submitAnswer.mockResolvedValue(SAVED);
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress({ mode: 'topic' })));
+
+            act(() => result.current.select('q1-a', true));
+            router.refresh.mockClear();
+            await perform(() => result.current.submit());
+
+            expect(submitAnswer).toHaveBeenCalledTimes(1);
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+        });
+
+        it('keeps one option for a single-choice question', () => {
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+
+            act(() => result.current.select('q1-a', true));
+            act(() => result.current.select('q1-b', true));
+
+            expect(result.current.selectedOptionIds).toEqual(['q1-b']);
+        });
+    });
+
+    describe('multiple choice', () => {
+        const multi = (): ReturnType<typeof inProgress> =>
+            inProgress({ questions: [{ question: questionOf('q1', 'multi'), answer: null }] });
+
+        it('cannot be submitted with fewer than two options', () => {
+            const { result } = renderHook(() => useQuizAttemptSession(multi()));
+
+            expect(result.current.canSubmit).toBe(false);
+            act(() => result.current.select('q1-a', true));
+            expect(result.current.canSubmit).toBe(false);
+            act(() => result.current.select('q1-b', true));
+            expect(result.current.canSubmit).toBe(true);
+            act(() => result.current.select('q1-b', false));
+            expect(result.current.canSubmit).toBe(false);
+        });
+
+        it('does not call the action for a selection that cannot be submitted', async () => {
+            const { result } = renderHook(() => useQuizAttemptSession(multi()));
+
+            act(() => result.current.select('q1-a', true));
+            await perform(() => result.current.submit());
+
+            expect(submitAnswer).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('while an action is running', () => {
+        it('ignores a second submit and disables the buttons', async () => {
+            const saving = slowSave();
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            await perform(() => {
+                result.current.submit();
+                result.current.submit();
+            });
+
+            expect(submitAnswer).toHaveBeenCalledTimes(1);
+            expect(result.current).toMatchObject({ isPending: true, isSubmitting: true, canSubmit: false });
+
+            saving.done();
+            await settled();
+            expect(result.current.isPending).toBe(false);
+        });
+
+        it('ignores finishing while an answer is being saved', async () => {
+            const saving = slowSave();
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            await perform(() => {
+                result.current.submit();
+                result.current.finish();
+            });
+
+            expect(finishQuiz).not.toHaveBeenCalled();
+
+            saving.done();
+            await settled();
+        });
+    });
+
+    describe('when the action fails', () => {
+        it('sends a signed-out user to the login page', async () => {
+            submitAnswer.mockResolvedValue({ ok: false, code: 'signed_out', message: 'Log in.' });
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            router.refresh.mockClear();
+            await perform(() => result.current.submit());
+
+            expect(router.replace).toHaveBeenCalledWith('/auth/login');
+            expect(router.refresh).not.toHaveBeenCalled();
+        });
+
+        it('shows what the server refused with and keeps the selection', async () => {
+            submitAnswer.mockResolvedValue({ ok: false, code: 'invalid', message: 'Pick two options.' });
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            await perform(() => result.current.submit());
+
+            expect(result.current.error).toBe('Pick two options.');
+            expect(result.current.selectedOptionIds).toEqual(['q1-a']);
+        });
+
+        it('shows a general message for an unexpected error and keeps the selections', async () => {
+            submitAnswer.mockRejectedValue(new Error('connect ECONNREFUSED 10.0.0.1:5432'));
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            await perform(() => result.current.submit());
+            await settled();
+
+            expect(result.current.error).toBe('Something went wrong. Please try again.');
+            expect(result.current.error).not.toContain('ECONNREFUSED');
+            expect(result.current.selectedOptionIds).toEqual(['q1-a']);
+            expect(result.current.canSubmit).toBe(true);
+        });
+
+        it('lets the person try again after a failure', async () => {
+            submitAnswer.mockRejectedValueOnce(new Error('boom')).mockResolvedValueOnce(SAVED);
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            await perform(() => result.current.submit());
+            await settled();
+            await perform(() => result.current.submit());
+
+            expect(submitAnswer).toHaveBeenCalledTimes(2);
+            expect(result.current.error).toBeNull();
+        });
+    });
+
+    describe('moving between questions', () => {
+        it('opens the other question, remembers unsaved selections and clamps at the ends', () => {
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            expect(result.current.hasNavigated).toBe(false);
+
+            act(() => result.current.select('q1-a', true));
+            act(() => result.current.goTo(1));
+            expect(result.current).toMatchObject({ currentIndex: 1, hasNavigated: true, selectedOptionIds: [] });
+            act(() => result.current.goTo(5));
+            expect(result.current.currentIndex).toBe(1);
+            act(() => result.current.goTo(-3));
+
+            expect(result.current).toMatchObject({ currentIndex: 0, selectedOptionIds: ['q1-a'] });
+        });
+
+        it('clears an error from the question it was about', async () => {
+            submitAnswer.mockResolvedValue({ ok: false, code: 'invalid', message: 'Pick two options.' });
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+            await perform(() => result.current.submit());
+            expect(result.current.error).toBe('Pick two options.');
+
+            act(() => result.current.goTo(1));
+
+            expect(result.current.error).toBeNull();
+        });
+    });
+
+    describe('when it comes from the page cache', () => {
+        // What the server said when the page was rendered `agoMs` ago, for an exam that ends an hour after that.
+        const renderedAgo = (agoMs: number, answers: Record<string, string> = {}): ReturnType<typeof inProgress> => {
+            const now = Date.now();
+            return { ...examEndingIn(0, answers), serverTime: now - agoMs, expiresAt: now - agoMs + 3_600_000 };
+        };
+
+        it('asks the server for a fresh attempt once, and shows the right time once it arrives', async () => {
+            const cached = renderedAgo(600_000);
+            const { result, rerender } = renderHook((attempt) => useQuizAttemptSession(attempt), {
+                initialProps: cached,
+            });
+            // Until the fresh attempt arrives the cached time is shown: ten minutes too much.
+            await waitFor(() => expect(result.current.remainingSeconds).toBeGreaterThan(3500));
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+
+            rerender(renderedAgo(0));
+
+            await waitFor(() => expect(result.current.remainingSeconds).toBeLessThanOrEqual(3600));
+            expect(result.current.remainingSeconds).toBeGreaterThan(3590);
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+        });
+
+        it('refreshes a running attempt that is not an exam too', () => {
+            renderHook(() => useQuizAttemptSession(inProgress()));
+
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+        });
+
+        it('does not refresh an attempt that has ended', () => {
+            renderHook(() => useQuizAttemptSession(completed()));
+
+            expect(router.refresh).not.toHaveBeenCalled();
+        });
+
+        it('keeps the selection made while the fresh attempt was on its way, and the open question', () => {
+            const { result, rerender } = renderHook((attempt) => useQuizAttemptSession(attempt), {
+                initialProps: renderedAgo(600_000),
+            });
+            act(() => result.current.goTo(1));
+            act(() => result.current.select('q2-b', true));
+
+            rerender(renderedAgo(0, { q1: 'q1-a' }));
+
+            expect(result.current).toMatchObject({
+                currentIndex: 1,
+                selectedOptionIds: ['q2-b'],
+                answeredCount: 1,
+            });
+        });
+
+        it('does not disable anything while it refreshes', () => {
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            act(() => result.current.select('q1-a', true));
+
+            expect(result.current).toMatchObject({ isPending: false, canSubmit: true });
+        });
+    });
+});
+
+describe('finishRetryDelayMs', () => {
+    it('is immediate first, then doubles from 2 s up to a minute', () => {
+        expect([0, 1, 2, 3, 4, 5, 6, 7, 20].map(finishRetryDelayMs)).toEqual([
+            0, 2000, 4000, 8000, 16_000, 32_000, 60_000, 60_000, 60_000,
+        ]);
     });
 });

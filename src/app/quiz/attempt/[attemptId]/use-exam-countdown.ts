@@ -1,60 +1,37 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type UseExamCountdownInput = {
-    expiresAt: string | null;
-    serverTime: string | null;
-    onExpire: () => void;
+    // Milliseconds since the Unix epoch, as the server sent them. Null when there is nothing to count down to.
+    expiresAt: number | null;
+    serverTime: number | null;
 };
 
 type UseExamCountdownResult = {
+    // Null until the first tick in the browser, and when there is no deadline.
     remainingSeconds: number | null;
 };
 
-const getClockOffsetMs = (serverTime: string | null): number => (serverTime ? Date.parse(serverTime) - Date.now() : 0);
+const getClockOffsetMs = (serverTime: number | null): number => (serverTime === null ? 0 : serverTime - Date.now());
 
-const getRemainingSeconds = (expiresAt: string | null, clockOffsetMs: number): number | null => {
-    if (!expiresAt) {
-        return null;
-    }
-    const remainingMs = Date.parse(expiresAt) - (Date.now() + clockOffsetMs);
-    return Math.max(0, Math.ceil(remainingMs / 1000));
-};
+const getRemainingSeconds = (expiresAt: number, clockOffsetMs: number): number =>
+    Math.max(0, Math.ceil((expiresAt - (Date.now() + clockOffsetMs)) / 1000));
 
-// Counts down to the server deadline. The client/server clock offset is captured once per
-// server snapshot, so a skewed device clock does not shift the countdown.
-export const useExamCountdown = ({
-    expiresAt,
-    serverTime,
-    onExpire,
-}: UseExamCountdownInput): UseExamCountdownResult => {
-    // Always calls the latest `onExpire` without restarting the timer when its identity changes.
-    const handleExpire = useEffectEvent(onExpire);
-
-    const [remainingSeconds, setRemainingSeconds] = useState<number | null>(() =>
-        getRemainingSeconds(expiresAt, getClockOffsetMs(serverTime)),
-    );
+// Counts down to the server deadline. The client/server clock offset is captured once per server snapshot, so a
+// skewed device clock does not shift the countdown. The first value is only computed in the browser, after
+// hydration: the server's render and the browser's first render must show the same thing.
+export const useExamCountdown = ({ expiresAt, serverTime }: UseExamCountdownInput): UseExamCountdownResult => {
+    const [remainingSeconds, setRemainingSeconds] = useState<number | null>(null);
 
     useEffect(() => {
+        if (expiresAt === null) return undefined;
         const clockOffsetMs = getClockOffsetMs(serverTime);
-        let hasExpired = false;
-
-        const tick = (): void => {
-            const next = getRemainingSeconds(expiresAt, clockOffsetMs);
-            setRemainingSeconds(next);
-            if (next === 0 && !hasExpired) {
-                hasExpired = true;
-                handleExpire();
-            }
-        };
+        const tick = (): void => setRemainingSeconds(getRemainingSeconds(expiresAt, clockOffsetMs));
 
         tick();
-        if (!expiresAt) {
-            return undefined;
-        }
-
         const intervalId = setInterval(tick, 1000);
         return () => clearInterval(intervalId);
     }, [expiresAt, serverTime]);
 
-    return { remainingSeconds };
+    // Without a deadline there is nothing to show, whatever an earlier deadline left behind.
+    return { remainingSeconds: expiresAt === null ? null : remainingSeconds };
 };

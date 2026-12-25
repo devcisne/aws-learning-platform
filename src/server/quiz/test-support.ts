@@ -7,13 +7,15 @@ import { baseContent, single } from '../content/fixtures';
 import type { Question } from '../content/schemas';
 import { openDatabase, type AppDatabase } from '../db/connection';
 import { migrateDatabase } from '../db/migrate';
-import { attemptQuestions, attempts, users } from '../db/schema';
+import { attemptQuestions, attempts, sessions, users } from '../db/schema';
 import { createTestDatabase } from '../db/test-database';
 import type { AttemptDto } from './dto';
 import type { AttemptQuestionRow, AttemptRow } from './attempt-store';
 import type { QuizDeps } from './types';
 
 export { failureOf } from '../auth/test-support';
+// The database stays inside src/server, so tests of the app layer get theirs from here.
+export { createTestDatabase };
 
 export const START = Date.UTC(2026, 10, 11, 10, 0, 0);
 export const SECOND = 1000;
@@ -137,6 +139,12 @@ export const storedAttempt = (db: AppDatabase, attemptId: string): AttemptRow =>
     if (!attempt) throw new Error(`No attempt ${attemptId}`);
     return attempt;
 };
+
+export const storedAttempts = (db: AppDatabase): AttemptRow[] => db.select().from(attempts).all();
+
+// Everything an action could change, as one string, to compare before and after.
+export const storedState = (db: AppDatabase): string =>
+    JSON.stringify([users, sessions, attempts, attemptQuestions].map((table) => db.select().from(table).all()));
 
 export const storedQuestions = (db: AppDatabase, attemptId: string): AttemptQuestionRow[] =>
     db.select().from(attemptQuestions).where(eq(attemptQuestions.attemptId, attemptId)).all();
