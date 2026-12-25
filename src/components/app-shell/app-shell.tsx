@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import type { JSX, ReactNode } from 'react';
+import { formatExamCode } from '@/lib/exam-code';
 import { parseSidebarPreference, SIDEBAR_COOKIE } from '@/lib/sidebar-preference';
 import type { AuthUser } from '@/server/auth/types';
 import { getCatalog } from '@/server/content/current-catalog';
@@ -48,7 +49,7 @@ export const AppShell = async ({ user, currentPath, children }: AppShellProps): 
             <SidebarFrame key={currentPath} hiddenOnServer={preference.hidden}>
                 <SidebarNav
                     user={user}
-                    title={`${exam.code.toUpperCase()} Study`}
+                    title={`${formatExamCode(exam.code)} Study`}
                     domains={domains}
                     currentPath={currentPath}
                     foldedDomains={preference.folded}

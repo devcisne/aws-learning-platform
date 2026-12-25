@@ -47,10 +47,10 @@ export const QuizStartClient = ({ topics, preset }: QuizStartClientProps): JSX.E
 
     return (
         <>
-            <h1 className="page-title">Start Quiz</h1>
-            <p className="page-subtitle">Pick a mode, tune the question count, and jump in.</p>
+            <h1 className="page-title">Start a quiz</h1>
+            <p className="page-subtitle">Choose a mode and how many questions.</p>
 
-            <form className="mt-6 space-y-5" noValidate onSubmit={(event) => void onSubmit(event)}>
+            <form className="mt-10 space-y-6" noValidate onSubmit={(event) => void onSubmit(event)}>
                 <SelectField label="Mode" error={errors.mode?.message} {...register('mode')}>
                     {QUIZ_MODES.map((quizMode) => (
                         <option key={quizMode} value={quizMode}>

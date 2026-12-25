@@ -22,12 +22,12 @@ const ErrorPage = ({ error, retry }: ErrorPageProps): JSX.Element => {
     return (
         <main className="app-shell">
             <title>Something went wrong</title>
-            <section role="alert" className="glass-card mt-3 p-6 md:p-8">
+            <section role="alert">
                 <h1 className="page-title">Something went wrong</h1>
                 <p className="page-subtitle">
                     This page could not be shown. Try again, and if it keeps failing, go back to the study page.
                 </p>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-6">
                     <button type="button" onClick={() => retry()} className="btn-primary">
                         Try again
                     </button>

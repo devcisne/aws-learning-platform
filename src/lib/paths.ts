@@ -12,6 +12,9 @@ export const studyDomainPath = (domainSlug: string): string => `${STUDY_PATH}/do
 
 export const studyTopicPath = (topicSlug: string): string => `${STUDY_PATH}/topic/${topicSlug}`;
 
+// The quiz start form, preset to a timed exam.
+export const EXAM_QUIZ_PATH = `${QUIZ_START_PATH}?mode=exam`;
+
 // The quiz start form, preset to a topic quiz for this topic.
 export const topicQuizPath = (topicSlug: string): string => `${QUIZ_START_PATH}?mode=topic&topic=${topicSlug}`;
 

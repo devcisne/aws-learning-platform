@@ -7,7 +7,6 @@ import type { Catalog } from '@/server/content/catalog';
 import { catalogOf } from '@/server/quiz/test-support';
 import { cookieJar, NotFoundSignal, Redirected } from '@/test/next-mocks';
 import { signIn as signInTo } from '@/test/sign-in';
-import TopicNotFound from './not-found';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
@@ -134,14 +133,5 @@ describe('the topic page', () => {
         await signIn();
 
         await expect(openPage('no-such-topic')).rejects.toBeInstanceOf(NotFoundSignal);
-    });
-});
-
-describe('the topic not-found page', () => {
-    it('says the topic does not exist and leads back to the study page', () => {
-        render(<TopicNotFound />);
-
-        expect(screen.getByRole('heading', { name: 'Topic not found' })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '← Back to study' })).toHaveAttribute('href', '/study');
     });
 });

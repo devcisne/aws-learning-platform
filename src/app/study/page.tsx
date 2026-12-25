@@ -1,14 +1,18 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import type { JSX } from 'react';
-import { Card } from '@/components/card';
+import { Suspense, type JSX } from 'react';
 import { AppShell } from '@/components/app-shell/app-shell';
-import { ProgressPanel } from '@/components/progress-panel';
-import { RecommendationsPanel } from '@/components/recommendations-panel';
-import { StreamedPanel } from '@/components/streamed-panel';
-import { PROGRESS_PATH, STUDY_PATH, studyDomainPath, studyTopicPath } from '@/lib/paths';
+import { DomainOverview } from '@/components/overview/domain-overview';
+import { load } from '@/components/overview/loaded';
+import { NextStep } from '@/components/overview/next-step';
+import { RecentAttempts } from '@/components/overview/recent-attempts';
+import { PanelLoading } from '@/components/panel-loading';
+import { formatExamCode } from '@/lib/exam-code';
+import { STUDY_PATH } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
+import { getProgress } from '@/server/progress/progress';
+import { getRecommendations } from '@/server/progress/recommendations';
+import { quizDeps } from '@/server/quiz/quiz-deps';
 
 export const metadata: Metadata = { title: 'Study' };
 
@@ -19,6 +23,13 @@ const StudyPage = async (): Promise<JSX.Element> => {
     const user = await requireUser();
     const { exam, domains } = getCatalog();
 
+    // Started here and not awaited, so the page is sent at once and the parts fill in as their data arrives. The
+    // session has been checked above, which a streamed response needs. One read of the progress serves both the
+    // accuracy of the domains and the recent attempts, and a failure of one read leaves the other parts as they are.
+    const deps = quizDeps();
+    const progress = load('your progress', () => getProgress(deps, user.id, { recentLimit: OVERVIEW_RECENT_LIMIT }));
+    const recommendations = load('your recommendations', () => getRecommendations(deps, user.id));
+
     return (
         <AppShell user={user} currentPath={STUDY_PATH}>
             {domains.length === 0 ? (
@@ -28,56 +39,26 @@ const StudyPage = async (): Promise<JSX.Element> => {
                 </>
             ) : (
                 <>
-                    <h1 className="page-title">{exam.title}</h1>
-                    <p className="page-subtitle">Exam code: {exam.code}</p>
-                    <Link
-                        href={PROGRESS_PATH}
-                        className="mt-3 inline-flex rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20"
-                    >
-                        Open full progress dashboard →
-                    </Link>
+                    <h1 className="text-xl font-medium">{exam.title}</h1>
+                    <p className="text-muted">Exam code: {formatExamCode(exam.code)}</p>
 
-                    <div className="mt-6">
-                        <StreamedPanel what="your progress" loadingLabel="Loading your progress...">
-                            <ProgressPanel userId={user.id} filters={{ recentLimit: OVERVIEW_RECENT_LIMIT }} />
-                        </StreamedPanel>
-                    </div>
-                    <div className="mt-6">
-                        <StreamedPanel what="your recommendations" loadingLabel="Loading recommendations...">
-                            <RecommendationsPanel userId={user.id} />
-                        </StreamedPanel>
-                    </div>
+                    <section className="mt-12">
+                        <Suspense fallback={<PanelLoading label="Loading your next step..." />}>
+                            <NextStep recommendations={recommendations} />
+                        </Suspense>
+                    </section>
 
-                    <div className="mt-6 space-y-4">
-                        {domains.map((domain) => (
-                            <Card key={domain.slug}>
-                                <h2 className="text-lg font-medium">
-                                    {domain.sortOrder}. {domain.title}
-                                </h2>
-                                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                                    {domain.topics.length} topic{domain.topics.length === 1 ? '' : 's'}
-                                </p>
-                                <ul className="mt-2 space-y-1 text-sm">
-                                    {domain.topics.map((topic) => (
-                                        <li key={topic.slug}>
-                                            <Link
-                                                href={studyTopicPath(topic.slug)}
-                                                className="text-blue-700 hover:underline dark:text-blue-300"
-                                            >
-                                                {topic.title}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                                <Link
-                                    href={studyDomainPath(domain.slug)}
-                                    className="mt-3 inline-flex rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20"
-                                >
-                                    Browse topics →
-                                </Link>
-                            </Card>
-                        ))}
-                    </div>
+                    <section className="mt-16">
+                        <h2 className="mb-4 text-2xl font-medium">Domains</h2>
+                        <DomainOverview domains={domains} progress={progress} />
+                    </section>
+
+                    <section className="mt-16">
+                        <h2 className="mb-4 text-2xl font-medium">Recent attempts</h2>
+                        <Suspense fallback={<PanelLoading label="Loading your recent attempts..." />}>
+                            <RecentAttempts progress={progress} />
+                        </Suspense>
+                    </section>
                 </>
             )}
         </AppShell>

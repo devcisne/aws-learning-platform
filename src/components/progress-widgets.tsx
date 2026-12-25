@@ -1,100 +1,82 @@
-import Link from 'next/link';
 import type { JSX } from 'react';
-import { attemptPath } from '@/lib/paths';
 import { trendOf } from '@/server/progress/trend';
 import type { Progress } from '@/server/progress/types';
-import { Card } from './card';
-import { LocalTime } from './local-time';
+import { AccuracyBar } from './accuracy-bar';
+import { AttemptRow } from './attempt-row';
 import { StatCard } from './stat-card';
 
 type ProgressWidgetsProps = {
     progress: Progress;
 };
 
-const FIGURE_CLASS = 'mt-1 text-2xl font-semibold';
-const CARD_TITLE_CLASS = 'text-sm font-medium tracking-wide text-slate-600 uppercase dark:text-slate-400';
-const ROW_CLASS =
-    'rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60';
+const FIGURE_CLASS = 'text-3xl font-medium tabular-nums';
+const SECTION_TITLE_CLASS = 'text-2xl font-medium';
 
+// Built for the 700 px column of the page: two figures per row on a phone, four from the small breakpoint up, and the
+// two lists one under the other.
 export const ProgressWidgets = ({ progress }: ProgressWidgetsProps): JSX.Element => {
     const { label: trendLabel, latestAverage, previousAverage } = trendOf(progress.recentAttempts);
 
     return (
-        <section className="space-y-4">
-            <div className="grid gap-3 md:grid-cols-4">
+        <div className="space-y-12">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
                 <StatCard label="Completed attempts">
-                    <p className={FIGURE_CLASS}>{progress.summary.attemptsCompleted}</p>
+                    <span className={FIGURE_CLASS}>{progress.summary.attemptsCompleted}</span>
                 </StatCard>
                 <StatCard label="Questions answered">
-                    <p className={FIGURE_CLASS}>{progress.summary.questionsAnswered}</p>
+                    <span className={FIGURE_CLASS}>{progress.summary.questionsAnswered}</span>
                 </StatCard>
                 <StatCard label="Correct answers">
-                    <p className={FIGURE_CLASS}>{progress.summary.correctAnswers}</p>
+                    <span className={FIGURE_CLASS}>{progress.summary.correctAnswers}</span>
                 </StatCard>
                 <StatCard label="Accuracy">
-                    <p className={`${FIGURE_CLASS} text-blue-700 dark:text-blue-300`}>
-                        {progress.summary.accuracyPercent}%
-                    </p>
+                    <span className={FIGURE_CLASS}>{progress.summary.accuracyPercent}%</span>
                 </StatCard>
-                <StatCard label="Trend (recent window)" className="md:col-span-2">
-                    <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">{trendLabel}</p>
+                <StatCard label="Trend (recent window)" className="col-span-2 sm:col-span-4">
+                    <span className="font-medium">{trendLabel}</span>
                     {latestAverage !== null ? (
-                        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                        <span className="mt-1 block text-sm text-muted">
                             Latest avg: {latestAverage}%
                             {previousAverage !== null ? ` · Previous avg: ${previousAverage}%` : ''}
-                        </p>
+                        </span>
                     ) : null}
                 </StatCard>
-            </div>
+            </dl>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-                <Card>
-                    <h2 className={CARD_TITLE_CLASS}>Recent attempts</h2>
-                    {progress.recentAttempts.length === 0 ? (
-                        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No completed attempts yet.</p>
-                    ) : (
-                        <ul className="mt-3 space-y-2">
-                            {progress.recentAttempts.map((attempt) => (
-                                <li key={attempt.attemptId} className={ROW_CLASS}>
-                                    <p className="font-medium">
-                                        <Link
-                                            href={attemptPath(attempt.attemptId)}
-                                            className="text-blue-700 hover:underline focus-visible:underline dark:text-blue-300"
-                                        >
-                                            {attempt.mode} · {attempt.correctCount}/{attempt.totalQuestions} ·{' '}
-                                            {attempt.scorePercent}%<span className="sr-only"> (view summary)</span>
-                                        </Link>
-                                    </p>
-                                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                                        Finished <LocalTime at={attempt.finishedAt} />
-                                    </p>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </Card>
+            <section>
+                <h2 className={SECTION_TITLE_CLASS}>Recent attempts</h2>
+                {progress.recentAttempts.length === 0 ? (
+                    <p className="mt-3 text-muted">No completed attempts yet.</p>
+                ) : (
+                    <ul className="mt-4">
+                        {progress.recentAttempts.map((attempt) => (
+                            <AttemptRow key={attempt.attemptId} attempt={attempt} />
+                        ))}
+                    </ul>
+                )}
+            </section>
 
-                <Card>
-                    <h2 className={CARD_TITLE_CLASS}>Accuracy by domain</h2>
-                    {progress.domainPerformance.length === 0 ? (
-                        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No domain stats yet.</p>
-                    ) : (
-                        <ul className="mt-3 space-y-2">
-                            {progress.domainPerformance.map((domain) => (
-                                <li key={domain.domainSlug} className={ROW_CLASS}>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <p className="font-medium">{domain.domainTitle}</p>
-                                        <p className="text-blue-700 dark:text-blue-300">{domain.accuracyPercent}%</p>
-                                    </div>
-                                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                                        {domain.correctCount}/{domain.answeredCount} correct
-                                    </p>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </Card>
-            </div>
-        </section>
+            <section>
+                <h2 className={SECTION_TITLE_CLASS}>Accuracy by domain</h2>
+                {progress.domainPerformance.length === 0 ? (
+                    <p className="mt-3 text-muted">No domain stats yet.</p>
+                ) : (
+                    <ul className="mt-4">
+                        {progress.domainPerformance.map((domain) => (
+                            <li key={domain.domainSlug} className="border-t border-line py-4">
+                                <div className="flex items-baseline justify-between gap-4">
+                                    <p className="font-medium">{domain.domainTitle}</p>
+                                    <p className="tabular-nums">{domain.accuracyPercent}%</p>
+                                </div>
+                                <p className="mb-2 text-sm text-muted">
+                                    {domain.correctCount}/{domain.answeredCount} correct
+                                </p>
+                                <AccuracyBar percent={domain.accuracyPercent} />
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </section>
+        </div>
     );
 };

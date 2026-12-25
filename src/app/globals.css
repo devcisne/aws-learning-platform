@@ -18,9 +18,6 @@
     --positive-bg: #e3efdf;
     --negative: #a1402a;
     --negative-bg: #f7e5dd;
-    /* Only the screens that groups 2 and 3 of redesign-focus-ui have not restyled yet use these two. */
-    --primary: #2563eb;
-    --primary-strong: #1d4ed8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -83,49 +80,41 @@
     }
 }
 
+/* The column of a page that has no sidebar: the error and not-found pages. */
 .app-shell {
-    @apply mx-auto w-full max-w-4xl px-5 py-8 md:px-8;
+    @apply mx-auto w-full max-w-[43.75rem] px-6 py-16;
 }
 
 .page-title {
-    @apply text-3xl font-medium tracking-tight;
+    @apply text-4xl leading-tight font-medium tracking-tight md:text-5xl;
 }
 
 .page-subtitle {
-    @apply mt-2 text-sm text-slate-600 dark:text-slate-300;
+    @apply mt-4 max-w-[52ch] text-lg text-muted;
 }
 
-.glass-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    box-shadow:
-        0 12px 30px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(8px);
-    @apply rounded-2xl;
+/* A link inside text. It is underlined, so it does not rely on color to be found. */
+.link {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
 }
 
-/* The button's text is white in both schemes, so both ends of its gradient stay dark enough for it: white on #2563eb
-   is 5.17:1 and on #1d4ed8 6.70:1, and 4.69:1 at the lightest of the hover. */
+/* Buttons: one primary (filled with ink) and one secondary. The labels are checked in contrast.test.ts. */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    @apply inline-flex items-center justify-center rounded-xl border px-6 py-3 text-[1.0625rem] font-medium;
+}
+
 .btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-white transition;
-    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
-}
-
-.btn-primary:hover {
-    filter: brightness(1.06);
+    @apply border-ink bg-ink text-panel hover:border-muted hover:bg-muted;
 }
 
 .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
-    border-color: var(--control);
-    background: var(--panel);
+    @apply border-control bg-transparent text-ink hover:bg-soft;
 }
 
 .btn-danger {
-    @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
-    border-color: var(--negative);
-    color: var(--negative);
+    @apply border-negative bg-transparent text-negative hover:bg-negative-bg;
 }
 
 .btn-primary:disabled,
@@ -134,25 +123,31 @@
     @apply cursor-not-allowed opacity-60;
 }
 
-/* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Code blocks
-   and tables scroll inside their own box, never the page. */
+/* Still used by the quiz screens, which group 3 of redesign-focus-ui rebuilds. Remove it with them. */
+.glass-card {
+    @apply rounded-2xl border border-line bg-panel;
+}
+
+/* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Text is 18 px
+   on lines of about 68 characters. Code blocks and tables scroll inside their own box, never the page. A heading
+   written as `##` in the Markdown is an h3 here, under the lesson's h2. */
 .lesson-prose {
-    @apply mt-4 text-sm leading-relaxed text-slate-800 dark:text-slate-200;
+    @apply mt-6 max-w-[68ch] text-lg leading-[1.65];
     overflow-wrap: anywhere;
 }
 
 .lesson-prose > * + * {
-    @apply mt-3;
+    @apply mt-4;
 }
 
 .lesson-prose h3 {
-    @apply mt-6 text-base font-medium;
+    @apply mt-10 text-[1.45em] leading-snug font-medium;
 }
 
 .lesson-prose h4,
 .lesson-prose h5,
 .lesson-prose h6 {
-    @apply mt-5 text-sm font-semibold;
+    @apply mt-8 text-[1.0625em] leading-snug font-medium;
 }
 
 .lesson-prose ul {
@@ -164,24 +159,24 @@
 }
 
 .lesson-prose li + li {
-    @apply mt-1;
+    @apply mt-2;
 }
 
 .lesson-prose a {
-    @apply font-medium text-blue-700 underline dark:text-blue-300;
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
 }
 
 .lesson-prose :not(pre) > code {
-    @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.9em] dark:bg-slate-800;
+    @apply rounded bg-code px-1.5 py-0.5 font-mono text-[0.875em];
 }
 
 .lesson-prose pre {
-    @apply overflow-x-auto rounded-xl border border-slate-200/70 bg-slate-50/80 p-3 font-mono text-[0.85em] leading-normal dark:border-slate-700/70 dark:bg-slate-950/60;
+    @apply overflow-x-auto rounded-lg border border-line bg-code p-4 font-mono text-[0.875rem] leading-relaxed;
     overflow-wrap: normal;
 }
 
 .lesson-prose blockquote {
-    @apply border-l-4 border-slate-300 pl-4 text-slate-700 dark:border-slate-600 dark:text-slate-300;
+    @apply border-l-2 border-control pl-4 text-muted;
 }
 
 .lesson-table-scroll {
@@ -189,20 +184,15 @@
 }
 
 .lesson-prose table {
-    @apply w-max min-w-full border-collapse text-left;
+    @apply w-max min-w-full border-collapse text-left text-[0.9375rem];
 }
 
 .lesson-prose th,
 .lesson-prose td {
-    @apply border border-slate-200 px-3 py-1.5 align-top dark:border-slate-700;
+    @apply border border-line px-3 py-2 align-top;
     overflow-wrap: normal;
 }
 
 .lesson-prose th {
-    @apply bg-slate-100 font-semibold dark:bg-slate-800;
-}
-
-.lesson-prose pre:focus-visible,
-.lesson-table-scroll:focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-500;
+    @apply bg-soft font-medium;
 }

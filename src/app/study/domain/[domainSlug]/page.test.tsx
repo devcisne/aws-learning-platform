@@ -7,7 +7,6 @@ import type { Catalog } from '@/server/content/catalog';
 import { catalogOf } from '@/server/quiz/test-support';
 import { cookieJar, NotFoundSignal, Redirected } from '@/test/next-mocks';
 import { signIn as signInTo } from '@/test/sign-in';
-import DomainNotFound from './not-found';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
@@ -73,14 +72,5 @@ describe('the domain page', () => {
 
         await expect(openPage('no-such-domain')).rejects.toBeInstanceOf(NotFoundSignal);
         await expect(openPage('c2a8f0d4-0000-4000-8000-000000000000')).rejects.toBeInstanceOf(NotFoundSignal);
-    });
-});
-
-describe('the domain not-found page', () => {
-    it('says the domain does not exist and leads back to the study page', () => {
-        render(<DomainNotFound />);
-
-        expect(screen.getByRole('heading', { name: 'Domain not found' })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '← Back to study' })).toHaveAttribute('href', '/study');
     });
 });

@@ -40,6 +40,9 @@ const TEXT_PAIRS = [
     ['ink', 'panel'],
     ['ink', 'soft'],
     ['ink', 'code'],
+    // The label of the primary button: panel-colored text on an ink fill, and on the muted fill it has when hovered.
+    ['panel', 'ink'],
+    ['panel', 'muted'],
     ['muted', 'bg'],
     ['muted', 'panel'],
     ['muted', 'soft'],

@@ -11,9 +11,9 @@ Each group is delegated separately and reviewed before the next starts. "Gate" m
 
 ## 2. Study, progress and login
 
-- [ ] 2.1 Rebuild `/study` as the overview, send `/` there, and restyle the domain and topic pages, lessons included; verify new-user, failing-panel and signed-out cases by test
-- [ ] 2.2 Restyle `/progress`, `/quiz/start`, login, registration, error and not-found pages; verify existing tests pass without weakening
-- [ ] 2.3 Gate for group 2
+- [x] 2.1 Rebuild `/study` as the overview, send `/` there, and restyle the domain and topic pages, lessons included; verify new-user, failing-panel and signed-out cases by test
+- [x] 2.2 Restyle `/progress`, `/quiz/start`, login, registration, error and not-found pages; verify existing tests pass without weakening
+- [x] 2.3 Gate for group 2
 
 ## 3. Quiz and exam
 

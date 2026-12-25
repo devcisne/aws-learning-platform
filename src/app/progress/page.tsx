@@ -34,12 +34,12 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.El
 
     return (
         <AppShell user={user} currentPath={PROGRESS_PATH}>
-            <h1 className="page-title">Progress Dashboard</h1>
-            <p className="page-subtitle">Track your quiz performance trends and weak domains.</p>
+            <h1 className="page-title">Progress</h1>
+            <p className="page-subtitle">How your completed quizzes and exams went.</p>
 
             <ProgressFilterForm values={values} errors={filters.ok ? {} : filters.errors} />
 
-            <div className="mt-6">
+            <div className="mt-12">
                 {filters.ok ? (
                     <StreamedPanel what="your progress" loadingLabel="Loading your progress...">
                         <ProgressPanel userId={user.id} filters={filters.value} />

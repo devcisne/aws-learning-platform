@@ -25,7 +25,8 @@ export const ProgressFilterForm = ({ values, errors }: ProgressFilterFormProps):
         key={JSON.stringify(values)}
         method="get"
         action={PROGRESS_PATH}
-        className="mt-4 grid gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 md:grid-cols-4 dark:border-slate-700/70 dark:bg-slate-900/50"
+        aria-label="Filter progress"
+        className="mt-8 grid gap-5 sm:grid-cols-2"
     >
         <SelectField label="Mode" name="mode" defaultValue={values.mode} error={errors.mode}>
             <option value="">All modes</option>
@@ -48,17 +49,11 @@ export const ProgressFilterForm = ({ values, errors }: ProgressFilterFormProps):
             error={errors.recentLimit}
         />
 
-        <div className="md:col-span-4 flex gap-2">
-            <button
-                type="submit"
-                className="inline-flex rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
-            >
+        <div className="flex flex-wrap gap-3 sm:col-span-2">
+            <button type="submit" className="btn-primary">
                 Apply filters
             </button>
-            <Link
-                href={PROGRESS_PATH}
-                className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
-            >
+            <Link href={PROGRESS_PATH} className="btn-secondary">
                 Reset
             </Link>
         </div>
