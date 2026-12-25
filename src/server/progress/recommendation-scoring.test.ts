@@ -1,20 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { confidenceOf, recencyScoreOf, scoreTopic } from './recommendation-scoring';
-
-describe('recencyScoreOf', () => {
-    it.each([
-        [0, 20],
-        [3, 20],
-        [4, 14],
-        [7, 14],
-        [8, 8],
-        [14, 8],
-        [15, 4],
-        [400, 4],
-    ])('after %i days is %i', (days, score) => {
-        expect(recencyScoreOf(days)).toBe(score);
-    });
-});
+import { confidenceOf, scoreTopic } from './recommendation-scoring';
 
 describe('confidenceOf', () => {
     it.each([
@@ -39,38 +24,53 @@ describe('scoreTopic', () => {
         expect(score(19, 8, 6).accuracyPercent).toBe(42);
     });
 
-    it('weighs 60% weakness, 25% volume and 15% recency, then rounds', () => {
-        // 0.6 * 100 + 0.25 * 20 + 0.15 * 20
-        expect(score(3, 0, 0).priorityScore).toBe(68);
-        // 0.6 * 0 + 0.25 * 20 + 0.15 * 20
-        expect(score(3, 3, 0).priorityScore).toBe(8);
-        // The spec's example, 42% over 19 questions, last attempted 6 days ago: 34.8 + 5 + 2.1 = 41.9
-        expect(score(19, 8, 6).priorityScore).toBe(42);
+    it('weighs 80% weakness and 20% staleness, then rounds', () => {
+        // 0.8 * 100 + 0.2 * 0
+        expect(score(3, 0, 0).priorityScore).toBe(80);
+        // 0.8 * 0 + 0.2 * 100
+        expect(score(3, 3, 30).priorityScore).toBe(20);
+        // 42% over 19 questions, last attempted 6 days ago: 0.8 * 58 + 0.2 * 20 = 50.4
+        expect(score(19, 8, 6).priorityScore).toBe(50);
     });
 
     it('uses the accuracy already rounded to a percent for the weakness', () => {
-        // 1 of 3 is 33.3%, so 33% and a weakness of 67: 40.2 + 5 + 3 = 48.2. With 66.7 it would be 48.
-        expect(score(3, 1, 0).priorityScore).toBe(48);
-        // 2 of 3 is 66.7%, so 67% and a weakness of 33: 19.8 + 5 + 3 = 27.8
-        expect(score(3, 2, 0).priorityScore).toBe(28);
+        // 1 of 3 is 33.3%, so 33% and a weakness of 67: 53.6. With 66.7 it would be 53.36 and round to 53.
+        expect(score(3, 1, 0).priorityScore).toBe(54);
+        // 2 of 3 is 66.7%, so 67% and a weakness of 33: 26.4
+        expect(score(3, 2, 0).priorityScore).toBe(26);
     });
 
-    it('ranks the weaker of two topics with the same volume and recency higher', () => {
+    it('ranks the weaker of two topics with the same staleness higher', () => {
         expect(score(10, 3, 2).priorityScore).toBeGreaterThan(score(10, 8, 2).priorityScore);
     });
 
-    it('ranks the more recently practised of two equally weak topics higher', () => {
-        expect(score(10, 3, 2).priorityScore).toBeGreaterThan(score(10, 3, 30).priorityScore);
+    it('ranks the staler of two equally weak topics higher', () => {
+        expect(score(10, 5, 30).priorityScore).toBeGreaterThan(score(10, 5, 1).priorityScore);
     });
 
-    // log2(answered + 1) * 20 is already 20 at one answer, and 20 is the cap, so as the formula is written the volume
-    // term is the same 5 points for every topic that has been answered at all.
-    it('gives every answered topic the full volume term, as the formula is written', () => {
+    // 0.8 * 50 weakness plus 0.2 of a staleness that grows evenly to 100 at 30 days and stops there.
+    it.each([
+        ['today', 0, 40],
+        ['yesterday', 1, 41],
+        ['15 days ago', 15, 50],
+        ['30 days ago', 30, 60],
+        ['60 days ago', 60, 60],
+    ])('scores a topic at 50%% correct practiced %s', (_when, days, priority) => {
+        expect(score(10, 5, days).priorityScore).toBe(priority);
+    });
+
+    it('reproduces the other two examples of the proposal', () => {
+        expect(score(10, 7, 0).priorityScore).toBe(24);
+        expect(score(10, 9, 30).priorityScore).toBe(28);
+    });
+
+    it('does not change with the number of answers', () => {
+        expect(score(5, 4, 12).priorityScore).toBe(score(50, 40, 12).priorityScore);
         expect(score(1, 1, 0).priorityScore).toBe(score(100, 100, 0).priorityScore);
     });
 
     it('stays within 0 to 100', () => {
-        const scores = [score(1, 0, 0), score(1, 1, 400), score(500, 0, 0), score(500, 500, 0)].map(
+        const scores = [score(1, 0, 0), score(1, 1, 400), score(500, 0, 400), score(500, 500, 0)].map(
             ({ priorityScore }) => priorityScore,
         );
 

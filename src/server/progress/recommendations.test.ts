@@ -72,8 +72,8 @@ describe('getRecommendations', () => {
                     topicTitle: 'Security topic',
                     domainSlug: 'security',
                     domainTitle: 'Security',
-                    // 75% weakness * 0.6 + 20 * 0.25 + 14 * 0.15
-                    priorityScore: 52,
+                    // 75% weakness * 0.8 + 20 staleness (6 of 30 days) * 0.2
+                    priorityScore: 64,
                     confidence: 'low',
                     rationale: '25% accuracy over 4 questions; last attempted 6 days ago.',
                     stats: {
@@ -118,7 +118,7 @@ describe('getRecommendations', () => {
     });
 
     describe('ordering', () => {
-        it('puts the weaker topic first when volume and recency are the same', async () => {
+        it('puts the weaker topic first when the last practice was on the same day', async () => {
             await play({ domain: 'development', correct: 4 });
             await play({ domain: 'security', correct: 1, wrong: 3 });
             await play({ domain: 'deployment', correct: 2, wrong: 2 });
@@ -132,7 +132,7 @@ describe('getRecommendations', () => {
 
             const result = await recommend();
 
-            expect(result.recommendations.map(({ priorityScore }) => priorityScore)).toEqual([68, 68]);
+            expect(result.recommendations.map(({ priorityScore }) => priorityScore)).toEqual([80, 80]);
             expect(topicsOf(result)).toEqual(['security-topic', 'development-topic']);
         });
 
@@ -148,13 +148,13 @@ describe('getRecommendations', () => {
             ]);
         });
 
-        it('ranks a topic practised yesterday above an equally weak one left alone for a month', async () => {
+        it('ranks an equally weak topic left alone for a month above one practised yesterday', async () => {
             await play({ domain: 'security', wrong: 3 });
             clock.set(START + 30 * DAY);
             await play({ domain: 'development', wrong: 3 });
             clock.set(START + 31 * DAY);
 
-            expect(topicsOf(await recommend())).toEqual(['development-topic', 'security-topic']);
+            expect(topicsOf(await recommend())).toEqual(['security-topic', 'development-topic']);
         });
     });
 

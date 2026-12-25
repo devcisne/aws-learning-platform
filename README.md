@@ -14,7 +14,7 @@ database; content (lessons and questions) is kept in Git.
   instead. A running exam has a list of its questions, which can be hidden for that exam only, with the time left and
   the answered count always in view.
 - **Progress**: totals, trend, accuracy per domain and recent attempts, with filters by mode and date.
-- **Recommendations**: topics ranked by weak results, practice volume and how recently you practiced them.
+- **Recommendations**: topics ranked by weak results and how long you have been away from them.
 - **Accounts**: email and password. Registration is off unless you turn it on; a command creates accounts.
 
 The content is a small sample: a few topics, lessons and questions in two of the four domains. Adding more is the next

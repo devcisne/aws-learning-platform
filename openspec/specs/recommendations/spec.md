@@ -24,15 +24,22 @@ The system SHALL produce recommendations for the signed-in user with optional `l
 For each topic, the system SHALL compute:
 - `accuracyPercent = round(correct / answered * 100)`
 - `weaknessScore = 100 - accuracyPercent`
-- `volumeScore = clamp(log2(answered + 1) * 20, 0, 20)`
-- `recencyScore` from days since the last answer: <=3 -> 20, <=7 -> 14, <=14 -> 8, otherwise 4; unknown -> 0
-- `priorityScore = round(clamp(0.6*weakness + 0.25*volume + 0.15*recency, 0, 100))`
+- `stalenessScore = min(days, 30) / 30 * 100`, where `days` is the number of whole days since the last answer
+- `priorityScore = round(0.8*weaknessScore + 0.2*stalenessScore)`
 
 Confidence SHALL be `high` for >=20 answers, `medium` for >=8, otherwise `low`.
 
 #### Scenario: Weak, recently practiced topic ranks higher
 - **WHEN** two topics have equal answer volume and recency but different accuracy
 - **THEN** the lower-accuracy topic has the higher `priorityScore`
+
+#### Scenario: Topic left alone ranks higher
+- **WHEN** two topics have equal accuracy, one last practiced yesterday and the other a month ago
+- **THEN** the one practiced a month ago has the higher `priorityScore`
+
+#### Scenario: Number of answers does not matter
+- **WHEN** two topics have equal accuracy and were last practiced on the same day, one with 5 answers and the other with 50
+- **THEN** both have the same `priorityScore`
 
 ### Requirement: Filtering, ordering, and tie-breaks
 The system SHALL exclude topics with fewer than `minAnswered` answers, sort by `priorityScore` desc, then `answeredCount` desc, then `topicTitle` asc, and return at most `limit` items.
