@@ -12,13 +12,15 @@ context: |
   dashboard, instructors, community/forum, AI tutor/chat, payments, native mobile app.
 
   Roadmap. Done: merge-into-single-app (one Next.js app, session login, content read
-  from Git). Next, in order:
-  1. CI plus browser tests of the main flows.
-  2. Content: about 150 questions across all four domains, new topics and lessons,
-     rendered lesson Markdown. Questions are drafted from cited AWS docs; a second
-     agent answers them without the key and argues for each wrong option, and anything
-     it can defend is held back. The owner approves batches.
-  3. Deployment to one small AWS server with backups to S3. Must decide login
+  from Git), redesign-focus-ui (new look, collapsible topic sidebar, exam question
+  list). Next, in order:
+  1. Recommendations: drop the volume term, favor topics not practiced for a while.
+  2. CI plus browser tests of the main flows.
+  3. Content: about 150 questions across all four domains, new topics and lessons.
+     Questions are drafted from cited AWS docs; a second agent answers them without the
+     key and argues for each wrong option, and anything it can defend is held back. The
+     owner approves batches.
+  4. Deployment to one small AWS server with backups to S3. Must decide login
      throttling before the first deployment.
   Open product decision: partial credit for multi-select (currently all-or-nothing).
 

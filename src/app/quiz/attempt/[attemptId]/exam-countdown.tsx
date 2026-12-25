@@ -1,5 +1,4 @@
 import type { JSX } from 'react';
-import { Badge } from '@/components/badge';
 
 const WARNING_THRESHOLD_SECONDS = 5 * 60;
 const LAST_MINUTE_SECONDS = 60;
@@ -25,24 +24,24 @@ const announcementFor = (remainingSeconds: number): string => {
     return '';
 };
 
+// Display and announcement in one place, so that neither exists twice. The warning color only adds to the figure.
 export const ExamCountdown = ({ remainingSeconds }: ExamCountdownProps): JSX.Element => {
     const isWarning = remainingSeconds <= WARNING_THRESHOLD_SECONDS;
 
     return (
         <>
             {/* A timer is not announced as it changes, so the display can tick every second. */}
-            <Badge
+            <span
                 role="timer"
                 aria-label="Time remaining"
-                tone={isWarning ? 'negative' : 'neutral'}
-                className="px-3 py-1 font-mono text-sm font-semibold tabular-nums"
+                className={`font-serif text-2xl leading-none tabular-nums ${isWarning ? 'font-medium text-negative' : ''}`}
                 data-warning={isWarning}
             >
-                ⏱ {formatCountdown(remainingSeconds)}
-            </Badge>
-            <p role="status" className="sr-only">
+                {formatCountdown(remainingSeconds)}
+            </span>
+            <span role="status" className="sr-only">
                 {announcementFor(remainingSeconds)}
-            </p>
+            </span>
         </>
     );
 };

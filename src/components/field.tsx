@@ -1,15 +1,14 @@
 import type { JSX, ReactNode } from 'react';
 import { useId } from 'react';
 
-// How an input or a select looks, shared by the fields built on `Field`.
+// How an input or a select looks, shared by the fields built on `Field`. An invalid one also gets a thicker border, so
+// the state is not shown by color alone.
 export const FIELD_CONTROL_CLASS =
-    'w-full rounded-xl border border-slate-300/80 bg-white/80 px-3 py-2.5 text-sm shadow-sm outline-hidden transition focus:border-blue-400 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900/60 dark:focus:border-blue-400 dark:focus:ring-blue-900/40';
+    'w-full rounded-xl border border-control bg-panel px-3.5 py-3 text-base text-ink aria-invalid:border-2 aria-invalid:border-negative';
 
 export type FieldProps = {
     label: string;
-    // The message for this field, shown under it and announced with it.
     error?: string;
-    // Help for this field, announced with it.
     hint?: string | null;
 };
 
@@ -27,18 +26,18 @@ export const Field = ({
     const errorId = useId();
     const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ');
     return (
-        <div className="text-sm">
+        <div>
             <label className="block">
-                <span className="mb-1 block font-medium">{label}</span>
+                <span className="mb-1.5 block font-medium">{label}</span>
                 {children({ 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy || undefined })}
             </label>
             {hint ? (
-                <p id={hintId} className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                <p id={hintId} className="mt-1.5 text-sm text-muted">
                     {hint}
                 </p>
             ) : null}
             {error ? (
-                <p id={errorId} className="mt-1 text-sm text-red-700 dark:text-red-300">
+                <p id={errorId} className="mt-1.5 text-sm text-negative">
                     {error}
                 </p>
             ) : null}

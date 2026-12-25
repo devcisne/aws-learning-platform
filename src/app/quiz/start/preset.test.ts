@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EXAM_QUIZ_PATH } from '@/lib/paths';
 import type { TopicChoiceDto } from '@/server/quiz/dto';
 import { resolveStartPreset } from './preset';
 
@@ -43,6 +44,12 @@ describe('resolveStartPreset', () => {
 
     it('keeps another mode as asked', () => {
         expect(resolveStartPreset({ mode: 'exam' }, TOPICS).mode).toBe('exam');
+    });
+
+    it('opens in exam mode from the overview link', () => {
+        const query = Object.fromEntries(new URL(EXAM_QUIZ_PATH, 'http://localhost').searchParams);
+
+        expect(resolveStartPreset(query, TOPICS).mode).toBe('exam');
     });
 
     it('has no topic when none has questions', () => {

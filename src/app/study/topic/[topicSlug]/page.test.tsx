@@ -7,10 +7,10 @@ import type { Catalog } from '@/server/content/catalog';
 import { catalogOf } from '@/server/quiz/test-support';
 import { cookieJar, NotFoundSignal, Redirected } from '@/test/next-mocks';
 import { signIn as signInTo } from '@/test/sign-in';
-import TopicNotFound from './not-found';
 
 vi.mock('next/headers', async () => (await import('@/test/next-mocks')).nextHeadersMock());
 vi.mock('next/navigation', async () => (await import('@/test/next-mocks')).nextNavigationMock());
+vi.mock('@/components/app-shell/app-shell', async () => (await import('@/test/app-shell-mock')).appShellMock());
 
 let auth: AuthDeps = createTestAuthDeps();
 let catalog: Catalog = catalogOf([0, 0, 0, 0]);
@@ -34,13 +34,15 @@ describe('the topic page', () => {
         await expect(openPage('security-topic')).rejects.toEqual(new Redirected('/auth/login'));
     });
 
-    it('shows who is signed in, with a way to log out', async () => {
+    it('is the page of the signed-in user, in the shell with this topic marked in the sidebar', async () => {
         await signIn();
 
         render(await openPage('security-topic'));
 
-        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Logout' })).toBeInTheDocument();
+        const shell = screen.getByTestId('app-shell');
+        expect(shell).toHaveTextContent('Page of Ada Lovelace');
+        expect(shell).toHaveAttribute('data-current-path', '/study/topic/security-topic');
+        expect(screen.queryByRole('link', { name: /back to/i })).not.toBeInTheDocument();
     });
 
     it("shows the topic's lessons with their text and a link to the AWS documentation", async () => {
@@ -124,21 +126,12 @@ describe('the topic page', () => {
 
         expect(screen.getByText('No lessons available yet.')).toBeInTheDocument();
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security topic');
-        expect(screen.getByText('Signed in as Ada Lovelace')).toBeInTheDocument();
+        expect(screen.getByTestId('app-shell')).toHaveTextContent('Page of Ada Lovelace');
     });
 
     it('shows the not-found page for a topic that does not exist', async () => {
         await signIn();
 
         await expect(openPage('no-such-topic')).rejects.toBeInstanceOf(NotFoundSignal);
-    });
-});
-
-describe('the topic not-found page', () => {
-    it('says the topic does not exist and leads back to the study page', () => {
-        render(<TopicNotFound />);
-
-        expect(screen.getByRole('heading', { name: 'Topic not found' })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '← Back to study' })).toHaveAttribute('href', '/study');
     });
 });

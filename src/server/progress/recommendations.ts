@@ -4,6 +4,7 @@ import { studyTopicPath, topicQuizPath } from '@/lib/paths';
 import { loadAnswers, type AnswerRow } from './attempt-queries';
 import { parseInput } from '../parse-input';
 import { recommendationOptionsSchema, type RecommendationOptions } from './filters';
+import { rationaleOf } from './rationale';
 import { scoreTopic } from './recommendation-scoring';
 import { tallyBy } from './tally';
 import type { ProgressDeps, Recommendation, Recommendations } from './types';
@@ -45,7 +46,7 @@ const buildRecommendations = (
                 domainTitle: domain.title,
                 priorityScore,
                 confidence,
-                rationale: `${accuracyPercent}% accuracy over ${tally.answeredCount} questions; last attempted ${daysSinceLastAttempt} days ago.`,
+                rationale: rationaleOf(accuracyPercent, tally.answeredCount, daysSinceLastAttempt),
                 stats: {
                     answeredCount: tally.answeredCount,
                     correctCount: tally.correctCount,

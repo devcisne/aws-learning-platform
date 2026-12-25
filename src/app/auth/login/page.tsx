@@ -14,13 +14,13 @@ const LoginPage = async (): Promise<JSX.Element> => {
     await redirectIfSignedIn();
 
     return (
-        <AuthCard title="Log in" subtitle="Access your AWS learning session.">
+        <AuthCard title="Log in" subtitle="Pick up where you left off.">
             <LoginForm />
 
             {signupAllowed() ? (
-                <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
+                <p className="mt-6 text-muted">
                     Don&apos;t have an account?{' '}
-                    <Link href={REGISTER_PATH} className="text-blue-700 hover:underline dark:text-blue-300">
+                    <Link href={REGISTER_PATH} className="link">
                         Create one
                     </Link>
                 </p>

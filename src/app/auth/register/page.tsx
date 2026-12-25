@@ -17,12 +17,12 @@ const RegisterPage = async (): Promise<JSX.Element> => {
     if (!signupAllowed()) redirect(LOGIN_PATH);
 
     return (
-        <AuthCard title="Create account" subtitle="Start your AWS learning journey.">
+        <AuthCard title="Create account" subtitle="Study for the AWS Developer exam.">
             <RegisterForm />
 
-            <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
+            <p className="mt-6 text-muted">
                 Already have an account?{' '}
-                <Link href={LOGIN_PATH} className="text-blue-700 hover:underline dark:text-blue-300">
+                <Link href={LOGIN_PATH} className="link">
                     Log in
                 </Link>
             </p>

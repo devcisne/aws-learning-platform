@@ -5,6 +5,13 @@ import { UNEXPECTED_ERROR_MESSAGE } from '@/lib/use-action-form';
 import type { ActionResult } from '@/server/action-result';
 import type { AttemptQuestionDto, InProgressAttemptDto } from '@/server/quiz/dto';
 import { finishQuiz, submitAnswer } from '../../actions';
+import {
+    finishCounts,
+    isSameSelection,
+    questionStates,
+    type FinishCounts,
+    type QuestionState,
+} from './question-states';
 import { useExamCountdown } from './use-exam-countdown';
 
 // A multiple-choice question has at least two correct options, so one selected option is never an answer.
@@ -12,15 +19,11 @@ const MIN_MULTI_SELECTION = 2;
 const RETRY_BASE_MS = 2000;
 const RETRY_MAX_MS = 60_000;
 
-// How long to wait before the next try to end an exam whose time is up: at once the first time, then 2 s, 4 s, 8 s
-// and so on up to a minute, so a server that is down is not hammered.
+// Pauses doubling up to a minute, so a server that is down is not hammered.
 export const finishRetryDelayMs = (tries: number): number =>
     tries === 0 ? 0 : Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** (tries - 1));
 
 type PendingAction = 'answer' | 'finish';
-
-const isSameSelection = (left: string[], right: string[]): boolean =>
-    left.length === right.length && left.every((id) => right.includes(id));
 
 type UseQuizAttemptSessionResult = {
     isExam: boolean;
@@ -29,9 +32,11 @@ type UseQuizAttemptSessionResult = {
     answeredCount: number;
     current: AttemptQuestionDto;
     selectedOptionIds: string[];
-    // Whether the person has moved between questions, which is when focus should follow.
+    states: QuestionState[];
+    counts: FinishCounts;
+    // Focus follows only once the person has moved, not when the page opens.
     hasNavigated: boolean;
-    // Whether the current question was answered just now, which is when focus goes to its feedback.
+    // Focus goes to the feedback of a question answered just now, not to one answered before.
     justAnswered: boolean;
     isLocked: boolean;
     canSubmit: boolean;
@@ -39,19 +44,21 @@ type UseQuizAttemptSessionResult = {
     isPending: boolean;
     isSubmitting: boolean;
     isFinishing: boolean;
+    // The question is kept because the failure can arrive after the person moved to another one.
     error: string | null;
+    errorQuestionIndex: number | null;
     remainingSeconds: number | null;
     goTo: (index: number) => void;
     select: (optionId: string, checked: boolean) => void;
     submit: () => void;
     finish: () => void;
+    // Skips the pause between automatic tries.
+    retryAutoFinish: () => void;
 };
 
-// The state of one screen of an attempt being answered. What is stored comes in as `attempt` and is never copied:
-// after an action, `router.refresh()` brings a new `attempt`, so feedback and progress always come from the server,
-// and the page swaps this screen for the summary once the attempt has ended. Only what the server cannot know is kept
-// here: which question is open, selections not yet saved, and the countdown.
-// Expects an attempt that has at least one question, which starting one guarantees.
+// What is stored comes in as `attempt` and is never copied: after an action, `router.refresh()` brings a new one, so
+// feedback and progress always come from the server. Only what the server cannot know is kept here: the open
+// question, selections not yet saved, and the countdown.
 export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAttemptSessionResult => {
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
@@ -60,7 +67,7 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
     const [hasNavigated, setHasNavigated] = useState(false);
     const [unsaved, setUnsaved] = useState<Record<string, string[]>>({});
     const [answeredKey, setAnsweredKey] = useState<string | null>(null);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<{ message: string; questionKey: string | null } | null>(null);
     const [autoFinishTries, setAutoFinishTries] = useState(0);
     const [pendingAction, setPendingAction] = useState<PendingAction>('answer');
 
@@ -81,10 +88,8 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         serverTime: attempt.serverTime,
     });
 
-    // Back and forward navigation can bring this screen back with the attempt as it was when the page was last
-    // rendered: the countdown would be off by the time spent away and answers might be outdated. So the screen asks
-    // the server for a fresh attempt when it appears, once. It is not part of `run`: nothing is disabled meanwhile,
-    // and the state kept here (open question, unsaved selections) survives the new props.
+    // Back and forward can bring this screen back with a stale attempt: the countdown would be off by the time spent
+    // away. Not part of `run`: nothing is disabled meanwhile, and the state kept here survives the new props.
     const hasAskedForFresh = useRef(false);
     useEffect(() => {
         if (hasAskedForFresh.current) return;
@@ -92,12 +97,11 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         router.refresh();
     }, [router]);
 
-    // Runs one action. A second call while one is under way is ignored; `isPending` also keeps the buttons disabled
-    // until the refreshed attempt has arrived.
+    // `isPending` stays true until the refreshed attempt has arrived, so the buttons cannot act on stale state.
     const run = (
         action: PendingAction,
         call: () => Promise<ActionResult<unknown>>,
-        { onSuccess }: { onSuccess?: () => void },
+        { onSuccess, questionKey = null }: { onSuccess?: () => void; questionKey?: string | null },
     ): void => {
         if (inFlight.current) return;
         inFlight.current = true;
@@ -115,11 +119,11 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
                     // The attempt moved on elsewhere or the time ran out: what is stored is the truth, not an error.
                     router.refresh();
                 } else {
-                    setError(result.message);
+                    setError({ message: result.message, questionKey });
                 }
             } catch {
                 // The details of an unexpected error are for the server log. Selections are kept for another try.
-                setError(UNEXPECTED_ERROR_MESSAGE);
+                setError({ message: UNEXPECTED_ERROR_MESSAGE, questionKey });
             } finally {
                 inFlight.current = false;
             }
@@ -134,6 +138,7 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         if (!canSubmit) return;
         run('answer', () => submitAnswer({ attemptId: attempt.id, questionKey: key, selectedOptionIds }), {
             onSuccess: () => setAnsweredKey(key),
+            questionKey: key,
         });
     };
 
@@ -147,10 +152,8 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
 
     const finish = (): void => endAttempt(false);
 
-    // When the time is up, the exam is ended for the person. While the attempt still shows as running afterwards,
-    // whether the call failed or the new attempt has not arrived, try again with growing pauses. The countdown
-    // follows the device clock, so the call says it is automatic: if the clock was wrong, the server refuses, the
-    // refresh that follows brings the real time, and the pauses keep this from becoming a loop.
+    // The countdown follows the device clock, so the call says it is automatic: if the clock was wrong the server
+    // refuses, the refresh brings the real time, and the growing pauses keep this from becoming a loop.
     const finishWhenTimeIsUp = useEffectEvent(() => {
         setAutoFinishTries((tries) => tries + 1);
         endAttempt(true);
@@ -161,6 +164,10 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         const timer = setTimeout(() => finishWhenTimeIsUp(), finishRetryDelayMs(autoFinishTries));
         return () => clearTimeout(timer);
     }, [isTimeUp, isPending, autoFinishTries]);
+
+    // Only an exam shows or counts unsaved selections: a practice question is final once answered, and a selection on
+    // one that is not answered yet is simply not an answer.
+    const states = questionStates(attempt.questions, isExam ? unsaved : {});
 
     const goTo = (index: number): void => {
         setCurrentIndex(Math.max(0, Math.min(attempt.questions.length - 1, index)));
@@ -190,6 +197,8 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         answeredCount: attempt.answeredCount,
         current,
         selectedOptionIds,
+        states,
+        counts: finishCounts(states),
         hasNavigated,
         justAnswered: answeredKey === key,
         isLocked,
@@ -197,11 +206,15 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         isPending,
         isSubmitting: isPending && pendingAction === 'answer',
         isFinishing: isPending && pendingAction === 'finish',
-        error,
+        error: error?.message ?? null,
+        errorQuestionIndex: error?.questionKey
+            ? attempt.questions.findIndex(({ question }) => question.key === error.questionKey)
+            : null,
         remainingSeconds,
         goTo,
         select,
         submit,
         finish,
+        retryAutoFinish: () => endAttempt(true),
     };
 };

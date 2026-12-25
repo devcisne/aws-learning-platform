@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
-import { Card } from '@/components/card';
-import { PageFrame } from '@/components/page-frame';
-import { STUDY_PATH, studyTopicPath } from '@/lib/paths';
+import { AppShell } from '@/components/app-shell/app-shell';
+import { studyTopicPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import type { Catalog } from '@/server/content/catalog';
 import { getCatalog } from '@/server/content/current-catalog';
@@ -29,31 +28,28 @@ const DomainPage = async ({ params }: DomainPageProps): Promise<JSX.Element> => 
     if (!domain) notFound();
 
     return (
-        <PageFrame user={user} back={{ href: STUDY_PATH, to: 'study' }}>
+        <AppShell user={user}>
             <h1 className="page-title">{domain.title}</h1>
+            <p className="page-subtitle tabular-nums">{domain.weightPercent}% of the exam</p>
 
             {domain.topics.length === 0 ? (
-                <p className="page-subtitle">No topics available yet.</p>
+                <p className="mt-10 text-muted">No topics available yet.</p>
             ) : (
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-10">
                     {domain.topics.map((topic, index) => (
-                        <li key={topic.slug}>
-                            <Card as="div">
-                                <Link
-                                    href={studyTopicPath(topic.slug)}
-                                    className="inline-flex items-center gap-2 text-blue-700 hover:underline dark:text-blue-300"
-                                >
-                                    <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
-                                        {domain.sortOrder}.{index + 1}
-                                    </span>
-                                    {topic.title}
-                                </Link>
-                            </Card>
+                        <li key={topic.slug} className="border-t border-line py-4 text-lg">
+                            {/* One link for the whole row; only the title is underlined, as the number is a label. */}
+                            <Link href={studyTopicPath(topic.slug)} className="flex gap-4">
+                                <span className="text-muted tabular-nums">
+                                    {domain.sortOrder}.{index + 1}
+                                </span>
+                                <span className="link">{topic.title}</span>
+                            </Link>
                         </li>
                     ))}
                 </ul>
             )}
-        </PageFrame>
+        </AppShell>
     );
 };
 

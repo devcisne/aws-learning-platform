@@ -6,12 +6,10 @@ type StatCardProps = {
     children: ReactNode;
 };
 
-// One figure under its label.
+// The figure sits at the bottom, so figures line up even when one label wraps.
 export const StatCard = ({ label, className = '', children }: StatCardProps): JSX.Element => (
-    <article
-        className={`rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/50 ${className}`.trim()}
-    >
-        <p className="text-xs font-medium tracking-wide text-slate-600 uppercase dark:text-slate-400">{label}</p>
-        {children}
-    </article>
+    <div className={`flex flex-col justify-between ${className}`}>
+        <dt className="text-muted">{label}</dt>
+        <dd className="mt-1">{children}</dd>
+    </div>
 );

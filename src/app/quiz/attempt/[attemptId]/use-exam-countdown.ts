@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 
 type UseExamCountdownInput = {
-    // Milliseconds since the Unix epoch, as the server sent them. Null when there is nothing to count down to.
     expiresAt: number | null;
     serverTime: number | null;
 };

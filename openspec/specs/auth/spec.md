@@ -90,7 +90,7 @@ The system SHALL provide a command that creates an account, or sets a new passwo
 The system SHALL identify the signed-in user from the session cookie and SHALL never expose password data to the browser.
 
 #### Scenario: Valid session
-- **WHEN** a signed-in user opens any page
+- **WHEN** a signed-in user opens any page other than a running attempt
 - **THEN** the page shows their name and contains no password data
 
 #### Scenario: Missing or invalid session

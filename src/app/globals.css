@@ -1,111 +1,151 @@
 @import 'tailwindcss';
 
+/* src/app/contrast.test.ts reads these two blocks: write colors as #rrggbb, and give the dark scheme its own value
+   for each one. `line` is decoration and too faint for an input: the border of a control is `control`. */
 :root {
-    --background: #f6f8ff;
-    --foreground: #0f172a;
-    --surface: #ffffff;
-    --border: #dbe5f4;
-    /* The button's text is white in both schemes, so both ends of its gradient stay dark enough for it: white on
-       #2563eb is 5.17:1 and on #1d4ed8 6.70:1, and 4.69:1 at the lightest of the hover. */
-    --primary: #2563eb;
-    --primary-strong: #1d4ed8;
-    --danger: #dc2626;
-}
-
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
+    color-scheme: light dark;
+    --bg: #f6f4ee;
+    --panel: #fffefb;
+    --ink: #24211b;
+    --muted: #6b6557;
+    --line: #e2ddd0;
+    --control: #857e6c;
+    --soft: #ece8dc;
+    --code: #efebe0;
+    --positive: #2c6a3f;
+    --positive-bg: #e3efdf;
+    --negative: #a1402a;
+    --negative-bg: #f7e5dd;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #070b16;
-        --foreground: #e7eefc;
-        --surface: #0f172a;
-        --border: #223255;
-        --danger: #f87171;
+        --bg: #1c1a16;
+        --panel: #252219;
+        --ink: #f0ebdf;
+        --muted: #aca48f;
+        --line: #3a352a;
+        --control: #7f7863;
+        --soft: #322e24;
+        --code: #2d291f;
+        --positive: #9ccf9f;
+        --positive-bg: #26351f;
+        --negative: #eba48e;
+        --negative-bg: #3f251c;
     }
 }
 
-body {
-    min-height: 100vh;
-    color: var(--foreground);
-    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-    background:
-        radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.1), transparent 30%),
-        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.1), transparent 28%), var(--background);
+@theme inline {
+    --color-bg: var(--bg);
+    --color-panel: var(--panel);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-control: var(--control);
+    --color-soft: var(--soft);
+    --color-code: var(--code);
+    --color-positive: var(--positive);
+    --color-positive-bg: var(--positive-bg);
+    --color-negative: var(--negative);
+    --color-negative-bg: var(--negative-bg);
+    --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+    --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-.app-shell {
-    @apply mx-auto w-full max-w-4xl px-5 py-8 md:px-8;
+@layer base {
+    body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    /* Newsreader is loaded in 400 and 500 only: a bolder heading would be faked by the browser. These rules name the
+       next/font variables because Tailwind emits --font-serif only when a utility uses it. */
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
+}
+
+/* Keeps keyboard focus and "#main-content" from ending up behind the bars that stick to the window. Generous, because
+   the bars grow when their content wraps. Below this height they are static, so there is nothing to keep clear of. */
+@media (min-height: 32rem) {
+    html:has([data-sticky-bottom]) {
+        scroll-padding-bottom: 12rem;
+    }
+
+    html:has([data-sticky-top]) {
+        scroll-padding-top: 6rem;
+    }
+}
+
+/* The column of a page without a sidebar: the error and not-found pages. */
+.bare-page {
+    @apply mx-auto w-full max-w-[43.75rem] px-6 py-16;
 }
 
 .page-title {
-    @apply text-3xl font-semibold tracking-tight;
+    @apply text-4xl leading-tight font-medium tracking-tight md:text-5xl;
 }
 
 .page-subtitle {
-    @apply mt-2 text-sm text-slate-600 dark:text-slate-300;
+    @apply mt-4 max-w-[52ch] text-lg text-muted;
 }
 
-.glass-card {
-    background: color-mix(in oklab, var(--surface) 94%, transparent);
-    border: 1px solid var(--border);
-    box-shadow:
-        0 12px 30px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(8px);
-    @apply rounded-2xl;
+/* Underlined, so a link in text does not rely on color to be found. */
+.link {
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
+}
+
+/* Their label colors are checked in contrast.test.ts. */
+.btn-primary,
+.btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border px-6 py-3 text-[1.0625rem] font-medium;
 }
 
 .btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium text-white transition;
-    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
-}
-
-.btn-primary:hover {
-    filter: brightness(1.06);
+    @apply border-ink bg-ink text-panel hover:border-muted hover:bg-muted;
 }
 
 .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
-    border-color: var(--border);
-    background: color-mix(in oklab, var(--surface) 94%, transparent);
-}
-
-.btn-danger {
-    @apply inline-flex items-center justify-center rounded-xl border px-4 py-2 text-sm font-medium transition;
-    border-color: color-mix(in oklab, var(--danger) 55%, var(--border));
-    color: var(--danger);
+    @apply border-control bg-transparent text-ink hover:bg-soft;
 }
 
 .btn-primary:disabled,
-.btn-secondary:disabled,
-.btn-danger:disabled {
+.btn-secondary:disabled {
     @apply cursor-not-allowed opacity-60;
 }
 
-/* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Code blocks
-   and tables scroll inside their own box, never the page. */
+/* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Text is 18 px
+   on lines of about 68 characters. Code blocks and tables scroll inside their own box, never the page. A heading
+   written as `##` in the Markdown is an h3 here, under the lesson's h2. */
 .lesson-prose {
-    @apply mt-4 text-sm leading-relaxed text-slate-800 dark:text-slate-200;
+    @apply mt-6 max-w-[68ch] text-lg leading-[1.65];
     overflow-wrap: anywhere;
 }
 
 .lesson-prose > * + * {
-    @apply mt-3;
+    @apply mt-4;
 }
 
 .lesson-prose h3 {
-    @apply mt-6 text-base font-semibold;
+    @apply mt-10 text-[1.45em] leading-snug font-medium;
 }
 
 .lesson-prose h4,
 .lesson-prose h5,
 .lesson-prose h6 {
-    @apply mt-5 text-sm font-semibold;
+    @apply mt-8 text-[1.0625em] leading-snug font-medium;
 }
 
 .lesson-prose ul {
@@ -117,24 +157,24 @@ body {
 }
 
 .lesson-prose li + li {
-    @apply mt-1;
+    @apply mt-2;
 }
 
 .lesson-prose a {
-    @apply font-medium text-blue-700 underline dark:text-blue-300;
+    @apply underline decoration-1 underline-offset-4 hover:decoration-2;
 }
 
 .lesson-prose :not(pre) > code {
-    @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.9em] dark:bg-slate-800;
+    @apply rounded bg-code px-1.5 py-0.5 font-mono text-[0.875em];
 }
 
 .lesson-prose pre {
-    @apply overflow-x-auto rounded-xl border border-slate-200/70 bg-slate-50/80 p-3 font-mono text-[0.85em] leading-normal dark:border-slate-700/70 dark:bg-slate-950/60;
+    @apply overflow-x-auto rounded-lg border border-line bg-code p-4 font-mono text-[0.875rem] leading-relaxed;
     overflow-wrap: normal;
 }
 
 .lesson-prose blockquote {
-    @apply border-l-4 border-slate-300 pl-4 text-slate-700 dark:border-slate-600 dark:text-slate-300;
+    @apply border-l-2 border-control pl-4 text-muted;
 }
 
 .lesson-table-scroll {
@@ -142,20 +182,15 @@ body {
 }
 
 .lesson-prose table {
-    @apply w-max min-w-full border-collapse text-left;
+    @apply w-max min-w-full border-collapse text-left text-[0.9375rem];
 }
 
 .lesson-prose th,
 .lesson-prose td {
-    @apply border border-slate-200 px-3 py-1.5 align-top dark:border-slate-700;
+    @apply border border-line px-3 py-2 align-top;
     overflow-wrap: normal;
 }
 
 .lesson-prose th {
-    @apply bg-slate-100 font-semibold dark:bg-slate-800;
-}
-
-.lesson-prose pre:focus-visible,
-.lesson-table-scroll:focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-500;
+    @apply bg-soft font-medium;
 }

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
 import { AlertBox } from '@/components/alert-box';
-import { PageFrame } from '@/components/page-frame';
+import { AppShell } from '@/components/app-shell/app-shell';
 import { ProgressPanel } from '@/components/progress-panel';
 import { StreamedPanel } from '@/components/streamed-panel';
-import { STUDY_PATH } from '@/lib/paths';
+import { PROGRESS_PATH } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import { DEFAULT_RECENT_LIMIT, parseFilters, progressFiltersSchema } from '@/server/progress/filters';
 import { ProgressFilterForm, type FilterValues } from './progress-filter-form';
@@ -33,13 +33,13 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.El
     };
 
     return (
-        <PageFrame user={user} back={{ href: STUDY_PATH, to: 'study' }}>
-            <h1 className="page-title">Progress Dashboard</h1>
-            <p className="page-subtitle">Track your quiz performance trends and weak domains.</p>
+        <AppShell user={user} currentPath={PROGRESS_PATH}>
+            <h1 className="page-title">Progress</h1>
+            <p className="page-subtitle">How your completed quizzes and exams went.</p>
 
             <ProgressFilterForm values={values} errors={filters.ok ? {} : filters.errors} />
 
-            <div className="mt-6">
+            <div className="mt-12">
                 {filters.ok ? (
                     <StreamedPanel what="your progress" loadingLabel="Loading your progress...">
                         <ProgressPanel userId={user.id} filters={filters.value} />
@@ -49,7 +49,7 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.El
                     <AlertBox>Some filters are not valid. Fix the ones marked above to see your progress.</AlertBox>
                 )}
             </div>
-        </PageFrame>
+        </AppShell>
     );
 };
 
