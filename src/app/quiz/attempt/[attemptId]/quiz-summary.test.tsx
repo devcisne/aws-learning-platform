@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { QuizSummary } from './quiz-summary';
 import { completed } from './test-attempts';
@@ -50,6 +50,31 @@ describe('QuizSummary', () => {
         const skipped = screen.getByText('Skipped question').closest('details');
         expect(answered).not.toHaveAttribute('open');
         expect(skipped).toHaveAttribute('open');
+    });
+
+    it('opens a question that was answered wrongly, calls it incorrect and shows the explanation; a folded one can be opened', () => {
+        const attempt = completed('manual');
+        const [first, ...rest] = attempt.result.review;
+        if (!first) throw new Error('The attempt has questions.');
+        const wrong = {
+            ...attempt,
+            result: {
+                ...attempt.result,
+                review: [{ ...first, isCorrect: false, selectedOptionIds: ['q1-b'] }, ...rest],
+            },
+        };
+        render(<QuizSummary attempt={wrong} />);
+
+        const article = screen.getByText('Answered question').closest('article') as HTMLElement;
+        expect(article.querySelector('details')).toHaveAttribute('open');
+        expect(within(article).getByText('Incorrect')).toBeInTheDocument();
+        expect(within(article).getByText('Explanation 1')).toBeVisible();
+
+        render(<QuizSummary attempt={completed('manual')} />);
+        const folded = screen.getAllByText('Answered question')[1]?.closest('details');
+        expect(folded).not.toHaveAttribute('open');
+        fireEvent.click(folded?.querySelector('summary') as HTMLElement);
+        expect(folded).toHaveAttribute('open');
     });
 
     it('shows number, prompt and result in words on the line of each question', () => {

@@ -15,8 +15,7 @@ const ExamLink = (): JSX.Element => (
     </Link>
 );
 
-// The one thing to do next, then the topics after it as plain rows. No scores or confidence: the order is the advice.
-// Reads the promise with `use`, so the page's `Suspense` shows its fallback until the recommendations are ready.
+// No scores or confidence: the order is the advice.
 export const NextStep = ({ recommendations }: NextStepProps): JSX.Element => {
     const result = use(recommendations);
     if (!result.ok) return <AlertBox>We could not load your next step.</AlertBox>;

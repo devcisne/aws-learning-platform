@@ -16,16 +16,14 @@ import { quizDeps } from '@/server/quiz/quiz-deps';
 
 export const metadata: Metadata = { title: 'Study' };
 
-// How many recent attempts the overview shows. The full list is on /progress.
 const OVERVIEW_RECENT_LIMIT = 5;
 
 const StudyPage = async (): Promise<JSX.Element> => {
     const user = await requireUser();
     const { exam, domains } = getCatalog();
 
-    // Started here and not awaited, so the page is sent at once and the parts fill in as their data arrives. The
-    // session has been checked above, which a streamed response needs. One read of the progress serves both the
-    // accuracy of the domains and the recent attempts, and a failure of one read leaves the other parts as they are.
+    // Not awaited, so the page is sent at once and the parts fill in. The session is checked above, which a streamed
+    // response needs. One read of the progress serves the domains and the attempts; a failed read leaves the rest.
     const deps = quizDeps();
     const progress = load('your progress', () => getProgress(deps, user.id, { recentLimit: OVERVIEW_RECENT_LIMIT }));
     const recommendations = load('your recommendations', () => getRecommendations(deps, user.id));

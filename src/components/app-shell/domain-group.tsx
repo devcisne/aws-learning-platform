@@ -7,12 +7,9 @@ import { useDomainFolded } from './use-sidebar-preference';
 type DomainGroupProps = {
     slug: string;
     title: string;
-    // Whether the cookie says folded, as the server read it.
     foldedOnServer: boolean;
-    // The page is a topic of this domain, so it opens even if the cookie says folded, until the person folds it.
-    // Opening it this way is not remembered.
+    // Opens the domain even if the cookie says folded, until the person folds it. Not remembered.
     holdsCurrentTopic: boolean;
-    // The topics, rendered on the server.
     children: ReactNode;
 };
 

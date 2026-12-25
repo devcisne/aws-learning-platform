@@ -1,18 +1,16 @@
 import type { JSX, ReactNode } from 'react';
 
 type PanelFrameProps = {
-    // The id of the panel, which the buttons point to with `aria-controls`.
+    // What the buttons point to with `aria-controls`.
     id: string;
-    // Large screens: whether the panel is hidden. Small screens: whether the menu is open.
+    // Large screens hide the panel; small screens open it as a menu. They are separate states.
     collapsed: boolean;
     onToggleCollapsed: () => void;
     menuOpen: boolean;
     onToggleMenu: () => void;
-    // What the button for large screens says in each state ("Hide sidebar", "Show sidebar") and the one for small ones.
     hideLabel: string;
     showLabel: string;
     menuLabel: string;
-    // The panel's content, rendered on the server.
     children: ReactNode;
 };
 
@@ -22,11 +20,8 @@ const buttonClasses = 'rounded-lg border border-control bg-panel text-ink hover:
 const noScriptStyle = (id: string): string =>
     `#${id}{display:block!important}[data-needs-script]{display:none!important}`;
 
-// A panel beside the page that can be hidden: the sidebar of the signed-in pages and the question list of an exam. It
-// is the buttons and the box, with the choice of where the state lives left to the caller (a cookie for the sidebar,
-// nothing at all for the exam). The buttons are outside the panel, so hiding it never hides them. The stylesheet works
-// from `data-collapsed` (large screens) and `data-menu` (small ones); `display: none` also removes the panel's links
-// and buttons from the tab order.
+// The buttons are outside the box, so hiding it never hides them. `display: none` also takes the panel out of the tab
+// order.
 export const PanelFrame = ({
     id,
     collapsed,
@@ -60,7 +55,7 @@ export const PanelFrame = ({
             aria-expanded={!collapsed}
             aria-controls={id}
             aria-label={collapsed ? showLabel : hideLabel}
-            className={`${buttonClasses} fixed left-3 top-3 z-20 flex h-10 w-10 items-center justify-center max-lg:hidden`}
+            className={`${buttonClasses} fixed top-3 left-3 z-20 flex h-10 w-10 items-center justify-center max-lg:hidden`}
         >
             <svg
                 aria-hidden="true"

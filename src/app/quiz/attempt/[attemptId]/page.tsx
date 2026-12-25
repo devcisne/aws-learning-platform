@@ -32,10 +32,8 @@ const QuizAttemptPage = async ({ params }: QuizAttemptPageProps): Promise<JSX.El
     }
     const attempt = result.data;
 
-    // The page picks the shell. A running attempt is the screen with the questions, which brings its own shell: the
-    // focus shell of a practice quiz or the exam panel (design §3). An attempt that has ended is its summary in the
-    // shell with the sidebar. `AttemptView` wraps whichever it is, so it is still there when a running attempt turns
-    // into a finished one and can move focus to the summary's heading.
+    // A running attempt brings its own shell. `AttemptView` wraps both, so it is still there when a running attempt
+    // turns into a finished one.
     return (
         <AttemptView running={attempt.status === 'in_progress'}>
             {attempt.status === 'completed' ? (

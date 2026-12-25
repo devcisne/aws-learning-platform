@@ -11,9 +11,8 @@ import { SidebarFrame } from './sidebar-frame';
 import { SidebarNav } from './sidebar-nav';
 
 type AppShellProps = {
-    // The signed-in user, from the page, which has already required a session.
     user: AuthUser;
-    // The path of the page, to mark it in the sidebar. Leave it out for a page that is not one of its links.
+    // Left out for a page that is not one of the sidebar's links.
     currentPath?: string;
     children: ReactNode;
 };
@@ -28,8 +27,8 @@ const loadTopicAccuracies = async (userId: string): Promise<ReadonlyMap<string, 
     }
 };
 
-// The sidebar and the place for the content, rendered by each page after it checked the session (design §3, not a
-// layout). The cookie is read here for the first HTML and again in the browser (see sidebar-store).
+// Rendered by each page after it checked the session, not by a layout. The cookie is read here for the first HTML and
+// again in the browser (see sidebar-store).
 export const AppShell = async ({ user, currentPath, children }: AppShellProps): Promise<JSX.Element> => {
     const preference = parseSidebarPreference((await cookies()).get(SIDEBAR_COOKIE)?.value);
     const { exam, domains } = getCatalog();

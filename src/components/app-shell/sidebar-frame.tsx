@@ -1,22 +1,20 @@
 'use client';
 
 import type { JSX, ReactNode } from 'react';
+import { CloseMenuContext } from './close-menu-context';
 import { PanelFrame } from './panel-frame';
 import { useSidebarState } from './use-sidebar-state';
 
 type SidebarFrameProps = {
-    // Whether the cookie says hidden, as the server read it.
     hiddenOnServer: boolean;
-    // The navigation, rendered on the server.
     children: ReactNode;
 };
 
-export const SIDEBAR_ID = 'sidebar';
+const SIDEBAR_ID = 'sidebar';
 
-// The sidebar is the panel whose state is remembered: the cookie decides whether it is hidden, the menu on small
-// screens starts closed on every page.
+// The cookie decides whether the sidebar is hidden; the menu of small screens starts closed on every page.
 export const SidebarFrame = ({ hiddenOnServer, children }: SidebarFrameProps): JSX.Element => {
-    const { collapsed, toggleCollapsed, menuOpen, toggleMenu } = useSidebarState(hiddenOnServer);
+    const { collapsed, toggleCollapsed, menuOpen, toggleMenu, closeMenu } = useSidebarState(hiddenOnServer);
 
     return (
         <PanelFrame
@@ -29,7 +27,7 @@ export const SidebarFrame = ({ hiddenOnServer, children }: SidebarFrameProps): J
             showLabel="Show sidebar"
             menuLabel="Menu"
         >
-            {children}
+            <CloseMenuContext value={closeMenu}>{children}</CloseMenuContext>
         </PanelFrame>
     );
 };

@@ -4,7 +4,6 @@ import { statusOf, type QuestionState, type QuestionStatus } from './question-st
 type ExamPanelProps = {
     states: QuestionState[];
     currentIndex: number;
-    // An action is under way (nothing can be finished meanwhile), and whether it is the finish itself.
     isPending: boolean;
     isFinishing: boolean;
     onGoTo: (index: number) => void;
@@ -17,22 +16,17 @@ const STATUS_WORDS: Record<QuestionStatus, string> = {
     unsaved: 'selection not saved',
 };
 
-// Answered is a strong fill, unanswered and unsaved are plain with a border you can see, unsaved also has a dot, and the
-// current question has an outline set off from the number, which shows on a fill and on a plain one alike. Each also
-// says it in its accessible name (below), so none of it depends on color.
-const buttonClasses = (status: QuestionStatus, isCurrent: boolean): string =>
+// The current question is underlined, not outlined: the outline is the keyboard focus ring and the two must never look
+// alike. Each mark is also in the accessible name, so none depends on color.
+const buttonClasses = (status: QuestionStatus): string =>
     [
         'relative h-9 w-full rounded-lg border text-sm tabular-nums',
         status === 'answered'
             ? 'border-muted bg-muted font-medium text-panel hover:border-ink hover:bg-ink'
             : 'border-control text-ink hover:bg-soft',
-        isCurrent ? 'outline-2 outline-offset-2 outline-ink' : '',
-    ]
-        .filter(Boolean)
-        .join(' ');
+    ].join(' ');
 
-// The exam's numbered question list and the way to end it. The list scrolls inside the panel, so with 65 questions
-// "Finish exam" stays where it is, at the bottom, in reach on a short window.
+// The list scrolls inside the panel, so with 65 questions "Finish exam" stays in reach on a short window.
 export const ExamPanel = ({
     states,
     currentIndex,
@@ -61,13 +55,21 @@ export const ExamPanel = ({
                                 onClick={() => onGoTo(index)}
                                 aria-current={isCurrent ? 'step' : undefined}
                                 aria-label={`Question ${index + 1}, ${STATUS_WORDS[status]}${isCurrent ? ', current' : ''}`}
-                                className={buttonClasses(status, isCurrent)}
+                                className={buttonClasses(status)}
                             >
                                 {index + 1}
                                 {status === 'unsaved' ? (
                                     <span
                                         aria-hidden="true"
+                                        data-mark="unsaved"
                                         className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-ink"
+                                    />
+                                ) : null}
+                                {isCurrent ? (
+                                    <span
+                                        aria-hidden="true"
+                                        data-mark="current"
+                                        className="absolute inset-x-2 bottom-1 h-0.5 rounded-full bg-current"
                                     />
                                 ) : null}
                             </button>
@@ -76,7 +78,7 @@ export const ExamPanel = ({
                 })}
             </ol>
             <p className="mt-4 text-sm text-muted">
-                Filled: answered. Plain: not answered. Dot: selection not saved. Outline: the question you are on.
+                Filled: answered. Plain: not answered. Dot: selection not saved. Underline: the question you are on.
             </p>
         </div>
 

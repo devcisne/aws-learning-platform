@@ -8,7 +8,6 @@ type ErrorPageProps = {
     // What was thrown. Its message is not shown: in production the browser receives only a generic one for errors
     // from the server, and a message from a client component is not written for the person using the app.
     error: unknown;
-    // Asks Next.js to fetch and render the failed part of the page again, which works when the cause was temporary.
     retry: () => void;
 };
 
@@ -20,7 +19,7 @@ const ErrorPage = ({ error, retry }: ErrorPageProps): JSX.Element => {
     }, [error]);
 
     return (
-        <main className="app-shell">
+        <main className="bare-page">
             <title>Something went wrong</title>
             <section role="alert">
                 <h1 className="page-title">Something went wrong</h1>

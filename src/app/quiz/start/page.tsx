@@ -21,7 +21,8 @@ const QuizStartPage = async ({ searchParams }: QuizStartPageProps): Promise<JSX.
 
     return (
         <AppShell user={user} currentPath={QUIZ_START_PATH}>
-            <QuizStartClient topics={topics} preset={preset} />
+            {/* Keyed by the preset: the form keeps its own state, so a new address would otherwise not reach it. */}
+            <QuizStartClient key={`${preset.mode}/${preset.topicSlug ?? ''}`} topics={topics} preset={preset} />
         </AppShell>
     );
 };

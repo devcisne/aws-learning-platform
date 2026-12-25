@@ -25,9 +25,9 @@ Each group is delegated separately and reviewed before the next starts. "Gate" m
 ## 4. Finish
 
 - [x] 4.1 Remove unused components, palette classes and styles; verify a search finds no Tailwind palette color or `dark:` variant in `src`
-- [ ] 4.2 Independent review of the branch for accessibility, conventions and leftovers; verify each finding is fixed or listed for the owner
-- [ ] 4.3 Compare every scenario of this change with a test or a recorded browser check, and update README; verify none is uncovered
-- [ ] 4.4 Gate for group 4: `pnpm check`, `pnpm audit --prod`, `openspec validate --all --strict`
+- [x] 4.2 Independent review of the branch for accessibility, conventions and leftovers; verify each finding is fixed or listed for the owner
+- [x] 4.3 Compare every scenario of this change with a test or a recorded browser check, and update README; verify none is uncovered
+- [x] 4.4 Gate for group 4: `pnpm check`, `pnpm audit --prod`, `openspec validate --all --strict`
 
 ## Workflow follow-up
 

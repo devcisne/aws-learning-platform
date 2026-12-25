@@ -16,14 +16,12 @@ import type { InProgressAttemptDto } from '@/server/quiz/dto';
 
 type QuizAttemptClientProps = {
     attempt: InProgressAttemptDto;
-    // The name in the header of a practice quiz, from the page, which knows the exam.
     appName: string;
 };
 
 const questionCount = (count: number): string => (count === 1 ? '1 question' : `${count} questions`);
 
-// What finishing now would leave behind, in words. A question left unanswered counts as incorrect, in a quiz and in an
-// exam. An exam also says how many selections would be lost; a practice quiz has no unsaved selections.
+// Only an exam has unsaved selections to lose.
 const FinishNotes = ({ counts, isExam }: { counts: FinishCounts; isExam: boolean }): JSX.Element => (
     <>
         <p>
@@ -42,28 +40,41 @@ const FinishNotes = ({ counts, isExam }: { counts: FinishCounts; isExam: boolean
     </>
 );
 
-// The screen of an attempt being answered: the shell for its mode, the question, the actions and the confirmation to
-// end it. Everything that is stored goes through `useQuizAttemptSession`; this only decides what to show and when to
-// ask before finishing.
 export const QuizAttemptClient = ({ attempt, appName }: QuizAttemptClientProps): JSX.Element => {
     const session = useQuizAttemptSession(attempt);
     const { isExam, currentIndex, totalQuestions, current } = session;
     const [isAsking, setIsAsking] = useState(false);
+    const [focusRequest, setFocusRequest] = useState(0);
 
-    // The automatic finish never asks. It closes the question if it is open, and the attempt ends by itself.
+    // The automatic finish never asks. The question is forgotten, not only closed: the clock can move back when the
+    // server corrects it, and the dialog must not open by itself then.
     const isTimeUp = session.remainingSeconds === 0;
-    const isDialogOpen = isAsking && !isTimeUp;
+    if (isTimeUp && isAsking) setIsAsking(false);
 
-    // An exam always asks. A practice quiz asks only when something would be left unanswered, so finishing it after
-    // answering everything is one click and finishing it half way is never an accident.
+    // For when the control that had focus is gone, or does not move anything.
+    const focusQuestion = (): void => setFocusRequest((count) => count + 1);
+
+    // A practice quiz asks only when something would be left unanswered. With the time up there is nothing to ask: the
+    // person is trying to end what the automatic finish could not.
     const requestFinish = (): void => {
-        if (isExam || session.counts.unanswered > 0) setIsAsking(true);
+        if (isTimeUp) session.retryAutoFinish();
+        else if (isExam || session.counts.unanswered > 0) setIsAsking(true);
         else session.finish();
+    };
+    const keepGoing = (): void => {
+        setIsAsking(false);
+        focusQuestion();
     };
     const finishNow = (): void => {
         setIsAsking(false);
         session.finish();
     };
+
+    const { error, errorQuestionIndex } = session;
+    const errorText =
+        error !== null && errorQuestionIndex !== null && errorQuestionIndex >= 0 && errorQuestionIndex !== currentIndex
+            ? `Question ${errorQuestionIndex + 1} could not be saved. ${error}`
+            : error;
 
     const feedback = current.answer && !current.answer.feedbackWithheld ? current.answer : null;
     const isLast = currentIndex >= totalQuestions - 1;
@@ -80,6 +91,7 @@ export const QuizAttemptClient = ({ attempt, appName }: QuizAttemptClientProps):
                 selectedOptionIds={session.selectedOptionIds}
                 isLocked={session.isLocked}
                 focusHeading={session.hasNavigated}
+                focusRequest={focusRequest}
                 focusFeedback={session.justAnswered}
                 onSelect={session.select}
             />
@@ -88,16 +100,15 @@ export const QuizAttemptClient = ({ attempt, appName }: QuizAttemptClientProps):
             <p role="status" className="sr-only">
                 {isExam && session.justAnswered && current.answer ? 'Answer saved.' : ''}
             </p>
-            <div role="alert">{session.error ? <p className="mt-4 text-negative">{session.error}</p> : null}</div>
+            <div role="alert">{errorText ? <p className="mt-4 text-negative">{errorText}</p> : null}</div>
         </>
     );
 
     const dialog = (
         <FinishDialog
-            open={isDialogOpen}
+            open={isAsking}
             title={isExam ? 'Finish the exam?' : 'Finish the quiz?'}
-            finishLabel="Finish now"
-            onKeepGoing={() => setIsAsking(false)}
+            onKeepGoing={keepGoing}
             onFinish={finishNow}
         >
             <FinishNotes counts={session.counts} isExam={isExam} />
@@ -143,7 +154,10 @@ export const QuizAttemptClient = ({ attempt, appName }: QuizAttemptClientProps):
         <>
             <ExamShell
                 status={
-                    <div className="sticky top-0 z-10 border-b border-line bg-bg">
+                    <div
+                        data-sticky-top=""
+                        className="sticky top-0 z-10 border-b border-line bg-bg [@media(max-height:32rem)]:static"
+                    >
                         <div className="mx-auto flex w-full max-w-[43.75rem] items-baseline justify-between gap-4 px-6 py-3">
                             <p className="flex items-baseline gap-2">
                                 <span className="text-muted">Time left</span>
@@ -169,7 +183,9 @@ export const QuizAttemptClient = ({ attempt, appName }: QuizAttemptClientProps):
                         isPending={session.isPending}
                         isFinishing={session.isFinishing}
                         onGoTo={(index) => {
-                            session.goTo(index);
+                            // Choosing the open question moves nothing, so focus is moved by hand.
+                            if (index === currentIndex) focusQuestion();
+                            else session.goTo(index);
                             closeMenu();
                         }}
                         onFinish={() => {

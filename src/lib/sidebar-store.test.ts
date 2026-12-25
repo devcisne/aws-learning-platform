@@ -38,6 +38,18 @@ describe('the sidebar preference in the browser', () => {
         expect(readSidebarPreference()).toEqual({ hidden: false, folded: ['deployment'] });
     });
 
+    it('writes the cookie for the whole site and for a year', () => {
+        const write = vi.spyOn(document, 'cookie', 'set');
+
+        writeSidebarPreference({ hidden: true, folded: [] });
+
+        expect(write).toHaveBeenCalledOnce();
+        const written = String(write.mock.calls[0]?.[0]);
+        expect(written).toContain('path=/');
+        expect(written).toContain(`max-age=${365 * 24 * 60 * 60}`);
+        expect(written).toContain('samesite=lax');
+    });
+
     it('tells its subscribers about a write, until they unsubscribe', () => {
         const listener = vi.fn();
         const unsubscribe = subscribeToSidebarPreference(listener);

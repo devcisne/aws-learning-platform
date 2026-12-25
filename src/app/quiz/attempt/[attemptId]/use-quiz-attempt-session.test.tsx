@@ -461,6 +461,76 @@ describe('useQuizAttemptSession', () => {
         });
     });
 
+    describe('an error from saving', () => {
+        it('knows which question could not be saved, also when the person has moved on by the time it arrives', async () => {
+            let fail = (): void => undefined;
+            submitAnswer.mockReturnValue(
+                new Promise<ActionResult<AnswerResultDto>>((resolve) => {
+                    fail = () => resolve({ ok: false, code: 'invalid', message: 'That did not work.' });
+                }),
+            );
+            const { result } = renderExamSession(3_600_000);
+            act(() => result.current.select('q1-a', true));
+            await perform(() => result.current.submit());
+
+            act(() => result.current.goTo(1));
+            await act(async () => {
+                fail();
+                await new Promise((resolve) => setTimeout(resolve, 20));
+            });
+
+            expect(result.current.error).toBe('That did not work.');
+            expect(result.current.errorQuestionIndex).toBe(0);
+            expect(result.current.currentIndex).toBe(1);
+        });
+
+        it('belongs to no question when it is about finishing', async () => {
+            finishQuiz.mockResolvedValue({ ok: false, code: 'invalid', message: 'Could not finish.' });
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+
+            await perform(() => result.current.finish());
+            await settled();
+
+            expect(result.current.error).toBe('Could not finish.');
+            expect(result.current.errorQuestionIndex).toBeNull();
+        });
+    });
+
+    describe('after finishing', () => {
+        it('asks for the attempt as the server has it because of the finish, not only because the screen opened', async () => {
+            finishQuiz.mockResolvedValue(FINISHED);
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+            expect(router.refresh).toHaveBeenCalledTimes(1); // when it appeared
+
+            await perform(() => result.current.finish());
+            await settled();
+
+            expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1' });
+            expect(router.refresh).toHaveBeenCalledTimes(2);
+        });
+
+        it('does the same after the automatic finish', async () => {
+            finishQuiz.mockResolvedValue(FINISHED);
+
+            renderExamSession(-1000);
+
+            await waitFor(() => expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1', automatic: true }));
+            await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(2));
+        });
+
+        it('lets the person try the automatic finish again at once while the time is up and it keeps failing', async () => {
+            finishQuiz.mockRejectedValue(new Error('down'));
+            const { result } = renderExamSession(-1000);
+            await waitFor(() => expect(finishQuiz).toHaveBeenCalledTimes(1));
+            await settled();
+
+            await perform(() => result.current.retryAutoFinish());
+
+            expect(finishQuiz).toHaveBeenCalledTimes(2);
+            expect(finishQuiz).toHaveBeenLastCalledWith({ attemptId: 'attempt-1', automatic: true });
+        });
+    });
+
     describe('moving between questions', () => {
         it('opens the other question, remembers unsaved selections and clamps at the ends', () => {
             const { result } = renderHook(() => useQuizAttemptSession(inProgress()));

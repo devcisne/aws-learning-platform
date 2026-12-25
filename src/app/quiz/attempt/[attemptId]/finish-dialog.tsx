@@ -4,24 +4,14 @@ type FinishDialogProps = {
     // Controlled by the screen, which closes it itself when the time runs out.
     open: boolean;
     title: string;
-    finishLabel: string;
-    // Escape, the "Keep going" button, and anything else that closes the dialog without finishing.
     onKeepGoing: () => void;
     onFinish: () => void;
-    // What finishing now would leave behind, in words.
     children: ReactNode;
 };
 
 // The confirmation before ending an attempt on purpose, in a native <dialog>: the browser makes the rest of the page
 // inert, traps focus and closes it on Escape. It stays mounted so that opening it is only `showModal()`.
-export const FinishDialog = ({
-    open,
-    title,
-    finishLabel,
-    onKeepGoing,
-    onFinish,
-    children,
-}: FinishDialogProps): JSX.Element => {
+export const FinishDialog = ({ open, title, onKeepGoing, onFinish, children }: FinishDialogProps): JSX.Element => {
     const dialog = useRef<HTMLDialogElement>(null);
     const keepGoing = useRef<HTMLButtonElement>(null);
 
@@ -53,7 +43,7 @@ export const FinishDialog = ({
                     Keep going
                 </button>
                 <button type="button" onClick={onFinish} className="btn-secondary">
-                    {finishLabel}
+                    Finish now
                 </button>
             </div>
         </dialog>

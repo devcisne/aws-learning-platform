@@ -79,7 +79,14 @@ export const DomainOverview = ({ domains, progress }: DomainOverviewProps): JSX.
                 </li>
             ))}
         </ul>
-        <Suspense fallback={null}>
+        {/* The four bars wait for the same read and are silent, so this says it once for all of them. */}
+        <Suspense
+            fallback={
+                <p role="status" className="sr-only">
+                    Loading your accuracy...
+                </p>
+            }
+        >
             <AccuracyNotice progress={progress} />
         </Suspense>
     </>

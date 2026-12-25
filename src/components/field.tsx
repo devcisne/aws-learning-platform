@@ -8,9 +8,7 @@ export const FIELD_CONTROL_CLASS =
 
 export type FieldProps = {
     label: string;
-    // The message for this field, shown under it and announced with it.
     error?: string;
-    // Help for this field, announced with it.
     hint?: string | null;
 };
 

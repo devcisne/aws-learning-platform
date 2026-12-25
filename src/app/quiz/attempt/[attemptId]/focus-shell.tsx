@@ -4,16 +4,13 @@ import { QUIZ_START_PATH } from '@/lib/paths';
 
 type FocusShellProps = {
     appName: string;
-    // The kind of quiz and how far along it is, so the person always knows what this is.
     modeLabel: string;
-    // The action bar, which sits below the column and sticks to the window's bottom edge.
     actionBar: ReactNode;
     children: ReactNode;
 };
 
-// The page of a running practice quiz: a thin header and one column, with nothing else to look at. There is no
-// sidebar and no user name; the way out is "Leave quiz". The attempt stays open, and what was submitted is stored, so
-// nothing is lost by leaving.
+// No sidebar, so nothing else competes for attention. Leaving loses nothing: the attempt stays open and what was
+// submitted is stored.
 export const FocusShell = ({ appName, modeLabel, actionBar, children }: FocusShellProps): JSX.Element => (
     <div className="flex min-h-screen flex-col">
         <header className="border-b border-line">

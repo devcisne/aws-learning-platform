@@ -24,9 +24,7 @@ const announcementFor = (remainingSeconds: number): string => {
     return '';
 };
 
-// The one countdown of an exam screen: the display and the polite announcement, in one place so that neither exists
-// twice. In the last five minutes the figure is drawn in the warning color; the figure itself is what says how little
-// time is left, so the color only adds to it.
+// Display and announcement in one place, so that neither exists twice. The warning color only adds to the figure.
 export const ExamCountdown = ({ remainingSeconds }: ExamCountdownProps): JSX.Element => {
     const isWarning = remainingSeconds <= WARNING_THRESHOLD_SECONDS;
 

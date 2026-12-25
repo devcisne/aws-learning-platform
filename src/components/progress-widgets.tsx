@@ -12,8 +12,6 @@ type ProgressWidgetsProps = {
 const FIGURE_CLASS = 'text-3xl font-medium tabular-nums';
 const SECTION_TITLE_CLASS = 'text-2xl font-medium';
 
-// Built for the 700 px column of the page: two figures per row on a phone, four from the small breakpoint up, and the
-// two lists one under the other.
 export const ProgressWidgets = ({ progress }: ProgressWidgetsProps): JSX.Element => {
     const { label: trendLabel, latestAverage, previousAverage } = trendOf(progress.recentAttempts);
 

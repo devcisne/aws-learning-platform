@@ -4,7 +4,6 @@ import { attemptPath } from '@/lib/paths';
 import type { RecentAttempt } from '@/server/progress/types';
 import { LocalTime } from './local-time';
 
-// A completed attempt in a list, linking to its summary. Shared by the overview and the progress page.
 export const AttemptRow = ({ attempt }: { attempt: RecentAttempt }): JSX.Element => (
     <li className="border-t border-line py-4">
         <p className="font-medium">

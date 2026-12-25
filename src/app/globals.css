@@ -1,9 +1,7 @@
 @import 'tailwindcss';
 
-/* The Focus palette, one set of values per color scheme (design §1). Components use only the Tailwind names below, so
-   they need no `dark:` variants. src/app/contrast.test.ts reads these two blocks: write colors as #rrggbb, and give
-   the dark scheme its own value for each one.
-   `line` is decoration (dividers, card edges) and too faint for an input: the border of a control is `control`. */
+/* src/app/contrast.test.ts reads these two blocks: write colors as #rrggbb, and give the dark scheme its own value
+   for each one. `line` is decoration and too faint for an input: the border of a control is `control`. */
 :root {
     color-scheme: light dark;
     --bg: #f6f4ee;
@@ -65,9 +63,8 @@
         line-height: 1.55;
     }
 
-    /* Headings are set in the serif family. Newsreader is loaded in 400 and 500
-       only, so serif headings use font-medium at most: a bolder weight would be faked by the browser. These rules name
-       the next/font variables, not --font-sans and --font-serif, which Tailwind emits only when a utility uses them. */
+    /* Newsreader is loaded in 400 and 500 only: a bolder heading would be faked by the browser. These rules name the
+       next/font variables because Tailwind emits --font-serif only when a utility uses it. */
     h1,
     h2,
     h3 {
@@ -80,8 +77,20 @@
     }
 }
 
-/* The column of a page that has no sidebar: the error and not-found pages. */
-.app-shell {
+/* Keeps keyboard focus and "#main-content" from ending up behind the bars that stick to the window. Generous, because
+   the bars grow when their content wraps. Below this height they are static, so there is nothing to keep clear of. */
+@media (min-height: 32rem) {
+    html:has([data-sticky-bottom]) {
+        scroll-padding-bottom: 12rem;
+    }
+
+    html:has([data-sticky-top]) {
+        scroll-padding-top: 6rem;
+    }
+}
+
+/* The column of a page without a sidebar: the error and not-found pages. */
+.bare-page {
     @apply mx-auto w-full max-w-[43.75rem] px-6 py-16;
 }
 
@@ -93,12 +102,12 @@
     @apply mt-4 max-w-[52ch] text-lg text-muted;
 }
 
-/* A link inside text. It is underlined, so it does not rely on color to be found. */
+/* Underlined, so a link in text does not rely on color to be found. */
 .link {
     @apply underline decoration-1 underline-offset-4 hover:decoration-2;
 }
 
-/* Buttons: one primary (filled with ink) and one secondary. The labels are checked in contrast.test.ts. */
+/* Their label colors are checked in contrast.test.ts. */
 .btn-primary,
 .btn-secondary {
     @apply inline-flex items-center justify-center rounded-xl border px-6 py-3 text-[1.0625rem] font-medium;

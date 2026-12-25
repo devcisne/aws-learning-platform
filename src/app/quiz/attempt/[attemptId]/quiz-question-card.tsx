@@ -7,23 +7,20 @@ import { QuizFeedbackPanel } from './quiz-feedback-panel';
 
 type QuizQuestionCardProps = {
     question: QuestionDto;
-    // Position among the attempt's questions, from 0.
     index: number;
     totalQuestions: number;
     answer: AnswerDto | null;
     selectedOptionIds: string[];
     isLocked: boolean;
-    // Move focus to the question's heading when it appears: set after the person moved to another question.
     focusHeading: boolean;
-    // Move focus to the feedback when it appears: set after the person answered.
+    // Each change moves focus to the heading again: the button that had it may be gone, or nothing else moved.
+    focusRequest?: number;
     focusFeedback: boolean;
     onSelect: (optionId: string, checked: boolean) => void;
 };
 
 const KIND_LABELS = { single: 'Single choice', multi: 'Multiple choice' } as const;
 
-// One question on the page, with no box around it: the number, the question in the serif family, its options, and the
-// feedback once there is some. What is done with it is in the action bar.
 export const QuizQuestionCard = ({
     question,
     index,
@@ -32,14 +29,15 @@ export const QuizQuestionCard = ({
     selectedOptionIds,
     isLocked,
     focusHeading,
+    focusRequest = 0,
     focusFeedback,
     onSelect,
 }: QuizQuestionCardProps): JSX.Element => {
     const heading = useRef<HTMLHeadingElement>(null);
     const hintId = useId();
     useEffect(() => {
-        if (focusHeading) heading.current?.focus();
-    }, [focusHeading]);
+        if (focusHeading || focusRequest > 0) heading.current?.focus();
+    }, [focusHeading, focusRequest]);
 
     const feedback = answer && !answer.feedbackWithheld ? answer : null;
     const isMulti = question.questionType === 'multi';

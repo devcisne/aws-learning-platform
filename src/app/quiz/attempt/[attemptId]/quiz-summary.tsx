@@ -11,7 +11,7 @@ type QuizSummaryProps = {
     attempt: CompletedAttemptDto;
 };
 
-// The result of one question in words, with a symbol in front that is decoration: the word says it.
+// The symbol is decoration; the word says it.
 const resultOf = (entry: ReviewEntryDto): { glyph: string; word: string; tone: string } => {
     if (!entry.isAnswered) return { glyph: '–', word: 'Not answered', tone: 'text-negative' };
     return entry.isCorrect
@@ -22,8 +22,6 @@ const resultOf = (entry: ReviewEntryDto): { glyph: string; word: string; tone: s
 const getTimeUsedSeconds = ({ startedAt, finishedAt }: CompletedAttemptDto): number =>
     Math.max(0, Math.round((finishedAt - startedAt) / 1000));
 
-// The options of one question as they were shown, with what was chosen and what was right said in words and by the
-// row, so the review never depends on colour.
 const ReviewOptions = ({ question, entry }: { question: QuestionDto; entry: ReviewEntryDto }): JSX.Element => (
     <ul className="space-y-2">
         {question.options.map((option, index) => {
@@ -41,9 +39,7 @@ const ReviewOptions = ({ question, entry }: { question: QuestionDto; entry: Revi
     </ul>
 );
 
-// The page of a finished attempt, in the shell with the sidebar (the page puts it there). The score is the heading,
-// the facts are plain lines, and every question is a <details>: open when it was wrong or not answered, so the list
-// of mistakes is what shows, and folded when it was right.
+// A question is open when it was wrong or not answered, so the list of mistakes is what shows.
 export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
     const { result } = attempt;
     const questions = new Map(attempt.questions.map(({ question }) => [question.key, question]));
@@ -104,7 +100,8 @@ export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
                         return (
                             <article key={entry.questionKey} className="border-t border-line">
                                 <details open={!entry.isCorrect} className="group">
-                                    <summary className="flex cursor-pointer list-none items-baseline gap-3 py-4 marker:content-none">
+                                    {/* On a narrow screen the result has its own line, so it does not squeeze the prompt. */}
+                                    <summary className="grid cursor-pointer list-none grid-cols-[auto_auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 py-4 marker:content-none sm:grid-cols-[auto_auto_minmax(0,1fr)_auto]">
                                         <span
                                             aria-hidden="true"
                                             className="text-muted transition-transform group-open:rotate-90"
@@ -112,8 +109,10 @@ export const QuizSummary = ({ attempt }: QuizSummaryProps): JSX.Element => {
                                             ▸
                                         </span>
                                         <span className="text-muted tabular-nums">{index + 1}.</span>
-                                        <span className="min-w-0 flex-1">{entry.prompt}</span>
-                                        <span className={`shrink-0 font-medium whitespace-nowrap ${outcome.tone}`}>
+                                        <span>{entry.prompt}</span>
+                                        <span
+                                            className={`col-start-3 font-medium whitespace-nowrap sm:col-start-4 ${outcome.tone}`}
+                                        >
                                             <span aria-hidden="true">{outcome.glyph} </span>
                                             {outcome.word}
                                         </span>

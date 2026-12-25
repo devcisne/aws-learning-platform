@@ -8,6 +8,8 @@ Product context, architecture rules and roadmap: `openspec/config.yaml`. Require
 
 One Next.js app at the repo root with SQLite (Drizzle) and no HTTP API. Pages call domain functions in `src/server`; Server Actions handle changes. Content lives in `content/dva-c02`. Setup, settings and commands are in `README.md`.
 
+Screens: signed-in pages sit in the sidebar of `src/components/app-shell`; a running practice quiz and a running exam have their own shells in `src/app/quiz/attempt/[attemptId]` (the exam's question list is `exam-panel.tsx`). Colors are the semantic tokens in `src/app/globals.css`, and `src/app/contrast.test.ts` checks their contrast.
+
 ## Who does what
 
 - **Diego (director)**: sets goals, approves proposals and results. Technical and wants the reasoning: explain why, what was rejected and what it costs, without dumbing it down.

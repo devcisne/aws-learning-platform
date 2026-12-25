@@ -62,6 +62,17 @@ describe('the quiz start page', () => {
         expect(screen.getByLabelText('Topic')).toHaveValue('security-topic');
     });
 
+    it('follows the address when it changes while the page stays open, as a sidebar link does', async () => {
+        await signIn();
+        const { rerender } = render(await openPage({ mode: 'exam' }));
+        expect(screen.getByLabelText('Mode')).toHaveValue('exam');
+
+        // The sidebar's link to the plain address: the same page, new search parameters.
+        rerender(await openPage({}));
+
+        expect(screen.getByLabelText('Mode')).toHaveValue('topic');
+    });
+
     it('opens the mode asked for in the address', async () => {
         await signIn();
 

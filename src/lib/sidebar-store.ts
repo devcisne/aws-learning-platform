@@ -5,9 +5,9 @@ import {
     type SidebarPreference,
 } from './sidebar-preference';
 
-// The cookie as the browser's source of truth, shaped for useSyncExternalStore. The page the router restores on Back
-// was rendered with the cookie of its time, so what the server passed down can be stale; reading the cookie again is
-// what keeps the sidebar right. Nothing in it is sensitive, so it is not HttpOnly, and it is per browser on purpose.
+// The page restored on Back was rendered with the cookie of its time, so what the server passed down can be stale:
+// reading the cookie again keeps the sidebar right. Not HttpOnly because the browser must read it; nothing in it is
+// sensitive, and it is per browser on purpose.
 const ONE_YEAR_SECONDS = 365 * 24 * 60 * 60;
 
 type Snapshot = { cookieValue: string | undefined; preference: SidebarPreference };

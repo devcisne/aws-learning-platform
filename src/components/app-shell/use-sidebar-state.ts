@@ -3,12 +3,12 @@ import { rememberSidebarHidden } from '@/lib/remember-sidebar';
 import { useSidebarHidden } from './use-sidebar-preference';
 
 type SidebarState = {
-    // The choice for large screens, from the cookie.
     collapsed: boolean;
     toggleCollapsed: () => void;
     // The menu on small screens: closed on every page load and never remembered.
     menuOpen: boolean;
     toggleMenu: () => void;
+    closeMenu: () => void;
 };
 
 export const useSidebarState = (hiddenOnServer: boolean): SidebarState => {
@@ -20,5 +20,6 @@ export const useSidebarState = (hiddenOnServer: boolean): SidebarState => {
         toggleCollapsed: () => rememberSidebarHidden(!collapsed),
         menuOpen,
         toggleMenu: () => setMenuOpen(!menuOpen),
+        closeMenu: () => setMenuOpen(false),
     };
 };

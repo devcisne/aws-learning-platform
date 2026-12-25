@@ -255,9 +255,46 @@ describe('the study page', () => {
                 'href',
                 '/study/domain/security',
             );
-            expect(security).toHaveTextContent('% of the exam');
             expect(security).toHaveTextContent('75% correct');
             expect(domains[0]?.closest('li')).toHaveTextContent('Not started');
+        });
+
+        it('gives each domain its own weight in the exam', async () => {
+            await showPage();
+
+            const weights = screen
+                .getAllByRole('heading', { level: 3 })
+                .filter((heading) => heading.querySelector('a'))
+                .map(
+                    (heading) =>
+                        `${heading.textContent}: ${/\d+% of the exam/.exec(heading.closest('li')?.textContent ?? '')?.[0]}`,
+                );
+            expect(weights).toEqual([
+                'Development: 32% of the exam',
+                'Security: 26% of the exam',
+                'Deployment: 24% of the exam',
+                'Troubleshooting: 18% of the exam',
+            ]);
+        });
+
+        it('shows at most four further recommendations when more come back', async () => {
+            getRecommendations.mockResolvedValue(
+                recommendationsOf(
+                    recommendation('iam', 'IAM policies'),
+                    recommendation('kms', 'KMS keys'),
+                    recommendation('s3', 'S3 access'),
+                    recommendation('sqs', 'SQS queues'),
+                    recommendation('sns', 'SNS topics'),
+                    recommendation('ddb', 'DynamoDB tables'),
+                ),
+            );
+            await showPage();
+
+            const rows = within(
+                screen.getByRole('heading', { level: 3, name: 'After that' }).nextElementSibling as HTMLElement,
+            ).getAllByRole('listitem');
+            expect(rows).toHaveLength(4);
+            expect(screen.queryByText('DynamoDB tables')).not.toBeInTheDocument();
         });
 
         it('lists the recent attempts, each linking to its summary', async () => {
@@ -281,7 +318,9 @@ describe('the study page', () => {
                 screen.getAllByRole('link', { name: /^(Development|Security|Deployment|Troubleshooting)$/ }),
             ).toHaveLength(4);
             expect(screen.queryByText(/% correct/)).not.toBeInTheDocument();
-            expect(screen.getByRole('status')).toHaveTextContent('Loading your recent attempts...');
+            expect(screen.getByText('Loading your recent attempts...')).toBeInTheDocument();
+            // One text for the four bars, which wait for the same read, not one each.
+            expect(screen.getAllByText('Loading your accuracy...')).toHaveLength(1);
             // The next step does not wait for the progress.
             expect(screen.getByRole('link', { name: 'Start a quiz' })).toBeInTheDocument();
         });
@@ -292,7 +331,7 @@ describe('the study page', () => {
 
             await showPage();
 
-            expect(screen.getByRole('status')).toHaveTextContent('Loading your next step...');
+            expect(screen.getByText('Loading your next step...')).toBeInTheDocument();
             expect(screen.getByText('No completed attempts yet.')).toBeInTheDocument();
             expect(screen.getAllByText(/% of the exam/)).toHaveLength(4);
         });

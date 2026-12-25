@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { rememberSidebarHidden } from '@/lib/remember-sidebar';
 import { parseSidebarPreference, SIDEBAR_COOKIE } from '@/lib/sidebar-preference';
 import { SidebarFrame } from './sidebar-frame';
+import { SidebarLink } from './sidebar-link';
 
 // jsdom computes neither layout nor media queries, so what is checked here is the state the stylesheet works from:
 // `aria-expanded` on the buttons and `data-collapsed` / `data-menu` on the sidebar. That a collapsed sidebar is really
@@ -19,7 +20,9 @@ const storedPreference = (): ReturnType<typeof parseSidebarPreference> => {
 const frame = (hiddenOnServer: boolean): JSX.Element => (
     <SidebarFrame hiddenOnServer={hiddenOnServer}>
         <nav aria-label="Study">
-            <a href="/study">Overview</a>
+            <SidebarLink href="/study" current={false}>
+                Overview
+            </SidebarLink>
         </nav>
     </SidebarFrame>
 );
@@ -42,6 +45,32 @@ const sidebar = (): HTMLElement => {
 
 beforeEach(() => {
     document.cookie = `${SIDEBAR_COOKIE}=; path=/; max-age=0`;
+});
+
+describe('the menu of small screens', () => {
+    it('closes when a link inside it is followed, also one to the page that is already open', () => {
+        showFrame();
+        // jsdom cannot navigate; the click is only to be seen by the frame.
+        const noNavigation = (event: Event): void => event.preventDefault();
+        document.addEventListener('click', noNavigation);
+        fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+        expect(sidebar()).toHaveAttribute('data-menu', 'open');
+
+        fireEvent.click(screen.getByRole('link', { name: 'Overview' }));
+        document.removeEventListener('click', noNavigation);
+
+        expect(sidebar()).toHaveAttribute('data-menu', 'closed');
+        expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('stays open for a click that is not on a link', () => {
+        showFrame();
+        fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+
+        fireEvent.click(screen.getByRole('navigation', { name: 'Study' }));
+
+        expect(sidebar()).toHaveAttribute('data-menu', 'open');
+    });
 });
 
 describe('the toggle for large screens', () => {

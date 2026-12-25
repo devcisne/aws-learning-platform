@@ -359,8 +359,90 @@ describe('an exam', () => {
 
         const list = screen.getByRole('navigation', { name: 'Exam questions' });
         expect(list).toHaveTextContent(
-            'Filled: answered. Plain: not answered. Dot: selection not saved. Outline: the question you are on.',
+            'Filled: answered. Plain: not answered. Dot: selection not saved. Underline: the question you are on.',
         );
+    });
+
+    it('marks a question whose selection is not saved with a dot, and no other question', () => {
+        show(examOf(['q1-a', null, null]));
+        click(/^Question 3,/);
+        fireEvent.click(screen.getByLabelText('C. Option c of q3'));
+
+        const dotOf = (name: RegExp): Element | null =>
+            screen.getByRole('button', { name }).querySelector('[data-mark="unsaved"]');
+        expect(dotOf(/^Question 3,/)).not.toBeNull();
+        expect(dotOf(/^Question 1,/)).toBeNull();
+        expect(dotOf(/^Question 2,/)).toBeNull();
+    });
+
+    // jsdom has no layout: what can be checked is that the bars that stick to the window say so, which is what
+    // globals.css uses to keep keyboard focus clear of them. How it looks needs a browser.
+    it('marks the bars that stick to the window, so that keyboard focus is kept clear of them', () => {
+        show(examOf([null, null]));
+
+        expect(document.querySelector('[data-sticky-top]')).toHaveTextContent('Time left');
+        expect(screen.getByRole('group', { name: 'Question actions' })).toHaveAttribute('data-sticky-bottom');
+    });
+
+    it('shows the time left and the answered count outside the panel that can be hidden', async () => {
+        show(examOf(['q1-a', null]));
+        const panel = document.getElementById('exam-panel');
+
+        expect(panel).not.toContainElement(await screen.findByRole('timer'));
+        expect(panel).not.toContainElement(screen.getByText('1 of 2 answered'));
+    });
+
+    it('moves focus to the question heading when the number of the question already open is chosen', () => {
+        show(examOf([null, null]));
+        expect(screen.getByRole('heading', { name: 'Question 1 of 2' })).not.toHaveFocus();
+
+        click(/^Question 1,/);
+
+        expect(screen.getByRole('heading', { name: 'Question 1 of 2' })).toHaveFocus();
+    });
+
+    it('moves focus to the question heading when the dialog is closed without finishing', () => {
+        show(examOf([null, null]));
+        click('Finish exam');
+
+        click('Keep going');
+
+        expect(screen.getByRole('heading', { name: 'Question 1 of 2' })).toHaveFocus();
+    });
+
+    it('says which question could not be saved when the failure arrives after moving to another', async () => {
+        let fail = (): void => undefined;
+        submitAnswer.mockReturnValue(
+            new Promise<ActionResult<AnswerResultDto>>((resolve) => {
+                fail = () => resolve({ ok: false, code: 'invalid', message: 'The server is busy.' });
+            }),
+        );
+        show(examOf([null, null]));
+        fireEvent.click(screen.getByLabelText('A. Option a of q1'));
+        click('Save answer');
+        click(/^Question 2,/);
+
+        act(() => {
+            fail();
+        });
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(
+            'Question 1 could not be saved. The server is busy.',
+        );
+    });
+
+    it('shows a failure under the question it is about, without naming it', async () => {
+        submitAnswer.mockRejectedValue(new Error('connect ECONNREFUSED'));
+        show(examOf([null, null]));
+        fireEvent.click(screen.getByLabelText('A. Option a of q1'));
+        click('Save answer');
+        expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
+        expect(screen.getByRole('alert')).not.toHaveTextContent('could not be saved');
+
+        click(/^Question 2,/);
+
+        // Moving on clears the message, as it always did: the failure was about what is no longer on screen.
+        expect(screen.getByRole('alert')).toBeEmptyDOMElement();
     });
 
     it('lists 65 questions with "Finish exam" after them, in the panel', () => {
@@ -570,6 +652,58 @@ describe('an exam', () => {
             await runOutTheClock();
 
             expect(finishQuiz).toHaveBeenCalledWith({ attemptId: 'attempt-1', automatic: true });
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        });
+
+        it('refreshes the page because of the finish, not only because it opened', async () => {
+            show(examOf([null, null]));
+            await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(1));
+            click('Finish exam');
+
+            click('Finish now');
+
+            await waitFor(() => expect(router.refresh).toHaveBeenCalledTimes(2));
+        });
+
+        it('refreshes the page after the automatic finish too', async () => {
+            vi.useFakeTimers();
+            show(examOf([null, null], 1500));
+            expect(router.refresh).toHaveBeenCalledTimes(1);
+
+            await runOutTheClock();
+
+            expect(finishQuiz).toHaveBeenCalledTimes(1);
+            expect(router.refresh).toHaveBeenCalledTimes(2);
+        });
+
+        it('tries the automatic finish again at once from "Finish exam" when the time is up and it keeps failing, and never asks', async () => {
+            vi.useFakeTimers();
+            finishQuiz.mockResolvedValue({ ok: false, code: 'invalid', message: 'The server is busy.' });
+            show(examOf([null, null], 1500));
+            await runOutTheClock();
+            const calls = finishQuiz.mock.calls.length;
+            expect(calls).toBeGreaterThan(0);
+
+            click('Finish exam');
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(0);
+            });
+
+            expect(finishQuiz).toHaveBeenCalledTimes(calls + 1);
+            expect(finishQuiz).toHaveBeenLastCalledWith({ attemptId: 'attempt-1', automatic: true });
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        });
+
+        it('does not ask by itself later if the clock is read again after the retry', async () => {
+            vi.useFakeTimers();
+            finishQuiz.mockResolvedValue({ ok: false, code: 'invalid', message: 'The server is busy.' });
+            show(examOf([null, null], 1500));
+            await runOutTheClock();
+            click('Finish exam');
+            await act(async () => {
+                await vi.advanceTimersByTimeAsync(10_000);
+            });
+
             expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         });
 

@@ -4,8 +4,7 @@ import { optionLetter } from './option-letter';
 import type { QuestionDto } from '@/server/quiz/dto';
 import type { RevealedAnswerDto } from './quiz-feedback-panel';
 
-// What the bar says once a practice answer is in: the verdict in words, and the right answer when it was missed.
-export const verdictOf = (question: QuestionDto, feedback: RevealedAnswerDto): string => {
+const verdictOf = (question: QuestionDto, feedback: RevealedAnswerDto): string => {
     if (feedback.isCorrect) return 'Correct.';
     const letters = question.options
         .map((option, index) => (feedback.correctOptionIds.includes(option.id) ? optionLetter(index) : null))
@@ -17,7 +16,6 @@ export const verdictOf = (question: QuestionDto, feedback: RevealedAnswerDto): s
 
 type PracticeActionsProps = {
     question: QuestionDto;
-    // The revealed answer when this question has been answered, otherwise null.
     feedback: RevealedAnswerDto | null;
     isFirst: boolean;
     isLast: boolean;
@@ -96,7 +94,6 @@ export const PracticeActions = ({
 };
 
 type ExamActionsProps = {
-    // "Saved", "Not saved yet", or that there is no answer yet, in words.
     saveStatus: string;
     isFirst: boolean;
     isLast: boolean;

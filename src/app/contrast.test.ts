@@ -52,12 +52,19 @@ const TEXT_PAIRS = [
     ['negative', 'bg'],
     ['negative', 'panel'],
     ['negative', 'negative-bg'],
+    // Text on the tinted backgrounds of the right and wrong marks.
+    ['ink', 'positive-bg'],
+    ['muted', 'positive-bg'],
+    ['ink', 'negative-bg'],
+    ['muted', 'negative-bg'],
 ] as const;
 
 // Borders of inputs and buttons, and the focus ring, which is drawn in `ink`.
 const CONTROL_PAIRS = [
     ['control', 'bg'],
     ['control', 'panel'],
+    // The border of a button on its hover fill.
+    ['control', 'soft'],
     ['ink', 'bg'],
     ['ink', 'panel'],
 ] as const;
