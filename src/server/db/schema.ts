@@ -10,20 +10,19 @@ import {
     type AnySQLiteColumn,
 } from 'drizzle-orm/sqlite-core';
 import type { Question } from '@/server/content/schemas';
+import { FINISH_REASONS, QUIZ_MODES } from '@/server/quiz/attempt-values';
 
-export const ATTEMPT_MODES = ['topic', 'mixed', 'exam'] as const;
 export const ATTEMPT_STATUSES = ['in_progress', 'completed'] as const;
-export const FINISH_REASONS = ['manual', 'expired'] as const;
 
 // A full copy of a question as it was when the attempt started, so history never depends on current content.
 // Options are in the order shown to the user. Topic and domain titles are copied too, because either may be
-// renamed or removed later.
+// renamed or removed later. The domain's `sortOrder` is copied so results can be ordered without the catalog.
 export type QuestionSnapshot = Pick<
     Question,
     'key' | 'prompt' | 'questionType' | 'difficulty' | 'tags' | 'explanation' | 'options'
 > & {
     topic: { slug: string; title: string };
-    domain: { slug: string; title: string };
+    domain: { slug: string; title: string; sortOrder: number };
 };
 
 // CHECK constraints cannot take bound parameters, so the allowed values are written into the SQL. They come from
@@ -70,7 +69,7 @@ export const attempts = sqliteTable(
         userId: text('user_id')
             .notNull()
             .references(() => users.id, { onDelete: 'cascade' }),
-        mode: text('mode', { enum: ATTEMPT_MODES }).notNull(),
+        mode: text('mode', { enum: QUIZ_MODES }).notNull(),
         // Only set for topic quizzes.
         topicSlug: text('topic_slug'),
         status: text('status', { enum: ATTEMPT_STATUSES }).notNull(),
@@ -84,7 +83,7 @@ export const attempts = sqliteTable(
     },
     (table) => [
         index('attempts_user_id_status_index').on(table.userId, table.status),
-        check('attempts_mode_check', isOneOf(table.mode, ATTEMPT_MODES)),
+        check('attempts_mode_check', isOneOf(table.mode, QUIZ_MODES)),
         check('attempts_status_check', isOneOf(table.status, ATTEMPT_STATUSES)),
         // NULL passes a CHECK on its own, which is what an unfinished attempt needs.
         check('attempts_finish_reason_check', isOneOf(table.finishReason, FINISH_REASONS)),

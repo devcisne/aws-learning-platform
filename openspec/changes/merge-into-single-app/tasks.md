@@ -32,9 +32,9 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 5. Quiz
 
-- [ ] 5.1 Port the quota, selection, start, read, answer, finish, expiry and result test cases to the new function signatures, add failing tests for snapshots, stable shuffling and no leaked answers, then implement `src/server/quiz`; verify all pass
-- [ ] 5.2 Test that an answer and a finish for the same attempt cannot both succeed out of order, and that another user's attempt looks nonexistent; verify they pass
-- [ ] 5.3 Add the quiz Server Actions and rewire `/quiz/start` and `/quiz/attempt/[attemptId]`, porting the countdown, session-hook and summary tests; verify they pass and TanStack Query is gone
+- [x] 5.1 Port the quota, selection, start, read, answer, finish, expiry and result test cases to the new function signatures, add failing tests for snapshots, stable shuffling and no leaked answers, then implement `src/server/quiz`; verify all pass
+- [x] 5.2 Test that an answer and a finish for the same attempt cannot both succeed out of order, and that another user's attempt looks nonexistent; verify they pass
+- [ ] 5.3 Add the quiz Server Actions and rewire `/quiz/start` and `/quiz/attempt/[attemptId]`, porting the countdown, session-hook and summary tests; verify they pass and the quiz code no longer uses TanStack Query (the progress screens use it until group 6)
 - [ ] 5.4 Add the test that calls every exported action without a session; verify it fails when a check is removed
 - [ ] 5.5 Gate for group 5
 

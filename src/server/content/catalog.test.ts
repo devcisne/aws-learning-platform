@@ -48,9 +48,9 @@ describe('buildCatalog', () => {
     it('orders domains by the blueprint and takes title and weight only from it', () => {
         const { domains } = buildCatalog(twoDomainContent());
 
-        expect(domains.map((domain) => [domain.slug, domain.title, domain.weightPercent])).toEqual([
-            ['development-with-aws-services', 'Development with AWS Services', 32],
-            ['security', 'Security', 26],
+        expect(domains.map((domain) => [domain.slug, domain.title, domain.weightPercent, domain.sortOrder])).toEqual([
+            ['development-with-aws-services', 'Development with AWS Services', 32, 1],
+            ['security', 'Security', 26, 2],
         ]);
     });
 

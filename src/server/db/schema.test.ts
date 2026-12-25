@@ -34,7 +34,7 @@ const aSnapshot: QuestionSnapshot = {
         { id: 'a', content: 'Root access keys', isCorrect: false },
     ],
     topic: { slug: 'iam', title: 'IAM' },
-    domain: { slug: 'security', title: 'Security' },
+    domain: { slug: 'security', title: 'Security', sortOrder: 2 },
 };
 
 const aQuestionRow = (

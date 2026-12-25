@@ -58,7 +58,7 @@ A Server Action is a public endpoint even though it looks like a function call, 
 | `attempt_questions` | (attemptId, position) primary key, unique (attemptId, questionKey), topicSlug, domainSlug, snapshot JSON, selectedOptionIds JSON, isCorrect, answeredAt |
 
 - An answer is columns on `attempt_questions`, because there is at most one per question. That removes two tables and the possibility of an answer to a question outside the attempt.
-- `snapshot` stores options in their shuffled order, including correctness and explanation, plus topic and domain titles. A single mapping function removes correctness and explanation before anything in progress reaches the browser; a test asserts on its output.
+- `snapshot` stores options in their shuffled order, including correctness and explanation, plus topic and domain titles and the domain's `sortOrder`, so results are ordered without reading the current catalog. A single mapping function removes correctness and explanation before anything in progress reaches the browser; a test asserts on its output.
 - Timestamps are integer milliseconds. This fixes the date filter bug, which came from comparing differently formatted date strings.
 - Indexes: `attempts (userId, status)`, `sessions (userId)`.
 

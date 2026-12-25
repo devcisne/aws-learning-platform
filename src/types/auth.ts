@@ -14,5 +14,3 @@ export type AuthSessionResponseDto = {
     accessToken: string;
     user: AuthUser;
 };
-
-export type AuthMeResponseDto = AuthUser;

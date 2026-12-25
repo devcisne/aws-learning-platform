@@ -21,6 +21,7 @@ export type CatalogDomain = {
     title: string;
     description: string | null;
     weightPercent: number;
+    sortOrder: number;
     topics: CatalogTopic[];
 };
 
@@ -66,6 +67,7 @@ export const buildCatalog = (content: ContentFiles): Catalog => {
                 title: domain.title,
                 description: structureByDomain.get(domain.slug)?.description ?? null,
                 weightPercent: domain.weightPercent,
+                sortOrder: domain.sortOrder,
                 topics: (structureByDomain.get(domain.slug)?.topics ?? []).map(
                     (topic): CatalogTopic => ({
                         slug: topic.slug,
