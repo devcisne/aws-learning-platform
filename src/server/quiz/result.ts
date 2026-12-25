@@ -1,8 +1,7 @@
+import { toPercent } from '../percent';
 import type { AttemptQuestionRow } from './attempt-store';
 import type { DomainResultDto, ResultDto, ReviewEntryDto } from './dto';
 import { correctOptionIdsOf } from './scoring';
-
-const toPercent = (part: number, whole: number): number => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 
 // Unanswered questions have no selection and count as incorrect.
 const toReviewEntry = (row: AttemptQuestionRow): ReviewEntryDto => ({

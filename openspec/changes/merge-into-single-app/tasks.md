@@ -40,9 +40,9 @@ Each group is delegated separately and reviewed before the next one starts. Doma
 
 ## 6. Progress and recommendations
 
-- [ ] 6.1 Port the progress and recommendation tests, add failing tests for the inclusive `to` date, invalid filters and removed topics, then implement `src/server/progress`; verify they pass
-- [ ] 6.2 Rewire `/study` and `/progress` to server rendering with loading, empty and error states, and remove the remaining auth context and token code; verify an error in the progress panel leaves the rest of `/study` visible, and that a signed-out visit to a study page gets a real redirect rather than the loading screen first
-- [ ] 6.3 Gate for group 6
+- [x] 6.1 Port the progress and recommendation tests, add failing tests for the inclusive `to` date, invalid filters and removed topics, then implement `src/server/progress`; verify they pass
+- [x] 6.2 Rewire `/study` and `/progress` to server rendering with loading, empty and error states, and remove the remaining auth context and token code; verify an error in the progress panel leaves the rest of `/study` visible, and that a signed-out visit to a study page gets a real redirect rather than the loading screen first
+- [x] 6.3 Gate for group 6
 
 ## 7. Remove the old stack
 

@@ -3,11 +3,9 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ActionResult } from '../action-result';
 import { authDeps } from './auth-deps';
-import { LOGIN_PATH, STUDY_PATH } from './paths';
+import { LOGIN_PATH, STUDY_PATH } from '../paths';
 import { resolveSession } from './session';
 import type { AuthSession, AuthUser } from './types';
-
-export { LOGIN_PATH, STUDY_PATH };
 
 // The session as seen from one request, and the only module that touches the session cookie. The rules about
 // sessions are in ./session, which does not know about Next.js.

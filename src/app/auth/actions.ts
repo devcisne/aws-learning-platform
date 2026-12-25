@@ -5,16 +5,11 @@ import { toActionResult, type ActionFailure } from '@/server/action-result';
 import { authDeps } from '@/server/auth/auth-deps';
 import { login } from '@/server/auth/login';
 import { register as createAccount } from '@/server/auth/register';
-import {
-    clearSessionCookie,
-    LOGIN_PATH,
-    readSessionToken,
-    setSessionCookie,
-    STUDY_PATH,
-} from '@/server/auth/request-session';
+import { clearSessionCookie, readSessionToken, setSessionCookie } from '@/server/auth/request-session';
 import { endSession } from '@/server/auth/session';
 import type { LoginInput, RegistrationInput } from '@/server/auth/schemas';
 import type { SignedIn } from '@/server/auth/types';
+import { LOGIN_PATH, STUDY_PATH } from '@/server/paths';
 
 // These three are public by nature: logging in and registering are what a visitor without a session does, and
 // logging out must work whatever state the session is in. The domain functions validate the input again.

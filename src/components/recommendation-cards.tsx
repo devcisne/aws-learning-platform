@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import type { JSX } from 'react';
-import type { MeRecommendationsResponseDto } from '@/types/progress';
+import type { Recommendations } from '@/server/progress/types';
+import { LocalTime } from './local-time';
 
 type RecommendationCardsProps = {
-    data: MeRecommendationsResponseDto;
+    data: Recommendations;
 };
 
 export const RecommendationCards = ({ data }: RecommendationCardsProps): JSX.Element => {
@@ -33,14 +34,14 @@ export const RecommendationCards = ({ data }: RecommendationCardsProps): JSX.Ele
                     Study next recommendations
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Generated {new Date(data.generatedAt).toLocaleString()}
+                    Generated <LocalTime at={data.generatedAt} />
                 </p>
             </div>
 
             <ul className="mt-3 space-y-2">
                 {data.recommendations.map((recommendation) => (
                     <li
-                        key={recommendation.topicId}
+                        key={recommendation.topicSlug}
                         className="rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-3 text-sm dark:border-slate-700/70 dark:bg-slate-800/60"
                     >
                         <div className="flex items-start justify-between gap-3">

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { JSX } from 'react';
 import { signupAllowed } from '@/server/auth/auth-deps';
-import { LOGIN_PATH, redirectIfSignedIn } from '@/server/auth/request-session';
+import { redirectIfSignedIn } from '@/server/auth/request-session';
+import { LOGIN_PATH } from '@/server/paths';
 import { AuthCard } from '../auth-card';
 import { RegisterForm } from './register-form';
 

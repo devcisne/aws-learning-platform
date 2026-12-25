@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import type { BaseSyntheticEvent } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
 import { useActionForm } from '@/lib/use-action-form';
-import { LOGIN_PATH } from '@/server/auth/paths';
+import { LOGIN_PATH } from '@/server/paths';
 import {
     DEFAULT_EXAM_QUESTION_LIMIT,
     DEFAULT_QUESTION_LIMIT,

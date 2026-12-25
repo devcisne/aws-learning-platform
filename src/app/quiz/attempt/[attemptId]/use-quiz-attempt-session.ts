@@ -1,6 +1,6 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
-import { LOGIN_PATH } from '@/server/auth/paths';
+import { LOGIN_PATH } from '@/server/paths';
 import type { ActionResult } from '@/server/action-result';
 import type { AttemptDto, AttemptQuestionDto } from '@/server/quiz/dto';
 import { finishQuiz, submitAnswer } from '../../actions';

@@ -1,38 +1,16 @@
+import Link from 'next/link';
 import type { JSX } from 'react';
-import type { MeProgressResponseDto } from '@/types/progress';
+import { attemptPath } from '@/server/paths';
+import { trendOf } from '@/server/progress/trend';
+import type { Progress } from '@/server/progress/types';
+import { LocalTime } from './local-time';
 
 type ProgressWidgetsProps = {
-    progress: MeProgressResponseDto;
-    recentAttemptsLimit?: number;
+    progress: Progress;
 };
 
-export const ProgressWidgets = ({ progress, recentAttemptsLimit = 5 }: ProgressWidgetsProps): JSX.Element => {
-    const displayedAttempts = progress.recentAttempts.slice(0, recentAttemptsLimit);
-    const latestWindow = displayedAttempts.slice(0, 3);
-    const previousWindow = displayedAttempts.slice(3, 6);
-
-    const getAverageScore = (attempts: Array<{ scorePercent: number }>) => {
-        if (attempts.length === 0) {
-            return null;
-        }
-
-        return Math.round(attempts.reduce((total, attempt) => total + attempt.scorePercent, 0) / attempts.length);
-    };
-
-    const latestAverage = getAverageScore(latestWindow);
-    const previousAverage = getAverageScore(previousWindow);
-
-    let trendLabel = 'Not enough attempts to calculate trend yet.';
-    if (latestAverage !== null && previousAverage !== null) {
-        const delta = latestAverage - previousAverage;
-        if (delta > 0) {
-            trendLabel = `Up ${delta}% vs previous window`;
-        } else if (delta < 0) {
-            trendLabel = `Down ${Math.abs(delta)}% vs previous window`;
-        } else {
-            trendLabel = 'Stable vs previous window';
-        }
-    }
+export const ProgressWidgets = ({ progress }: ProgressWidgetsProps): JSX.Element => {
+    const { label: trendLabel, latestAverage, previousAverage } = trendOf(progress.recentAttempts);
 
     return (
         <section className="space-y-4">
@@ -86,17 +64,22 @@ export const ProgressWidgets = ({ progress, recentAttemptsLimit = 5 }: ProgressW
                         <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">No completed attempts yet.</p>
                     ) : (
                         <ul className="mt-3 space-y-2">
-                            {displayedAttempts.map((attempt) => (
+                            {progress.recentAttempts.map((attempt) => (
                                 <li
                                     key={attempt.attemptId}
                                     className="rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60"
                                 >
                                     <p className="font-medium">
-                                        {attempt.mode} · {attempt.correctCount}/{attempt.totalQuestions} ·{' '}
-                                        {attempt.scorePercent}%
+                                        <Link
+                                            href={attemptPath(attempt.attemptId)}
+                                            className="text-blue-700 hover:underline focus-visible:underline dark:text-blue-300"
+                                        >
+                                            {attempt.mode} · {attempt.correctCount}/{attempt.totalQuestions} ·{' '}
+                                            {attempt.scorePercent}%<span className="sr-only"> (view summary)</span>
+                                        </Link>
                                     </p>
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                                        Finished {new Date(attempt.finishedAt).toLocaleString()}
+                                        Finished <LocalTime at={attempt.finishedAt} />
                                     </p>
                                 </li>
                             ))}
@@ -114,7 +97,7 @@ export const ProgressWidgets = ({ progress, recentAttemptsLimit = 5 }: ProgressW
                         <ul className="mt-3 space-y-2">
                             {progress.domainPerformance.map((domain) => (
                                 <li
-                                    key={domain.domainId}
+                                    key={domain.domainSlug}
                                     className="rounded-lg border border-slate-200/70 bg-slate-50/80 px-3 py-2 text-sm dark:border-slate-700/70 dark:bg-slate-800/60"
                                 >
                                     <div className="flex items-center justify-between gap-2">

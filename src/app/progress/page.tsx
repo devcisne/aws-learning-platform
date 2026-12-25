@@ -1,28 +1,33 @@
 import Link from 'next/link';
 import type { JSX } from 'react';
-import type { QuizMode } from '@/types/quiz';
+import { AlertBox } from '@/components/alert-box';
 import { AuthActions } from '@/components/auth-actions';
-import { ProgressDashboardPanel } from '@/components/me-panels';
+import { ProgressPanel } from '@/components/progress-panel';
+import { StreamedPanel } from '@/components/streamed-panel';
 import { requireUser } from '@/server/auth/request-session';
+import { DEFAULT_RECENT_LIMIT, parseFilters, progressFiltersSchema } from '@/server/progress/filters';
+import { ProgressFilterForm, type FilterValues } from './progress-filter-form';
+
+type SearchParams = Record<string, string | string[] | undefined>;
 
 type ProgressPageProps = {
-    searchParams: Promise<{
-        mode?: QuizMode;
-        from?: string;
-        to?: string;
-        recentLimit?: string;
-    }>;
+    searchParams: Promise<SearchParams>;
 };
 
+// A parameter given twice arrives as a list. The form shows the first, and the filters reject the list.
+const textOf = (value: string | string[] | undefined): string =>
+    Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
+
 const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.Element> => {
+    // The session is checked before anything is rendered or streamed, so a visitor without one gets a real redirect.
     const user = await requireUser();
     const query = await searchParams;
-    const recentLimit = Number(query.recentLimit ?? 10);
-    const filters = {
-        mode: query.mode,
-        from: query.from,
-        to: query.to,
-        recentLimit: Number.isFinite(recentLimit) ? recentLimit : 10,
+    const filters = parseFilters(progressFiltersSchema, query);
+    const values: FilterValues = {
+        mode: textOf(query.mode),
+        from: textOf(query.from),
+        to: textOf(query.to),
+        recentLimit: textOf(query.recentLimit) || String(DEFAULT_RECENT_LIMIT),
     };
 
     return (
@@ -37,79 +42,17 @@ const ProgressPage = async ({ searchParams }: ProgressPageProps): Promise<JSX.El
                 <h1 className="page-title mt-3">Progress Dashboard</h1>
                 <p className="page-subtitle">Track your quiz performance trends and weak domains.</p>
 
-                <form className="mt-4 grid gap-3 rounded-xl border border-slate-200/80 bg-white/70 p-4 md:grid-cols-4 dark:border-slate-700/70 dark:bg-slate-900/50">
-                    <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Mode
-                        </span>
-                        <select
-                            name="mode"
-                            defaultValue={query.mode ?? ''}
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
-                        >
-                            <option value="">All modes</option>
-                            <option value="topic">Topic</option>
-                            <option value="mixed">Mixed</option>
-                            <option value="exam">Exam</option>
-                        </select>
-                    </label>
-
-                    <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            From
-                        </span>
-                        <input
-                            type="date"
-                            name="from"
-                            defaultValue={query.from ?? ''}
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
-                        />
-                    </label>
-
-                    <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            To
-                        </span>
-                        <input
-                            type="date"
-                            name="to"
-                            defaultValue={query.to ?? ''}
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
-                        />
-                    </label>
-
-                    <label className="text-sm">
-                        <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                            Recent attempts
-                        </span>
-                        <input
-                            type="number"
-                            min={1}
-                            max={50}
-                            name="recentLimit"
-                            defaultValue={String(Number.isFinite(recentLimit) ? recentLimit : 10)}
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900"
-                        />
-                    </label>
-
-                    <div className="md:col-span-4 flex gap-2">
-                        <button
-                            type="submit"
-                            className="inline-flex rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
-                        >
-                            Apply filters
-                        </button>
-                        <Link
-                            href="/progress"
-                            className="inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800"
-                        >
-                            Reset
-                        </Link>
-                    </div>
-                </form>
+                <ProgressFilterForm values={values} errors={filters.ok ? {} : filters.errors} />
 
                 <div className="mt-6">
-                    <ProgressDashboardPanel filters={filters} />
+                    {filters.ok ? (
+                        <StreamedPanel what="your progress" loadingLabel="Loading your progress...">
+                            <ProgressPanel userId={user.id} filters={filters.value} />
+                        </StreamedPanel>
+                    ) : (
+                        // Results for the rest of the filters would look like an answer to the question asked.
+                        <AlertBox>Some filters are not valid. Fix the ones marked above to see your progress.</AlertBox>
+                    )}
                 </div>
             </section>
         </main>
