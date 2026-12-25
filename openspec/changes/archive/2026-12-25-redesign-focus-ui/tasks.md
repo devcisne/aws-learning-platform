@@ -33,3 +33,5 @@ Each group is delegated separately and reviewed before the next starts. "Gate" m
 
 - The owner tries the app, lists adjustments, and approves the merge.
 - Archive this change. Next: CI and browser tests.
+
+- Owner tried the result and approved the merge on 2026-12-25. Further adjustments follow as separate changes.

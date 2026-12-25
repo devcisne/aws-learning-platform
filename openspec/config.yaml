@@ -12,8 +12,9 @@ context: |
   dashboard, instructors, community/forum, AI tutor/chat, payments, native mobile app.
 
   Roadmap. Done: merge-into-single-app (one Next.js app, session login, content read
-  from Git). Next, in order:
-  1. redesign-focus-ui: new look, collapsible topic sidebar, exam question list.
+  from Git), redesign-focus-ui (new look, collapsible topic sidebar, exam question
+  list). Next, in order:
+  1. Recommendations: drop the volume term, favor topics not practiced for a while.
   2. CI plus browser tests of the main flows.
   3. Content: about 150 questions across all four domains, new topics and lessons.
      Questions are drafted from cited AWS docs; a second agent answers them without the

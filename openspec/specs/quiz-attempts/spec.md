@@ -148,3 +148,10 @@ The system SHALL shuffle each question's options once, when the attempt starts, 
 #### Scenario: Two attempts with the same question
 - **WHEN** many attempts containing the same question are started
 - **THEN** the correct option does not always appear in the same position
+
+### Requirement: Mistakes first in the summary
+The summary SHALL list every question in the order of the attempt, with incorrect and unanswered questions unfolded and correct ones folded. Any of them can be folded or unfolded.
+
+#### Scenario: Mixed result
+- **WHEN** a user finishes a quiz with one correct and one incorrect answer
+- **THEN** the incorrect question shows its options and explanation, and the correct one shows its prompt and result until it is unfolded
