@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import type { JSX, ReactNode } from 'react';
-import { formatExamCode } from '@/lib/exam-code';
+import { studyTitle } from '@/lib/exam-code';
+import { MAIN_CONTENT_ID, SkipLink } from '../skip-link';
 import { parseSidebarPreference, SIDEBAR_COOKIE } from '@/lib/sidebar-preference';
 import type { AuthUser } from '@/server/auth/types';
 import { getCatalog } from '@/server/content/current-catalog';
@@ -16,8 +17,6 @@ type AppShellProps = {
     currentPath?: string;
     children: ReactNode;
 };
-
-const MAIN_CONTENT_ID = 'main-content';
 
 // A failure costs the numbers and nothing else: it is logged here, and the promise never rejects.
 const loadTopicAccuracies = async (userId: string): Promise<ReadonlyMap<string, number>> => {
@@ -39,17 +38,12 @@ export const AppShell = async ({ user, currentPath, children }: AppShellProps): 
 
     return (
         <div className="min-h-screen lg:flex">
-            <a
-                href={`#${MAIN_CONTENT_ID}`}
-                className="sr-only focus:not-sr-only focus:fixed focus:left-16 focus:top-3 focus:z-30 focus:rounded-lg focus:border focus:border-control focus:bg-panel focus:px-4 focus:py-2 focus:font-medium"
-            >
-                Skip to main content
-            </a>
+            <SkipLink />
             {/* Keyed by the page, so the phone menu is closed again on the next one. */}
             <SidebarFrame key={currentPath} hiddenOnServer={preference.hidden}>
                 <SidebarNav
                     user={user}
-                    title={`${formatExamCode(exam.code)} Study`}
+                    title={studyTitle(exam.code)}
                     domains={domains}
                     currentPath={currentPath}
                     foldedDomains={preference.folded}

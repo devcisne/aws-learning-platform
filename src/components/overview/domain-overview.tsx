@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Suspense, use, type JSX } from 'react';
 import { AlertBox } from '@/components/alert-box';
-import { AccuracyBar } from '@/components/accuracy-bar';
+import { ShareBar } from '@/components/share-bar';
 import { studyDomainPath } from '@/lib/paths';
 import type { Catalog } from '@/server/content/catalog';
 import type { Progress } from '@/server/progress/types';
@@ -30,14 +30,14 @@ const Accuracy = ({ domainSlug, progress }: AccuracyProps): JSX.Element | null =
         return (
             <>
                 <p className="text-muted">{NOT_STARTED}</p>
-                <AccuracyBar percent={0} />
+                <ShareBar percent={0} />
             </>
         );
     }
     return (
         <>
             <p className="text-muted tabular-nums">{performance.accuracyPercent}% correct</p>
-            <AccuracyBar percent={performance.accuracyPercent} />
+            <ShareBar percent={performance.accuracyPercent} />
         </>
     );
 };
@@ -70,7 +70,7 @@ export const DomainOverview = ({ domains, progress }: DomainOverviewProps): JSX.
                                 <p aria-hidden className="invisible">
                                     {NOT_STARTED}
                                 </p>
-                                <AccuracyBar percent={0} />
+                                <ShareBar percent={0} />
                             </>
                         }
                     >

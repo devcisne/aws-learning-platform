@@ -6,40 +6,22 @@ export type RevealedAnswerDto = Extract<AnswerDto, { feedbackWithheld: false }>;
 
 type QuizFeedbackPanelProps = {
     feedback: RevealedAnswerDto;
-    answeredCount: number;
-    totalQuestions: number;
     // Moves focus here when the panel appears, so the result of the answer just given is read out.
     focusOnMount: boolean;
 };
 
-export const QuizFeedbackPanel = ({
-    feedback,
-    answeredCount,
-    totalQuestions,
-    focusOnMount,
-}: QuizFeedbackPanelProps): JSX.Element => {
+export const QuizFeedbackPanel = ({ feedback, focusOnMount }: QuizFeedbackPanelProps): JSX.Element => {
     const panel = useRef<HTMLDivElement>(null);
     useEffect(() => {
         if (focusOnMount) panel.current?.focus();
     }, [focusOnMount]);
 
     return (
-        <div
-            ref={panel}
-            tabIndex={-1}
-            role="group"
-            aria-label="Feedback"
-            className="mt-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 text-sm outline-hidden focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-slate-700/70 dark:bg-slate-900/50"
-        >
-            <p
-                className={`font-semibold ${feedback.isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}
-            >
+        <div ref={panel} tabIndex={-1} role="group" aria-label="Feedback" className="mt-8 text-[1.0625rem]">
+            <p className={`font-medium ${feedback.isCorrect ? 'text-positive' : 'text-negative'}`}>
                 {feedback.isCorrect ? '✓ Correct answer' : '✕ Incorrect answer'}
             </p>
-            <p className="mt-1 text-slate-700 dark:text-slate-200">{feedback.explanation}</p>
-            <p className="mt-2 text-xs font-medium text-slate-600 dark:text-slate-400">
-                Progress: {answeredCount}/{totalQuestions}
-            </p>
+            <p className="mt-2 max-w-[68ch] leading-relaxed">{feedback.explanation}</p>
         </div>
     );
 };

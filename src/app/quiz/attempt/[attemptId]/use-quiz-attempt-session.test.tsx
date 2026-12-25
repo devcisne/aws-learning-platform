@@ -416,6 +416,51 @@ describe('useQuizAttemptSession', () => {
         });
     });
 
+    describe('what an exam knows about each question', () => {
+        const statuses = (states: { stored: boolean; unsaved: boolean }[]): string[] =>
+            states.map(({ stored, unsaved }) => (unsaved ? 'unsaved' : stored ? 'answered' : 'unanswered'));
+
+        it('marks the question left with a selection as unsaved, and the selection is still there on return', () => {
+            const { result } = renderExamSession(3_600_000, { q2: 'q2-a' });
+
+            act(() => result.current.select('q1-b', true));
+            act(() => result.current.goTo(1));
+
+            expect(statuses(result.current.states)).toEqual(['unsaved', 'answered']);
+            expect(result.current.counts).toEqual({ unanswered: 1, unsaved: 1 });
+
+            act(() => result.current.goTo(0));
+            expect(result.current.selectedOptionIds).toEqual(['q1-b']);
+        });
+
+        it('does not count an unsaved selection as an answered question', () => {
+            const { result } = renderExamSession(3_600_000);
+
+            act(() => result.current.select('q1-b', true));
+
+            expect(result.current.answeredCount).toBe(0);
+            expect(result.current.counts).toEqual({ unanswered: 2, unsaved: 1 });
+        });
+
+        it('marks an answered question as unsaved when its selection is changed, and as answered when it is changed back', () => {
+            const { result } = renderExamSession(3_600_000, { q1: 'q1-b' });
+
+            act(() => result.current.select('q1-c', true));
+            expect(statuses(result.current.states)).toEqual(['unsaved', 'unanswered']);
+
+            act(() => result.current.select('q1-b', true));
+            expect(statuses(result.current.states)).toEqual(['answered', 'unanswered']);
+        });
+
+        it('shows nothing as unsaved in a practice quiz, which has no unsaved answers', () => {
+            const { result } = renderHook(() => useQuizAttemptSession(inProgress()));
+
+            act(() => result.current.select('q1-a', true));
+
+            expect(result.current.counts).toEqual({ unanswered: 2, unsaved: 0 });
+        });
+    });
+
     describe('moving between questions', () => {
         it('opens the other question, remembers unsaved selections and clamps at the ends', () => {
             const { result } = renderHook(() => useQuizAttemptSession(inProgress()));

@@ -5,6 +5,13 @@ import { UNEXPECTED_ERROR_MESSAGE } from '@/lib/use-action-form';
 import type { ActionResult } from '@/server/action-result';
 import type { AttemptQuestionDto, InProgressAttemptDto } from '@/server/quiz/dto';
 import { finishQuiz, submitAnswer } from '../../actions';
+import {
+    finishCounts,
+    isSameSelection,
+    questionStates,
+    type FinishCounts,
+    type QuestionState,
+} from './question-states';
 import { useExamCountdown } from './use-exam-countdown';
 
 // A multiple-choice question has at least two correct options, so one selected option is never an answer.
@@ -19,9 +26,6 @@ export const finishRetryDelayMs = (tries: number): number =>
 
 type PendingAction = 'answer' | 'finish';
 
-const isSameSelection = (left: string[], right: string[]): boolean =>
-    left.length === right.length && left.every((id) => right.includes(id));
-
 type UseQuizAttemptSessionResult = {
     isExam: boolean;
     currentIndex: number;
@@ -29,6 +33,11 @@ type UseQuizAttemptSessionResult = {
     answeredCount: number;
     current: AttemptQuestionDto;
     selectedOptionIds: string[];
+    // For each question in the order of the attempt: whether the server holds an answer and whether the selection on
+    // screen differs from it. The exam panel and the confirmation to finish are drawn from these.
+    states: QuestionState[];
+    // How many questions have no stored answer and how many have a selection that is not stored.
+    counts: FinishCounts;
     // Whether the person has moved between questions, which is when focus should follow.
     hasNavigated: boolean;
     // Whether the current question was answered just now, which is when focus goes to its feedback.
@@ -162,6 +171,10 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         return () => clearTimeout(timer);
     }, [isTimeUp, isPending, autoFinishTries]);
 
+    // Only an exam shows or counts unsaved selections: a practice question is final once answered, and a selection on
+    // one that is not answered yet is simply not an answer.
+    const states = questionStates(attempt.questions, isExam ? unsaved : {});
+
     const goTo = (index: number): void => {
         setCurrentIndex(Math.max(0, Math.min(attempt.questions.length - 1, index)));
         setHasNavigated(true);
@@ -190,6 +203,8 @@ export const useQuizAttemptSession = (attempt: InProgressAttemptDto): UseQuizAtt
         answeredCount: attempt.answeredCount,
         current,
         selectedOptionIds,
+        states,
+        counts: finishCounts(states),
         hasNavigated,
         justAnswered: answeredKey === key,
         isLocked,

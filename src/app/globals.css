@@ -65,7 +65,7 @@
         line-height: 1.55;
     }
 
-    /* Headings, and later the text of a question, are set in the serif family. Newsreader is loaded in 400 and 500
+    /* Headings are set in the serif family. Newsreader is loaded in 400 and 500
        only, so serif headings use font-medium at most: a bolder weight would be faked by the browser. These rules name
        the next/font variables, not --font-sans and --font-serif, which Tailwind emits only when a utility uses them. */
     h1,
@@ -100,8 +100,7 @@
 
 /* Buttons: one primary (filled with ink) and one secondary. The labels are checked in contrast.test.ts. */
 .btn-primary,
-.btn-secondary,
-.btn-danger {
+.btn-secondary {
     @apply inline-flex items-center justify-center rounded-xl border px-6 py-3 text-[1.0625rem] font-medium;
 }
 
@@ -113,19 +112,9 @@
     @apply border-control bg-transparent text-ink hover:bg-soft;
 }
 
-.btn-danger {
-    @apply border-negative bg-transparent text-negative hover:bg-negative-bg;
-}
-
 .btn-primary:disabled,
-.btn-secondary:disabled,
-.btn-danger:disabled {
+.btn-secondary:disabled {
     @apply cursor-not-allowed opacity-60;
-}
-
-/* Still used by the quiz screens, which group 3 of redesign-focus-ui rebuilds. Remove it with them. */
-.glass-card {
-    @apply rounded-2xl border border-line bg-panel;
 }
 
 /* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Text is 18 px

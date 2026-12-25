@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import { trendOf } from '@/server/progress/trend';
 import type { Progress } from '@/server/progress/types';
-import { AccuracyBar } from './accuracy-bar';
+import { ShareBar } from './share-bar';
 import { AttemptRow } from './attempt-row';
 import { StatCard } from './stat-card';
 
@@ -71,7 +71,7 @@ export const ProgressWidgets = ({ progress }: ProgressWidgetsProps): JSX.Element
                                 <p className="mb-2 text-sm text-muted">
                                     {domain.correctCount}/{domain.answeredCount} correct
                                 </p>
-                                <AccuracyBar percent={domain.accuracyPercent} />
+                                <ShareBar percent={domain.accuracyPercent} />
                             </li>
                         ))}
                     </ul>

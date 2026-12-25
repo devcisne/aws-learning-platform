@@ -10,7 +10,6 @@ const renderCard = (isLocked: boolean) => {
             question={questionOf('q1')}
             index={0}
             totalQuestions={1}
-            answeredCount={0}
             answer={null}
             selectedOptionIds={[]}
             isLocked={isLocked}

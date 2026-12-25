@@ -18,24 +18,26 @@ let auth: AuthDeps = createTestAuthDeps();
 let quiz: QuizDeps = createTestQuizDeps();
 vi.mock('@/server/auth/auth-deps', () => ({ authDeps: (): AuthDeps => auth }));
 vi.mock('@/server/quiz/quiz-deps', () => ({ quizDeps: (): QuizDeps => quiz }));
+vi.mock('@/server/content/current-catalog', () => ({ getCatalog: () => quiz.catalog }));
 
 const { default: QuizAttemptPage } = await import('./page');
+const { AttemptView } = await import('./attempt-view');
 const { QuizAttemptClient } = await import('./quiz-attempt-client');
 const { QuizSummary } = await import('./quiz-summary');
 
 const signIn = (): Promise<string> => signInTo(auth);
 
-// What the page puts inside its frame: the view, and in it the screen chosen for the attempt.
-type OpenedPage = { frame: ReactElement<FrameProps>; view: ReactElement<ViewProps>; screen: ReactElement<ScreenProps> };
-type FrameProps = { user: { name: string }; children: ReactElement<ViewProps> };
-type ViewProps = { running: boolean; children: ReactElement<ScreenProps> };
-type ScreenProps = { attempt: { id: string; status: string } };
+// What the page returns: the view, which stays in place, and inside it the shell chosen for the attempt. A running
+// attempt is the screen with the questions, which brings its own shell; a finished one is the app shell, with the
+// summary in it.
+type OpenedPage = { view: ReactElement<ViewProps>; inside: ReactElement<InsideProps> };
+type ViewProps = { running: boolean; children: ReactElement<InsideProps> };
+type InsideProps = { attempt?: { id: string; status: string }; user?: { name: string }; children?: ReactElement };
 
 const openPage = async (attemptId: string): Promise<OpenedPage> => {
     // The page is an async component, so it is called as the framework does, and it returns an element.
-    const frame = (await QuizAttemptPage({ params: Promise.resolve({ attemptId }) })) as ReactElement<FrameProps>;
-    const view = frame.props.children;
-    return { frame, view, screen: view.props.children };
+    const view = (await QuizAttemptPage({ params: Promise.resolve({ attemptId }) })) as ReactElement<ViewProps>;
+    return { view, inside: view.props.children };
 };
 
 beforeEach(() => {
@@ -49,11 +51,13 @@ describe('the quiz attempt page', () => {
         const userId = await signIn();
         const started = await startAttempt(quiz, userId, { mode: 'mixed', limit: 2 });
 
-        const { view, screen } = await openPage(started.id);
+        const { view, inside } = await openPage(started.id);
 
+        // The screen with the questions picks its own shell, so there is no sidebar and no user name around it.
         expect(view.props.running).toBe(true);
-        expect(screen.type).toBe(QuizAttemptClient);
-        expect(screen.props.attempt).toMatchObject({ id: started.id, status: 'in_progress' });
+        expect(inside.type).toBe(QuizAttemptClient);
+        expect(inside.props.attempt).toMatchObject({ id: started.id, status: 'in_progress' });
+        expect(inside.props).toMatchObject({ appName: 'DVA-C02 Study' });
     });
 
     it('hands over the stored result of an attempt that has ended', async () => {
@@ -61,24 +65,33 @@ describe('the quiz attempt page', () => {
         const started = await startAttempt(quiz, userId, { mode: 'mixed', limit: 2 });
         await finishAttempt(quiz, userId, { attemptId: started.id });
 
-        const { view, screen } = await openPage(started.id);
+        const { view, inside } = await openPage(started.id);
 
-        // The summary, which is rendered on the server, and never the screen with the questions.
+        // The summary, which is rendered on the server, in the shell with the sidebar of the signed-in user, and never
+        // the screen with the questions.
         expect(view.props.running).toBe(false);
-        expect(screen.type).toBe(QuizSummary);
-        expect(screen.props.attempt).toMatchObject({ id: started.id, status: 'completed' });
+        expect(inside.type).toBe(AppShell);
+        expect(inside.props.user).toMatchObject({ name: 'Ada Lovelace' });
+        const summary = inside.props.children;
+        expect(summary?.type).toBe(QuizSummary);
+        expect(summary?.props).toMatchObject({ attempt: { id: started.id, status: 'completed' } });
     });
 
-    it.each(['running', 'finished'])('puts a %s attempt in the frame of the signed-in user', async (state) => {
-        const userId = await signIn();
-        const started = await startAttempt(quiz, userId, { mode: 'mixed', limit: 2 });
-        if (state === 'finished') await finishAttempt(quiz, userId, { attemptId: started.id });
+    it.each(['topic', 'mixed', 'exam'] as const)(
+        'keeps the view around the screen of a running %s attempt',
+        async (mode) => {
+            const userId = await signIn();
+            const started = await startAttempt(quiz, userId, {
+                mode,
+                topicSlug: mode === 'topic' ? 'development-topic' : undefined,
+                limit: 2,
+            });
 
-        const { frame } = await openPage(started.id);
+            const { view } = await openPage(started.id);
 
-        expect(frame.type).toBe(AppShell);
-        expect(frame.props.user).toMatchObject({ name: 'Ada Lovelace' });
-    });
+            expect(view.type).toBe(AttemptView);
+        },
+    );
 
     it('shows the not-found page for an attempt that does not exist', async () => {
         await signIn();

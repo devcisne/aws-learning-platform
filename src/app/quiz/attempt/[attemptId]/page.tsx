@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
 import { AppShell } from '@/components/app-shell/app-shell';
+import { studyTitle } from '@/lib/exam-code';
 import { toActionResult } from '@/server/action-result';
 import { requireUser } from '@/server/auth/request-session';
+import { getCatalog } from '@/server/content/current-catalog';
 import { quizDeps } from '@/server/quiz/quiz-deps';
 import { readAttempt } from '@/server/quiz/read';
 import { AttemptView } from './attempt-view';
@@ -30,17 +32,20 @@ const QuizAttemptPage = async ({ params }: QuizAttemptPageProps): Promise<JSX.El
     }
     const attempt = result.data;
 
-    // An attempt that has ended shows its summary, never a question, and only the questions need the browser.
+    // The page picks the shell. A running attempt is the screen with the questions, which brings its own shell: the
+    // focus shell of a practice quiz or the exam panel (design §3). An attempt that has ended is its summary in the
+    // shell with the sidebar. `AttemptView` wraps whichever it is, so it is still there when a running attempt turns
+    // into a finished one and can move focus to the summary's heading.
     return (
-        <AppShell user={user}>
-            <AttemptView running={attempt.status === 'in_progress'}>
-                {attempt.status === 'completed' ? (
+        <AttemptView running={attempt.status === 'in_progress'}>
+            {attempt.status === 'completed' ? (
+                <AppShell user={user}>
                     <QuizSummary attempt={attempt} />
-                ) : (
-                    <QuizAttemptClient attempt={attempt} />
-                )}
-            </AttemptView>
-        </AppShell>
+                </AppShell>
+            ) : (
+                <QuizAttemptClient attempt={attempt} appName={studyTitle(getCatalog().exam.code)} />
+            )}
+        </AttemptView>
     );
 };
 

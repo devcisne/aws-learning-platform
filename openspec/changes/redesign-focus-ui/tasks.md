@@ -17,14 +17,14 @@ Each group is delegated separately and reviewed before the next starts. "Gate" m
 
 ## 3. Quiz and exam
 
-- [ ] 3.1 Build `FocusShell` and the practice question screen with the action bar; verify focus still moves to the question and the feedback
-- [ ] 3.2 Write failing tests for the question list statuses, jumping with an unsaved selection kept, the confirmation counts, cancelling, and the automatic finish while the dialog is open; then build `ExamShell`
-- [ ] 3.3 Rebuild the summary with folded correct answers; verify focus moves to its heading when an attempt ends and not when a finished one is opened
-- [ ] 3.4 Gate for group 3
+- [x] 3.1 Build `FocusShell` and the practice question screen with the action bar; verify focus still moves to the question and the feedback
+- [x] 3.2 Write failing tests for the question list statuses, jumping with an unsaved selection kept, the confirmation counts, cancelling, and the automatic finish while the dialog is open; then build `ExamShell`
+- [x] 3.3 Rebuild the summary with folded correct answers; verify focus moves to its heading when an attempt ends and not when a finished one is opened
+- [x] 3.4 Gate for group 3
 
 ## 4. Finish
 
-- [ ] 4.1 Remove unused components, palette classes and styles; verify a search finds no Tailwind palette color or `dark:` variant in `src`
+- [x] 4.1 Remove unused components, palette classes and styles; verify a search finds no Tailwind palette color or `dark:` variant in `src`
 - [ ] 4.2 Independent review of the branch for accessibility, conventions and leftovers; verify each finding is fixed or listed for the owner
 - [ ] 4.3 Compare every scenario of this change with a test or a recorded browser check, and update README; verify none is uncovered
 - [ ] 4.4 Gate for group 4: `pnpm check`, `pnpm audit --prod`, `openspec validate --all --strict`
