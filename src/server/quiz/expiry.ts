@@ -5,7 +5,7 @@ import type { AttemptRow } from './attempt-store';
 import type { FinishReason } from './attempt-values';
 import type { AttemptDeps } from './types';
 
-// Real DVA-C02: 130 minutes for 65 questions.
+// Real DVA-C03: 130 minutes for 65 questions.
 export const SECONDS_PER_EXAM_QUESTION = 120;
 
 // Absorbs network latency for answers sent in the last moments before the deadline.

@@ -3,20 +3,25 @@ import type { ContentFiles, Question } from './schemas';
 // Small valid content for tests: one domain, one topic, one lesson and no questions.
 export const baseContent = (): ContentFiles => ({
     blueprint: {
-        examCode: 'dva-c02',
+        examCode: 'dva-c03',
         guide: {
-            url: 'https://example.com/guide.pdf',
-            version: '1.3',
-            sha256: 'g',
-            fetchedAt: '2026-11-12T00:00:00.000Z',
+            url: 'https://example.com/guide.html',
+            fetchedAt: '2026-12-25',
+            pages: [{ url: 'https://example.com/guide.md', sha256: 'g' }],
         },
         domains: [
             {
                 slug: 'development-with-aws-services',
                 title: 'Development with AWS Services',
-                weightPercent: 32,
+                weightPercent: 30,
                 sortOrder: 1,
-                taskStatements: [{ id: '1.2', text: 'Develop code for AWS Lambda.', knowledge: [], skills: [] }],
+                taskStatements: [
+                    {
+                        id: '1.2',
+                        text: 'Develop code for AWS Lambda.',
+                        skills: [{ id: '1.2.2', text: 'Configure Lambda functions.' }],
+                    },
+                ],
             },
         ],
     },

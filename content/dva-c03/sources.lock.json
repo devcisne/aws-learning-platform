@@ -1,0 +1,404 @@
+{
+  "apigateway-lambda-proxy-integration": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.md",
+    "fetchedAt": "2026-12-25T22:25:10.819Z",
+    "etag": "\"BB1OwzcVTBIW2jEVxFuJAfLG60k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:54 GMT",
+    "sections": {
+      "lambda-proxy-integrations-in-api-gateway": "143947cbb2e8cc3416f2be93c8105fb24edceee7b39374684e0afe12011047ef",
+      "api-gateway-create-api-as-simple-proxy": "b8f8d67d58966ae54d3bda8fa0154be02727296e50b51e756cf807be7677873e",
+      "apigateway-multivalue-headers-and-parameters": "f16aff6667299e5577375bd8c70c074da63e53bfe33d7f89838a31de94dbbfba",
+      "api-gateway-simple-proxy-for-lambda-input-format": "d5544753aaff2e85da800dd609c2d76dc184cf6c68f46fb714a98183ee71a44e",
+      "api-gateway-simple-proxy-for-lambda-output-format": "7aa904c68d48d31afde0b9aa00749c4c83ae6fee3e1da24e47f7b6811c3bfa46"
+    }
+  },
+  "iam-policy-evaluation-deny-allow": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.md",
+    "fetchedAt": "2026-12-25T22:25:12.828Z",
+    "etag": "\"5VZW9SyF/FimkzHpPfLFp3bXX/c=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "how-aws-enforcement-code-logic-evaluates-requests-to-allow-or-deny-access": "d365be48858c55fd64a52a5a7bf47bfe53de135d96f2549a96aa161944b91b91"
+    }
+  },
+  "iam-policy-evaluation-logic": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.md",
+    "fetchedAt": "2026-12-25T22:25:11.818Z",
+    "etag": "\"HpC+FqSkQyfS+2+okLaX9L9zxFs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:51 GMT",
+    "sections": {
+      "policy-evaluation-logic": "829288e361f108d298b1bb5805858d1b24e77331c7c1c552ffd6c18f31956e70",
+      "policy-eval-basics-id-rdp": "2185ce5f13b6664175882dfe3612b08b525342f69b4c94fecd8ac3389e1ae62a",
+      "policy-eval-basics-id-bound": "3abbb6ebe7f27956bedb98fdfcc95bf0e450e6df5c0ff19e005a40c0cd4096f5",
+      "policy-eval-basics-id-scp": "79afec4a58c0fa8cac24ddcba7548d05d420618015353239f03799241ff57e96"
+    }
+  },
+  "lambda-best-practices": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.md",
+    "fetchedAt": "2026-12-25T22:26:06.762Z",
+    "etag": "\"tAufbH8bQvG6eApGKPwMnAxpYKM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "best-practices-for-working-with-aws-lambda-event-functions": "5110c1861028a741b9ba31e2b00550f06c5b901c6dd20dda35890d625377ff74",
+      "function-code": "f692bc7792024d3819fb2bf6a6f4693ab3a182e48abd25cd38d4b049d0f65f73",
+      "function-configuration": "be8f42bea415a7ba0ed103ea9b0c3428885b2721ab1f07e8b8c416f92eed8937",
+      "function-scalability": "725eea89e58fcbff7c2b77e5b3a4c045049e34dfd89648f400cf522950a945b8",
+      "alarming-metrics": "2693c608412a01877a63b1fc87aa3be4116698f3444de9ece8bfd405c1ea651b",
+      "stream-events": "21bdf7ec47ca41c4903f92e295923cfe3c6fbbae084673ee4f46e7521ee316ab",
+      "security-best-practices": "65e1181a01f13365abb1df1ed544b4f6707938797c66b464f634df8175dd3179"
+    }
+  },
+  "lambda-concurrency": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.md",
+    "fetchedAt": "2026-12-25T22:26:14.779Z",
+    "etag": "\"mBdh5VcbjOvPbEsTefcQjsvdBxc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "understanding-lambda-event-function-scaling": "4cf2f52b5a24d78ec39dcc59dfb06acf2cba841374cb645dda827dee5c2dfcd6",
+      "understanding-concurrency": "4ab3d19a5103f9e1579f23a2b9e5e1b924a58ba803a5b961318ad84e20c071ba",
+      "calculating-concurrency": "c93b1b53b9de439e264f3a33848f6e80bb8c2fd0852c754c172bfe9e62d8e1d6",
+      "concurrency-test": "7345d04c3ed5302792ddf46b3f1b08f9883bf4b79a9907e026ce3486cd8010ad",
+      "concurrency-test-answer": "0686ba205f9a69406a531a771e67816ef33e54d6f80def30547d0b1d48a43826",
+      "reserved-and-provisioned": "58492b913ed9605700a22c77e534aa30062b2b4debafef2e13a1819813c75577",
+      "reserved-concurrency-concept": "c1b14d3955c3446c33f5158eb3771e80bd8e8abf0913f9c1af8e01c5e40d92db",
+      "provisioned-concurrency-concept": "e07e1ef058f888cc6a3cad35f3bf0dd9934e442c5fa259d5e0590650984b2dd2",
+      "allocating-provisioned-concurrency": "c951db73dc72b6982b61e0191b3359d4d386ea4233b5c2e7f426e0a9b8e2f523",
+      "comparing-reserved-provisioned": "8e2d7b1bc41587dbb3932771f6b45b393a7454de23f7eb96e47d00d5e48d815d",
+      "concurrency-vs-requests-per-second": "6cff4eabead32434379145e7319630ad069d3278ae1d6e3de12afead8a27a0ba",
+      "concurrency-test-2": "28f866adbbb006ce3c72b5027de247dd267fe191c522e80968e6751bd56af0ba",
+      "concurrency-test-2-answer": "660163c31fe2009064fa257fabac0f3b1ec946f0e8152d7db6d5d52aae19559f",
+      "concurrency-quotas": "97ea588f2d9020d300ce54d4680dd2453f5c373668e9af78716a9c653b2117d4"
+    }
+  },
+  "lambda-configuration-envvars": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.md",
+    "fetchedAt": "2026-12-25T22:26:09.764Z",
+    "etag": "\"f+lQZbcYD/oZk1O9iX+QT7eBQWc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:20 GMT",
+    "sections": {
+      "working-with-lambda-environment-variables": "abc3d34105899b7175e945297e19f29d8d7d07caceca341231a3477dca7dcc51",
+      "create-environment-variables": "16e7a1351f87fa705ab73471a0f75e6b898a539563bb03d542563cd1911064de",
+      "console": "e5d45b632dc5a0e52031f045f955e35e6aea80bd09721acd605d8c746b8b6296",
+      "aws-cli": "99d9637ab3bd485ac961d44e2868f245fbcda3ee11c6f6c669cccea2aed2ca5d",
+      "aws-sam": "e83ab72337d76d8654e354f254086bb996534813c8f9c39994f33aa02d46908c",
+      "aws-sdks": "7bcc71c53df8f43bec591a720a5505b6b9d434c5d861fa3aa54a86935cba905c",
+      "configuration-envvars-example": "76eb42b4d78dac3389aa73467a1676507d38277c942e2ce6d93de6812e1800ff",
+      "python": "b4078ae7167ec7f3bb39528ce9f67e6ac48963c50926f8746fb2b916ab8c718c",
+      "node-js-es-module-format": "57cb27dcdd17c063ea48839fd1146a7d3a2f440022d820007ac953ed48b852f2",
+      "retrieve-environment-variables": "4ee976a8b0df6c12cd4e22b3f9c550379441a715c39a481a19c904043174f48e",
+      "node-js": "671d752cf9c2c5b894adf11bd9b22eae83be9863af971ec5db3aeb2c04997e6e",
+      "python-2": "f18856534e3067283a1848e88abd2bdc4942889b95255eb6936aab1b860555db",
+      "ruby": "b6fae0d85a8df4821eaea30d9a078c9c3832ebfaa92e80dd764176623b93eec2",
+      "java": "fe6a196ebf468c70df8cfc4a25e9acf036905350555b19ec54b7b02c6306f29b",
+      "go": "8496e40cc13c7d2149cb4f74c3bbec142de87d25f6c1ce9a9936287cebbb72f3",
+      "c": "8e72aac5f3ea28b8736eedb4642f67d67931f53c8260a14201a87b4dc23557da",
+      "powershell": "a6fcfcf6ecd37f95dc75a026dec16aa77475c54cbf6266a4c22104671e4b5f90",
+      "configuration-envvars-runtime": "7d932a53c9824b34b2ef831a4f06e0147573859696238fd7f8925df7d06c8f28"
+    }
+  },
+  "lambda-configuration-envvars-encryption": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.md",
+    "fetchedAt": "2026-12-25T22:26:10.766Z",
+    "etag": "\"ENh7dYxioOlK0t8pDpfqCJ3m+Mg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:17 GMT",
+    "sections": {
+      "securing-lambda-environment-variables": "ac974ed10887dee86b5a8cd02cf70c626b10c112923c55cd9e5778130f20bdc7",
+      "managing-permissions-to-your-server-side-encryption-key": "ebe3f910f69b73f1ff65a472a1f6c81cbf340bd266bfabb2f0b7bd09acee230e",
+      "json": "e22f72d0866731c58454fd2e11a38e078924a03c8f94fde264eb35622456f799"
+    }
+  },
+  "lambda-configuration-memory": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.md",
+    "fetchedAt": "2026-12-25T22:26:07.774Z",
+    "etag": "\"E3OJ7yNT9qJ5HLTBXcya+zA5Mfs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "configure-lambda-event-function-memory": "f160edc226726842fc8c8bbecfc60b8f1ceeeaa8f2f28ae1df5473c817de179c",
+      "configuration-memory-use-cases": "1480f2a8f7fdedb5275b4d04e3f0ee918b41d0da4dbee303fb0d13459ba18072",
+      "configuration-memory-console": "349d46fb21465b8b4f3cf782b32e799eb7105b002bb80c8e98b211fbde8a5a06",
+      "configuration-memory-cli": "052763419048a029a620643df7f02be78ae3bb0b661f8f6d881cf612c190d379",
+      "configuration-memory-sam": "d8f4f87190be9302e91cd9746cedd92a213a1db2c72735bee51111439b256ee2",
+      "configuration-memory-optimization-accept": "46719324f7e4dfbd4113a533b637c18c75c13a2af21f27aed72519095f4a5caf"
+    }
+  },
+  "lambda-configuration-timeout": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.md",
+    "fetchedAt": "2026-12-25T22:26:08.948Z",
+    "etag": "\"8LU4NuMotZrBJTo6y1X5r4msMcY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "configure-lambda-event-function-timeout": "b7a2675aa1c88e40e16a4b202be70767b25a30a3190e452f9bb1430e17adecfd",
+      "configuration-timeout-use-cases": "545688f5616658a57a71733c9d7c5e3519ce6e1f4c7ed0f064fe6b441a475a4d",
+      "configuration-timeout-console": "729be1c8b3e7d021ab8f0a3f83d0c5a9e558f9d45484d2eb4b7da075609708a7",
+      "configuration-timeout-cli": "9c90fb51034948f1c545279bcffe8a90529df53520f5740404e29f536082c7f0",
+      "configuration-timeout-sam": "bb81397b4cec36bd61c2e5a51f6918938171efae4392ea5890862ba9547b1cfe"
+    }
+  },
+  "lambda-ephemeral-storage": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.md",
+    "fetchedAt": "2026-12-25T22:26:11.760Z",
+    "etag": "\"XvYCIcMxif/sloxrNKqLRP4vU60=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:26 GMT",
+    "sections": {
+      "configure-ephemeral-storage-for-lambda-event-functions": "23a0c65097a36dcd46c30e3834a2fd69013db4d18deed8c2d34f71bd81dcea5e",
+      "configuration-ephemeral-storage-use-cases": "d64f66c492539412baef09e37f881b6c9f2d4852f887c70bad83306bd5668438",
+      "configuration-ephemeral-storage-console": "c0431d16d1b2e0ca4b5052a5caec7eed8196fb2efa7cb75c2df0c969f5f38306",
+      "configuration-ephemeral-storage-cli": "61934a3e8ea01fbdf9d9b8e0820dd1243d7dea991699e7b1731a08a6e6b571b3",
+      "configuration-ephemeral-storage-sam": "d97e87c5f01ce2977965c7a81c757373e44db1b2e3f4a3c0925456bf2544b40e"
+    }
+  },
+  "lambda-execution-environment": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.md",
+    "fetchedAt": "2026-12-25T22:25:09.006Z",
+    "etag": "\"A8kwcRn5D444tfPzPY/eB7QetdE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "understanding-the-lambda-execution-environment-lifecycle": "089bd2e9f20e45abf5c51ef41ca1cff6302a95104f6a55bef50e8376345719c0",
+      "runtimes-lifecycle": "682286a9f2058a400da015005c69d89d937f1b60b40f7bdf7706f294c0df205b",
+      "runtimes-lifecycle-ib": "fcd3e2e1c801a590e38b03ff1fbcbacab67ce9262ca9cf13199054de47c03184",
+      "runtimes-lifecycle-init-errors": "8664258fbb9d015c69507b391bf6ce80d8677e8ec4ccab8917de01d25734c722",
+      "runtimes-lifecycle-restore": "33ca610f295c10e0af235e81e9f997997e99e3aa616131a61e370792b0c1e45a",
+      "runtimes-lifecycle-restore-errors": "2b22d43ea1d32e54b2b1bf4fe9d16d9c7c5e850a9169b9f7ba1a7ad95d3345a5",
+      "runtimes-lifecycle-invoke": "480d4a019265882ceba78a5f488b55d9994a40fdf9d686b06d270943065995bd",
+      "runtimes-lifecycle-invoke-with-errors": "6d4b9b7b4dbe3249c0ca0f826b869239b3fd46fcd1e44b798660d3488cc929c1",
+      "runtimes-lifecycle-shutdown": "1c0e1382076638996fd43dce4cb96a2675de07bd8058388f7868bdb1b27e40e6",
+      "cold-start-latency": "31e054f33753289522ebf3c2ca9b421e9136ae31941ccf430f472ba4862478c8",
+      "cold-starts-pc": "53d5e69e047b44aa83c92ccfaea556879a8b2c6786e1711fae722783063f9357",
+      "static-initialization": "3147fee5024904ff1a819bf0f59413fafe058a6486b4b2ef1797b1f69ad703b4"
+    }
+  },
+  "lambda-execution-role": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.md",
+    "fetchedAt": "2026-12-25T22:26:19.770Z",
+    "etag": "\"LKkD6tGtP6KRxv4O0S65o+4JaaI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "defining-lambda-event-function-permissions-with-an-execution-role": "6a711ff66b9e34eda33cc1b0cae756712d4ce4c7401beeda150e435a3927909d",
+      "permissions-executionrole-console": "b1ff30cf7a934958d8ae8dd0f959f915d688cc5df16a825d1a2d0cf148c11123",
+      "permissions-executionrole-api": "f7166ced1d1cebd77c564b2f1df6529d6d237d5358d91fd13340f99ed6a10d57",
+      "json": "2f76b52a358a311bab5829b6ea2abf507b3b915c840fbfead9ae1636a6c3a95b",
+      "permissions-executionrole-least-privilege": "f75c7900ecf857fc5d24d3dc819e128751bd349b7fed0cef1e7fcbca95abf166"
+    }
+  },
+  "lambda-how-it-runs-code": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/concepts-how-lambda-runs-code.md",
+    "fetchedAt": "2026-12-25T22:26:04.756Z",
+    "etag": "\"begtv3GerbUrUBohBLp/x1lcW5g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "running-code-with-lambda": "6ee09d921c7fb19592ef08532796c173b1ee1da22a7f93439e75cfead844eb30",
+      "concepts-progmodel-overview": "a99495994911932cc76b0271776860bf69029899bd801a5dd2558781cc8e1440",
+      "concepts-exec-env-overview": "642335c142bf1e2fb93ed78f8c38479ed2480a242612b4c66b7a863920a94311"
+    }
+  },
+  "lambda-layers": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.md",
+    "fetchedAt": "2026-12-25T22:26:12.945Z",
+    "etag": "\"f6lhk14yJuDoADL+ofkCCIw24iY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "managing-lambda-event-function-dependencies-with-layers": "ef7b01c6594ecb478991dc8960dd2f5d19ff2f85772be77da03ae6ae9839e899",
+      "layers-when-to-use": "3efbd37be3fa40ba05c081ed705b309724cf328392106d25d320875d53e8950e",
+      "lambda-layer-versions": "30dedcf05335b5dea951fdf6434f6f728466ac1de922be139d20a9430eae0926",
+      "lambda-layers-overview": "6ebf780378bc01392c7bee6a260151712e8ae62a8503ca9b4788bb88616c5ae2"
+    }
+  },
+  "lambda-programming-model": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/foundation-progmodel.md",
+    "fetchedAt": "2026-12-25T22:26:05.761Z",
+    "etag": "\"Cn3dc5sH+m3X8kfqOVGNx2KaE3k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:25 GMT",
+    "sections": {
+      "understanding-the-lambda-programming-model": "c4e069397c59f1b97b4b045ff88bb54dce79d41440ca3b57cdd9969f7704d1ae"
+    }
+  },
+  "lambda-provisioned-concurrency": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.md",
+    "fetchedAt": "2026-12-25T22:26:16.777Z",
+    "etag": "\"qjU6B7qEoEoUuQduvsjqeEk2S7A=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:18 GMT",
+    "sections": {
+      "configuring-provisioned-concurrency-for-an-event-function": "5042dea9cef84a0cf9427516847e2a16a6c4bfcb5db2e0a485ef71c585a5bb9c",
+      "configuring-provisioned-concurrency": "f15c1d476bd003596d7c5fa4a1e84815d7fef5146e9f288143273f476cd7a513",
+      "estimating-provisioned-concurrency": "acc1d7da4842451ab24f7743db746bd74e66eedcebc8ea2d4bbd7102584b605a",
+      "optimizing-latency": "2279b70a9efe0c5cc79ccd5d40718fe1e623d83178de789e2d9f8e10b6cfbb1c",
+      "pc-environment-variables": "a17e2e2616897b8771a13a25bd01159a6ee64186e0eb59221011e6859761f9ab",
+      "pc-logging-behavior": "0859c41fa6327dc2383ac40af4633176c6d9b17eefc18e3f20ff743db5aee54c",
+      "managing-provisioned-concurency": "ef5cf9334a91faf1eae4c5947dfc77c3c41447dc5498f6531219ab2b48142a01",
+      "managing-provisioned-concurrency-scheduling": "552d3ba3e0c83293af69570664d323a8c91fef5e1204b4fe88fade9126768d6c",
+      "managing-provisioned-concurrency-targeting": "02deb2d553c7cc25ec872787c9b5d95a699f2575d438317e38a751a963bac7a3"
+    }
+  },
+  "lambda-quotas": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.md",
+    "fetchedAt": "2026-12-25T22:26:13.780Z",
+    "etag": "\"On8EsMHwd1IQQZXauUKWhcvogqM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:23 GMT",
+    "sections": {
+      "lambda-quotas": "fe6c755fd15e392287db96a31f25b0206ec8122c606e5c574fbb3ad0ef1db5bc",
+      "compute-and-storage": "a765f3b6ded70ce6f471dfe633fb6ea378c4ebe7201abfe1d624a759a8c69847",
+      "function-configuration-deployment-and-execution": "f5cb030e22960cb50183cf52ddf9a6e036afc732f6007f780b5b32ba4e02511b",
+      "api-requests": "5a22209c391342c8d11e66c2e78dba95fa9b6d13a007249effb75d902fd5a062",
+      "durable-functions-quotas": "e21ea29d129c7af6b79bf952d032da63cfdcdd7f8c12ca95ee9ce05106ea2b4d",
+      "microvms-quotas": "66dc0458e145cb6d922943c3b99d22a8af10e3dcf7f9fb7444cb876e3555ef64",
+      "microvms-quotas-compute": "2657dbfd91bc2d9827cc77bc4f905deead7f2d856198ba39d6dd711d39cf7aab",
+      "microvms-quotas-images": "8e0c675f6fcdc01aefe33bf28e7fe7f9547c03be0177bd64ba002620c71f8631",
+      "microvms-quotas-throughput": "0e571b272ff19941c226c270dfbf59c1c0ff4f29b26e19e16a8311f5db0efd63",
+      "microvms-quotas-api": "cc9930ea52cc36ce064024d6b8e8f9e63ffe8d8c60d52bdf667c765d8fa4cf7e",
+      "web-functions-quotas": "b6d1accd0b7d8ab632ccf09d96ce952cc598abd40812e2f1916e1db57729dd8a",
+      "web-functions-quotas-execution": "474334fec639893c16d00b2a6aa7e7834dc2911284d445e9f9d1bfe8af86531f",
+      "web-functions-quotas-endpoint": "6119582377eb10f3c8a087385b0f80f2801e027b07a7a4d9142d952b97a365e7",
+      "web-functions-quotas-account": "a01d945c69861a45631a9b657a3ee625ce04e2a6c8cc7487df1968018e2b8c0f",
+      "web-functions-quotas-networking": "a963eab27a3188ffdb0ab69e6da923c3ca0bd88a4da3bc6e8fac5f5cb31e42cf",
+      "cmr-quotas": "1989fc4a7bfa23308640c4982ab48c349ce32d29c78bfdab3e0a838c5bf152ee",
+      "quotas-other-services": "fe4dad26514479b9f9fd02e49ea674863e15707a12c079dc90206d2661f6eca5"
+    }
+  },
+  "lambda-reserved-concurrency": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.md",
+    "fetchedAt": "2026-12-25T22:26:15.768Z",
+    "etag": "\"NYVc4pzujvOosHBsU2+t8F079Eg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "configuring-reserved-concurrency-for-an-event-function": "8632dd31a9c9a4addbf55ac78c411d03a04f1572e709fa4a0001f8513cce45ef",
+      "configuring-concurrency-reserved": "83479161c6d54b44de05a93f7ae9ab68866e8bfef5d40d33c08e7c63263ae92d",
+      "estimating-reserved-concurrency": "8799975eebb431bf049fe05832b1418a77ad167ced76435eb2eea3c89c43d2a8"
+    }
+  },
+  "lambda-resource-based-policies": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.md",
+    "fetchedAt": "2026-12-25T22:26:20.798Z",
+    "etag": "\"cyjEFSCfTvJHYjxIMbIHGEuC1+Y=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "working-with-resource-based-policies-in-lambda": "f8e4b0d8dfa7070a2b2a14f184d6f95c57c0a223e7dc1c7edf4a85feef91c756",
+      "access-control-resource-based-add": "20ac00feb57312df8dc049744e2e9d5e73f345319a4fc0b6dbaee0684cbbba31",
+      "access-control-resource-based-permissions": "b49dd5d04ae70ab6f832b7ea831075c9b387b097d24f3970105c2ce09b49b141",
+      "console": "d396767ebd4190d9685c17641d4cde8108d97dfcc0e9ece387cad239fdd60728",
+      "aws-cli": "db392b941620aeb5b0a7eb96933abc17b9c81ee9ddcc2a0236038d1fa7aaa0a5",
+      "lambda-apis": "49a63dece8d8f5e20105139cd4726e2d02ef13c6470b0cfb78cb6f2f4a4ff226",
+      "access-control-resource-based-async": "eb70549baca555c3714defd2f7e369dd6885e6af25411b9bdaa4e3fa6f062737",
+      "access-control-resource-based-view": "1b7b3228d814eaf2946f019e690029a5442e82064601c0deb1e8b5671c311802",
+      "console-2": "3a9939e11aea7becb84a72587a2ee3c426c84727ba1cf4479fcde7da670e958e",
+      "aws-cli-2": "0e08dc9919b70dae25394df35132307121de44e8f369ca20ae56bbca6a5b6b5f",
+      "lambda-apis-2": "8a87328a3b332788f54effb1612b4f2fb93afad931f649a83edf5bf4db8e3fe8",
+      "access-control-resource-based-delete": "cd3a9a82ccaa6e6fbe65b9ca34b461fbc822ce54b63efaa3074fc72b43c95772",
+      "console-3": "2cacd3be1e9c81d532cfff2c8d245a8c8e4a514424ce17e52732bddb8e2025ea",
+      "aws-cli-3": "7cb0fd22707f36ee1fe3f0b3c8b00bcd137c88848c8a12274a930d722c4b14e3",
+      "lambda-apis-3": "40ca3be11c67fe9a45bd301843aae5ceb7dc40a52535261f2435de26ce65cfd3",
+      "access-control-resource-based-update": "ade8bae3cfbeeebca27f22dbf04526b6a8b0486f9165f730392f4d4bee1856d1",
+      "access-control-resource-based-security": "ab67857660dff280fef0c095ec7f4b7019ddf8bafb6aa46a430ed61291d3a850",
+      "access-control-resource-based-examples": "d2dd4cf4df828c346eb9d9b680c236f8c94cd43fa7037b9a43a3555429f1c616",
+      "permissions-resource-api": "42d56633a6ca6a6db4baec1487aac4139cea2f9360dbcb7388daeb1a1fad15d2"
+    }
+  },
+  "lambda-scaling-behavior": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.md",
+    "fetchedAt": "2026-12-25T22:26:17.767Z",
+    "etag": "\"iVAFj22TlN98O+Up9ptRCnhKdcE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "event-function-scaling-behavior": "61dea6671d23f6d4d937f6901ba27354c1980150b00a7dd7a04a3e8a5e8bc237",
+      "scaling-rate": "89d8a1c4acc067ada204156284366fd4eab949996506f0bded0b96df0e2f22d7"
+    }
+  },
+  "lambda-snapstart": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.md",
+    "fetchedAt": "2026-12-25T22:26:18.961Z",
+    "etag": "\"ZTlfUFSiDl8O5JnmlLW4YdK+8KM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "improving-startup-performance-with-lambda-snapstart": "ee9f2a2af81eea0911bb02f8f672fb0e11ce9ba6c63e4a2c998d79dbf4c42e53",
+      "snapstart-use-cases": "be02a27b391180979590ee8a8380671453733d3338517a623db0f40e645471c4",
+      "snapstart-runtimes": "75127221faa64c974e97602647209006e85d27f8e3e9d59bb0de0d39b9536097",
+      "snapstart-supported-regions": "74c0bfde3bfa15a4e659db3ed2add74adc652e6ea9e16066d07f1d8652482a96",
+      "snapstart-compatibility": "00fe8274eae9e382f144be1384d0d36eb37cb281153f009b5aa4715859a320b6",
+      "snapstart-pricing": "19ba043ad2b4e79161eb38162dffc5a75531808d7afe2bf7214d383274cfabaf"
+    }
+  },
+  "lambda-vpc": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.md",
+    "fetchedAt": "2026-12-25T22:26:21.776Z",
+    "etag": "\"1Vtm8fLuEy+5cBApQUWXvCkBhF0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "giving-lambda-event-functions-access-to-resources-in-an-amazon-vpc": "7aba69ec80e87b77ff094007d6a46a7c72d25cc11c90ace600631e5e8cdb9dc9",
+      "configuration-vpc-permissions": "08dffffbea043024580501486d88e055f3381dfb9346bc0d5b63e65e56b644a2",
+      "configuration-vpc-attaching": "267d92fe8f83c2f0608974a2deccebd4cac4291b0b8a3c7af2b1ac77dc3e0ca3",
+      "lambda-console": "5760b1a17aa56ab42d378a0d2270c137ffd38ebe3a9fb1f2524a1c8acab001c5",
+      "aws-cli": "428f0f70bb261f36d14b2b7a973f1f852841a4d4b4d01ea3fecc319eebd898a8",
+      "aws-sam": "165774bbe13caf9e6ca86356a9a01692959b020b58ed4889cd42418f1484a42c",
+      "configuration-vpc-internet-access": "45793f6024131506551d06eb01d5bb9ec28e5ea075b0cab189d01a2ee4c27196",
+      "configuration-vpc-ipv6": "4aba9dd89bc97ee375cd1fbd3a57ece2f06224e87ed9073dc757035b4659b696",
+      "configuration-vpc-best-practice": "d263b24c06faf09781cf871a2ef721ca9675db82eda620376451c34eda55cbe7",
+      "configuration-vpc-best-practice-security": "ae4833698fbefc27729642d3e6888c4e596a952f6f07cf3660558cc9643bc04f",
+      "json": "afde9fbefa0bafe89435365b7e1112e6eee8b01d65f0f60849e4a048c9f093b3",
+      "configuration-vpc-best-practice-performance": "235856c92612b3d39d01210b3bb527ffce4177bf46977de0686b6ea8cef747d8",
+      "configuration-vpc-enis": "ba1a0ef7dd0d15ac1f46bfb45771d9607e91d6c835a9d16a97aa81027cb2c84a",
+      "vpc-conditions": "cd0edbe5982f77476339696aeeed93ec269dfc8ce2fe7c915025112b64e3e8cb",
+      "vpc-condition-examples": "8b387af61b6074b84d2b1c9fc722cedb87a131208debb2603f16ff6f55d65bc7",
+      "vpc-condition-example-1": "b0cc51530af5c8012bab930f7463dfa8a239df96ebc171534d277d19dbac7c74",
+      "json-2": "ab9dacded9defcaf32ed305ffe99a26544b7eccde2c60b7ecf8228b1acded4f9",
+      "vpc-condition-example-2": "526c1c32bcf6e7ffa7741ad4b276929fb183b53e4d9f39652a46e79ebb87fe9b",
+      "json-3": "0f327da6747f8619b4cd29d6a5365ec5c00482a237d1c17b6f104c8579c82ed0",
+      "vpc-condition-example-3": "c4366d1bccc071cd69cf256b231fb12a45a85daeef16842be27afc414aa024be",
+      "json-4": "fd20caa3629bc3d2a50c9365dabd58be3cbf73e4305c8db8c681aa6521afb60b",
+      "vpc-tutorials": "56d856c54dbe78c2e696809e89763644acc71dd19f9e725af46e9c2a6248e31e"
+    }
+  },
+  "lambda-vpc-endpoints": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-endpoints.md",
+    "fetchedAt": "2026-12-25T22:26:23.783Z",
+    "etag": "\"X938bJs3TBO/5VciSqWQwP038UY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "connecting-inbound-interface-vpc-endpoints-for-lambda": "2693d76020dff42df3bb2f38c3f45b010ee0e1c6d90da904b8bb205d8c7ed258",
+      "vpc-endpoint-considerations": "ef99fb767479d757622d4808326c2c9292782bb46c6e0a36c5fb9fbcf888c6a1",
+      "vpc-endpoint-considerations-keepalive": "0179205a6057abbf156139db660eb86a315cb9089d8b5ecc91deeedbb1c55287",
+      "vpc-endpoint-considerations-billing": "c7d7396e5500ee1d888b46ab498d8b57a10545307c5db746b80b9642ab717f9f",
+      "vpc-endpoint-considerations-peering": "80520f2a51b1460be91c7756197bef2af4af726ac50bf89c32e37ee27bf0dfd1",
+      "vpc-endpoint-create": "06c90ff693203044657cea6da5fdd6c3a6caaeefd8bb0338fc0bb412521ff942",
+      "vpc-endpoint-policy": "8ac31cfa99d7c22b851ff8e55e6fb2685a2d204195df721cb1d5b434b8194c1e"
+    }
+  },
+  "lambda-vpc-internet": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.md",
+    "fetchedAt": "2026-12-25T22:26:22.776Z",
+    "etag": "\"pRgY5quk9weJdiVpdxJXEh2jaNk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "enable-internet-access-for-vpc-connected-lambda-event-functions": "523a14f6e35809763411fc897c418764e1e54c396bcc9796e5599c7ec827d1b7",
+      "new-vpc": "18249c2a4b1ab35b67d97697ff441b67397c1f6a7da497c60b2d6ff3012ef2d9",
+      "create-vpc-internet": "2a87d264f84f0cdcb13048b68fe5726e146617180ce492e139968bed2f7ed012",
+      "vpc-function-internet-create": "d0b44cdbe0cdf4daf50c77d96b12871a5ba33dcfa4454eb75aa43fb9a27894ca",
+      "vpc-function-internet-test": "282d3a073427ff6fcafee316defe4f70ccc342c8cb65e244e25d7ae11c3a49cf",
+      "node-js": "24bdf9979efe41c72fc14b509caf3ff642ce22ffd3e30b88dff09d5db2d8b21f",
+      "python": "d45e102fe9186ad3a6bf1117f36ef16b1f26771b3df88f7a5bbf723b39291f78",
+      "existing-vpc": "dc83b7cdffed357c5578683d0a1673c5cfe870a1b5616e9ec742b7d99ce83b27",
+      "vpc-internet-routes": "b0436edcd8ce90025b2fa91f3dbff4e47130062a3092f74af9bfbb2d0c874866",
+      "create-route-table": "769abf2da4582a91fa2400eded866c240cf499feacbe6fd2d3a2ea333276edef",
+      "create-igw": "5fcfff3c64495c93e0a77f1c115ff80595224b623bb5f4f5a36d111329b42b8c",
+      "create-nat-gateway": "b0ad68bae9aba129a725876887e6827d18e14323241a776a774bf2de2aa9a81a",
+      "create-egress-gateway": "a45b09d5c3c11b6804fbbde02a154740cd71589aa726a23c14ab09fe61f6bee6",
+      "vpc-function-internet-create-existing": "d0b44cdbe0cdf4daf50c77d96b12871a5ba33dcfa4454eb75aa43fb9a27894ca",
+      "vpc-function-internet-test-existing": "282d3a073427ff6fcafee316defe4f70ccc342c8cb65e244e25d7ae11c3a49cf",
+      "node-js-2": "24bdf9979efe41c72fc14b509caf3ff642ce22ffd3e30b88dff09d5db2d8b21f",
+      "python-2": "d45e102fe9186ad3a6bf1117f36ef16b1f26771b3df88f7a5bbf723b39291f78"
+    }
+  },
+  "lambda-with-sqs": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.md",
+    "fetchedAt": "2026-12-25T22:25:09.826Z",
+    "etag": "\"6tosJK2nysHYdyykgXFEdO6I/aU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "using-lambda-with-amazon-sqs": "3517974568c55c7f4aba3085677565f3926943ef38f28adc93054c8e4e3c454e",
+      "sqs-polling-behavior": "866bbc46d3f3c229e0013653e086695ffa62be048d48d753e19c0bb8974d48ed",
+      "sqs-provisioned-mode": "128319ffb4d0535b6c1bddff2c714b34a15b44916bafe7a5dde02384c9bb497c",
+      "sqs-determining-event-pollers": "290d47dbb083cd9a3146378f0eb3c14b4a1cb01ce4f7d7b4dbd35696b8623d32",
+      "sqs-configuring-provisioned-mode": "bd9db39f5827b59f8a856d203a0641cb78ab022710efb0ceb86a553e436e3443",
+      "example-standard-queue-message-event": "9ef0573904415acc5a28334fd61ed7b251e4ede0fd126cc681addcafe3f0ae64",
+      "sample-fifo-queues-message-event": "2129e97200dcfb3a7a8bb7301e9541a3ac34f6b00b6f6edeef72a02c7dee7c83"
+    }
+  }
+}

@@ -40,7 +40,7 @@ const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const correctCount = (question: Question): number => question.options.filter((option) => option.isCorrect).length;
 
-// Real exam format (DVA-C02 exam guide): multiple choice has 1 correct of 4; multiple response
+// Real exam format (DVA-C03 exam guide): multiple choice has 1 correct of 4; multiple response
 // has 2+ correct. The bank fixes multiple response at 5 options.
 const formatError = (question: Question): string | null => {
     const correct = correctCount(question);

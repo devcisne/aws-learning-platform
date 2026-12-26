@@ -116,7 +116,7 @@ describe('the study page', () => {
         await showPage();
 
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AWS Certified Developer - Associate');
-        expect(screen.getByText('Exam code: DVA-C02')).toBeInTheDocument();
+        expect(screen.getByText('Exam code: DVA-C03')).toBeInTheDocument();
         expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
             'Start with a short quiz',
             'Domains',
@@ -270,10 +270,10 @@ describe('the study page', () => {
                         `${heading.textContent}: ${/\d+% of the exam/.exec(heading.closest('li')?.textContent ?? '')?.[0]}`,
                 );
             expect(weights).toEqual([
-                'Development: 32% of the exam',
+                'Development: 30% of the exam',
                 'Security: 26% of the exam',
-                'Deployment: 24% of the exam',
-                'Troubleshooting: 18% of the exam',
+                'Deployment: 22% of the exam',
+                'Troubleshooting: 22% of the exam',
             ]);
         });
 

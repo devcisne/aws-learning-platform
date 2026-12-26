@@ -1,12 +1,12 @@
 # AWS Learning Platform
 
-A private study app for the AWS Certified Developer – Associate exam (DVA-C02): lessons, topic/mixed/timed-exam quizzes, progress and recommendations.
+A private study app for the AWS Certified Developer – Associate exam (DVA-C03): lessons, topic/mixed/timed-exam quizzes, progress and recommendations.
 
 Product context, architecture rules and roadmap: `openspec/config.yaml`. Required behavior: `openspec/specs/`.
 
 ## Architecture
 
-One Next.js app at the repo root with SQLite (Drizzle) and no HTTP API. Pages call domain functions in `src/server`; Server Actions handle changes. Content lives in `content/dva-c02`. Setup, settings and commands are in `README.md`.
+One Next.js app at the repo root with SQLite (Drizzle) and no HTTP API. Pages call domain functions in `src/server`; Server Actions handle changes. Content lives in `content/dva-c03`. Setup, settings and commands are in `README.md`.
 
 Screens: signed-in pages sit in the sidebar of `src/components/app-shell`; a running practice quiz and a running exam have their own shells in `src/app/quiz/attempt/[attemptId]` (the exam's question list is `exam-panel.tsx`). Colors are the semantic tokens in `src/app/globals.css`, and `src/app/contrast.test.ts` checks their contrast.
 

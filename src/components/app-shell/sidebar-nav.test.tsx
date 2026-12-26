@@ -19,7 +19,7 @@ describe('the sidebar', () => {
         render(
             <SidebarNav
                 user={user}
-                title="DVA-C02 Study"
+                title="DVA-C03 Study"
                 domains={[]}
                 currentPath={undefined}
                 foldedDomains={[]}
@@ -36,7 +36,7 @@ describe('the sidebar', () => {
         render(
             <SidebarNav
                 user={user}
-                title="DVA-C02 Study"
+                title="DVA-C03 Study"
                 domains={[]}
                 currentPath="/progress"
                 foldedDomains={[]}

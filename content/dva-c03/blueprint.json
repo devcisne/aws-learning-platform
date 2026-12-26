@@ -1,0 +1,427 @@
+{
+  "examCode": "dva-c03",
+  "guide": {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+    "fetchedAt": "2026-12-25",
+    "pages": [
+      {
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.md",
+        "sha256": "13c3bfa4999f33e576cb187eb35d7a601f50708bc70973fac57178fbe8f1e44e"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.md",
+        "sha256": "f80d9a9170f5ed40ac8d3b581903278c46d5221abc6f0add52e2705eee356937"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain2.md",
+        "sha256": "7dab6729448202b89cdfb012fae6795ad7c2926dc80fd33c99bce3be1bde21b1"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.md",
+        "sha256": "d80d4f42c0a199573ad292023b48fd4bba4435a5f2381326310b307899b91b0f"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.md",
+        "sha256": "ea4b07fa2cd0c21d43ddee3c670934bf17f5760579c5be8e55d2bb8fcec0e8fa"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-in-scope-services.md",
+        "sha256": "e0c18fb09cffbb59cacee946b7ac4faba1c77c60c0df2327103ea947c9cfd43b"
+      }
+    ]
+  },
+  "domains": [
+    {
+      "slug": "development-with-aws-services",
+      "title": "Development with AWS Services",
+      "weightPercent": 30,
+      "sortOrder": 1,
+      "taskStatements": [
+        {
+          "id": "1.1",
+          "text": "Develop code for applications that are hosted on AWS.",
+          "skills": [
+            {
+              "id": "1.1.1",
+              "text": "Identify tightly coupled and loosely coupled systems, and use AWS services to decouple system components."
+            },
+            {
+              "id": "1.1.2",
+              "text": "Choose between synchronous and asynchronous patterns (for example, Amazon API Gateway synchronous invocation, Amazon SQS based asynchronous processing, Amazon EventBridge event-driven workflows)."
+            },
+            {
+              "id": "1.1.3",
+              "text": "Create and maintain fault-tolerant and resilient applications (for example, by configuring retry with backoff, graceful degradation)."
+            },
+            {
+              "id": "1.1.4",
+              "text": "Create, extend, and maintain APIs (for example, configure response/request transformations, by enforcing validation rules)."
+            },
+            {
+              "id": "1.1.5",
+              "text": "Develop code that interacts with AWS services by using APIs and AWS SDKs."
+            },
+            {
+              "id": "1.1.6",
+              "text": "Manage streaming data by using AWS services."
+            },
+            {
+              "id": "1.1.7",
+              "text": "Serialize and deserialize data to integrate application code with AWS services."
+            },
+            {
+              "id": "1.1.8",
+              "text": "Implement event-driven patterns (for example, by using EventBridge, Amazon S3 Event Notifications, Amazon SQS, Amazon SNS)."
+            },
+            {
+              "id": "1.1.9",
+              "text": "Use AI-assisted development tools to generate, review, and optimize code (for example, spec-driven code generation, automated code reviews, intelligent code completion, refactoring suggestions, security scanning)."
+            },
+            {
+              "id": "1.1.10",
+              "text": "Integrate managed AWS AI services into applications."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "text": "Develop code for AWS Lambda.",
+          "skills": [
+            {
+              "id": "1.2.1",
+              "text": "Grant Lambda functions access to private resources in VPCs."
+            },
+            {
+              "id": "1.2.2",
+              "text": "Configure Lambda functions by defining environment variables and parameters (for example, memory, concurrency, timeout, runtime, handler, layers, extensions)."
+            },
+            {
+              "id": "1.2.3",
+              "text": "Handle event lifecycles and errors (for example, by using Lambda destinations, dead-letter queues)."
+            },
+            {
+              "id": "1.2.4",
+              "text": "Integrate Lambda functions with AWS services by using code, event source mappings, and destinations (for example, API Gateway, Amazon DynamoDB)."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "text": "Use data stores during application development.",
+          "skills": [
+            {
+              "id": "1.3.1",
+              "text": "Manage data lifecycles (for example, by using Amazon S3 Lifecycle policies, TTL, retention periods)."
+            },
+            {
+              "id": "1.3.2",
+              "text": "Choose AWS data stores (for example, Amazon ElastiCache, DynamoDB, Amazon S3, Amazon RDS) based on access patterns."
+            },
+            {
+              "id": "1.3.3",
+              "text": "Determine the appropriate caching solution based on data store selection."
+            },
+            {
+              "id": "1.3.4",
+              "text": "Configure DynamoDB to support applications (for example, by selecting high-cardinality partition keys, applying read consistency models, performing query and scan operations, by defining keys, attributes, and indexes)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "security",
+      "title": "Security",
+      "weightPercent": 26,
+      "sortOrder": 2,
+      "taskStatements": [
+        {
+          "id": "2.1",
+          "text": "Implement authentication and authorization mechanisms for applications and AWS services.",
+          "skills": [
+            {
+              "id": "2.1.1",
+              "text": "Implement identity federation."
+            },
+            {
+              "id": "2.1.2",
+              "text": "Implement access control (for example, fine-grained permissions, security tokens, MFA)."
+            },
+            {
+              "id": "2.1.3",
+              "text": "Configure programmatic access to AWS."
+            },
+            {
+              "id": "2.1.4",
+              "text": "Use presigned URLs to provide secure, time-limited access (for example, by using Amazon S3 and Amazon CloudFront)."
+            },
+            {
+              "id": "2.1.5",
+              "text": "Make authenticated calls to AWS services."
+            },
+            {
+              "id": "2.1.6",
+              "text": "Define permissions for IAM principals (for example, users, roles, services) and resources."
+            },
+            {
+              "id": "2.1.7",
+              "text": "Assume an IAM role."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "text": "Implement encryption and manage sensitive data by using AWS services.",
+          "skills": [
+            {
+              "id": "2.2.1",
+              "text": "Apply encryption at rest and in transit."
+            },
+            {
+              "id": "2.2.2",
+              "text": "Manage certificates by using AWS services (for example, AWS Certificate Manager, AWS Private CA)."
+            },
+            {
+              "id": "2.2.3",
+              "text": "Select and apply client-side or server-side encryption."
+            },
+            {
+              "id": "2.2.4",
+              "text": "Use encryption keys to encrypt and decrypt data."
+            },
+            {
+              "id": "2.2.5",
+              "text": "Generate certificates and SSH keys for development purposes."
+            },
+            {
+              "id": "2.2.6",
+              "text": "Identify, mask, and limit access to sensitive data (for example, personally identifiable information [PII], protected health information [PHI]) by using AWS services."
+            },
+            {
+              "id": "2.2.7",
+              "text": "Use secret management services to secure sensitive data."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "text": "Identify and mitigate security risks associated with using and integrating AI services into application development.",
+          "skills": [
+            {
+              "id": "2.3.1",
+              "text": "Request and manage access to AI services."
+            },
+            {
+              "id": "2.3.2",
+              "text": "Use data privacy controls to transmit data to AI services (for example, by using VPC endpoints to establish private connectivity, ensuring that inputs and outputs are not used to train AI models)."
+            },
+            {
+              "id": "2.3.3",
+              "text": "Filter and control AI model inputs and outputs (for example, by applying content filtering, sensitive information detection, PII/PHI redaction, denied topic policies, prompt injection and manipulation protection)."
+            },
+            {
+              "id": "2.3.4",
+              "text": "Secure AI agent interactions (for example, by using tool-use authorization, session isolation, human-in-the-loop approval flows for sensitive actions)."
+            },
+            {
+              "id": "2.3.5",
+              "text": "Protect sensitive content in monitoring logs during interactions with AI services."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "testing-and-deployment",
+      "title": "Testing and Deployment",
+      "weightPercent": 22,
+      "sortOrder": 3,
+      "taskStatements": [
+        {
+          "id": "3.1",
+          "text": "Prepare application artifacts to be deployed to AWS.",
+          "skills": [
+            {
+              "id": "3.1.1",
+              "text": "Manage dependencies for code modules (for example, environment variables, configuration files, container images) within packages."
+            },
+            {
+              "id": "3.1.2",
+              "text": "Build and manage container images for deployment (for example, by using Amazon ECR, Docker files, container image tagging, lifecycle policies)."
+            },
+            {
+              "id": "3.1.3",
+              "text": "Use code repositories in deployment environments."
+            },
+            {
+              "id": "3.1.4",
+              "text": "Manage environment-specific application configuration by using AWS services (for example, AWS AppConfig, AWS Systems Manager Parameter Store, AWS Secrets Manager, Amazon API Gateway, AWS Lambda)."
+            },
+            {
+              "id": "3.1.5",
+              "text": "Use API Gateway features and resources (for example, stage-specific URLs, endpoints)."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "text": "Implement and automate application testing in AWS environments.",
+          "skills": [
+            {
+              "id": "3.2.1",
+              "text": "Develop and validate tests (for example, by using AWS SAM, AWS CDK, AWS CloudFormation)."
+            },
+            {
+              "id": "3.2.2",
+              "text": "Use mock APIs for external dependencies by using AWS services and tools (for example, API Gateway)."
+            },
+            {
+              "id": "3.2.3",
+              "text": "Create application test events (for example, by using JSON payloads to test Lambda functions and API Gateway APIs)."
+            },
+            {
+              "id": "3.2.4",
+              "text": "Create and configure application environments (for example, Lambda aliases, container image tags, AWS Amplify branches, AWS Copilot environments, API Gateway APIs)."
+            },
+            {
+              "id": "3.2.5",
+              "text": "Use AWS AI tools to generate tests and automate repetitive testing workflows (for example, automated test execution, test result analysis, regression testing automation, test coverage)."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "text": "Deploy code by using AWS continuous integration and continuous delivery (CI/CD) services.",
+          "skills": [
+            {
+              "id": "3.3.1",
+              "text": "Use Lambda deployment packaging methods to optimize deployment efficiency (for example, .zip files, container images, layers)."
+            },
+            {
+              "id": "3.3.2",
+              "text": "Deploy containerized applications by using AWS container orchestration services (for example, Amazon ECS task definitions, Amazon EKS manifests, AWS Fargate launch types, rolling updates)."
+            },
+            {
+              "id": "3.3.3",
+              "text": "Use infrastructure as code (IaC) templates (for example, CloudFormation templates, AWS SAM templates)."
+            },
+            {
+              "id": "3.3.4",
+              "text": "Deploy application revisions to target environments by using AWS CodeDeploy."
+            },
+            {
+              "id": "3.3.5",
+              "text": "Use AWS CodePipeline to orchestrate CI/CD pipelines (for example, invoke pipelines from linked code repositories, orchestrate progression through multiple environments)."
+            },
+            {
+              "id": "3.3.6",
+              "text": "Implement deployment strategies for application releases (for example, blue/green, canary, rolling)."
+            },
+            {
+              "id": "3.3.7",
+              "text": "Implement automatic or manual rollback by using AWS services (for example, CloudFormation, CodeDeploy)."
+            },
+            {
+              "id": "3.3.8",
+              "text": "Use source control features to manage application versions and releases (for example, labels, branches)."
+            },
+            {
+              "id": "3.3.9",
+              "text": "Use AWS AI tools to support CI/CD workflows (for example, automated deployment approvals, environment provisioning, post-deployment validation)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "troubleshooting-and-optimization",
+      "title": "Troubleshooting and Optimization",
+      "weightPercent": 22,
+      "sortOrder": 4,
+      "taskStatements": [
+        {
+          "id": "4.1",
+          "text": "Assist in a root cause analysis.",
+          "skills": [
+            {
+              "id": "4.1.1",
+              "text": "Debug application code and service integration issues to identify defects."
+            },
+            {
+              "id": "4.1.2",
+              "text": "Interpret application metrics, logs, and traces."
+            },
+            {
+              "id": "4.1.3",
+              "text": "Query logs to find relevant data."
+            },
+            {
+              "id": "4.1.4",
+              "text": "Troubleshoot deployment failures by using output logs."
+            },
+            {
+              "id": "4.1.5",
+              "text": "Use AWS AI tools to analyze errors and to generate troubleshooting suggestions."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "text": "Apply logging, monitoring, and observability best practices.",
+          "skills": [
+            {
+              "id": "4.2.1",
+              "text": "Implement effective logging strategies to record application behavior and state (for example, by using structured logging for application events and user actions)."
+            },
+            {
+              "id": "4.2.2",
+              "text": "Implement code that emits custom metrics."
+            },
+            {
+              "id": "4.2.3",
+              "text": "Implement notification alerts for specific actions (for example, quota limits, deployment completions)."
+            },
+            {
+              "id": "4.2.4",
+              "text": "Implement tracing by using AWS services and tools."
+            },
+            {
+              "id": "4.2.5",
+              "text": "Monitor workload health (for example, by using application health checks, liveness and readiness probes)."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "text": "Optimize applications by using AWS services and features.",
+          "skills": [
+            {
+              "id": "4.3.1",
+              "text": "Apply concurrency concepts (for example, AWS Lambda provisioned concurrency, Amazon EC2 Auto Scaling, thread pool management, connection pooling)."
+            },
+            {
+              "id": "4.3.2",
+              "text": "Optimize memory and compute power for an application."
+            },
+            {
+              "id": "4.3.3",
+              "text": "Optimize application messaging (for example, by using Amazon SQS queues, Amazon SNS fan-out patterns)."
+            },
+            {
+              "id": "4.3.4",
+              "text": "Implement caching by using AWS services (for example, Amazon ElastiCache, Amazon DynamoDB Accelerator [DAX], Amazon CloudFront)."
+            },
+            {
+              "id": "4.3.5",
+              "text": "Detect performance bottlenecks by using AWS services (for example, Amazon CloudWatch)."
+            },
+            {
+              "id": "4.3.6",
+              "text": "Use AWS AI tools to identify optimization opportunities (for example, performance bottleneck detection, resource usage optimization, code efficiency improvement)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

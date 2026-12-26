@@ -2,7 +2,7 @@ schema: spec-driven
 
 context: |
   Product: a private study app for the AWS Certified Developer – Associate exam
-  (DVA-C02). The owner studies Exam -> Domain -> Topic -> Lesson content, takes
+  (DVA-C03). The owner studies Exam -> Domain -> Topic -> Lesson content, takes
   topic / mixed / timed-exam quizzes with explanations, and tracks progress and
   weak-topic recommendations. It is also a portfolio piece, so the code and the app must
   stay demo- and interview-ready. It may become public later, so user data always has an
@@ -13,9 +13,11 @@ context: |
 
   Roadmap. Done: merge-into-single-app (one Next.js app, session login, content read
   from Git), redesign-focus-ui (new look, collapsible topic sidebar, exam question
-  list), favor-stale-topics (recommendations by weakness and time away). Next:
+  list), favor-stale-topics (recommendations by weakness and time away),
+  switch-to-dva-c03 (new exam, Lambda functions sample topic, one page per lesson). Next:
   1. CI plus browser tests of the main flows (on hold, owner's decision).
-  2. Content: about 150 questions across all four domains, new topics and lessons.
+  2. Content, in progress: the remaining 29 topics of content/dva-c03/PLAN.md, about 150
+     questions in total.
      Questions are drafted from cited AWS docs; a second agent answers them without the
      key and argues for each wrong option, and anything it can defend is held back. The
      owner approves batches.
@@ -30,7 +32,7 @@ context: |
     validates the input it takes.
   - Domain functions take db, catalog, clock and randomness as arguments and do not
     import Next.js.
-  - Content lives in content/dva-c02 and is the only copy. The database (SQLite via
+  - Content lives in content/dva-c03 and is the only copy. The database (SQLite via
     Drizzle) holds users, sessions, attempts and attempt questions.
   - Attempts store a copy of their questions. Never join history to current content.
   - One server process. Do not add infrastructure for scale that is not needed.

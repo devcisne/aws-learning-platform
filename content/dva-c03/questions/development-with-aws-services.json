@@ -1,0 +1,631 @@
+[
+  {
+    "key": "lambda-sqs-duplicate-messages",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A developer uses an Amazon SQS queue as an event source for a Lambda function that charges customer orders. Occasionally the same order is charged twice. What should the developer do to prevent duplicate charges?",
+    "explanation": "Lambda event source mappings process each event at least once, so the same message can be processed more than once; AWS recommends making the function code idempotent, for example by recording the ID of each order it has handled and skipping repeats (keyed on the order rather than on the message, because the same order can arrive in more than one message). A longer visibility timeout is good practice, but it only hides messages while a batch is being processed and does not remove at-least-once delivery. More memory or a batch size of 1 changes how fast or how much is processed per invocation, not the delivery guarantee.",
+    "tags": [
+      "lambda",
+      "sqs",
+      "idempotency"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Increase the queue's visibility timeout to more than the function's longest processing time",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Make the function idempotent, for example by recording each processed order ID and skipping orders it has already handled",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Increase the function's memory so that each batch finishes before it can be redelivered",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set the event source mapping batch size to 1",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-with-sqs",
+        "anchor": "sqs-polling-behavior",
+        "sha256": "866bbc46d3f3c229e0013653e086695ffa62be048d48d753e19c0bb8974d48ed"
+      }
+    ]
+  },
+  {
+    "key": "lambda-java-cold-start",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A company runs a latency-sensitive API on a Java Lambda function that bundles many third-party libraries and opens several connections when it starts. Users notice slow responses on requests that arrive after quiet periods. Which actions reduce the cold-start latency? (Select TWO.)",
+    "explanation": "Configuring provisioned concurrency is the recommended way to get predictable start times, because Lambda pre-initializes execution environments before requests arrive. Initialization code is the largest contributor to latency before the handler runs, and its cost grows with package size (libraries, dependencies, layers) and with the amount of initialization work, so removing unused libraries and trimming startup work shortens every cold start. Eagerly loading every library and creating every client during initialization, including those only rare code paths use, is wrong: it lengthens static initialization, and the guidance for objects used only in certain execution paths is to load them lazily. Attaching extra layers with libraries the function might use later is wrong because layers and dependencies add to the package size that slows initialization. Reserved concurrency is wrong: it guarantees and caps a function's share of the account's concurrency, but it pre-initializes nothing, so environments are still created on demand and start cold.",
+    "tags": [
+      "lambda",
+      "performance",
+      "cold-start"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Load every library and create every SDK client in initialization code, including those that only rarely executed code paths use",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Attach additional Lambda layers that contain extra libraries the function might need in the future",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Configure provisioned concurrency for the function",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Set the function's reserved concurrency to the number of requests expected at the daily peak",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Remove unused libraries from the deployment package and trim the work done in initialization code",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "cold-start-latency",
+        "sha256": "31e054f33753289522ebf3c2ca9b421e9136ae31941ccf430f472ba4862478c8"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "cold-starts-pc",
+        "sha256": "53d5e69e047b44aa83c92ccfaea556879a8b2c6786e1711fae722783063f9357"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "static-initialization",
+        "sha256": "3147fee5024904ff1a819bf0f59413fafe058a6486b4b2ef1797b1f69ad703b4"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "reserved-concurrency-concept",
+        "sha256": "c1b14d3955c3446c33f5158eb3771e80bd8e8abf0913f9c1af8e01c5e40d92db"
+      }
+    ]
+  },
+  {
+    "key": "apigateway-lambda-proxy-integration",
+    "topicSlug": "api-gateway",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A developer exposes a Lambda function through a Lambda proxy integration in an API Gateway REST API. The function must return two values for the same response header name to the client. How should the function return them?",
+    "explanation": "With a Lambda proxy integration API Gateway intervenes very little, so the function itself must return its result in the required JSON format. In that format the multiValueHeaders key accepts a list of values per header name, so returning both values there is correct (it can also carry single-value headers). The headers key can only hold single-value headers, so repeating a name in it or putting a list of values in it does not work. The body field is the payload returned to the client as the method response, not a place for header values. Output that departs from the required format makes API Gateway return a 502 Bad Gateway error.",
+    "tags": [
+      "api-gateway",
+      "lambda",
+      "integration"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Repeat the header name twice inside the headers object of the returned result",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Return a list of values for that header name under the headers key",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Place the second value in the body field and let the client move it into a header",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Return the values as a list under that header name in the multiValueHeaders key of the result",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "apigateway-lambda-proxy-integration",
+        "anchor": "api-gateway-create-api-as-simple-proxy",
+        "sha256": "b8f8d67d58966ae54d3bda8fa0154be02727296e50b51e756cf807be7677873e"
+      },
+      {
+        "sourceId": "apigateway-lambda-proxy-integration",
+        "anchor": "api-gateway-simple-proxy-for-lambda-output-format",
+        "sha256": "7aa904c68d48d31afde0b9aa00749c4c83ae6fee3e1da24e47f7b6811c3bfa46"
+      }
+    ]
+  },
+  {
+    "key": "lambda-environment-reuse",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A Lambda function runs frequently. On every invocation its handler opens a database connection and downloads a 150 MB reference file from Amazon S3 into /tmp. The team wants to cut latency and S3 requests with the least change to the code. Which actions achieve this? (Select TWO.)",
+    "explanation": "Objects declared outside the handler stay initialized when Lambda reuses an execution environment, so a connection created during initialization can serve later invocations; the guidance is to check that it still exists before creating a new one. The content of /tmp also remains while the environment is frozen, so it works as a transient cache: the code checks whether the file is already there and downloads it only when it is missing. Provisioned concurrency pre-initializes environments, which removes cold starts, but code inside the handler still runs on every invocation, so the connection and the download would still be repeated. SnapStart restores the state of an environment that was initialized when the version was published; it too does nothing for work written inside the handler. Reserved concurrency guarantees and caps a share of the account's concurrency; it does not route repeat requests to the same environment.",
+    "tags": [
+      "lambda",
+      "execution-environment",
+      "performance"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Set reserved concurrency for the function so that repeat requests are routed to the same execution environment",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Enable SnapStart so that the connection and the file are restored with the initialized environment",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Create the connection in initialization code, outside the handler, and check that it is still open before using it",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Configure provisioned concurrency so that the environments stay initialized and the handler work is skipped",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Look for the file in /tmp first and download it from S3 only when it is not there",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "runtimes-lifecycle-shutdown",
+        "sha256": "1c0e1382076638996fd43dce4cb96a2675de07bd8058388f7868bdb1b27e40e6"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "static-initialization",
+        "sha256": "3147fee5024904ff1a819bf0f59413fafe058a6486b4b2ef1797b1f69ad703b4"
+      },
+      {
+        "sourceId": "lambda-provisioned-concurrency",
+        "anchor": "optimizing-latency",
+        "sha256": "2279b70a9efe0c5cc79ccd5d40718fe1e623d83178de789e2d9f8e10b6cfbb1c"
+      },
+      {
+        "sourceId": "lambda-snapstart",
+        "anchor": "improving-startup-performance-with-lambda-snapstart",
+        "sha256": "ee9f2a2af81eea0911bb02f8f672fb0e11ce9ba6c63e4a2c998d79dbf4c42e53"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "reserved-concurrency-concept",
+        "sha256": "c1b14d3955c3446c33f5158eb3771e80bd8e8abf0913f9c1af8e01c5e40d92db"
+      }
+    ]
+  },
+  {
+    "key": "lambda-global-variable-leak",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A multi-tenant Lambda function sometimes returns data that belongs to the previous tenant. Helper functions read the tenant context from a module-level variable. The handler assigns that variable only when the request carries a tenant header, and the helpers run for every request. Which change fixes the problem with the least operational effort?",
+    "explanation": "Variables declared outside the handler live as long as the execution environment is reused, so a value assigned by one invocation is still there when a later invocation skips the assignment. Data that belongs to a single invocation should be held in a variable with a scope local to the handler, which here means giving the context to the helpers explicitly; this prevents leaks across invocations. SnapStart restores new environments from a snapshot of the initialized state, but an environment is still reused for later requests, so the module-level value still carries over. Reserved concurrency of 1 limits how many environments exist; the single environment is reused as before. The /tmp directory keeps its content while the environment is frozen, so moving the context there only moves the leak.",
+    "tags": [
+      "lambda",
+      "execution-environment",
+      "initialization"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Enable SnapStart so that each new execution environment starts from a clean snapshot of the initialized state",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Store the tenant context in a file in /tmp instead of the module-level variable and have the helpers read it from there",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Keep the tenant context in variables local to the handler and give it to the helper functions explicitly",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Set the function's reserved concurrency to 1 so that only one request is processed at a time",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "static-initialization",
+        "sha256": "3147fee5024904ff1a819bf0f59413fafe058a6486b4b2ef1797b1f69ad703b4"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "runtimes-lifecycle-shutdown",
+        "sha256": "1c0e1382076638996fd43dce4cb96a2675de07bd8058388f7868bdb1b27e40e6"
+      },
+      {
+        "sourceId": "lambda-best-practices",
+        "anchor": "function-code",
+        "sha256": "f692bc7792024d3819fb2bf6a6f4693ab3a182e48abd25cd38d4b049d0f65f73"
+      },
+      {
+        "sourceId": "lambda-snapstart",
+        "anchor": "improving-startup-performance-with-lambda-snapstart",
+        "sha256": "ee9f2a2af81eea0911bb02f8f672fb0e11ce9ba6c63e4a2c998d79dbf4c42e53"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "reserved-concurrency-concept",
+        "sha256": "c1b14d3955c3446c33f5158eb3771e80bd8e8abf0913f9c1af8e01c5e40d92db"
+      }
+    ]
+  },
+  {
+    "key": "lambda-cpu-bound-memory",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A Python Lambda function that transforms images is called synchronously by a client that gives up after 10 seconds. At the default memory setting each invocation takes about 9 seconds, CloudWatch shows only 90 MB of memory in use, and some requests now exceed the client's limit. The code cannot be changed. Which change most directly shortens the run time?",
+    "explanation": "Lambda allocates CPU power in proportion to the configured memory, so raising the memory setting also raises the CPU available, which can dramatically improve a function that is CPU-bound even when little memory is used. Raising the timeout to its maximum lets the function run longer, but a synchronous caller may stop waiting before the function times out and the invocation itself is no faster. Provisioned concurrency avoids cold starts; it does not speed up the handler. SnapStart reduces the time to initialize a new environment and does nothing for the run time of the handler.",
+    "tags": [
+      "lambda",
+      "memory",
+      "performance"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Configure provisioned concurrency for the function",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Enable SnapStart on a published version of the function",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Increase the function's timeout to the maximum allowed value",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Increase the function's memory setting",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-configuration-memory",
+        "anchor": "configure-lambda-event-function-memory",
+        "sha256": "f160edc226726842fc8c8bbecfc60b8f1ceeeaa8f2f28ae1df5473c817de179c"
+      },
+      {
+        "sourceId": "lambda-configuration-memory",
+        "anchor": "configuration-memory-use-cases",
+        "sha256": "1480f2a8f7fdedb5275b4d04e3f0ee918b41d0da4dbee303fb0d13459ba18072"
+      },
+      {
+        "sourceId": "lambda-configuration-timeout",
+        "anchor": "configure-lambda-event-function-timeout",
+        "sha256": "b7a2675aa1c88e40e16a4b202be70767b25a30a3190e452f9bb1430e17adecfd"
+      },
+      {
+        "sourceId": "lambda-snapstart",
+        "anchor": "snapstart-use-cases",
+        "sha256": "be02a27b391180979590ee8a8380671453733d3338517a623db0f40e645471c4"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "provisioned-concurrency-concept",
+        "sha256": "e07e1ef058f888cc6a3cad35f3bf0dd9934e442c5fa259d5e0590650984b2dd2"
+      }
+    ]
+  },
+  {
+    "key": "lambda-env-vars-without-decrypt",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A function's environment variables are encrypted with a customer managed AWS KMS key. An engineer has permissions to manage Lambda functions, but the key policy does not grant that engineer kms:Decrypt. The engineer opens the function in the Lambda console to raise its memory setting. What is the outcome?",
+    "explanation": "Without Decrypt permission on the key, a user can still manage the function, so raising the memory works, but the user cannot view the environment variables or manage them in the console. The change does not need Decrypt: that permission is what is required to view and manage variables encrypted with a customer managed key. The execution role plays no part in what a console user may see. The values are not shown in a hidden or masked form that can still be edited, because viewing or managing the variables is exactly what requires kms:Decrypt.",
+    "tags": [
+      "lambda",
+      "environment-variables",
+      "kms"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "The save fails, because Lambda requires kms:Decrypt from the user for every change to the function's configuration",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "The engineer can raise the memory but cannot view or manage the environment variables in the console",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "The engineer can raise the memory only after the function's execution role is granted kms:Decrypt on the key",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "The console shows the variable values masked, and the engineer can edit them and the memory setting",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-configuration-envvars-encryption",
+        "anchor": "managing-permissions-to-your-server-side-encryption-key",
+        "sha256": "ebe3f910f69b73f1ff65a472a1f6c81cbf340bd266bfabb2f0b7bd09acee230e"
+      }
+    ]
+  },
+  {
+    "key": "lambda-concurrency-estimate",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A Lambda function averages 40 ms per invocation. During a promotion, a client will send it about 30,000 requests per second. The account has the default concurrency limit and no other busy functions. What should the developer do to avoid throttling?",
+    "explanation": "By the formula the function needs 30,000 requests/s x 0.04 s = 1,200 concurrent executions, which already exceeds the default account limit of 1,000. Lambda also limits requests per second to 10 times the account concurrency limit, so the account limit has to be at least 3,000 for 30,000 requests per second; a limit of only 1,200 would still cap the function at 12,000 requests per second. Reserved concurrency does not add capacity: it sets aside part of the account's limit, and at most the account limit minus 100 can be reserved. Provisioned concurrency also counts against the account limit and does not raise it.",
+    "tags": [
+      "lambda",
+      "concurrency",
+      "throttling"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Request an account concurrency limit of 1,200",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Set the function's reserved concurrency to 1,200",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Request an account concurrency limit of 3,000",
+        "isCorrect": true
+      },
+      {
+        "id": "h",
+        "content": "Configure provisioned concurrency of 1,200",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "calculating-concurrency",
+        "sha256": "c93b1b53b9de439e264f3a33848f6e80bb8c2fd0852c754c172bfe9e62d8e1d6"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "concurrency-vs-requests-per-second",
+        "sha256": "6cff4eabead32434379145e7319630ad069d3278ae1d6e3de12afead8a27a0ba"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "concurrency-quotas",
+        "sha256": "97ea588f2d9020d300ce54d4680dd2453f5c373668e9af78716a9c653b2117d4"
+      },
+      {
+        "sourceId": "lambda-reserved-concurrency",
+        "anchor": "configuring-concurrency-reserved",
+        "sha256": "83479161c6d54b44de05a93f7ae9ab68866e8bfef5d40d33c08e7c63263ae92d"
+      }
+    ]
+  },
+  {
+    "key": "lambda-reserved-and-provisioned-together",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "An interactive API calls a Lambda function through a published alias. Users complain about cold-start latency. Typical peak traffic needs about 60 concurrent executions, and the downstream database accepts at most 100 concurrent connections from this function. Which combination of actions meets both requirements? (Select TWO.)",
+    "explanation": "Reserved concurrency of 100 is both a guarantee and a cap, so the function can never open more than 100 concurrent executions, which protects the database; it is free. Provisioned concurrency on the alias, sized close to the typical peak, keeps pre-initialized environments ready so requests within that number avoid cold starts; it must be set on a version or alias and it cannot exceed the reserved concurrency. Provisioned concurrency is not available on $LATEST, and SnapStart cannot be used on $LATEST either, so those options fail on the version they name. SnapStart cannot be used together with provisioned concurrency on the same version, so enabling both is not a valid configuration.",
+    "tags": [
+      "lambda",
+      "concurrency",
+      "provisioned-concurrency",
+      "cold-start"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Configure provisioned concurrency on the $LATEST version, which is the version the team deploys to",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Set the function's reserved concurrency to 100",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Enable SnapStart on $LATEST so that every environment is restored from a snapshot",
+        "isCorrect": false
+      },
+      {
+        "id": "h",
+        "content": "Enable SnapStart and provisioned concurrency together on the version that the alias points to",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Configure provisioned concurrency on the alias, sized near the typical peak of about 60 concurrent executions",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "comparing-reserved-provisioned",
+        "sha256": "8e2d7b1bc41587dbb3932771f6b45b393a7454de23f7eb96e47d00d5e48d815d"
+      },
+      {
+        "sourceId": "lambda-concurrency",
+        "anchor": "reserved-concurrency-concept",
+        "sha256": "c1b14d3955c3446c33f5158eb3771e80bd8e8abf0913f9c1af8e01c5e40d92db"
+      },
+      {
+        "sourceId": "lambda-provisioned-concurrency",
+        "anchor": "configuring-provisioned-concurrency",
+        "sha256": "f15c1d476bd003596d7c5fa4a1e84815d7fef5146e9f288143273f476cd7a513"
+      },
+      {
+        "sourceId": "lambda-snapstart",
+        "anchor": "snapstart-runtimes",
+        "sha256": "75127221faa64c974e97602647209006e85d27f8e3e9d59bb0de0d39b9536097"
+      }
+    ]
+  },
+  {
+    "key": "lambda-vpc-function-internet-access",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A developer attaches a Lambda function to private subnets of a VPC so that it can query an Amazon RDS database. Afterwards, the function's calls to a third-party HTTPS API time out. The function must keep its access to the database. What should the developer do?",
+    "explanation": "A function attached to a VPC can reach only what the VPC can reach, so the VPC needs a path to the internet. The documented way is to keep the function in private subnets, route their internet-bound traffic (0.0.0.0/0) to a NAT gateway, and place the NAT gateway in a public subnet. Connecting the function to a public subnet does not give it internet access or a public IP address, so moving it to the public subnets does not help. Routing the private subnets straight to an internet gateway only turns them into public subnets (a subnet with a route to an internet gateway is public), so it fails for the same reason. An interface VPC endpoint for Lambda lets resources in the VPC call the Lambda API privately; it gives the function no path to a third-party API.",
+    "tags": [
+      "lambda",
+      "vpc",
+      "nat-gateway"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Move the function to the VPC's public subnets so that it can use the internet gateway directly",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create an interface VPC endpoint for Lambda in the VPC and send the API calls through it",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a route from the private subnets to a NAT gateway that is placed in a public subnet",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Add a route from the private subnets' route table straight to an internet gateway attached to the VPC",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-vpc",
+        "anchor": "configuration-vpc-internet-access",
+        "sha256": "45793f6024131506551d06eb01d5bb9ec28e5ea075b0cab189d01a2ee4c27196"
+      },
+      {
+        "sourceId": "lambda-vpc",
+        "anchor": "configuration-vpc-attaching",
+        "sha256": "267d92fe8f83c2f0608974a2deccebd4cac4291b0b8a3c7af2b1ac77dc3e0ca3"
+      },
+      {
+        "sourceId": "lambda-vpc-internet",
+        "anchor": "vpc-internet-routes",
+        "sha256": "b0436edcd8ce90025b2fa91f3dbff4e47130062a3092f74af9bfbb2d0c874866"
+      },
+      {
+        "sourceId": "lambda-vpc-internet",
+        "anchor": "create-nat-gateway",
+        "sha256": "b0ad68bae9aba129a725876887e6827d18e14323241a776a774bf2de2aa9a81a"
+      },
+      {
+        "sourceId": "lambda-vpc-endpoints",
+        "anchor": "connecting-inbound-interface-vpc-endpoints-for-lambda",
+        "sha256": "2693d76020dff42df3bb2f38c3f45b010ee0e1c6d90da904b8bb205d8c7ed258"
+      }
+    ]
+  },
+  {
+    "key": "lambda-s3-invoke-resource-policy",
+    "topicSlug": "lambda-functions",
+    "taskStatement": "1.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An Amazon S3 bucket is configured to run a Lambda function when objects are created, but the notifications fail with a permissions error. The function's execution role already allows the S3 and DynamoDB actions the code needs. What should the developer change?",
+    "explanation": "Access for another AWS service to call your function is granted with a resource-based policy on the function: a statement that allows the service principal (here s3.amazonaws.com) to invoke it, which can be scoped to the bucket with a condition such as aws:SourceArn. The execution role works in the other direction: it grants the function permission to use AWS services and resources, so adding the invoke permission there does not let S3 call the function. The role's trust policy only names who may assume the role, which for an execution role is the Lambda service, not S3. AWSLambdaBasicExecutionRole gives the function basic permissions to write logs and has nothing to do with who can invoke it.",
+    "tags": [
+      "lambda",
+      "resource-based-policy",
+      "execution-role"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add an Allow statement for lambda:InvokeFunction to the function's execution role",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add s3.amazonaws.com as a trusted service in the execution role's trust policy",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Attach the AWSLambdaBasicExecutionRole managed policy to the function's execution role",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add a statement to the function's resource-based policy that allows the s3.amazonaws.com principal to invoke the function",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-resource-based-policies",
+        "anchor": "working-with-resource-based-policies-in-lambda",
+        "sha256": "f8e4b0d8dfa7070a2b2a14f184d6f95c57c0a223e7dc1c7edf4a85feef91c756"
+      },
+      {
+        "sourceId": "lambda-resource-based-policies",
+        "anchor": "access-control-resource-based-examples",
+        "sha256": "d2dd4cf4df828c346eb9d9b680c236f8c94cd43fa7037b9a43a3555429f1c616"
+      },
+      {
+        "sourceId": "lambda-execution-role",
+        "anchor": "defining-lambda-event-function-permissions-with-an-execution-role",
+        "sha256": "6a711ff66b9e34eda33cc1b0cae756712d4ce4c7401beeda150e435a3927909d"
+      }
+    ]
+  }
+]

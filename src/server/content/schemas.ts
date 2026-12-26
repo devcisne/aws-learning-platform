@@ -3,12 +3,13 @@ import { z } from 'zod';
 // Schemas check the shape of each content file; the rules in validate.ts check what the values mean.
 // Strict objects reject misspelled fields instead of silently dropping them.
 
+// A numbered skill of the exam guide ("1.2.3"); the skills scope what questions may test.
+const blueprintSkillSchema = z.strictObject({ id: z.string(), text: z.string() });
+
 const blueprintTaskStatementSchema = z.strictObject({
     id: z.string(),
     text: z.string(),
-    // "Knowledge of" / "Skills in" bullets from the exam guide; they scope what questions may test.
-    knowledge: z.array(z.string()),
-    skills: z.array(z.string()),
+    skills: z.array(blueprintSkillSchema),
 });
 
 const blueprintDomainSchema = z.strictObject({
@@ -23,10 +24,11 @@ const blueprintDomainSchema = z.strictObject({
 export const blueprintSchema = z.strictObject({
     examCode: z.string(),
     guide: z.strictObject({
+        // The guide's page for people. `pages` are the Markdown pages the text was copied from; a hash of each is
+        // compared on every fetch so a change is reported per page.
         url: z.string(),
-        version: z.string(),
-        sha256: z.string(),
         fetchedAt: z.string(),
+        pages: z.array(z.strictObject({ url: z.string(), sha256: z.string() })),
     }),
     domains: z.array(blueprintDomainSchema),
 });

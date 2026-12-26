@@ -11,6 +11,9 @@ export const studyDomainPath = (domainSlug: string): string => `${STUDY_PATH}/do
 
 export const studyTopicPath = (topicSlug: string): string => `${STUDY_PATH}/topic/${topicSlug}`;
 
+export const studyLessonPath = (topicSlug: string, lessonSlug: string): string =>
+    `${studyTopicPath(topicSlug)}/${lessonSlug}`;
+
 export const EXAM_QUIZ_PATH = `${QUIZ_START_PATH}?mode=exam`;
 
 export const topicQuizPath = (topicSlug: string): string => `${QUIZ_START_PATH}?mode=topic&topic=${topicSlug}`;

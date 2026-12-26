@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LessonMarkdown } from './lesson-markdown';
@@ -5,12 +7,12 @@ import { LessonMarkdown } from './lesson-markdown';
 const renderBody = (body: string) => render(<LessonMarkdown body={body} />);
 
 describe('LessonMarkdown', () => {
-    it('renders headings one level below where they are written, under the lesson h2', () => {
+    it('renders headings at the level they are written, under the lesson title h1', () => {
         renderBody('## Part\n\n### Detail\n\n#### Finer\n');
 
-        expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Part');
-        expect(screen.getByRole('heading', { level: 4 })).toHaveTextContent('Detail');
-        expect(screen.getByRole('heading', { level: 5 })).toHaveTextContent('Finer');
+        expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Part');
+        expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Detail');
+        expect(screen.getByRole('heading', { level: 4 })).toHaveTextContent('Finer');
         expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument();
     });
 
@@ -42,6 +44,37 @@ describe('LessonMarkdown', () => {
         expect(headers.map((cell) => cell.textContent)).toEqual(['Name', 'Limit']);
         expect(within(table).getByRole('cell', { name: '10240 MB' })).toBeInTheDocument();
         expect(table.parentElement).toBe(container.querySelector('.lesson-table-scroll'));
+    });
+
+    it('names the scrolling table box and makes it reachable by keyboard', () => {
+        renderBody('| Name | Limit |\n| --- | --- |\n| Memory | 10240 MB |\n');
+
+        const box = screen.getByRole('region', { name: 'Table: Name, Limit' });
+        expect(box).toHaveAttribute('tabindex', '0');
+        expect(within(box).getByRole('table')).toBeInTheDocument();
+    });
+
+    // jsdom does no layout, so the cause of the clipped tables is pinned in the stylesheet: a table sized to its
+    // max-content width (`w-max`) never wraps its cells, so it is as wide as its longest rows.
+    describe('table styles', () => {
+        const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8');
+        const rule = (selector: string): string => {
+            const start = css.indexOf(`\n${selector} {`);
+            return start < 0 ? '' : css.slice(start, css.indexOf('}', start));
+        };
+
+        it('lets cell text wrap instead of sizing the table to its content', () => {
+            const table = rule('.lesson-prose table');
+            expect(table).toMatch(/w-full/);
+            expect(table).not.toMatch(/w-max|max-content|nowrap/);
+            expect(rule('.lesson-prose td')).not.toMatch(/nowrap|white-space/);
+        });
+
+        it('scrolls a table that is still too wide inside its own box, not the page', () => {
+            const box = rule('.lesson-table-scroll');
+            expect(box).toMatch(/overflow-x-auto/);
+            expect(box).toMatch(/max-w-full/);
+        });
     });
 
     it('renders a block quote', () => {

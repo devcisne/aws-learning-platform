@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestAuthDeps } from '@/server/auth/test-support';
 import type { AuthDeps } from '@/server/auth/types';
 import type { Catalog } from '@/server/content/catalog';
 import { catalogOf } from '@/server/quiz/test-support';
+import { lessonOf, withLessons } from '@/test/lessons';
 import { cookieJar, NotFoundSignal, Redirected } from '@/test/next-mocks';
 import { signIn as signInTo } from '@/test/sign-in';
 
@@ -45,59 +46,30 @@ describe('the topic page', () => {
         expect(screen.queryByRole('link', { name: /back to/i })).not.toBeInTheDocument();
     });
 
-    it("shows the topic's lessons with their text and a link to the AWS documentation", async () => {
+    it('lists each lesson as a link with its summary and reading time, without its text', async () => {
         await signIn();
 
         render(await openPage('security-topic'));
 
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Security topic');
-        expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Lesson');
-        expect(screen.getByText('A lesson.')).toBeInTheDocument();
-        // The body is rendered as Markdown: this one has a level-2 heading, shown as an h3 under the lesson's h2.
-        expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Part');
-        expect(screen.getByRole('link', { name: 'Open AWS docs ↗' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'Lesson' })).toHaveAttribute(
             'href',
-            'https://docs.aws.amazon.com/lesson',
+            '/study/topic/security-topic/lesson',
         );
+        expect(screen.getByText('A lesson.')).toBeInTheDocument();
+        expect(screen.getByText('1 min read')).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: 'Part' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: /AWS docs/ })).not.toBeInTheDocument();
     });
 
     it('shows several lessons in the order of the structure, not sorted by title or slug', async () => {
         await signIn();
-        const complete = catalog;
-        const lessonOf = (slug: string, title: string) => ({
-            slug,
-            title,
-            summary: `About ${title}.`,
-            awsDocsUrl: `https://docs.aws.amazon.com/${slug}`,
-            body: `All about ${title}.\n`,
-        });
-        catalog = {
-            ...complete,
-            topicBySlug: (slug) => {
-                const topic = complete.topicBySlug(slug);
-                return (
-                    topic && {
-                        ...topic,
-                        lessons: [lessonOf('zones', 'Zones'), lessonOf('alpha', 'Alpha'), lessonOf('middle', 'Middle')],
-                    }
-                );
-            },
-        };
+        catalog = withLessons(catalog, [lessonOf('zones', 'Zones'), lessonOf('alpha', 'Alpha')]);
 
         render(await openPage('security-topic'));
 
-        expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
-            'Zones',
-            'Alpha',
-            'Middle',
-        ]);
-        expect(
-            screen.getAllByRole('link', { name: 'Open AWS docs ↗' }).map((link) => link.getAttribute('href')),
-        ).toEqual([
-            'https://docs.aws.amazon.com/zones',
-            'https://docs.aws.amazon.com/alpha',
-            'https://docs.aws.amazon.com/middle',
-        ]);
+        const links = within(screen.getByRole('list')).getAllByRole('link');
+        expect(links.map((link) => link.textContent)).toEqual(['Zones', 'Alpha']);
     });
 
     it('offers a quiz for the topic that opens the start form preset to it', async () => {
@@ -113,14 +85,7 @@ describe('the topic page', () => {
 
     it('says so when the topic has no lessons yet', async () => {
         await signIn();
-        const complete = catalog;
-        catalog = {
-            ...complete,
-            topicBySlug: (slug) => {
-                const topic = complete.topicBySlug(slug);
-                return topic && { ...topic, lessons: [] };
-            },
-        };
+        catalog = withLessons(catalog, []);
 
         render(await openPage('security-topic'));
 

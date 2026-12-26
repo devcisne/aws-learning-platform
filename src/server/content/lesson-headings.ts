@@ -37,8 +37,7 @@ export const headingLevelsOf = (body: string): number[] => {
     return levels;
 };
 
-// The page shows the lesson title as an h2 under the page's h1, so a body starts at level 2 and goes down one level at a
-// time. Returns what is wrong, or null.
+// The page shows the lesson title as its h1, so a body starts at level 2 and goes down one level at a time. Returns what is wrong, or null.
 export const headingProblemOf = (body: string): string | null => {
     let previous = 1;
     for (const level of headingLevelsOf(body)) {

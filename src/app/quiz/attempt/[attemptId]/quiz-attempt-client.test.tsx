@@ -20,7 +20,7 @@ const SAVED: ActionResult<AnswerResultDto> = {
 const FINISHED: ActionResult = { ok: true, data: undefined };
 
 const show = (attempt: ReturnType<typeof inProgress>) =>
-    render(<QuizAttemptClient attempt={attempt} appName="DVA-C02 Study" />);
+    render(<QuizAttemptClient attempt={attempt} appName="DVA-C03 Study" />);
 
 // An exam as the server would send it, one entry per question: the option stored for it, or null.
 const examOf = (answers: (string | null)[], msFromNow = 3_600_000): ReturnType<typeof inProgress> => {
@@ -122,7 +122,7 @@ describe('QuizAttemptClient', () => {
         // What `router.refresh()` brings: the same attempt with the answer stored and its feedback revealed.
         rerender(
             <QuizAttemptClient
-                appName="DVA-C02 Study"
+                appName="DVA-C03 Study"
                 attempt={inProgress({
                     mode: 'topic',
                     questions: [
@@ -161,7 +161,7 @@ describe('QuizAttemptClient', () => {
         click('Save answer');
         await waitFor(() => expect(router.refresh).toHaveBeenCalled());
         // What `router.refresh()` brings: the answer stored, with nothing revealed.
-        rerender(<QuizAttemptClient appName="DVA-C02 Study" attempt={examOf(['q1-a', null])} />);
+        rerender(<QuizAttemptClient appName="DVA-C03 Study" attempt={examOf(['q1-a', null])} />);
 
         expect(screen.getByText('Answer saved.')).toBeInTheDocument();
         expect(screen.getByText('Saved')).toBeInTheDocument();
@@ -193,7 +193,9 @@ describe('QuizAttemptClient', () => {
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
         click('Submit answer');
 
-        expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
+        await waitFor(() =>
+            expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong. Please try again.'),
+        );
         expect(screen.getByLabelText('A. Option a of q1')).toBeChecked();
     });
 
@@ -221,7 +223,7 @@ describe('a practice quiz', () => {
     it('has a thin header with the app name, the kind of quiz and a way out, and no sidebar or user name', () => {
         show(practiceOf([false, false]));
 
-        expect(screen.getByText('DVA-C02 Study')).toBeInTheDocument();
+        expect(screen.getByText('DVA-C03 Study')).toBeInTheDocument();
         expect(screen.getByText('Topic quiz')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Leave quiz' })).toHaveAttribute('href', '/quiz/start');
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
@@ -426,8 +428,8 @@ describe('an exam', () => {
             fail();
         });
 
-        expect(await screen.findByRole('alert')).toHaveTextContent(
-            'Question 1 could not be saved. The server is busy.',
+        await waitFor(() =>
+            expect(screen.getByRole('alert')).toHaveTextContent('Question 1 could not be saved. The server is busy.'),
         );
     });
 
@@ -436,7 +438,9 @@ describe('an exam', () => {
         show(examOf([null, null]));
         fireEvent.click(screen.getByLabelText('A. Option a of q1'));
         click('Save answer');
-        expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
+        await waitFor(() =>
+            expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong. Please try again.'),
+        );
         expect(screen.getByRole('alert')).not.toHaveTextContent('could not be saved');
 
         click(/^Question 2,/);
@@ -480,7 +484,7 @@ describe('an exam', () => {
 
         click('Save answer');
         await waitFor(() => expect(router.refresh).toHaveBeenCalled());
-        rerender(<QuizAttemptClient appName="DVA-C02 Study" attempt={examOf(['q1-a', null])} />);
+        rerender(<QuizAttemptClient appName="DVA-C03 Study" attempt={examOf(['q1-a', null])} />);
 
         expect(screen.getByText('Saved')).toBeInTheDocument();
         expect(screen.getByText('1 of 2 answered')).toBeInTheDocument();

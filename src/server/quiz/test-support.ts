@@ -23,10 +23,10 @@ export const MINUTE = 60 * SECOND;
 
 // The real exam's domains and weights, in blueprint order. Each has one topic, `<domain>-topic`.
 const DOMAINS = [
-    { slug: 'development', title: 'Development', weightPercent: 32 },
+    { slug: 'development', title: 'Development', weightPercent: 30 },
     { slug: 'security', title: 'Security', weightPercent: 26 },
-    { slug: 'deployment', title: 'Deployment', weightPercent: 24 },
-    { slug: 'troubleshooting', title: 'Troubleshooting', weightPercent: 18 },
+    { slug: 'deployment', title: 'Deployment', weightPercent: 22 },
+    { slug: 'troubleshooting', title: 'Troubleshooting', weightPercent: 22 },
 ];
 
 export const topicOf = (domainSlug: string): string => `${domainSlug}-topic`;

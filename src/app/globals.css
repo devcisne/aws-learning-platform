@@ -127,8 +127,8 @@
 }
 
 /* Lesson bodies rendered from Markdown (src/components/lesson-markdown.tsx). All their styles are here. Text is 18 px
-   on lines of about 68 characters. Code blocks and tables scroll inside their own box, never the page. A heading
-   written as `##` in the Markdown is an h3 here, under the lesson's h2. */
+   on lines of about 68 characters. Code blocks and tables scroll inside their own box, never the page. Headings
+   keep the level they are written at, under the lesson title's h1. */
 .lesson-prose {
     @apply mt-6 max-w-[68ch] text-lg leading-[1.65];
     overflow-wrap: anywhere;
@@ -138,14 +138,15 @@
     @apply mt-4;
 }
 
-.lesson-prose h3 {
+.lesson-prose h2 {
     @apply mt-10 text-[1.45em] leading-snug font-medium;
 }
 
+.lesson-prose h3,
 .lesson-prose h4,
 .lesson-prose h5,
 .lesson-prose h6 {
-    @apply mt-8 text-[1.0625em] leading-snug font-medium;
+    @apply mt-8 font-sans text-[1.0625em] leading-snug font-medium;
 }
 
 .lesson-prose ul {
@@ -178,16 +179,19 @@
 }
 
 .lesson-table-scroll {
-    @apply overflow-x-auto;
+    @apply max-w-full overflow-x-auto;
 }
 
+/* The table fills the lesson column and its cells wrap. It used to be `w-max`, which sizes the table to its
+   unwrapped text, so no cell ever wrapped. Cells keep a minimum width so a table with many columns scrolls in its box
+   instead of squeezing each column to one word per line. */
 .lesson-prose table {
-    @apply w-max min-w-full border-collapse text-left text-[0.9375rem];
+    @apply w-full border-collapse text-left text-[0.9375rem];
 }
 
 .lesson-prose th,
 .lesson-prose td {
-    @apply border border-line px-3 py-2 align-top;
+    @apply min-w-24 border border-line px-3 py-2 align-top;
     overflow-wrap: normal;
 }
 

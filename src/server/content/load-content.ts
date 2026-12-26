@@ -14,7 +14,7 @@ import { validateContent, type ValidationError, type ValidationRule } from './va
 
 // Content is read relative to the project directory, so a deployment must ship `content/` next to the app.
 export const contentRoot = (): string => resolve(process.cwd(), 'content');
-export const contentDirectory = (): string => join(contentRoot(), 'dva-c02');
+export const contentDirectory = (): string => join(contentRoot(), 'dva-c03');
 
 // Relative paths (always with "/") of the files that make up the content, mapped to their text.
 export type ContentFileTexts = Readonly<Record<string, string>>;

@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { allocateDomainQuotas } from './quotas';
 
 const dvaDomains = [
-    { slug: 'development', weightPercent: 32, sortOrder: 0 },
+    { slug: 'development', weightPercent: 30, sortOrder: 0 },
     { slug: 'security', weightPercent: 26, sortOrder: 1 },
-    { slug: 'deployment', weightPercent: 24, sortOrder: 2 },
-    { slug: 'troubleshooting', weightPercent: 18, sortOrder: 3 },
+    { slug: 'deployment', weightPercent: 22, sortOrder: 2 },
+    { slug: 'troubleshooting', weightPercent: 22, sortOrder: 3 },
 ];
 
 const total = (quotas: Map<string, number>): number => [...quotas.values()].reduce((sum, value) => sum + value, 0);
@@ -26,10 +26,10 @@ describe('allocateDomainQuotas', () => {
         const quotas = allocateDomainQuotas(dvaDomains, 65);
 
         expect(Object.fromEntries(quotas)).toEqual({
-            development: 21,
+            development: 20,
             security: 17,
-            deployment: 15,
-            troubleshooting: 12,
+            deployment: 14,
+            troubleshooting: 14,
         });
     });
 

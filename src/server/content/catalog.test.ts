@@ -39,7 +39,7 @@ const twoDomainContent = (): ContentFiles => {
 describe('buildCatalog', () => {
     it('describes the exam from the blueprint and the structure', () => {
         expect(buildCatalog(baseContent()).exam).toEqual({
-            code: 'dva-c02',
+            code: 'dva-c03',
             title: 'AWS Certified Developer - Associate',
             description: 'Study content.',
         });
@@ -49,7 +49,7 @@ describe('buildCatalog', () => {
         const { domains } = buildCatalog(twoDomainContent());
 
         expect(domains.map((domain) => [domain.slug, domain.title, domain.weightPercent, domain.sortOrder])).toEqual([
-            ['development-with-aws-services', 'Development with AWS Services', 32, 1],
+            ['development-with-aws-services', 'Development with AWS Services', 30, 1],
             ['security', 'Security', 26, 2],
         ]);
     });

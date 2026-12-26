@@ -57,7 +57,7 @@ describe('the quiz attempt page', () => {
         expect(view.props.running).toBe(true);
         expect(inside.type).toBe(QuizAttemptClient);
         expect(inside.props.attempt).toMatchObject({ id: started.id, status: 'in_progress' });
-        expect(inside.props).toMatchObject({ appName: 'DVA-C02 Study' });
+        expect(inside.props).toMatchObject({ appName: 'DVA-C03 Study' });
     });
 
     it('hands over the stored result of an attempt that has ended', async () => {

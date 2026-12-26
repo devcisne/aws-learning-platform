@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { SourceEntry, SourceLockEntry, SourcesLock } from '@/server/content/schemas';
+import type { Blueprint, SourceEntry, SourceLockEntry, SourcesLock } from '@/server/content/schemas';
 import { sectionHashes } from './sections';
 
 const MIN_REQUEST_INTERVAL_MS = 1000;
@@ -7,7 +7,7 @@ const MIN_REQUEST_INTERVAL_MS = 1000;
 export type FetchSourcesOptions = {
     sources: SourceEntry[];
     lock: SourcesLock;
-    guide?: { url: string; sha256: string };
+    guidePages?: GuidePage[];
     fetchImpl: typeof fetch;
     sleep: (ms: number) => Promise<void>;
     now: () => number;
@@ -24,9 +24,11 @@ type SourceFetchResult = {
     detail?: string;
 };
 
-type GuideFetchResult = {
+export type GuidePage = Blueprint['guide']['pages'][number];
+
+type GuidePageResult = {
+    url: string;
     status: 'unchanged' | 'changed' | 'skipped' | 'failed';
-    sha256?: string;
     detail?: string;
 };
 
@@ -36,7 +38,7 @@ type RobotsRefusal = { status: 'failed' | 'skipped'; detail: string };
 export type FetchSourcesResult = {
     lock: SourcesLock;
     results: SourceFetchResult[];
-    guide?: GuideFetchResult;
+    guidePages: GuidePageResult[];
     ok: boolean;
 };
 
@@ -150,31 +152,30 @@ export const fetchSources = async (options: FetchSourcesOptions): Promise<FetchS
         }
     }
 
-    let guide: GuideFetchResult | undefined;
-    if (options.guide) {
+    // The raw bytes are compared, not a section of text: a page that changed in any way is reported by its URL.
+    const checkGuidePage = async (page: GuidePage): Promise<GuidePageResult> => {
         try {
-            const refusal = await robotsRefusal(new URL(options.guide.url));
-            if (refusal) {
-                guide = refusal;
-            } else {
-                const response = await request(options.guide.url);
-                if (!response.ok) {
-                    guide = { status: 'failed', detail: `HTTP ${response.status}` };
-                } else {
-                    const sha256 = createHash('sha256')
-                        .update(Buffer.from(await response.arrayBuffer()))
-                        .digest('hex');
-                    guide = { status: sha256 === options.guide.sha256 ? 'unchanged' : 'changed', sha256 };
-                }
-            }
+            const refusal = await robotsRefusal(new URL(page.url));
+            if (refusal) return { url: page.url, ...refusal };
+
+            const response = await request(page.url);
+            if (!response.ok) return { url: page.url, status: 'failed', detail: `HTTP ${response.status}` };
+
+            const sha256 = createHash('sha256')
+                .update(Buffer.from(await response.arrayBuffer()))
+                .digest('hex');
+            return { url: page.url, status: sha256 === page.sha256 ? 'unchanged' : 'changed' };
         } catch (error) {
-            guide = { status: 'failed', detail: String(error) };
+            return { url: page.url, status: 'failed', detail: String(error) };
         }
-    }
+    };
+
+    const guidePages: GuidePageResult[] = [];
+    for (const page of options.guidePages ?? []) guidePages.push(await checkGuidePage(page));
 
     // A skipped page is not a failure, for a source or for the guide: the site asked not to be fetched.
     const ok =
         results.every((result) => result.status !== 'failed') &&
-        (!guide || guide.status === 'unchanged' || guide.status === 'skipped');
-    return { lock, results, guide, ok };
+        guidePages.every((page) => page.status === 'unchanged' || page.status === 'skipped');
+    return { lock, results, guidePages, ok };
 };

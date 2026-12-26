@@ -1,0 +1,127 @@
+[
+  {
+    "id": "lambda-execution-environment",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.md",
+    "title": "Understanding the Lambda execution environment lifecycle"
+  },
+  {
+    "id": "lambda-with-sqs",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.md",
+    "title": "Using Lambda with Amazon SQS"
+  },
+  {
+    "id": "apigateway-lambda-proxy-integration",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.md",
+    "title": "Lambda proxy integrations in API Gateway"
+  },
+  {
+    "id": "iam-policy-evaluation-logic",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.md",
+    "title": "Policy evaluation logic"
+  },
+  {
+    "id": "iam-policy-evaluation-deny-allow",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.md",
+    "title": "How AWS enforcement code logic evaluates requests to allow or deny access"
+  },
+  {
+    "id": "lambda-how-it-runs-code",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/concepts-how-lambda-runs-code.md",
+    "title": "How Lambda runs your code"
+  },
+  {
+    "id": "lambda-programming-model",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/foundation-progmodel.md",
+    "title": "Lambda programming model"
+  },
+  {
+    "id": "lambda-best-practices",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.md",
+    "title": "Best practices for working with Lambda functions"
+  },
+  {
+    "id": "lambda-configuration-memory",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.md",
+    "title": "Configure Lambda function memory"
+  },
+  {
+    "id": "lambda-configuration-timeout",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.md",
+    "title": "Configure Lambda function timeout"
+  },
+  {
+    "id": "lambda-configuration-envvars",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.md",
+    "title": "Working with Lambda environment variables"
+  },
+  {
+    "id": "lambda-configuration-envvars-encryption",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.md",
+    "title": "Securing Lambda environment variables"
+  },
+  {
+    "id": "lambda-ephemeral-storage",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.md",
+    "title": "Configure ephemeral storage for Lambda functions"
+  },
+  {
+    "id": "lambda-layers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.md",
+    "title": "Managing Lambda dependencies with layers"
+  },
+  {
+    "id": "lambda-quotas",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.md",
+    "title": "Lambda quotas"
+  },
+  {
+    "id": "lambda-concurrency",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.md",
+    "title": "Understanding Lambda function scaling"
+  },
+  {
+    "id": "lambda-reserved-concurrency",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.md",
+    "title": "Configuring reserved concurrency"
+  },
+  {
+    "id": "lambda-provisioned-concurrency",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.md",
+    "title": "Configuring provisioned concurrency"
+  },
+  {
+    "id": "lambda-scaling-behavior",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.md",
+    "title": "Lambda scaling behavior"
+  },
+  {
+    "id": "lambda-snapstart",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.md",
+    "title": "Improving startup performance with SnapStart"
+  },
+  {
+    "id": "lambda-execution-role",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.md",
+    "title": "Defining permissions with an execution role"
+  },
+  {
+    "id": "lambda-resource-based-policies",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.md",
+    "title": "Resource-based IAM policies in Lambda"
+  },
+  {
+    "id": "lambda-vpc",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.md",
+    "title": "Giving Lambda functions access to resources in a VPC"
+  },
+  {
+    "id": "lambda-vpc-internet",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.md",
+    "title": "Internet access for VPC-connected functions"
+  },
+  {
+    "id": "lambda-vpc-endpoints",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-endpoints.md",
+    "title": "Connecting VPC interface endpoints for Lambda"
+  }
+]

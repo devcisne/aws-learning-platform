@@ -6,7 +6,8 @@ type BackLinkProps = {
     to: string;
 };
 
-// Only for a page without a sidebar, such as the error page. Where the sidebar is, it leads back.
+// For a page whose way up is not otherwise on screen: one without a sidebar, such as the error page, or a lesson,
+// which the sidebar places under its topic.
 export const BackLink = ({ href, to }: BackLinkProps): JSX.Element => (
     <Link href={href} className="link">
         ← Back to {to}

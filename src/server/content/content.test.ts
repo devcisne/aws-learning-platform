@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { checkContent, readContentFiles } from './load-content';
 
 // Guards the committed content: any question or lesson that breaks a rule fails the regular test run.
-describe('committed DVA-C02 content', () => {
+describe('committed DVA-C03 content', () => {
     const check = checkContent(readContentFiles());
 
     it('passes every validation rule', () => {

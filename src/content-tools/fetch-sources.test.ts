@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import type { SourceEntry, SourcesLock } from '@/server/content/schemas';
 import { fetchSources, type FetchSourcesOptions } from './fetch-sources';
@@ -285,69 +286,134 @@ describe('fetchSources', () => {
         expect(cache.size).toBe(0);
     });
 
-    describe('the exam guide', () => {
-        const GUIDE_URL = 'https://d1.awsstatic.com/guide.pdf';
-        const guide = { url: GUIDE_URL, sha256: 'old-hash' };
+    describe('the exam guide pages', () => {
+        const HOST = 'https://guide.example.com';
+        const MAIN = `${HOST}/guide/main.md`;
+        const DOMAIN = `${HOST}/guide/domain1.md`;
+        const bytes = (...values: number[]): Uint8Array<ArrayBuffer> => new Uint8Array(values);
+        const hashOf = (value: Uint8Array<ArrayBuffer>): string => createHash('sha256').update(value).digest('hex');
+        const guidePages = [
+            { url: MAIN, sha256: hashOf(bytes(1)) },
+            { url: DOMAIN, sha256: hashOf(bytes(2)) },
+        ];
+        const allowAll: Route = () => new Response('', { status: 404 });
+        const served =
+            (value: Uint8Array<ArrayBuffer>): Route =>
+            () =>
+                new Response(value, { status: 200 });
 
-        it('is not requested when robots.txt disallows it, and is reported as skipped', async () => {
+        it('reports every page as unchanged, requesting robots.txt once and then each page in order', async () => {
             const { options, requests } = setup(
-                {
-                    'https://d1.awsstatic.com/robots.txt': () =>
-                        new Response('User-agent: *\nDisallow: /guide', { status: 200 }),
-                },
-                { sources: [], guide },
+                { [`${HOST}/robots.txt`]: allowAll, [MAIN]: served(bytes(1)), [DOMAIN]: served(bytes(2)) },
+                { sources: [], guidePages },
             );
 
             const result = await fetchSources(options);
 
-            expect(result.guide).toEqual({ status: 'skipped', detail: 'disallowed by robots.txt' });
-            expect(requests.map((request) => request.url)).toEqual(['https://d1.awsstatic.com/robots.txt']);
+            expect(result.guidePages).toEqual([
+                { url: MAIN, status: 'unchanged' },
+                { url: DOMAIN, status: 'unchanged' },
+            ]);
+            expect(requests.map((request) => request.url)).toEqual([`${HOST}/robots.txt`, MAIN, DOMAIN]);
             expect(result.ok).toBe(true);
         });
 
-        it('is not requested when robots.txt cannot be read, and is reported as failed', async () => {
-            const { options, requests } = setup(
-                { 'https://d1.awsstatic.com/robots.txt': () => new Response('', { status: 503 }) },
-                { sources: [], guide },
+        it('names only the page whose bytes changed, and is not ok', async () => {
+            const { options } = setup(
+                { [`${HOST}/robots.txt`]: allowAll, [MAIN]: served(bytes(1)), [DOMAIN]: served(bytes(9)) },
+                { sources: [], guidePages },
             );
 
             const result = await fetchSources(options);
 
-            expect(result.guide).toEqual({ status: 'failed', detail: 'robots.txt unavailable' });
-            expect(requests.map((request) => request.url)).toEqual(['https://d1.awsstatic.com/robots.txt']);
+            expect(result.guidePages).toEqual([
+                { url: MAIN, status: 'unchanged' },
+                { url: DOMAIN, status: 'changed' },
+            ]);
             expect(result.ok).toBe(false);
         });
 
-        it('is requested, and compared, when robots.txt allows it', async () => {
+        it('keeps checking the other pages after one has changed', async () => {
             const { options, requests } = setup(
-                {
-                    'https://d1.awsstatic.com/robots.txt': () =>
-                        new Response('User-agent: *\nDisallow: /other', { status: 200 }),
-                    [GUIDE_URL]: () => new Response(new Uint8Array([1, 2, 3]), { status: 200 }),
-                },
-                { sources: [], guide },
+                { [`${HOST}/robots.txt`]: allowAll, [MAIN]: served(bytes(9)), [DOMAIN]: served(bytes(2)) },
+                { sources: [], guidePages },
+            );
+
+            await fetchSources(options);
+
+            expect(requests.map((request) => request.url)).toContain(DOMAIN);
+        });
+
+        it('does not request pages that robots.txt disallows, and is still ok', async () => {
+            const { options, requests } = setup(
+                { [`${HOST}/robots.txt`]: () => new Response('User-agent: *\nDisallow: /guide', { status: 200 }) },
+                { sources: [], guidePages },
             );
 
             const result = await fetchSources(options);
 
-            expect(requests.map((request) => request.url)).toEqual(['https://d1.awsstatic.com/robots.txt', GUIDE_URL]);
-            expect(result.guide).toMatchObject({ status: 'changed' });
+            expect(result.guidePages).toEqual([
+                { url: MAIN, status: 'skipped', detail: 'disallowed by robots.txt' },
+                { url: DOMAIN, status: 'skipped', detail: 'disallowed by robots.txt' },
+            ]);
+            expect(requests.map((request) => request.url)).toEqual([`${HOST}/robots.txt`]);
+            expect(result.ok).toBe(true);
+        });
+
+        it('does not request pages when robots.txt cannot be read, and is not ok', async () => {
+            const { options, requests } = setup(
+                { [`${HOST}/robots.txt`]: () => new Response('', { status: 503 }) },
+                { sources: [], guidePages },
+            );
+
+            const result = await fetchSources(options);
+
+            expect(result.guidePages.map(({ status }) => status)).toEqual(['failed', 'failed']);
+            expect(requests.map((request) => request.url)).toEqual([`${HOST}/robots.txt`]);
+            expect(result.ok).toBe(false);
+        });
+
+        it('reports a page the server refuses as failed, still checks the next, and is not ok', async () => {
+            const { options } = setup(
+                {
+                    [`${HOST}/robots.txt`]: allowAll,
+                    [MAIN]: () => new Response('', { status: 404 }),
+                    [DOMAIN]: served(bytes(2)),
+                },
+                { sources: [], guidePages },
+            );
+
+            const result = await fetchSources(options);
+
+            expect(result.guidePages).toEqual([
+                { url: MAIN, status: 'failed', detail: 'HTTP 404' },
+                { url: DOMAIN, status: 'unchanged' },
+            ]);
+            expect(result.ok).toBe(false);
+        });
+
+        it('reports a page whose request throws as failed, and is not ok', async () => {
+            const { options } = setup(
+                {
+                    [`${HOST}/robots.txt`]: allowAll,
+                    [MAIN]: () => {
+                        throw new TypeError('fetch failed');
+                    },
+                    [DOMAIN]: served(bytes(2)),
+                },
+                { sources: [], guidePages },
+            );
+
+            const result = await fetchSources(options);
+
+            expect(result.guidePages[0]).toEqual({ url: MAIN, status: 'failed', detail: 'TypeError: fetch failed' });
+            expect(result.ok).toBe(false);
         });
     });
 
-    it('reports an exam guide whose bytes no longer match the blueprint hash', async () => {
-        const guideUrl = 'https://d1.awsstatic.com/guide.pdf';
-        const { options } = setup(
-            {
-                'https://d1.awsstatic.com/robots.txt': () => new Response('', { status: 404 }),
-                [guideUrl]: () => new Response(new Uint8Array([1, 2, 3]), { status: 200 }),
-            },
-            { sources: [], guide: { url: guideUrl, sha256: 'old-hash' } },
-        );
+    it('has no guide results when there are no pages to watch', async () => {
+        const { options } = setup({ 'https://docs.aws.amazon.com/robots.txt': robots }, { sources: [] });
 
-        const result = await fetchSources(options);
-
-        expect(result.guide).toMatchObject({ status: 'changed' });
-        expect(result.ok).toBe(false);
+        expect((await fetchSources(options)).guidePages).toEqual([]);
     });
 });

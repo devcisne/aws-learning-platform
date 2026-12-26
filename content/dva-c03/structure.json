@@ -1,0 +1,91 @@
+{
+  "title": "AWS Certified Developer - Associate",
+  "description": "Structured study content for DVA-C03 exam preparation.",
+  "domains": [
+    {
+      "slug": "development-with-aws-services",
+      "description": "Core AWS services and application integration patterns.",
+      "topics": [
+        {
+          "slug": "lambda-functions",
+          "title": "Lambda functions",
+          "description": "How Lambda runs a function, how to write and configure one, how it scales, and how its permissions and VPC access work.",
+          "lessons": [
+            {
+              "slug": "lambda-execution-model",
+              "title": "How Lambda runs your code",
+              "summary": "The execution environment lifecycle, cold and warm starts, and what reuse means for your code.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+            },
+            {
+              "slug": "lambda-writing-a-function",
+              "title": "Writing a function",
+              "summary": "Handler, event and context, work outside the handler, idempotency and the best practices that scenarios test.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+            },
+            {
+              "slug": "lambda-configuration",
+              "title": "Configuring a function",
+              "summary": "Memory and CPU, timeout, environment variables and their encryption, layers and /tmp storage.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+            },
+            {
+              "slug": "lambda-concurrency-and-scaling",
+              "title": "Concurrency, scaling and throttling",
+              "summary": "The concurrency formula, reserved and provisioned concurrency, the scaling rate, throttling and SnapStart.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+            },
+            {
+              "slug": "lambda-permissions-and-vpc",
+              "title": "Permissions and VPC access",
+              "summary": "Execution role versus resource-based policy, attaching a function to a VPC, internet access and VPC endpoints.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+            }
+          ]
+        },
+        {
+          "slug": "api-gateway",
+          "title": "API Gateway",
+          "description": "Exposing Lambda functions through API Gateway.",
+          "lessons": [
+            {
+              "slug": "http-api-lambda-proxy",
+              "title": "HTTP API Lambda proxy flow",
+              "summary": "Map request/response payloads between API Gateway and Lambda.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "security",
+      "description": "Identity, permissions, and secure development practices.",
+      "topics": [
+        {
+          "slug": "iam-policies",
+          "title": "IAM policies",
+          "description": "Permission boundaries, explicit deny, and evaluation logic.",
+          "lessons": [
+            {
+              "slug": "iam-evaluation-order",
+              "title": "IAM evaluation order",
+              "summary": "Learn how AWS resolves allow/deny across policy types.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "testing-and-deployment",
+      "description": "Preparing, testing, and shipping applications with AWS CI/CD services.",
+      "topics": []
+    },
+    {
+      "slug": "troubleshooting-and-optimization",
+      "description": "Root cause analysis, observability, and performance tuning.",
+      "topics": []
+    }
+  ]
+}

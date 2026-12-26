@@ -1,7 +1,7 @@
 # exam-simulation Specification
 
 ## Purpose
-Lets users rehearse the real DVA-C02 exam: a timed, domain-weighted attempt with no feedback until it ends and a results breakdown by domain.
+Lets users rehearse the real DVA-C03 exam: a timed, domain-weighted attempt with no feedback until it ends and a results breakdown by domain.
 
 ## Requirements
 

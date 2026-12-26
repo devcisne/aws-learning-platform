@@ -1,19 +1,19 @@
 ---
 name: "Content: Derive questions"
-description: "Write or refresh DVA-C02 questions from current AWS documentation, with citations"
+description: "Write or refresh DVA-C03 questions from current AWS documentation, with citations"
 category: "Content"
 tags: ["content", "question-bank"]
 ---
 
-Write or refresh DVA-C02 practice questions grounded in the official AWS documentation.
+Write or refresh DVA-C03 practice questions grounded in the official AWS documentation.
 
 **Input**: `$ARGUMENTS` names what to work on: a blueprint task statement (e.g. `1.2`), a topic slug, a source id, `stale` (refresh questions reported by `content:check`), or a question key. An optional count says how many new questions to write (default 5).
 
-All paths are relative to the repo root; content lives in `content/dva-c02/`.
+All paths are relative to the repo root; content lives in `content/dva-c03/`.
 
 ## Steps
 
-1. **Load the rules.** Read `content/dva-c02/STYLE.md` and follow it exactly. Read `blueprint.json` and find the task statement(s) in scope, including their "knowledge" and "skills" bullets.
+1. **Load the rules.** Read `content/dva-c03/STYLE.md` and follow it exactly. Read `blueprint.json` and find the task statement(s) in scope, including their skills.
 
 2. **Pick sources.**
    - Use sources already in `sources.json` when they cover the scope.
@@ -22,7 +22,7 @@ All paths are relative to the repo root; content lives in `content/dva-c02/`.
 
 3. **Read the cached pages** in `content/.cache/<sourceId>.md` and list anchors and hashes with `pnpm content:hashes <sourceId>`. Only use facts stated in those sections.
 
-4. **Write or update questions** in `content/dva-c02/questions/<domain-slug>.json`:
+4. **Write or update questions** in `content/dva-c03/questions/<domain-slug>.json`:
    - New questions get a new descriptive kebab-case `key`. Never reuse or rename an existing key.
    - Every option has a permanent `id`; follow "Option ids" in `STYLE.md`.
    - When refreshing a question, keep its `key` and option count. Changing a single into a multi, or the number of options, needs a new key, and the old question is removed. Removing or editing a question is safe: attempts keep their own copy of what was asked.

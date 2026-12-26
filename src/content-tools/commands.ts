@@ -50,7 +50,7 @@ export const createCommands = (environment: ToolEnvironment): Record<string, Com
             const result = await fetchSources({
                 sources: content.sources,
                 lock: content.lock,
-                guide: { url: content.blueprint.guide.url, sha256: content.blueprint.guide.sha256 },
+                guidePages: content.blueprint.guide.pages,
                 fetchImpl: environment.fetchImpl,
                 sleep: environment.sleep,
                 now: environment.now,
@@ -65,11 +65,9 @@ export const createCommands = (environment: ToolEnvironment): Record<string, Com
                     `${entry.status.padEnd(9)} ${entry.sourceId}${entry.httpStatus ? `  HTTP ${entry.httpStatus}` : ''}${entry.detail ? `  ${entry.detail}` : ''}`,
                 );
             }
-            if (result.guide) {
-                const note = result.guide.status === 'changed' ? '  exam guide changed: review blueprint.json' : '';
-                console.log(
-                    `${result.guide.status.padEnd(9)} exam-guide${result.guide.detail ? `  ${result.guide.detail}` : ''}${note}`,
-                );
+            for (const page of result.guidePages) {
+                const note = page.status === 'changed' ? '  exam guide page changed: review blueprint.json' : '';
+                console.log(`${page.status.padEnd(9)} ${page.url}${page.detail ? `  ${page.detail}` : ''}${note}`);
             }
             return result.ok ? 0 : 1;
         },

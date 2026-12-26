@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { JSX } from 'react';
 import { AppShell } from '@/components/app-shell/app-shell';
-import { LessonMarkdown } from '@/components/lesson-markdown';
-import { studyTopicPath, topicQuizPath } from '@/lib/paths';
+import { studyLessonPath, studyTopicPath, topicQuizPath } from '@/lib/paths';
 import { requireUser } from '@/server/auth/request-session';
 import { getCatalog } from '@/server/content/current-catalog';
+import { readingMinutesOf } from '@/server/content/reading-time';
 
 type TopicPageProps = {
     params: Promise<{ topicSlug: string }>;
@@ -36,25 +36,19 @@ const TopicPage = async ({ params }: TopicPageProps): Promise<JSX.Element> => {
                         Start quiz for this topic
                     </Link>
 
-                    <div className="mt-12 space-y-12">
+                    <ol className="mt-12">
                         {topic.lessons.map((lesson) => (
-                            <article key={lesson.slug} className="border-t border-line pt-8">
-                                <h2 className="text-2xl font-medium">{lesson.title}</h2>
+                            <li key={lesson.slug} className="border-t border-line py-6">
+                                <h2 className="text-2xl font-medium">
+                                    <Link href={studyLessonPath(topic.slug, lesson.slug)} className="link">
+                                        {lesson.title}
+                                    </Link>
+                                </h2>
                                 <p className="mt-2 text-lg text-muted">{lesson.summary}</p>
-
-                                <LessonMarkdown body={lesson.body} />
-
-                                <a
-                                    href={lesson.awsDocsUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="link mt-6 inline-block"
-                                >
-                                    Open AWS docs ↗
-                                </a>
-                            </article>
+                                <p className="mt-2 text-muted tabular-nums">{readingMinutesOf(lesson.body)} min read</p>
+                            </li>
                         ))}
-                    </div>
+                    </ol>
                 </>
             )}
         </AppShell>

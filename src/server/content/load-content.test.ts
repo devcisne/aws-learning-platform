@@ -83,6 +83,65 @@ describe('parseContent', () => {
         expect(errors[0]?.detail).toMatch(/^blueprint\.json domains\.0\.weightPercent: /);
     });
 
+    describe('the blueprint shape', () => {
+        const blueprint = baseContent().blueprint;
+        const blueprintErrors = (broken: unknown): string => {
+            const errors = errorsOf({ ...filesOf(), 'blueprint.json': json(broken) });
+            expect(errors).toMatchObject([{ subject: 'blueprint.json', rule: 'schema' }]);
+            return errors.map((error) => error.detail).join('\n');
+        };
+        const withTaskStatement = (taskStatement: unknown) => ({
+            ...blueprint,
+            domains: [{ ...blueprint.domains[0], taskStatements: [taskStatement] }],
+        });
+
+        it('reads task statements with skills that have an id and a text', () => {
+            const result = parseContent(filesOf());
+
+            expect(result.ok && result.value.blueprint.domains[0]?.taskStatements[0]?.skills).toEqual([
+                { id: '1.2.2', text: 'Configure Lambda functions.' },
+            ]);
+        });
+
+        it('rejects a skill written as a bare string, as the DVA-C02 blueprint had it', () => {
+            const detail = blueprintErrors(withTaskStatement({ id: '1.2', text: 'Lambda.', skills: ['Configure'] }));
+
+            expect(detail).toMatch(/domains\.0\.taskStatements\.0\.skills\.0/);
+        });
+
+        it('rejects a skill without an id', () => {
+            const detail = blueprintErrors(withTaskStatement({ id: '1.2', text: 'Lambda.', skills: [{ text: 'x' }] }));
+
+            expect(detail).toMatch(/skills\.0\.id/);
+        });
+
+        it('rejects the "knowledge" list, which DVA-C03 does not have', () => {
+            const detail = blueprintErrors(
+                withTaskStatement({ id: '1.2', text: 'Lambda.', knowledge: ['Idempotency'], skills: [] }),
+            );
+
+            expect(detail).toContain('knowledge');
+        });
+
+        it.each([['version'], ['sha256']])('rejects "%s" on the guide, which is now a list of pages', (field) => {
+            const detail = blueprintErrors({ ...blueprint, guide: { ...blueprint.guide, [field]: 'x' } });
+
+            expect(detail).toContain(field);
+        });
+
+        it('rejects a guide without pages', () => {
+            const guide = { url: blueprint.guide.url, fetchedAt: blueprint.guide.fetchedAt };
+
+            expect(blueprintErrors({ ...blueprint, guide })).toMatch(/guide\.pages/);
+        });
+
+        it('rejects a page without a hash', () => {
+            const guide = { ...blueprint.guide, pages: [{ url: 'https://example.com/guide.md' }] };
+
+            expect(blueprintErrors({ ...blueprint, guide })).toMatch(/guide\.pages\.0\.sha256/);
+        });
+    });
+
     it('rejects a misspelled field instead of ignoring it', () => {
         const blueprint = { ...baseContent().blueprint, examcode: 'x' };
 

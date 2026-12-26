@@ -40,7 +40,7 @@ const loadPage = async (file: string): Promise<PageComponent> => {
 
 // Every dynamic segment this app has, so one set of parameters fits any page.
 const props = {
-    params: Promise.resolve({ domainSlug: 'domain', topicSlug: 'topic', attemptId: 'attempt' }),
+    params: Promise.resolve({ domainSlug: 'domain', topicSlug: 'topic', lessonSlug: 'lesson', attemptId: 'attempt' }),
     searchParams: Promise.resolve({}),
 };
 
@@ -58,6 +58,7 @@ describe('access to pages', () => {
                 'study/page.tsx',
                 'study/domain/[domainSlug]/page.tsx',
                 'study/topic/[topicSlug]/page.tsx',
+                'study/topic/[topicSlug]/[lessonSlug]/page.tsx',
             ]),
         );
         expect(protectedPages.length).toBeGreaterThanOrEqual(7);
