@@ -5,21 +5,336 @@
     "taskStatement": "2.1",
     "questionType": "multi",
     "difficulty": "medium",
-    "prompt": "A developer signs in as an IAM user with long-term credentials in an account that belongs to an AWS Organizations organization. An identity-based policy attached to the user contains an Allow for an S3 action, yet the request fails with AccessDenied. Which conditions could explain this? (Select TWO.)",
-    "explanation": "A permissions boundary limits the user to the intersection of the boundary and the identity-based policies, so a boundary whose policy does not allow the action produces an implicit deny despite the Allow. A Deny statement in a resource-based policy that matches the request is an explicit deny; AWS looks for a matching Deny in every applicable policy type, and one match gives a final Deny that overrides any Allow. A group policy that does not mention the action is not a cause, because identity-based permissions combine and a single statement in any applicable policy that allows the action is enough to continue evaluation. An SCP that contains an Allow for the action does not block the request; evaluation only stops at an SCP when it lacks an applicable Allow. A session policy is irrelevant here: session policies apply to session principals such as role sessions or federated users, and for a principal that is not a session principal the evaluation does not deny at that step.",
-    "tags": ["iam", "authorization", "policy-evaluation"],
+    "prompt": "A developer signs in as an IAM user with long-term credentials in an account that belongs to an AWS Organizations organization. An identity-based policy attached to the user contains an Allow for an S3 action on a bucket in the same account, yet the request fails with AccessDenied. Which conditions could explain this? (Select TWO.)",
+    "explanation": "A permissions boundary limits the user to the intersection of the boundary and the identity-based policies, so a boundary whose policy does not allow the action produces an implicit deny despite the Allow. A Deny statement in a resource-based policy that matches the request is an explicit deny; AWS looks for a matching Deny in every applicable policy type, and one match gives a final Deny that overrides any Allow. A bucket policy that has no statement for the user is not a cause, because within one account an Allow in the identity-based policy is enough for a bucket. A narrower inline policy is not a cause either: identity-based permissions combine, and any applicable statement that allows the action is enough. A session policy is irrelevant here: session policies apply to session principals such as role sessions or federated users, and for a principal that is not a session principal the evaluation does not deny at that step.",
+    "tags": [
+      "iam",
+      "authorization",
+      "policy-evaluation"
+    ],
     "options": [
-      { "id": "a", "content": "A group the user belongs to has an identity-based policy that does not mention the action", "isCorrect": false },
-      { "id": "b", "content": "The user has a permissions boundary whose policy does not allow the action", "isCorrect": true },
-      { "id": "c", "content": "A service control policy attached to the account contains an Allow statement for the action", "isCorrect": false },
-      { "id": "d", "content": "A resource-based policy on the bucket contains a Deny statement that matches the request", "isCorrect": true },
-      { "id": "e", "content": "A session policy restricts the permissions of the IAM user", "isCorrect": false }
+      {
+        "id": "f",
+        "content": "The bucket has a resource-based policy that contains no statement allowing this user",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "The user has a permissions boundary whose policy does not allow the action",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "The user has an inline policy that allows only other S3 actions on the same bucket",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A resource-based policy on the bucket contains a Deny statement that matches the request",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "A session policy restricts the permissions of the IAM user",
+        "isCorrect": false
+      }
     ],
     "sources": [
-      { "sourceId": "iam-policy-evaluation-deny-allow", "anchor": "how-aws-enforcement-code-logic-evaluates-requests-to-allow-or-deny-access", "sha256": "d365be48858c55fd64a52a5a7bf47bfe53de135d96f2549a96aa161944b91b91" },
-      { "sourceId": "iam-policy-evaluation-logic", "anchor": "policy-eval-basics-id-rdp", "sha256": "2185ce5f13b6664175882dfe3612b08b525342f69b4c94fecd8ac3389e1ae62a" },
-      { "sourceId": "iam-policy-evaluation-logic", "anchor": "policy-eval-basics-id-bound", "sha256": "3abbb6ebe7f27956bedb98fdfcc95bf0e450e6df5c0ff19e005a40c0cd4096f5" },
-      { "sourceId": "iam-policy-evaluation-logic", "anchor": "policy-eval-basics-id-scp", "sha256": "79afec4a58c0fa8cac24ddcba7548d05d420618015353239f03799241ff57e96" }
+      {
+        "sourceId": "iam-policy-evaluation-deny-allow",
+        "anchor": "how-aws-enforcement-code-logic-evaluates-requests-to-allow-or-deny-access",
+        "sha256": "d365be48858c55fd64a52a5a7bf47bfe53de135d96f2549a96aa161944b91b91"
+      },
+      {
+        "sourceId": "iam-policy-evaluation-logic",
+        "anchor": "policy-eval-basics-id-rdp",
+        "sha256": "2185ce5f13b6664175882dfe3612b08b525342f69b4c94fecd8ac3389e1ae62a"
+      },
+      {
+        "sourceId": "iam-policy-evaluation-logic",
+        "anchor": "policy-eval-basics-id-bound",
+        "sha256": "3abbb6ebe7f27956bedb98fdfcc95bf0e450e6df5c0ff19e005a40c0cd4096f5"
+      }
+    ]
+  },
+  {
+    "key": "iam-cross-account-bucket-write",
+    "topicSlug": "iam-policies",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A Lambda function in account A reads from a DynamoDB table in account A and must also upload objects to an S3 bucket in account B, using its execution role for both. Which changes allow the upload? (Select TWO.)",
+    "explanation": "A cross-account request is allowed only if both accounts allow it: an identity-based policy on the caller in account A must allow the action on the bucket, and a resource-based policy in account B must allow that caller. A trust policy controls who may assume the execution role, not what the role can write. A permissions boundary only caps the role's identity permissions and grants nothing. A resource-based policy on the function controls who may invoke or manage the function, not what the function can reach.",
+    "tags": [
+      "iam",
+      "cross-account",
+      "resource-based-policy"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a bucket policy in account B that allows the execution role to call s3:PutObject",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Edit the execution role's trust policy in account A to add account B as a trusted principal",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Set a permissions boundary on the execution role that allows s3:PutObject on the bucket",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add an identity-based policy to the execution role that allows s3:PutObject on the bucket",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Add a resource-based policy to the function that allows account B to invoke the function",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-policy-evaluation-cross-account",
+        "anchor": "policy-eval-cross-account",
+        "sha256": "30f35a70dbed42f3519eb1e990ee5668de4da4d47a70e4316f0f3fdc7eb0137c"
+      },
+      {
+        "sourceId": "iam-access-policies",
+        "anchor": "policies_resource-based",
+        "sha256": "379ff4b56619c0fed4f98c8d08291f9a2be22bc1aab67f63aea6764af02e4125"
+      },
+      {
+        "sourceId": "iam-access-policies",
+        "anchor": "access_policy-types",
+        "sha256": "c678e3d0f56b5f02d38bc21ae3935952bf08e3e412db14ee2acd8bf48111d7f6"
+      },
+      {
+        "sourceId": "lambda-resource-based-policies",
+        "anchor": "working-with-resource-based-policies-in-lambda",
+        "sha256": "f8e4b0d8dfa7070a2b2a14f184d6f95c57c0a223e7dc1c7edf4a85feef91c756"
+      }
+    ]
+  },
+  {
+    "key": "iam-require-mfa-including-access-keys",
+    "topicSlug": "iam-policies",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "IAM users delete S3 objects from both the console and the AWS CLI with long-term access keys. A developer must ensure that no delete succeeds unless the request was authenticated with MFA. Which statement should the developer add to the users' permissions for s3:DeleteObject?",
+    "explanation": "The aws:MultiFactorAuthPresent key exists only for temporary credentials, so requests signed with long-term access keys do not carry it. BoolIfExists with false in a Deny matches both sessions without MFA and requests with no key. Plain Bool does not match when the key is missing, so access key requests are not denied. An Allow with BoolIfExists and true matches when the key is absent, which lets access keys through. aws:MultiFactorAuthAge is also absent for access key requests, so a numeric comparison does not match and nothing is denied.",
+    "tags": [
+      "iam",
+      "mfa",
+      "conditions"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "A Deny with the condition Bool, aws:MultiFactorAuthPresent set to false",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "A Deny with the condition BoolIfExists, aws:MultiFactorAuthPresent set to false",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "An Allow with the condition BoolIfExists, aws:MultiFactorAuthPresent set to true",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A Deny with the condition NumericGreaterThan, aws:MultiFactorAuthAge set to 3600",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-global-condition-keys",
+        "anchor": "condition-keys-multifactorauthpresent",
+        "sha256": "b6ed8d416513c6e9d6ac7d349dfb64e7d394f52acc260dbc47f8b3a4023ab90f"
+      },
+      {
+        "sourceId": "iam-global-condition-keys",
+        "anchor": "condition-keys-multifactorauthage",
+        "sha256": "301dd39821892a10bc6f89fded1c938d283702f22f72b0a3e4fde31f338fb6c1"
+      }
+    ]
+  },
+  {
+    "key": "iam-delegate-user-creation-with-boundary",
+    "topicSlug": "iam-policies",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A team lead must let developers create IAM users under the /app/ path and attach policies to them. No such user may exceed an approved set of permissions, and principals outside the path must not be affected. Which actions should the lead take? (Select TWO.)",
+    "explanation": "Allowing creation and policy changes only when the iam:PermissionsBoundary condition names the approved policy forces every new user to carry that boundary, and limiting Resource to the /app/ path keeps developers from changing other users. Denying removal of boundaries and edits to the boundary policy stops developers from lifting the limit. A boundary on the developers limits only the developers and does not pass to users they create. An SCP applies to every user and role in a member account, which affects other principals. Membership in a group with a narrow policy grants permissions but does not cap them, so further policies attached to the user still add up.",
+    "tags": [
+      "iam",
+      "permissions-boundary",
+      "delegation"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Attach a service control policy to the account that allows only the approved set of actions",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Set the approved policy as the permissions boundary of each developer who creates users",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Allow developers to create and change users under /app/ only with the approved boundary",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Require developers to add each new user to a group whose policy lists only the approved actions",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Deny developers the actions that remove a user's boundary or edit the approved boundary policy",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-permissions-boundaries",
+        "anchor": "access_policies_boundaries-delegate",
+        "sha256": "2f9ec8ca1df283f7a5617c238a6239dd811d8ecaaaea141dbb59c6aac17369a2"
+      },
+      {
+        "sourceId": "iam-access-policies",
+        "anchor": "policies_scp",
+        "sha256": "79b99fc8076494cd37f3b14e1724293c85c26efd6b8fb2e260142826754fdaae"
+      },
+      {
+        "sourceId": "iam-element-resource",
+        "anchor": "reference_policies_elements_resource_wildcards",
+        "sha256": "36d43dcd62a1d6dcbe633baffd1cab35362d9a94da2b3605bbe10f89e9bba6c4"
+      },
+      {
+        "sourceId": "iam-policy-evaluation-deny-allow",
+        "anchor": "how-aws-enforcement-code-logic-evaluates-requests-to-allow-or-deny-access",
+        "sha256": "d365be48858c55fd64a52a5a7bf47bfe53de135d96f2549a96aa161944b91b91"
+      }
+    ]
+  },
+  {
+    "key": "iam-team-prefix-policy-variable",
+    "topicSlug": "iam-policies",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Members of several teams use IAM role sessions, and each session carries a tag named team. One identity-based policy must let each caller read only the objects under their own team's prefix in a shared S3 bucket, without edits when teams are added. Which statement should the policy allow s3:GetObject on?",
+    "explanation": "The variable ${aws:PrincipalTag/team} in the resource portion of the ARN is replaced with the caller's tag, so one statement covers every team. aws:username is not present for assumed role sessions, so that resource matches nothing. aws:RequestTag holds tags passed in the request, not the caller's tags, so reading an object supplies no value for it. Putting the tag value in the bucket position would point at a separate bucket named after each team, not a prefix in the shared bucket.",
+    "tags": [
+      "iam",
+      "policy-variables",
+      "abac"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "The resource arn:aws:s3:::shared-data/${aws:username}/*",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "The resource arn:aws:s3:::shared-data/${aws:RequestTag/team}/*",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "The resource arn:aws:s3:::${aws:PrincipalTag/team}/*",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "The resource arn:aws:s3:::shared-data/${aws:PrincipalTag/team}/*",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-policy-variables",
+        "anchor": "policy-vars-using-variables",
+        "sha256": "94505a6f3f1df72e14f0a179a5ec2d212940c4a0e425f8f8f6919b43ef7701b8"
+      },
+      {
+        "sourceId": "iam-policy-variables",
+        "anchor": "principaltable",
+        "sha256": "f86b2af9253e028675e9db43505dbe8a9d84b9bb0ddb9668c9f78f45e3aa670d"
+      },
+      {
+        "sourceId": "iam-global-condition-keys",
+        "anchor": "condition-keys-requesttag",
+        "sha256": "16b1f240ce5ee852dbaa144c9d2ffa4619447e5da688bca00c83d1d5c18c865d"
+      }
+    ]
+  },
+  {
+    "key": "iam-passrole-for-lambda-deployers",
+    "topicSlug": "iam-policies",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Developers can create Lambda functions, but creation fails when they choose an execution role. They must be able to use only roles whose names start with app-, and only with Lambda. Which change meets this with least privilege?",
+    "explanation": "Configuring a service with a role requires the iam:PassRole permission on that role. Scoping Resource to the app- roles limits which roles can be passed, and the iam:PassedToService condition limits the receiving service to Lambda. sts:AssumeRole lets the developers take on a role themselves, which is not passing it to a service. A trust policy naming the developers controls who can assume the role, not who can hand it to Lambda. A permissions boundary limits what the role can do and grants the developers nothing.",
+    "tags": [
+      "iam",
+      "passrole",
+      "least-privilege"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Allow developers sts:AssumeRole on the app- roles, limited to the Lambda service",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Allow developers iam:PassRole on the app- roles, limited to the Lambda service",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Add the developers as trusted principals in the trust policy of each app- role",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set a permissions boundary on each app- role that allows only the Lambda actions",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-pass-role",
+        "anchor": "grant-a-user-permissions-to-pass-a-role-to-an-aws-service",
+        "sha256": "083084a2094262abe4bd24073e433a6afe3ae5cb0a53ac335526ab8cd622952e"
+      },
+      {
+        "sourceId": "iam-access-policies",
+        "anchor": "policies_resource-based",
+        "sha256": "379ff4b56619c0fed4f98c8d08291f9a2be22bc1aab67f63aea6764af02e4125"
+      },
+      {
+        "sourceId": "iam-access-policies",
+        "anchor": "access_policy-types",
+        "sha256": "c678e3d0f56b5f02d38bc21ae3935952bf08e3e412db14ee2acd8bf48111d7f6"
+      }
     ]
   }
 ]

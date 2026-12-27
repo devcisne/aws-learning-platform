@@ -163,13 +163,31 @@
         {
           "slug": "iam-policies",
           "title": "IAM policies",
-          "description": "Permission boundaries, explicit deny, and evaluation logic.",
+          "description": "Writing identity and resource policies, how AWS decides a request, conditions, and keeping permissions to the minimum.",
           "lessons": [
             {
+              "slug": "iam-identity-and-resource-policies",
+              "title": "Identity and resource policies",
+              "summary": "The request context, policy elements, principals, wildcards, and managed versus inline policies.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+            },
+            {
               "slug": "iam-evaluation-order",
-              "title": "IAM evaluation order",
-              "summary": "Learn how AWS resolves allow/deny across policy types.",
+              "title": "How AWS evaluates a request",
+              "summary": "Explicit and implicit deny, unions and intersections, boundaries, SCPs and cross-account access.",
               "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+            },
+            {
+              "slug": "iam-conditions",
+              "title": "Conditions, tags and variables",
+              "summary": "Operators, missing keys, requiring MFA and TLS, and one policy for many identities.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html"
+            },
+            {
+              "slug": "iam-least-privilege-and-guardrails",
+              "title": "Least privilege and guardrails",
+              "summary": "Refining permissions from real use, delegating with boundaries, SCPs and iam:PassRole.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
             }
           ]
         }

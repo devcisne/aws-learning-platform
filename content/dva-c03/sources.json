@@ -588,5 +588,130 @@
     "id": "apigateway-http-api-lambda-authorizer",
     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.md",
     "title": "Lambda authorizers"
+  },
+  {
+    "id": "iam-access-policies",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.md",
+    "title": "Policies and permissions"
+  },
+  {
+    "id": "iam-identity-vs-resource",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.md",
+    "title": "Identity vs resource"
+  },
+  {
+    "id": "iam-managed-vs-inline",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.md",
+    "title": "Managed policies and inline policies"
+  },
+  {
+    "id": "iam-permissions-boundaries",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.md",
+    "title": "Permissions boundaries"
+  },
+  {
+    "id": "iam-cross-account-resource-access",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.md",
+    "title": "Cross account resource access"
+  },
+  {
+    "id": "iam-policy-evaluation-single-account",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-basics.md",
+    "title": "Single account policy evaluation"
+  },
+  {
+    "id": "iam-policy-evaluation-cross-account",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.md",
+    "title": "Cross-account policy evaluation"
+  },
+  {
+    "id": "iam-explicit-and-implicit-denies",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_AccessPolicyLanguage_Interplay.md",
+    "title": "Explicit and implicit denies"
+  },
+  {
+    "id": "iam-request-context",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.md",
+    "title": "Request context"
+  },
+  {
+    "id": "iam-json-element-reference",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.md",
+    "title": "JSON element reference"
+  },
+  {
+    "id": "iam-element-principal",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.md",
+    "title": "Principal"
+  },
+  {
+    "id": "iam-element-action",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.md",
+    "title": "Action"
+  },
+  {
+    "id": "iam-element-notaction",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.md",
+    "title": "NotAction"
+  },
+  {
+    "id": "iam-element-resource",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_resource.md",
+    "title": "Resource"
+  },
+  {
+    "id": "iam-element-condition",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.md",
+    "title": "Condition"
+  },
+  {
+    "id": "iam-condition-operators",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.md",
+    "title": "Condition operators"
+  },
+  {
+    "id": "iam-condition-multiple-keys-or-values",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.md",
+    "title": "Conditions with multiple context keys or values"
+  },
+  {
+    "id": "iam-policy-variables",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.md",
+    "title": "Variables and tags"
+  },
+  {
+    "id": "iam-global-condition-keys",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.md",
+    "title": "Global condition keys"
+  },
+  {
+    "id": "iam-best-practices",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.md",
+    "title": "Security best practices"
+  },
+  {
+    "id": "iam-least-privilege-preparation",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.md",
+    "title": "Prepare for least-privilege permissions"
+  },
+  {
+    "id": "iam-last-accessed-information",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.md",
+    "title": "Refine permissions using access information"
+  },
+  {
+    "id": "iam-access-analyzer-policy-generation",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.md",
+    "title": "IAM Access Analyzer policy generation"
+  },
+  {
+    "id": "iam-pass-role",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.md",
+    "title": "Grant permissions to pass a role to a service"
+  },
+  {
+    "id": "iam-troubleshoot-access-denied",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.md",
+    "title": "Access denied error messages"
   }
 ]
