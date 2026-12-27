@@ -281,5 +281,282 @@
         "sha256": "f486d66caf089e9247cda23c4e73e2f14c5e0c8bc6e6640914db17ef1ed62bbb"
       }
     ]
+  },
+  {
+    "key": "metrics-emf-dimension-versus-property",
+    "topicSlug": "metrics-and-health",
+    "taskStatement": "4.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A Lambda function must record order value for each payment method without calling the CloudWatch API. Engineers must be able to find the order ID behind a spike, and the number of custom metrics must stay small. What should the developer do?",
+    "explanation": "With the embedded metric format, the function writes a JSON log event and CloudWatch extracts the metric asynchronously. Members named in a dimension set become part of the metric's identity, while other members stay in the log event where they can be searched. Putting the order ID in a dimension set creates a new custom metric for each order. With no dimensions, there is no metric per payment method: payment method is only a log field. `PutMetricData` calls the CloudWatch API, and using the order ID as a dimension also multiplies metrics.",
+    "tags": [
+      "cloudwatch",
+      "custom-metrics",
+      "emf",
+      "lambda"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Write an embedded metric format event that lists both payment method and order ID in its dimension set",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Call `PutMetricData` for each order, using both payment method and order ID as the metric's dimensions",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Write an embedded metric format event with payment method as a dimension and order ID as another member",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Write an embedded metric format event with an empty dimension set and both fields as other members",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-embedded-metric-format",
+        "anchor": "embedding-metrics-within-logs",
+        "sha256": "08cc17e72476ba6b450c491ec167499b1846b8d5088569130930519ec276eb9e"
+      },
+      {
+        "sourceId": "cloudwatch-embedded-metric-format-specification",
+        "anchor": "CloudWatch_Embedded_Metric_Format_Specification_structure_dimensionset",
+        "sha256": "9e9ca11cce4538ed8d1abc42fbc1dcea9dcb4383a7a615cae300376d4eb8ef5b"
+      },
+      {
+        "sourceId": "cloudwatch-embedded-metric-format-specification",
+        "anchor": "CloudWatch_Embedded_Metric_Format_Specification_structure_root",
+        "sha256": "18655a05ac1f8c1e6a2d0feb198afb274ba2c42f5fd5b717eca1c6d0ccef43cc"
+      }
+    ]
+  },
+  {
+    "key": "metrics-alarm-sparse-error-metric",
+    "topicSlug": "metrics-and-health",
+    "taskStatement": "4.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application publishes a custom error metric only when an error occurs. A CloudWatch alarm on it must show `OK` during error-free periods, including after an incident ends. Which missing data treatment should the developer choose?",
+    "explanation": "`notBreaching` treats missing points as within the threshold, so silence from a metric that only reports errors leads to `OK`. `ignore` keeps the current state, so an alarm that went to `ALARM` can stay there once data stops. `missing`, the default, moves the alarm to `INSUFFICIENT_DATA` when all points in the evaluation range are missing. `breaching` treats silence as bad and puts the alarm in `ALARM`.",
+    "tags": [
+      "cloudwatch",
+      "alarms",
+      "missing-data"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Treat missing data as `ignore`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Treat missing data as `notBreaching`",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Treat missing data as `missing`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Treat missing data as `breaching`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-alarms-missing-data",
+        "anchor": "configuring-how-cloudwatch-alarms-treat-missing-data",
+        "sha256": "67ca08ec433086ad9924e214800e6268eace37d85926ed3cca025d8afc220129"
+      },
+      {
+        "sourceId": "cloudwatch-alarms-missing-data",
+        "anchor": "alarms-evaluating-missing-data",
+        "sha256": "61cb566ba7e7da8ca02c5da13c6d23d1fdd65591df0eef733ae6d899cca085c2"
+      }
+    ]
+  },
+  {
+    "key": "metrics-ecs-container-health-check-slow-start",
+    "topicSlug": "metrics-and-health",
+    "taskStatement": "4.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "An Amazon ECS service on Fargate runs an application that sometimes stops responding while its process keeps running. The application takes 90 seconds to start, and ECS must replace hung tasks without killing starting ones. Which actions should the developer take? (Select TWO.)",
+    "explanation": "A health check in the task definition runs a command inside the container, and a service replaces a task that becomes unhealthy. `startPeriod` gives the container time to boot before failures count toward the retries. ECS does not monitor a `HEALTHCHECK` that exists only in the image. A canary tests the endpoint from outside and publishes metrics but does not replace tasks. `timeout` is how long one check may take before it counts as failed; a check that fails quickly during startup still counts, so it is not a grace period.",
+    "tags": [
+      "ecs",
+      "health-checks",
+      "fargate"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Define a `healthCheck` in the task definition that requests an application endpoint",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Add a `HEALTHCHECK` instruction to the Dockerfile and leave the task definition as is",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Create a CloudWatch Synthetics canary that requests the endpoint on a schedule",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set a `startPeriod` in the task definition that is longer than the application takes to start",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Set a `timeout` of 60 seconds in the task definition so that slow startup checks can finish",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ecs-container-health-checks",
+        "anchor": "determine-amazon-ecs-task-health-using-container-health-checks",
+        "sha256": "ae264f40520ab22960d02817f3463c7afb513666e4b1c4328d750170bbb312c5"
+      },
+      {
+        "sourceId": "ecs-task-definition-parameters",
+        "anchor": "container_definition_healthcheck",
+        "sha256": "2fe54080f48cc936b4f43341b6a1636a8c9edc0c45fc56c41b2a39b96afabca6"
+      },
+      {
+        "sourceId": "cloudwatch-synthetics-canaries",
+        "anchor": "synthetic-monitoring-canaries",
+        "sha256": "03fb69c34f0997a5020b6dc118983833d2f8059446a3c7db4f6ddf74a1b5a867"
+      }
+    ]
+  },
+  {
+    "key": "metrics-percentiles-need-raw-values",
+    "topicSlug": "metrics-and-health",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "To limit API calls, a service sends CloudWatch the minimum, maximum, sum and count of its request latencies once a minute. The team now needs the p99 request latency, but the graph shows no data. What should the developer change?",
+    "explanation": "CloudWatch needs raw data points to calculate percentiles. A summary of minimum, maximum, sum and count is a statistic set, so percentiles are unavailable except in degenerate cases such as a single sample or identical values. High resolution does not restore the individual values, and neither does any calculation on the summary. A p99 of per-minute maximums describes the slowest request of each minute, not the 99th percentile of requests.",
+    "tags": [
+      "cloudwatch",
+      "custom-metrics",
+      "percentiles",
+      "performance"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Send the same summary as a high-resolution metric with a storage resolution of one second",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Send each minute's maximum latency as a separate metric and graph the p99 of that metric",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Keep sending the summary and estimate p99 with metric math from its maximum and average",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Send the individual latency values to CloudWatch in place of the per-minute summary",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-publishing-metrics",
+        "anchor": "publishingDataPoints1",
+        "sha256": "bfb56df034ce2ca1c46d65c891ca9942a532cc5376353e00726ac07c935b2996"
+      },
+      {
+        "sourceId": "cloudwatch-concepts",
+        "anchor": "Percentiles",
+        "sha256": "00feaf406049b1fdc103a8b83179eb50ee8360c079e673f8060aaf49644c9760"
+      }
+    ]
+  },
+  {
+    "key": "metrics-cloudtrail-record-object-deletes",
+    "topicSlug": "metrics-and-health",
+    "taskStatement": "4.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A company must be able to show which IAM identity deleted any object in one S3 bucket, for one year after the deletion. Which actions meet this requirement? (Select TWO.)",
+    "explanation": "A trail delivers events to an S3 bucket, where they can be kept as long as required. Object-level operations such as `DeleteObject` are data events, which are not logged until they are selected. Event history holds 90 days of management events only. CloudTrail Insights reports unusual call and error rates, not each operation. Management events cover operations that manage resources, not object deletions.",
+    "tags": [
+      "cloudtrail",
+      "auditing",
+      "s3"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Rely on CloudTrail Event history and search it for deletions during the following year",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create a CloudTrail trail that delivers log files to an S3 bucket with one-year retention",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Enable CloudTrail Insights on a trail to record the unusual deletion activity in the account",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Configure a trail to log write-only management events and leave other event types off",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Configure a trail to log Amazon S3 data events for the objects in the bucket",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudtrail-how-it-works",
+        "anchor": "how-cloudtrail-works-eventhistory",
+        "sha256": "ecf48ab6d4cdd6b5800b1af373a635e4df0b975af81f516b02d21dc076fde9a9"
+      },
+      {
+        "sourceId": "cloudtrail-how-it-works",
+        "anchor": "how-cloudtrail-works-trails",
+        "sha256": "53dd3ea6ae6af081ef2c4a53b3b42eded3b06f5b9d83f41c7ced9111344dd081"
+      },
+      {
+        "sourceId": "cloudtrail-concepts",
+        "anchor": "cloudtrail-concepts-data-events",
+        "sha256": "f769ab253e987f65d84f3bc5d1bf9a197be51b01068b3507190e3a9cbc4fd09f"
+      },
+      {
+        "sourceId": "cloudtrail-concepts",
+        "anchor": "cloudtrail-concepts-insights-events",
+        "sha256": "02cd424c088f6b6e4d1ab27c624d7c5a17c026c1c96fb2cd7297f6962376d5d5"
+      },
+      {
+        "sourceId": "cloudtrail-data-events",
+        "anchor": "logging-data-events",
+        "sha256": "1495a450fef1af432a11f61c8940363eb6005fbd27b051e4dabf5497bc728f15"
+      }
+    ]
   }
 ]

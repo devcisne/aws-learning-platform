@@ -622,6 +622,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
             }
           ]
+        },
+        {
+          "slug": "metrics-and-health",
+          "title": "Metrics, alarms and health checks",
+          "description": "CloudWatch metrics and custom metrics, alarms and dashboards, health checks and canaries, and auditing activity with CloudTrail.",
+          "lessons": [
+            {
+              "slug": "cloudwatch-metrics-and-statistics",
+              "title": "Metrics and statistics",
+              "summary": "Namespaces and dimensions, statistics and percentiles, retention, Lambda's metrics and metric math.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+            },
+            {
+              "slug": "cloudwatch-custom-metrics-and-emf",
+              "title": "Custom metrics and embedded metric format",
+              "summary": "PutMetricData, statistic sets, high resolution, and emitting metrics from logs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+            },
+            {
+              "slug": "cloudwatch-alarms-and-dashboards",
+              "title": "Alarms and dashboards",
+              "summary": "Alarm evaluation, missing data, actions, composite alarms, EventBridge and dashboards.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+            },
+            {
+              "slug": "health-checks-and-canaries",
+              "title": "Health checks and canaries",
+              "summary": "ECS and load balancer health checks, Elastic Beanstalk enhanced health and synthetic monitoring.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.html"
+            },
+            {
+              "slug": "cloudtrail-audit-events",
+              "title": "Auditing with CloudTrail",
+              "summary": "Management and data events, Event history, trails, acting on events and Insights.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
+            }
+          ]
         }
       ]
     }

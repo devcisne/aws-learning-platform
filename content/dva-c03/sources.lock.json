@@ -8031,5 +8031,424 @@
       "python-log-retention": "4fe1a669ea4432c2ff52f16f290a8ae3dfc5717d39f665715d774e093702b0f2",
       "python-logging-powertools-cdk": "e6d4a7d9b94e05bc3469cd78a257fc493f9f0c7dccd3cb1865dab16efd223105"
     }
+  },
+  "cloudtrail-alarms-for-events": {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.md",
+    "fetchedAt": "2026-12-27T17:36:56.849Z",
+    "etag": "\"6tXg6IGjlifdFuA8SuvuGmhrzJo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "creating-cloudwatch-alarms-for-cloudtrail-events-examples": "92fff0df9c49145e074195b29f63c00cc3cf6ae649d0508c3838853ee4511033",
+      "cloudwatch-alarms-prerequisites": "3cc640961eb02db2b9674221cf58e010ac824f699f8f5cab00c88f2c9ad48bad",
+      "cloudwatch-alarms-metric-filter-alarm": "0aff4121be0765fdc03346a9edd353037f46d8bbf9157433e49fb680e658e71d",
+      "cloudwatch-alarms-for-cloudtrail-security-group": "57ce38cf4c56b82fbde875ddf5cd593af66fc20779f9e552370bd620847fc21a",
+      "cloudwatch-alarms-for-cloudtrail-security-group-metric-filter": "867afbc43da2dc5c08def9adb9b6f5564dc7eb13839ca89ff0779a8b32cc9b50",
+      "cloudwatch-alarms-for-cloudtrail-security-group-create-alarm": "c2b9d17317f54e2b28c97157618387d4139c584c8b986e5f59eec55b925e16a8",
+      "cloudwatch-alarms-for-cloudtrail-signin": "52ec70c6bcaf58dee41ba6229394bb4d9c4c6ce623ae42c88c83e5621f5b8fb7",
+      "cloudwatch-alarms-for-cloudtrail-signin-metric-filter": "f687504651ca948fd3d09f653ea0c0f3ae1251f96fffde885e9b8a8b2ebb36ea",
+      "cloudwatch-alarms-for-cloudtrail-signin-create-alarm": "f57717ae5261bf8b4f7d3146fbce17170b23e3a193202f76062de2766565b445",
+      "cloudwatch-alarms-for-cloudtrail-iam-policy-changes": "75d9f379ef09ff0518b73213bc3ee3d4e1ae5b4730e5f930f033670fffb8e857",
+      "cloudwatch-alarms-for-cloudtrail-iam-policy-changes-metric-filter": "4523a4d68c2bd0eca0c8939f2ae3c9cbfe13de38dac08d3792ec88b1800b553a",
+      "cloudwatch-alarms-for-cloudtrail-iam-policy-changes-create-alarm": "a19a7c5aff30e5015dd6e9ff8dde6332f4bee40f295d409a100f04efb9a3ff68",
+      "cloudtrail-configure-notifications-for-cloudwatch-logs-alarms": "6c4467b3dc109624da15318bbf571c5ef2ff0ddc49e69355b2466b480ddc5d75"
+    }
+  },
+  "cloudtrail-concepts": {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.md",
+    "fetchedAt": "2026-12-27T17:36:51.829Z",
+    "etag": "\"XoYOCYKtoI0a/lcYeAlIdS+iwfU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:21 GMT",
+    "sections": {
+      "cloudtrail-concepts": "b09156a00e30714ff6b6ace3ed50611934fd12fdc8204bc188c607e3557da604",
+      "cloudtrail-concepts-events": "ffd7374c9f19b7bfc55853c1bc6629b997f14700e847fdcea1d6708ddf949b79",
+      "cloudtrail-concepts-management-events": "bdb27f9b7d91b294f6d6ed40bd78d9c0d8b7a6abf7b057361db18c89ffc05a7f",
+      "cloudtrail-concepts-data-events": "f769ab253e987f65d84f3bc5d1bf9a197be51b01068b3507190e3a9cbc4fd09f",
+      "w2aab5c27b7c19c17": "797422780fc30de30304b211598ddeacfe2c1e3db4cb711f4577c7b10e0ed157",
+      "cloudtrail-concepts-network-events": "6da1e0fa006824494e832f0c8f05f6d833efb256b45f9354208d1a5a13bd0f90",
+      "cloudtrail-concepts-insights-events": "02cd424c088f6b6e4d1ab27c624d7c5a17c026c1c96fb2cd7297f6962376d5d5",
+      "cloudtrail-concepts-event-history": "82e7299295c8bf1a6286c1dd554949fb977beb2b7709a7bf5fc85d9413b9772f",
+      "cloudtrail-concepts-trails": "86b2e94685f8bf6816001c41dd5bc4b2af3d8a8775a9282651a0a20a98ee1e44",
+      "cloudtrail-concepts-regional-and-global-services": "e0f620bb64fed408024b04b8fe4298860383bdb6f22ce5e1147f2c425edfaf54",
+      "cloudtrail-concepts-trails-multiple-trails-per-region": "9241e9b8f80910b9d8ba7204e4ad1b2dc747cbf5db1f9372ba68803dfd6b4ead",
+      "cloudtrail-concepts-trails-org": "02110181a6eaa9a4864421f438104cd44c2fcf9cf965809451be6bd12ce8f8a4",
+      "cloudtrail-concepts-lake": "b6552fef2cdef18c4622b93c96f79490c7ce7874f0dfcced8cf08d2a6d03208f",
+      "understanding-insight-selectors": "6cd05edbcf695b466372f10407cfac2d1c203171d6ba133ab52a175ef38bb0f5",
+      "cloudtrail-concepts-tags": "b76bcb57b0c9df080629bccc468204f3fdab0af920d41c68dcdb827152a7a260",
+      "cloudtrail-concepts-sts-regionalization": "486f3cb3de86b21fc2ae9bbdf33a5f36c3acba30a28a9250a5a49ff04c853b50",
+      "cloudtrail-concepts-global-service-events": "90c0263e317a2fc7fed9977723495c0d0c27d53e0b8fdd065d60a94c49317136"
+    }
+  },
+  "cloudtrail-data-events": {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.md",
+    "fetchedAt": "2026-12-27T17:36:54.852Z",
+    "etag": "\"GO18IihfiCXMLi1te966XYyd1tg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:09 GMT",
+    "sections": {
+      "logging-data-events": "1495a450fef1af432a11f61c8940363eb6005fbd27b051e4dabf5497bc728f15",
+      "logging-data-events-2": "d903b53938dd23bec1a1b70267056ce5b753759a141aa5a5c587693afe0e5398",
+      "w2aac21c33c21c11": "15a40733afc21f2f17f2df6f682ed107a12e3755e42891bdbdd48d23863e20d0",
+      "logging-data-events-examples": "e7d9b7f2d3c36ec181ac467d4156ce0f8204fb9b9095ae020cc5eaccc375d439",
+      "logging-data-events-for-s3-resources-in-other-accounts": "e0e7788bc787b1ee81acc432e71ffc4450747fab957411fddfb2f6a78846797f",
+      "read-write-events-data": "8232ed3d56f68e59a2024ec062be2dd6359873f8a9f8113f23c1fde43946d365",
+      "logging-data-events-console": "826adcca8415eefaabe66d0d0e969633a10e3c3171db542cafbb9cdd3b8889fc",
+      "logging-data-events-with-the-cloudtrail-console-eds": "5dce2580ec5b0a07cfba00befca4d87505bb4505724cd8810b2d0298b0a29064",
+      "logging-data-events-with-the-cloudtrail-console-adv": "ea37d54cc7ab61f3118a53a22a17c717a7883f62576046b2e7cb1f43f28e133f",
+      "logging-data-events-with-the-cloudtrail-console": "f76593e4b0b4dc1032de25424b0140d96f14de370e0b54970e7ea41eb0368c74",
+      "creating-data-event-selectors-with-the-AWS-CLI": "27be65b63f9592644c14a1184b63cdc4542d9cf2e2074fb5e83fe7d95c548a00",
+      "logging-data-events-CLI-trail-examples": "7c295a39580e2d486e244716d2efd90489de243ddfb19c4a51a8608568453135",
+      "creating-data-event-selectors-advanced": "4cd935379125a3d83313ea6ee60b4f519433037c7359d0d3418574666324da3a",
+      "creating-data-adv-event-selectors-CLI-s3": "646b6cc6a8d4a42994ff4ca2a0dd7aa6f51b76cd9434a36317b45aad5b7f223a",
+      "creating-data-event-selectors-CLI-outposts": "3ccae4160bc90a4be9c859dea53045eceeb71d5b7ad04b18ffc567f3e94b8b19",
+      "creating-data-event-selectors-basic": "01d09574dcf3aea0233d5f3ea6316911dc239ef7b9205322214d336acce05e32",
+      "logging-data-events-CLI-eds-examples": "4fa3d0dd794f3458c14c3727bea2ff6586fe37d4065e1effe9db45b9110e178a",
+      "creating-data-adv-event-selectors-CLI-s3-eds": "67d60191e45908fc807f37d6cf67000ea79e889a490e25a214bba6ddc4a54f3e",
+      "creating-data-event-selectors-CLI-outposts-eds": "a335eb3de94d33f3ce1c5517b8a3a4ee496ef43cb063bd5311d6f1a55ae2268a",
+      "config-data-events-best-practices": "8bcc6813e5f812a649d67cd5705acb1ab268176ba912c4eeedbebd083c9d6501",
+      "logging-data-events-with-the-AWS-SDKs": "eef2380e80955e24ae80360f3c5872323289c6323a9e10b59d293bc75e216f0a"
+    }
+  },
+  "cloudtrail-how-it-works": {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.md",
+    "fetchedAt": "2026-12-27T17:36:52.831Z",
+    "etag": "\"D5XRa+xgwRadMEHJH1Kn6F7nl6k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "how-cloudtrail-works": "28d82f80fc4cabb391bf304e0c6a564c50f7e870f82a4e2c144089e2e6d7b4aa",
+      "how-cloudtrail-works-eventhistory": "ecf48ab6d4cdd6b5800b1af373a635e4df0b975af81f516b02d21dc076fde9a9",
+      "how-cloudtrail-works-lake": "5bded7d1545c069f351acab0fff4afef373403ff63ceafa6371028fa6bc0ab06",
+      "how-cloudtrail-works-lake-dashboards": "c178f2228126d870619ab0034e68fe6a126c8e02cc11f292bb7149d731144806",
+      "how-cloudtrail-works-trails": "53dd3ea6ae6af081ef2c4a53b3b42eded3b06f5b9d83f41c7ced9111344dd081",
+      "how-cloudtrail-works-insights": "6caaf1205b3f45d43e862f2b8771b0e21b7d7d9671b01d514e62bf13261a9b60",
+      "how-cloudtrail-works-insights-viewing": "d03890c399d68c091f1040a7247d0f8d90d6c475b56b430ad67444f62b9766e4",
+      "how-cloudtrail-works-channels": "d86777dd8fb4fda521674a4d47d3d42744280fb746b71cfc066bab41ca932921"
+    }
+  },
+  "cloudtrail-insights-events": {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.md",
+    "fetchedAt": "2026-12-27T17:36:55.836Z",
+    "etag": "\"9B/5KP4V+rMZknFKv53hsNdU740=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "working-with-cloudtrail-insights": "9d5621978ebd88531628a7291bc965235a137c865505e6039d71507586a6c156"
+    }
+  },
+  "cloudtrail-management-events": {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.md",
+    "fetchedAt": "2026-12-27T17:36:53.841Z",
+    "etag": "\"MN6g/y0OsvkN9twfihSTvpviYzk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:39 GMT",
+    "sections": {
+      "logging-management-events": "12a5651416a2a4623b64f4e7db664fdda21d9c1b013d3489d0671f6c71834bdd",
+      "logging-management-events-2": "927b633d2f73c8af404ee704c897fc786883fdb22baeecf11aaa141aaa220d60",
+      "read-write-events-mgmt": "ebc1b547e551e8625f078dd54658adb41dd68cadc4993e6382734f3084513a7b",
+      "logging-management-events-with-the-cloudtrail-console": "90913092260cdabc6518b9eb7387e60fff47e131832ee1d28f74ab16b040932b",
+      "logging-management-events-with-the-cloudtrail-console-trail": "d8864d4acce009b688f572b048a7214d6508f19af1ddb5890f0d8c6b2acab9ec",
+      "logging-management-events-with-the-cloudtrail-console-eds": "331ef06737c50699d52b7e5a4aa73c9c8b15b9a9f62769b514c94350560ccab8",
+      "creating-mgmt-event-selectors-with-the-AWS-CLI": "dfd3f05fa4345d965c8e4b08c6eeeb29edfff0bbfca28a43d18db4a413fe49d9",
+      "log-mgmt-events-trails-examples": "afe1808958056316816f391107a57ce59067925b5c31f2b5a3161d856ce77040",
+      "log-mgmt-events-trails-examples-adv": "fecee4bd0e3906772d9437a2811474faff174648ca803f268376defccb41a72b",
+      "log-mgmt-events-trails-examples-basic": "417f3c839e1a3a986fed6929a824b702b36359fab736955eee55c7c1c284091d",
+      "log-mgmt-events-eds-examples": "47dc093a727063a22c0b09b22118b601113186d14e28b3093545cff55b20b753",
+      "log-mgmt-events-eds-examples-kms": "36fcfd55005ba3e30d25fe9d40a07171ff1991ee0b73861c26e80fd3a14767d5",
+      "log-mgmt-events-eds-examples-rds": "a699b99d0cd6ec302db2826bf653b07e60430c46871dc0a42112bc2d6fba6cb5",
+      "log-mgmt-events-eds-examples-service": "6fd7b6323532aa9407811e2724aeb50a17592a41846b367ec2d76fffe79d1b69",
+      "log-mgmt-events-eds-examples-useridentity": "ad242121307d59aefc8fae986af25e0ce3eeb25c792b59cacedf981513baf23c",
+      "logging-management-events-with-the-AWS-SDKs": "f969a1f17483912062c17363cdcecc2310799d70e0fef847ee5bbbfcc706da0a"
+    }
+  },
+  "cloudwatch-alarm-actions": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.md",
+    "fetchedAt": "2026-12-27T17:36:41.992Z",
+    "etag": "\"n6UYzO4cIIja3gJr+FvnBw+QG5o=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:55 GMT",
+    "sections": {
+      "alarm-actions": "64d1cbae1c98cd605dbfde68f7f3d53dd8359a35c5d2aaa2a080d9049f90eb49",
+      "alarm-actions-notifications": "52e71e475a02b0db9b239b87a5426fef21b3dbf46b10982fa41c758f636cf2f7",
+      "alarm-actions-auto-scaling": "d293a194180e60b05211423c6e523992a76272220697536fe58934e60e88daf5",
+      "alarm-tags-overview": "3dd3ea7f7a0032be07b120e2537da1e8cfe755817d131ab6b432f8281b0b5b50",
+      "mute-alarm-actions": "73e9261dfac0dac80f8ce9efcc87aa4f07ac194b50033435c70036862f931d11"
+    }
+  },
+  "cloudwatch-alarm-concepts": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-concepts.md",
+    "fetchedAt": "2026-12-27T17:36:37.796Z",
+    "etag": "\"Mk5UQi+wD9WAROpASwiYCoONCcc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:26 GMT",
+    "sections": {
+      "concepts": "9c2927fea446e70a53527ed08c50539ec1a6f88334ac77bfda2c1bbd758e60d4"
+    }
+  },
+  "cloudwatch-alarm-evaluation": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.md",
+    "fetchedAt": "2026-12-27T17:36:38.807Z",
+    "etag": "\"KIyDyfjMHBcTWHkOi6hzu93pQO0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:51 GMT",
+    "sections": {
+      "alarm-evaluation": "885f2d5215f4adb2a6bc43366365bec112a16f1df0ad6ddf77161cd23a7eb3b2",
+      "alarm-states": "fe2e5257e0aa7b0e35517d80a57d8210de0cb44e130b146302fbec437089c202",
+      "alarm-evaluation-state": "62852cdf9a21133e2c0373f262cd70f8897bf20011adea17cefea3cbfc2e474e",
+      "alarm-evaluation-settings": "6d68c8eaf7a730b9696030272d8076a101210e8db9ff82c83f53d0f2bc68fed8",
+      "high-resolution-alarms": "5ef4e4381f5058e799d310fe8b3c6949674a3f5d4c5f5b1c454bba4a8e4d0bc5",
+      "evaluate-multiday-alarm": "bebf4d309772d9a11e4c6d5b035a3536f79850dcd7c92d9d401dc3529f0f25cc"
+    }
+  },
+  "cloudwatch-alarm-events-eventbridge": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.md",
+    "fetchedAt": "2026-12-27T17:36:43.818Z",
+    "etag": "\"YoCFS/SUomeuGiMlpOM4y6k8IAk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "alarm-events-and-eventbridge": "c4445c8967667bac6c469735e2d4b85786fd83ea0d2df6e8d19dc1e8b8be32cb",
+      "CloudWatch-state-change-events": "1ac6162df28dbfb776cc0dd220543487003a935f1a88c3020cf40328ce8aa9dd",
+      "single-metric-alarm": "5e713bb650dd26556446a51f17d226b5c61d897e6460c15caa8d021e4efbc454",
+      "metric-math-alarm": "2702df6e2fa6e568c98d06c301119eab523a96e9b26213bdd1f23231e97dc259",
+      "anomaly-detection-alarm": "9d1e3e20e7475b7345593bc912322f1df3821069b88af7924eee8fdb15a43989",
+      "composite-alarm": "d602a3a29725439efeec577d3ebf047d623aeb1be07107a23d4ca9a769113489",
+      "multi-time-series-alarm": "60e4c8259a535f2884cdef18d24bb57209eb943a28bedd0d1531846ad34da294",
+      "log-alarm": "46bf0fad01d9068eb3906858a2c542ff18d09efcbb34ed92d48e62b925a6ee8e",
+      "multi-contributor-log-alarm": "2a7b36c94549c83faf4cbb01ce1440f60c98cf5703efde423ea8b546011b80c7",
+      "CloudWatch-config-change-events": "e98713a88e09ab3d27454db17f6938af69c2e1af6e9d12a164ea14ecc8985be3",
+      "creation-events": "07d7cc006ebcfa5996ab3c8d93f3433c695d6306de150c14ec882d73f2217fd1",
+      "update-events": "86800561b269e77153f80c4766676d954628b83f5ce5d934dbd99006c850bcd5",
+      "deletion-events": "6a828af5e24ccca83ad95a98829c051f53fbeead98e8f42493a653ea782614ac"
+    }
+  },
+  "cloudwatch-alarm-notifications": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Notify_Users_Alarm_Changes.md",
+    "fetchedAt": "2026-12-27T17:36:42.815Z",
+    "etag": "\"WRgjrHQKwWZLPzIcFt9Euje6YAE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "notifying-users-on-alarm-changes": "947b22fe33a4a09eabaf44c6ed97d64363ff3195fa00aad8be76f359929a6513",
+      "Alarm_User_Notifications": "07a1d4bf84864f36eb412f67fedae34fa095a25fdadcae0926a91fd8f177fc69",
+      "US_SetupSNS": "5bb3209b38b6a20147bdb03fb778267b5ee67cd8b17a8366094edea8c328155d",
+      "SNS_Confused_Deputy": "a8920a8659f0adea36b68a16b279e9743edb62302c8ef60ed66ce847ea90a0d2",
+      "set-up-sns-topic-console": "7c424caff102d7210899b8e5b4591efbb82a11ab5ba9db8e8a07896d6bf62952",
+      "set-up-sns-topic-cli": "d0339ef3bb8a89c8ee8f8f2274c9bd09b5d4018469b318532145a2914787a77a",
+      "alarm-sns-schema": "ba411e75a3991ba27d6b0bd7e8006631fb456b9bfaadb03a7e02fe7b7b55de4f"
+    }
+  },
+  "cloudwatch-alarms-missing-data": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.md",
+    "fetchedAt": "2026-12-27T17:36:39.807Z",
+    "etag": "\"3bC2+NbyD2ZdnxEUaYByP0+1lQA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:16 GMT",
+    "sections": {
+      "configuring-how-cloudwatch-alarms-treat-missing-data": "67ca08ec433086ad9924e214800e6268eace37d85926ed3cca025d8afc220129",
+      "alarms-evaluating-missing-data": "61cb566ba7e7da8ca02c5da13c6d23d1fdd65591df0eef733ae6d899cca085c2",
+      "CloudWatch-alarms-avoiding-premature-transition": "8c9a1567b0c6fe1795ad45b15e6bb7fc3fbf18aa02603151d08b2020fdec4e2b",
+      "mi-missing-data-treatment": "fff1cce92cced910232a4085a3235f0d2f802e12e3edb6dfceeb8054e0294267"
+    }
+  },
+  "cloudwatch-composite-alarms": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-combining.md",
+    "fetchedAt": "2026-12-27T17:36:40.813Z",
+    "etag": "\"DolbKL6bbnm7xRlTeyhEpvjem10=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:21 GMT",
+    "sections": {
+      "composite-alarms": "c1309ea232ef4bd7742af03e616e599017ad507437131bffd32679621515ec4b"
+    }
+  },
+  "cloudwatch-concepts": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.md",
+    "fetchedAt": "2026-12-27T17:36:30.978Z",
+    "etag": "\"DD++LrntI6o4i2y5Gk16ItZOP/4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:54 GMT",
+    "sections": {
+      "metrics-concepts": "3439ca55f599f2c47f1eef2b94619af7865a3d030738664679fefe44782f1fd6",
+      "Namespace": "39b81ddffbefd933bbf6fe2424e77221b09e7b283c7edb5a8d1f10a9e835b142",
+      "Metric": "1b8f303d8312e55e8698f666ad11ab3f34bec187094e0661535524a3fcca3970",
+      "about_timestamp": "90a4bc8c917b89e383885202b476fc992406f5be5e7b99182f6737c43ad9546d",
+      "metrics-retention": "9c80ba95ee9038cefbc4df5218b97aa6638c445277de27c0c985a0423c47cda1",
+      "Dimension": "e8f6b9ad6c5ebb8772fd69a3d057385a885824569d0dec7a7c39522e456b47f3",
+      "dimension-combinations": "9c5d866fdf7b89f64b548336c7096f1d6baa356f2f73cc543df0e31b706a56f4",
+      "Resolution_definition": "f49f25f7312d8f7580517a2d554257faa66d61f5339553589e11899bc0b776d0",
+      "Statistic": "706147374586aa694b67e3ae5f27f39c04ce2159432b445fda97f9ef0746b7d8",
+      "Unit": "d2e1602d0199bddcf8f55e98903d96b39e189c06240672dc0c93077b1daef381",
+      "CloudWatchPeriods": "9e55934e6959375f43fb86cd2e4a149485ae3cca4f8f973eee4ec87d83436706",
+      "CloudWatchAggregation": "5f1cea82ed8cfe756033cb21e358bfd44f98f773561d06b993e80692220813d6",
+      "Percentiles": "00feaf406049b1fdc103a8b83179eb50ee8360c079e673f8060aaf49644c9760",
+      "CloudWatchAlarms": "68a9ac647f77c0d735339114553f88217fead25eb671b84e8283bd9b50f1ad78"
+    }
+  },
+  "cloudwatch-dashboards": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.md",
+    "fetchedAt": "2026-12-27T17:36:44.809Z",
+    "etag": "\"VrCHXqkdkClBhTJg5aObM5ZTCuY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:48 GMT",
+    "sections": {
+      "using-amazon-cloudwatch-dashboards": "0a6e378a3f1d15ab46530af0886d58c2ec952df1903260b4229afef895a74e14",
+      "create_xaxr_dashboard_API": "dcc8ede57f8082dc161061683500fc8bd969a26ab666b6b899fa3dbd0f039c21",
+      "create-graph-xaxr-dashboard": "e421d18d0420301c438bde492f489a39ac72e609e7f231c1177dede74ffc86b0"
+    }
+  },
+  "cloudwatch-embedded-metric-format": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.md",
+    "fetchedAt": "2026-12-27T17:36:34.802Z",
+    "etag": "\"tY5k6BczPKs2MIyfB685XaFuj0M=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "embedding-metrics-within-logs": "08cc17e72476ba6b450c491ec167499b1846b8d5088569130930519ec276eb9e"
+    }
+  },
+  "cloudwatch-embedded-metric-format-libraries": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Libraries.md",
+    "fetchedAt": "2026-12-27T17:36:36.808Z",
+    "etag": "\"J92EMMZhGLG0OwA7D8wZ9PNLFrU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:44 GMT",
+    "sections": {
+      "creating-logs-in-embedded-metric-format-using-the-client-libraries": "5d74140f5c6714d532705318baea95b450ce08acf1b1368e1e97d8bf7b8fefc0"
+    }
+  },
+  "cloudwatch-embedded-metric-format-specification": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.md",
+    "fetchedAt": "2026-12-27T17:36:35.791Z",
+    "etag": "\"/SmCKBPHUYOCWYYOS4+1KWI/7QY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:56 GMT",
+    "sections": {
+      "specification-embedded-metric-format": "b6d9d637e5611f9139416e5b424475f4337d4efa959a59c609ac25c6118e2e22",
+      "CloudWatch_Embedded_Metric_Format_Specification_Conventions": "0058c2e0b673ca2cae2b621eb2bc3a95133c23a1fbe17fe83a43ef67dd74f233",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure": "1aa99025cd7525ce683389ece2a38520d4758526b040bd197785d02bba7743a1",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_root": "18655a05ac1f8c1e6a2d0feb198afb274ba2c42f5fd5b717eca1c6d0ccef43cc",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_metadata": "a0873c87a7c5c84b986594b65f752ffeaf5e34be3241fea0f0726ce176999f54",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_metricdirective": "525f7230524481aa854c7e54e00bc58672d2da1428872205e37d392faed1ec02",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_dimensionset": "9e9ca11cce4538ed8d1abc42fbc1dcea9dcb4383a7a615cae300376d4eb8ef5b",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_metricdefinition": "615636ed2d40c0537013df99e1d47b41152c311b4e7e2608bace95f7a17c6e00",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_referencevalues": "c96e9e25843f529101ad4bc62580449b2d1c6e2a50f8d830bffc6c0e4be16d78",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_target": "89f45530d773dd09e008be26f8ddfcf49cd624d50c8cb7bcb393b48dc904fdc0",
+      "CloudWatch_Embedded_Metric_Format_Specification_structure_example": "4ad1774037229651cae35b3eb3c1147140f4dac2a20a9f9eeb8cf8654fb24e80",
+      "entity-information-emf-format": "fe4317c87897d789d1445734245d4f2544a6163ce7933b697be0014d76d561a1",
+      "entity-types-emf": "3d1d11a4eb7b88a23136955c861cad6c3adb7c1e1b46dcfc1fb62a154781bbc5",
+      "platform-attributes-emf": "3abb25bdde0246024035d0a26d41a4f33fd3ed2f3fe73181b55b2a73957edc17",
+      "example-emf-log-format": "95c10d6845f0f66f03e6f617605b54e94a287786f2f35976c6b2f6b4ca925aea",
+      "generated-entity-emf": "b1fb6ece9adc6f2eb8d7c926d063aee6b6be62190eb8789a1ccbc0d44872190b",
+      "entity-processing-emf": "1d27abe2e95e52c1c7f9ae6ce43b96b0e13de768150f19c71b233d37dc8cf7ef"
+    }
+  },
+  "cloudwatch-metric-math": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.md",
+    "fetchedAt": "2026-12-27T17:36:33.808Z",
+    "etag": "\"ZQLE5hzF3CgNKu4fv0W8RTjhNSA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "math-expressions-with-metrics": "c319725e86c0eedf290a7962e1e877eade7b87f438605bcfb363e2e4bde03909",
+      "adding-metrics-expression-console": "2728cd3d69b6041ee0c49170b3f0b5971918783e07b474f909303d6b00d273ff",
+      "metric-math-syntax": "166a3ed5f507f99eacfdf29511a572b3bde53c7ad8395c203bf3c1c6ba54470c",
+      "metric-math-syntax-datatypes": "ccb68afdc1e7c3103a176d31aec8797a5b5bd8b99c68fc3083f31cf4ef7f1f06",
+      "metric-math-syntax-metrics-function": "7e5371dd260ccdaa26cc444dfed4e9a7e09bb80f289336d6f92027369f292ae0",
+      "metric-math-syntax-arithmetic": "43696b38404051052e211798444594308c52bc5c450d4632294acca678f6cea3",
+      "metric-math-syntax-operators": "c5a1e93e661b7f014fcd718d29efbf8ecf6c6a01482a3ec5a1a9690c08519b1d",
+      "metric-math-syntax-functions-list": "0001e445845046d2eabe6823a05fc36a47d8085a80998d0a3d1d1f3984b62d92",
+      "using-IF-expressions": "33df590166bf7c4cefa7de09d8db1ffe02726f00d1baa6cd05118e6dd3f3a393",
+      "using-IF-expressions-use-cases": "65f52b2077f543147fcd802bbd2017d5bcc017451ad99b423470758e1a543c7e",
+      "using-metrics-expression-api": "d88b6e195cdb8c70107f96c8eabaf4a61f5070bd6d2645ef3fd7081bbc7fcc1f",
+      "using-anomaly-detection-on-metric-math": "3a156714e652bb9aa09c9bd646773031f61aea3a4d438022997334b8b24e35ce"
+    }
+  },
+  "cloudwatch-publishing-metrics": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.md",
+    "fetchedAt": "2026-12-27T17:36:31.801Z",
+    "etag": "\"KHJBuxP2wHMmM2ETUg2qNaujJus=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "publish-custom-metrics-putmetricdata-emf": "2575517a76d6f49692a1f449e1c2a78bdcf0134ad1c0eba018aefdb25b87642e",
+      "high-resolution-metrics": "0e93570161fbe5ae8ddb8af830ee8ba5ea7cbc9322239f5ca442c9957ade4af4",
+      "usingDimensions": "4541e236f41845486b81cc413ecefbca3b1a8037378f455d005be69b5db784d9",
+      "publishingDataPoints": "eec8ce158b99b873d9f99527c4d11724dd51d324becbcacb88d9f6b8755a54ee",
+      "publishingDataPoints1": "bfb56df034ce2ca1c46d65c891ca9942a532cc5376353e00726ac07c935b2996",
+      "publishingZero": "fbe48d8e50d6a4a6763279a6cffd21374f76a6ac495eedc185c0c505519109e8",
+      "CloudWatch-Stop-Publishing-Metrics": "6b74a9281c76a96ba83b5dbe12de29214e16ee65931f0b2bde2a62170f0d82a0"
+    }
+  },
+  "cloudwatch-statistics-definitions": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.md",
+    "fetchedAt": "2026-12-27T17:36:32.801Z",
+    "etag": "\"s554X23NqhMhLRIm2lc9muP3Vx0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "cloudwatch-statistics-definitions": "b39817cb35be6cc4cf5bffdc2b6e8809dcaa11c1d0ed0525f32e5b43db69c11a",
+      "Statistics-syntax": "a1f8e0e85626b2d10703adf1cdc8cdaf4841c237e327a77dfe1b9716490abf3b",
+      "Statistics-usecases": "b8962ab160c335e34b28c9491d5577397032835059691944105a68e4eb1fbcae",
+      "Percentile-versus-Trimmed-Mean": "c38e9a99bf797401cc4e0e3060942dc9ca436dd7519bf549f1eddb1599e3994b",
+      "Percentiles-trimmedmean-requirements": "c765ec35334df72840d1639694a0d70bac8e9650765da9869c4fa1c0103b2872"
+    }
+  },
+  "cloudwatch-synthetics-canaries": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.md",
+    "fetchedAt": "2026-12-27T17:36:45.808Z",
+    "etag": "\"3SelGikiJSXWr6FwYYRMvPVqgK4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:51 GMT",
+    "sections": {
+      "synthetic-monitoring-canaries": "03fb69c34f0997a5020b6dc118983833d2f8059446a3c7db4f6ddf74a1b5a867"
+    }
+  },
+  "ecs-container-health-checks": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.md",
+    "fetchedAt": "2026-12-27T17:36:48.827Z",
+    "etag": "\"/llJkMLmcN6rHFKpi1I566expls=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "determine-amazon-ecs-task-health-using-container-health-checks": "ae264f40520ab22960d02817f3463c7afb513666e4b1c4328d750170bbb312c5",
+      "task-determination": "1fe023d18959f6e2670f7dc054772a0dff57091855b0d1e1ffa2772b14256b9a",
+      "healthcheck-agent-disconnect": "69615ccd64faa821390062c30d0a0b1612433e32920d0a6ae5b1bdfef75f8743"
+    }
+  },
+  "ecs-load-balancer-health-checks": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-healthcheck.md",
+    "fetchedAt": "2026-12-27T17:36:49.818Z",
+    "etag": "\"gifzU3qwR0ye2Pb/dqX4kT6A7WQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:07 GMT",
+    "sections": {
+      "optimize-load-balancer-health-check-parameters-for-amazon-ecs": "d2a36b98da7bbcce339003ecd0ff2b31496e99cd2ba5e921dba619bffeeb2eea"
+    }
+  },
+  "elasticbeanstalk-enhanced-health": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.md",
+    "fetchedAt": "2026-12-27T17:36:50.825Z",
+    "etag": "\"TOSYEpdvvX9FGLz/WnpWvlg2SfE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:55 GMT",
+    "sections": {
+      "enhanced-health-reporting-and-monitoring-in-elastic-beanstalk": "dab1b6eb513051d37db73079180d15cf733d5c8961b1499836b8b1e7ab7a64ac",
+      "health-enhanced-agent": "dfc46ccb26d8e2cadf0527ce31166ee22b8cd7c91b70136cc2250fb8f3341751",
+      "health-enhanced-factors": "4ad07c20755114ed0f8837dddeac119f0b60f12997dac424ac5c8c6ec4f4003c",
+      "health-enhanced-factors-operations": "95cce263e3a7df3184a3c8f6b410b12a006eb7259b5b7ceb30645e979f0e3df1",
+      "health-enhanced-factors-timeout": "61b56c0254ae4393060f339498f194db096a94d0eb60fad631d6b793ea4e32dd",
+      "health-enhanced-factors-requests": "dcb51633a09743602e3dba57a57b8900d50cf0b1a5f44bc6343d14bc885e2580",
+      "health-enhanced-factors-healthcheck": "05418c02aa50557c12883d6e2b92455616cbdd6788314840133c70b1edc63c64",
+      "health-enhanced.rules": "0397bd630eccac4b48ef2a98b071bcffe2617060f410b17e2bd6bfefcabf4ed4",
+      "health-enhanced-roles": "b28099d4d3f72ccd67627f8947cbe70500e8154257ec9bef7be307173e897129",
+      "health-enhanced-authz": "245f6cb981e361c74d36ec67b30b1928a46a168cf31fc5270287f7580a3635d4",
+      "health-enhanced-events": "0983769c7af24b5c4afca790ae46164bbe37ea5c2d63014e1afd2ceff5935e30",
+      "health-enhanced-effects": "a6881391014d5757ac30ecd0c0ea8ffb434c0e96f26a10ba7a1e95f31aca6087"
+    }
+  },
+  "lambda-metric-types": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.md",
+    "fetchedAt": "2026-12-27T17:36:46.837Z",
+    "etag": "\"l9zgwS5hHzdBIj4+drcgkEHx/Fw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "types-of-metrics-for-lambda-event-functions": "24c7c83b504aae27d11e346f914ab049ef3e74a17eceb58dab945899f7687c55",
+      "invocation-metrics": "afa423fa961fd45a63bf9b54207cbaabc33277a665c5880ec9d2b34b6fdbd2a4",
+      "deployment-metrics": "f0133aaa526ed2fb682915d2fb352408c17c47a1e758c7173bcc68c0bc26fbc0",
+      "performance-metrics": "318ca5355b060f1b38d0664aa5354ba062439d410861a96e44089c56d226b95d",
+      "concurrency-metrics": "01dc57f8f4015c6401e8efa63f623f35f8b8ff9a58b17d6c18ff658a5db35290",
+      "async-invocation-metrics": "57120cc72c3a90007f78a78f1953bcf6b793e92f64f33e229ff0aaf8b8df29aa",
+      "event-source-mapping-metrics": "d6959e41c7be7598e1c26ab1f2e4b21a3fa2c8ed3bae14c4cb22ea1ba1ea3971",
+      "runtime-metrics": "59565663abda7f4b468e74b06fd8353c8b7dbd30c76dd9503860e319e0a31534"
+    }
+  },
+  "lambda-monitoring-concurrency": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.md",
+    "fetchedAt": "2026-12-27T17:36:47.814Z",
+    "etag": "\"iGGdD0eQ7bGB+6C2FsUSP4Go/FQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:20 GMT",
+    "sections": {
+      "monitoring-concurrency": "c34e2e6ce15d893498d8681f5b5bf2c56f256435f1791466ba3ca818700b51ed",
+      "general-concurrency-metrics": "47a92a57b24c4a00f87a6dec7c6c4e61d129eca4be590af2785d7b33b42db541",
+      "provisioned-concurrency-metrics": "2431e1a5335c4929f6635ba5705dcf467c6be921bd5a1c03a96061c7a4f8bd86",
+      "claimed-account-concurrency": "5f7ebd16701c67518189d5b31efb5756570a9f1d721d663064be3203f70309ac",
+      "claimed-account-concurrency-example": "c3bd79160edab575d9b63119f138fd86dde1702c2149719a43db1461e4f2bfba"
+    }
   }
 }

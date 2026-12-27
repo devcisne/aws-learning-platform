@@ -2513,5 +2513,140 @@
     "id": "apigateway-rest-api-execution-logging",
     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.md",
     "title": "Execution logging"
+  },
+  {
+    "id": "cloudwatch-concepts",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.md",
+    "title": "CloudWatch metrics concepts"
+  },
+  {
+    "id": "cloudwatch-publishing-metrics",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.md",
+    "title": "Publish custom metrics"
+  },
+  {
+    "id": "cloudwatch-statistics-definitions",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.md",
+    "title": "CloudWatch statistics definitions"
+  },
+  {
+    "id": "cloudwatch-metric-math",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.md",
+    "title": "Math expressions"
+  },
+  {
+    "id": "cloudwatch-embedded-metric-format",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.md",
+    "title": "Embedding metrics within logs"
+  },
+  {
+    "id": "cloudwatch-embedded-metric-format-specification",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.md",
+    "title": "Specification: Embedded metric format"
+  },
+  {
+    "id": "cloudwatch-embedded-metric-format-libraries",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Libraries.md",
+    "title": "Using the client libraries"
+  },
+  {
+    "id": "cloudwatch-alarm-concepts",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-concepts.md",
+    "title": "CloudWatch alarm concepts"
+  },
+  {
+    "id": "cloudwatch-alarm-evaluation",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.md",
+    "title": "Alarm evaluation"
+  },
+  {
+    "id": "cloudwatch-alarms-missing-data",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.md",
+    "title": "Configuring how alarms treat missing data"
+  },
+  {
+    "id": "cloudwatch-composite-alarms",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-combining.md",
+    "title": "Composite alarms"
+  },
+  {
+    "id": "cloudwatch-alarm-actions",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.md",
+    "title": "Alarm actions"
+  },
+  {
+    "id": "cloudwatch-alarm-notifications",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Notify_Users_Alarm_Changes.md",
+    "title": "Notifying users on alarm changes"
+  },
+  {
+    "id": "cloudwatch-alarm-events-eventbridge",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-and-eventbridge.md",
+    "title": "Alarm events and EventBridge"
+  },
+  {
+    "id": "cloudwatch-dashboards",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.md",
+    "title": "CloudWatch dashboards"
+  },
+  {
+    "id": "cloudwatch-synthetics-canaries",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.md",
+    "title": "Synthetic monitoring (canaries)"
+  },
+  {
+    "id": "lambda-metric-types",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.md",
+    "title": "Types of metrics for Lambda functions"
+  },
+  {
+    "id": "lambda-monitoring-concurrency",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.md",
+    "title": "Monitoring Lambda concurrency"
+  },
+  {
+    "id": "ecs-container-health-checks",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/healthcheck.md",
+    "title": "Determine Amazon ECS task health using container health checks"
+  },
+  {
+    "id": "ecs-load-balancer-health-checks",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/load-balancer-healthcheck.md",
+    "title": "Optimize load balancer health check parameters for Amazon ECS"
+  },
+  {
+    "id": "elasticbeanstalk-enhanced-health",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.md",
+    "title": "Elastic Beanstalk enhanced health reporting and monitoring"
+  },
+  {
+    "id": "cloudtrail-concepts",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.md",
+    "title": "CloudTrail concepts"
+  },
+  {
+    "id": "cloudtrail-how-it-works",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.md",
+    "title": "How CloudTrail works"
+  },
+  {
+    "id": "cloudtrail-management-events",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.md",
+    "title": "Logging management events"
+  },
+  {
+    "id": "cloudtrail-data-events",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.md",
+    "title": "Logging data events"
+  },
+  {
+    "id": "cloudtrail-insights-events",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.md",
+    "title": "Working with CloudTrail Insights"
+  },
+  {
+    "id": "cloudtrail-alarms-for-events",
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.md",
+    "title": "Creating CloudWatch alarms for CloudTrail events: examples"
   }
 ]
