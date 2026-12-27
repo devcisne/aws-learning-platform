@@ -2248,5 +2248,110 @@
     "id": "amplify-access-control",
     "url": "https://docs.aws.amazon.com/amplify/latest/userguide/access-control.md",
     "title": "Access control"
+  },
+  {
+    "id": "codedeploy-welcome",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.md",
+    "title": "What is CodeDeploy?"
+  },
+  {
+    "id": "codedeploy-primary-components",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/primary-components.md",
+    "title": "Primary components"
+  },
+  {
+    "id": "codedeploy-deployment-configurations",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.md",
+    "title": "Working with deployment configurations"
+  },
+  {
+    "id": "codedeploy-deployment-steps-lambda",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-steps-lambda.md",
+    "title": "Deployments on an AWS Lambda Compute Platform"
+  },
+  {
+    "id": "codedeploy-deployment-steps-ecs",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-steps-ecs.md",
+    "title": "Deployments on an Amazon ECS Compute Platform"
+  },
+  {
+    "id": "codedeploy-deployment-steps-server",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-steps-server.md",
+    "title": "Deployments on an EC2/On-Premises Compute Platform"
+  },
+  {
+    "id": "codedeploy-instances-health",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/instances-health.md",
+    "title": "Instance health"
+  },
+  {
+    "id": "codedeploy-application-specification-files",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/application-specification-files.md",
+    "title": "Application specification files"
+  },
+  {
+    "id": "codedeploy-reference-appspec-file-structure",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure.md",
+    "title": "AppSpec File structure"
+  },
+  {
+    "id": "codedeploy-reference-appspec-file-structure-hooks",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.md",
+    "title": "AppSpec 'hooks' section"
+  },
+  {
+    "id": "codedeploy-reference-appspec-file-structure-resources",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-resources.md",
+    "title": "AppSpec 'resources' section"
+  },
+  {
+    "id": "codedeploy-reference-appspec-file-example",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-example.md",
+    "title": "AppSpec File example"
+  },
+  {
+    "id": "codedeploy-deployments-rollback-and-redeploy",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.md",
+    "title": "Redeploy and roll back a deployment"
+  },
+  {
+    "id": "codedeploy-deployments-stop",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-stop.md",
+    "title": "Stop a deployment"
+  },
+  {
+    "id": "codedeploy-deployment-groups",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups.md",
+    "title": "Working with deployment groups"
+  },
+  {
+    "id": "codedeploy-deployment-groups-configure-advanced-options",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-configure-advanced-options.md",
+    "title": "Configure advanced options for a deployment group"
+  },
+  {
+    "id": "codedeploy-monitoring-create-alarms",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/monitoring-create-alarms.md",
+    "title": "Monitoring deployments with CloudWatch alarms"
+  },
+  {
+    "id": "apigateway-delete-canary-deployment",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/delete-canary-deployment.md",
+    "title": "Turn off a canary release"
+  },
+  {
+    "id": "serverless-application-model-automating-updates-to-serverless-apps",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.md",
+    "title": "Deploying gradually"
+  },
+  {
+    "id": "elasticbeanstalk-deploy-existing-version",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.deploy-existing-version.md",
+    "title": "Deployments"
+  },
+  {
+    "id": "ecs-deployment-type-linear",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-linear.md",
+    "title": "Linear deployments"
   }
 ]

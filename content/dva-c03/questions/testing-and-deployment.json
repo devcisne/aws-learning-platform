@@ -1753,5 +1753,266 @@
         "sha256": "0239c2a6ae1cbc6994b4cdc5ee10e4ec4edace3317a8b37fde90f9f4ddda51b8"
       }
     ]
+  },
+  {
+    "key": "release-lambda-limit-early-exposure",
+    "topicSlug": "release-strategies",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A company releases a Lambda function with AWS CodeDeploy. The load on the new version must grow in equal steps, stay at or below 50 percent for the first 8 minutes, and reach 100 percent within 35 minutes. Which predefined deployment configuration meets these requirements?",
+    "explanation": "A linear configuration shifts traffic in equal increments, while a canary shifts it in only two. `LambdaLinear10PercentEvery3Minutes` adds 10 percent every three minutes, so the new version is still under half at minute 8 and has all the traffic in about half an hour. Adding 10 percent every minute passes 50 percent before minute 8. Adding it every 10 minutes needs far longer than 35 minutes. The canary holds at 10 percent and then moves the other 90 percent in one step, so the load does not grow in equal steps.",
+    "tags": [
+      "codedeploy",
+      "lambda",
+      "canary",
+      "deployment-configuration"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "`CodeDeployDefault.LambdaLinear10PercentEvery3Minutes`",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "`CodeDeployDefault.LambdaLinear10PercentEvery10Minutes`",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "`CodeDeployDefault.LambdaCanary10Percent15Minutes`",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "`CodeDeployDefault.LambdaLinear10PercentEvery1Minute`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codedeploy-deployment-configurations",
+        "anchor": "deployment-configurations-predefined-lambda",
+        "sha256": "fa421d49d79a152eb00674d33d8452b831c9922fb614555bb819ce1cbb683e8a"
+      },
+      {
+        "sourceId": "codedeploy-primary-components",
+        "anchor": "primary-components-deployment-configuration",
+        "sha256": "f0f127ed476180884cc76327bc63cbe13e0a1afb44371538570c21dbf2a5f168"
+      }
+    ]
+  },
+  {
+    "key": "release-codedeploy-applicationstop-old-revision",
+    "topicSlug": "release-strategies",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "An in-place AWS CodeDeploy deployment to EC2 instances fails at the `ApplicationStop` event. A developer corrects the script in a new revision and deploys it, but the deployment fails at the same event with the same error. What explains this?",
+    "explanation": "`ApplicationStop` runs before the new revision is downloaded, so CodeDeploy uses the AppSpec file and scripts from the last successfully deployed revision. The corrected script in the new revision is not the one that runs. The order of entries within a hook applies to the file being used, which is the old one. A rollback is a new deployment that follows a failure and does not replace scripts beforehand. The cleanup file is used to remove previously installed files during a rollback or redeployment; it does not explain why a new copy of the script is ignored at this event.",
+    "tags": [
+      "codedeploy",
+      "ec2",
+      "appspec",
+      "hooks",
+      "troubleshooting"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "The agent runs the entries of a hook in listed order, so an earlier script in the new revision fails first",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "CodeDeploy runs this event with the scripts from the last revision that was deployed successfully",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Automatic rollback redeploys the last good revision before the hooks of the new revision are able to start",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "The agent's cleanup file removes the corrected script from each instance before this event is started",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codedeploy-reference-appspec-file-structure-hooks",
+        "anchor": "reference-appspec-file-structure-hooks-list",
+        "sha256": "aaa583f19e184d177139b36d475517af123a036cb192a9223e25a092d8a475d8"
+      },
+      {
+        "sourceId": "codedeploy-deployments-rollback-and-redeploy",
+        "anchor": "deployments-rollback-and-redeploy-workflow",
+        "sha256": "f7bc44ed18d7956985c1da886911f2de04e647ff8a40d07621cb3a075e1b1eb6"
+      }
+    ]
+  },
+  {
+    "key": "release-ecs-validate-with-test-traffic",
+    "topicSlug": "release-strategies",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A developer releases an Amazon ECS service with AWS CodeDeploy. Automated tests must send requests to the new tasks before any production traffic does, and a failed test must restore the starting state without manual action. Which steps meet these requirements? (Select THREE.)",
+    "explanation": "An optional test listener routes traffic to the replacement task set while production traffic stays on the original. A Lambda function in the `AfterAllowTestTraffic` hook can test through that listener and report the result, and with rollbacks configured a failed validation returns the components to their state at the start of the deployment. `AfterAllowTraffic` runs after production traffic has reached the new tasks, which is too late. A canary configuration shifts production traffic in two steps, so real users reach the new tasks, only fewer of them at first.",
+    "tags": [
+      "codedeploy",
+      "ecs",
+      "blue-green",
+      "hooks",
+      "rollback"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Run the tests from a Lambda function in the `AfterAllowTraffic` hook, which reports the result",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a test listener to the deployment group so that it can route requests to the new task set",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Run the tests from a Lambda function in the `AfterAllowTestTraffic` hook, which reports the result",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Choose a canary deployment configuration so that the new task set first receives a small share",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Configure the deployment group to roll back automatically when a deployment does not succeed",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codedeploy-deployment-steps-ecs",
+        "anchor": "deployment-steps-what-happens",
+        "sha256": "5d70e34cd9cef593b309f324210a53670ea30f077044d988455946e5546b50e9"
+      },
+      {
+        "sourceId": "codedeploy-reference-appspec-file-structure-hooks",
+        "anchor": "reference-appspec-file-structure-hooks-list-ecs",
+        "sha256": "58a3afadb27aa73c105e6c03248851cb01234502b63d7eb6461822e3a8f36b60"
+      },
+      {
+        "sourceId": "codedeploy-deployment-configurations",
+        "anchor": "deployment-configuration-ecs",
+        "sha256": "bdc5583341d1d17f7e1a5922be72b9fb86441a5b7b3c8dba86b5690fe2f43f94"
+      }
+    ]
+  },
+  {
+    "key": "release-alarm-stops-without-rollback",
+    "topicSlug": "release-strategies",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A CodeDeploy deployment group for EC2 instances has a CloudWatch alarm on application errors. The alarm activated during a release and the deployment stopped, but updated instances still run the new revision. The previous revision must be restored automatically in this situation. What should the developer do?",
+    "explanation": "An activated alarm stops the deployment and sets its status to Stopped; restoring the old version is configured separately. Rolling back when alarm thresholds are met makes CodeDeploy redeploy the last known good revision. Rolling back on deployment failure covers failed deployments, not one stopped by an alarm. A lower threshold can stop the release earlier but restores nothing. Rebooting an instance does not deploy a different revision to it.",
+    "tags": [
+      "codedeploy",
+      "rollback",
+      "cloudwatch-alarms"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Enable automatic rollback for deployments that fail in the deployment group",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Lower the alarm threshold so that the deployment is stopped before more instances are updated",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Give the CloudWatch alarm an action that reboots the updated instances when it activates",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Enable automatic rollback for alarm thresholds in the deployment group",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codedeploy-deployment-groups-configure-advanced-options",
+        "anchor": "configure-advanced-options-for-a-deployment-group",
+        "sha256": "b7234f9a2d68bbc13f580a290fa4fc7ae92167d59a98cfb9b65c69036bd78b20"
+      },
+      {
+        "sourceId": "codedeploy-monitoring-create-alarms",
+        "anchor": "monitoring-deployments-with-cloudwatch-alarms-in-codedeploy",
+        "sha256": "90d84332086f3d32376f5e64be53c14790931d1ffef9f7bcbcfed7ed39a5747c"
+      }
+    ]
+  },
+  {
+    "key": "release-ec2-blue-green-hook-placement",
+    "topicSlug": "release-strategies",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A company uses CodeDeploy blue/green deployments for EC2 instances behind a load balancer. One script must drain jobs on original instances before they are deregistered, and another must check replacement instances before they are registered. Which lifecycle events should run these scripts? (Select TWO.)",
+    "explanation": "`BeforeBlockTraffic` runs on instances before they are deregistered from a load balancer, and in a blue/green deployment it runs on the original instances. `BeforeAllowTraffic` runs before instances are registered, and it runs on the replacement instances. `BeforeInstall` runs before the new files are copied to a replacement instance, so there is no new application to check yet. `AfterBlockTraffic` runs after deregistration and `AfterAllowTraffic` after registration, so both are too late.",
+    "tags": [
+      "codedeploy",
+      "ec2",
+      "blue-green",
+      "hooks"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "`AfterAllowTraffic`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "`BeforeBlockTraffic`",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "`BeforeInstall`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "`AfterBlockTraffic`",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "`BeforeAllowTraffic`",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codedeploy-reference-appspec-file-structure-hooks",
+        "anchor": "reference-appspec-file-structure-hooks-list",
+        "sha256": "aaa583f19e184d177139b36d475517af123a036cb192a9223e25a092d8a475d8"
+      },
+      {
+        "sourceId": "codedeploy-reference-appspec-file-structure-hooks",
+        "anchor": "reference-appspec-file-structure-hooks-availability",
+        "sha256": "59433504ff635676e741a5333b2a8270cea8344d3453b03f293ffc146abb87f2"
+      }
+    ]
   }
 ]

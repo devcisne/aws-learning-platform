@@ -548,6 +548,37 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-core-concepts.html"
             }
           ]
+        },
+        {
+          "slug": "release-strategies",
+          "title": "Release strategies and rollback",
+          "description": "Choosing how new code takes traffic, deploying with AWS CodeDeploy to instances, Lambda and ECS, and rolling back safely.",
+          "lessons": [
+            {
+              "slug": "release-choosing-a-strategy",
+              "title": "Choosing a release strategy",
+              "summary": "All at once, rolling, blue/green, canary and linear, what each costs, and which service offers it.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html"
+            },
+            {
+              "slug": "release-codedeploy-on-instances",
+              "title": "CodeDeploy on EC2 and on-premises servers",
+              "summary": "Deployment groups and configurations, minimum healthy hosts, the AppSpec file and the order of its lifecycle hooks.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+            },
+            {
+              "slug": "release-codedeploy-lambda-and-ecs",
+              "title": "CodeDeploy for Lambda and ECS",
+              "summary": "Predefined traffic shifts, AppSpec files, validation hooks and their callback, AWS SAM and ECS test traffic.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-steps-lambda.html"
+            },
+            {
+              "slug": "release-rollback",
+              "title": "Automatic and manual rollback",
+              "summary": "Alarms that stop a release, the settings that roll it back, and what a rollback does not undo.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html"
+            }
+          ]
         }
       ]
     },
