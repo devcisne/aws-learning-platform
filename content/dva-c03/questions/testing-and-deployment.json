@@ -1180,5 +1180,293 @@
         "sha256": "d554b7d68e55aa230688b01200206e29642d07ba9c5dc8f568df36b8a5311117"
       }
     ]
+  },
+  {
+    "key": "infrastructure-as-code-rollback-on-alarm",
+    "topicSlug": "infrastructure-as-code",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A CloudFormation stack update can succeed while the new application code returns errors once traffic arrives. A developer needs the whole update to be undone automatically if an existing CloudWatch error alarm fires within 30 minutes after the resources are updated. What should the developer do?",
+    "explanation": "A rollback trigger names a CloudWatch alarm that CloudFormation watches during the stack operation and for a monitoring time afterwards, up to 180 minutes; if the alarm goes to ALARM, the whole operation is rolled back. Continue update rollback applies to a stack in UPDATE_ROLLBACK_FAILED, not to one whose update succeeded. Rollback stack applies to a stack in CREATE_FAILED or UPDATE_FAILED, which a successful update is not. A change set previews an update; once it is executed it is removed, and deleting a change set only prevents it from being executed.",
+    "tags": [
+      "cloudformation",
+      "rollback",
+      "cloudwatch",
+      "deployment"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Have the alarm invoke a function that runs continue update rollback within those 30 minutes",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Update the stack with the alarm as a rollback trigger and a monitoring time of 30 minutes",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Preserve successfully provisioned resources and run rollback stack if the alarm fires in 30 minutes",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Use a change set and have the alarm delete that change set if it fires within the 30 minutes",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudformation-using-cfn-rollback-triggers",
+        "anchor": "roll-back-your-cloudformation-stack-on-alarm-breach-with-rollback-triggers",
+        "sha256": "3e9f968a8a650f1b6f73a4497dc228179a578382455db49774e12197c8a1d216"
+      },
+      {
+        "sourceId": "cloudformation-using-cfn-updating-stacks-continueupdaterollback",
+        "anchor": "continue-rolling-back-an-update",
+        "sha256": "480f15e817875f8fb75f1f6f51ab6acc170c5eeca764a3e2f758953724c98dfc"
+      },
+      {
+        "sourceId": "cloudformation-stack-failure-options",
+        "anchor": "roll-back-stack-cli",
+        "sha256": "60743180e0e5399a174685e31ce88a792b829747b0eae884152615d0ad82577a"
+      },
+      {
+        "sourceId": "cloudformation-using-cfn-updating-stacks-changesets",
+        "anchor": "update-cloudformation-stacks-using-change-sets",
+        "sha256": "bd121d0de15d374d2293cd3fc799c1650aaa187880101ab9f0dd9cc117619863"
+      }
+    ]
+  },
+  {
+    "key": "infrastructure-as-code-update-rollback-failed",
+    "topicSlug": "infrastructure-as-code",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A stack update failed, and the stack is now in UPDATE_ROLLBACK_FAILED because a database that the rollback needs was deleted outside CloudFormation. The developer must return the stack to a state that can be updated, with the template and resources still consistent. Which steps should the developer take? (Select TWO.)",
+    "explanation": "A stack in UPDATE_ROLLBACK_FAILED cannot be updated, but it can be rolled back to UPDATE_ROLLBACK_COMPLETE. The developer first fixes the cause, here the missing database, and then continues the update rollback. Skipping the resource marks it as updated although it does not match the template, which leaves the two inconsistent. A change set cannot be executed on a stack in this state. The rollback stack operation applies to a stack in CREATE_FAILED or UPDATE_FAILED, not to one whose update rollback has failed.",
+    "tags": [
+      "cloudformation",
+      "rollback",
+      "troubleshooting"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Continue the update rollback and list the database in the resources to skip",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Restore the missing database so that the rollback can return to it",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Execute a new change set that removes the database from the stack",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Run the continue update rollback operation on the stack",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Run the rollback stack operation to return to the last stable state",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudformation-using-cfn-updating-stacks-continueupdaterollback",
+        "anchor": "continue-rolling-back-an-update",
+        "sha256": "480f15e817875f8fb75f1f6f51ab6acc170c5eeca764a3e2f758953724c98dfc"
+      },
+      {
+        "sourceId": "cloudformation-stack-failure-options",
+        "anchor": "change-set-2",
+        "sha256": "674bfcc97745eba7b87cbc4897d40dbbd9446cfeb5990621d7b26fec6e15c8f9"
+      },
+      {
+        "sourceId": "cloudformation-stack-failure-options",
+        "anchor": "roll-back-stack-cli",
+        "sha256": "60743180e0e5399a174685e31ce88a792b829747b0eae884152615d0ad82577a"
+      }
+    ]
+  },
+  {
+    "key": "infrastructure-as-code-cross-stack-reference",
+    "topicSlug": "infrastructure-as-code",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A network team manages a VPC in its own CloudFormation stack. Several application stacks in the same account and Region must use the VPC ID, without copying the value into each template or deployment. Which steps meet these requirements? (Select TWO.)",
+    "explanation": "To share a value between independent stacks, the producing stack declares an output with an Export name, and the consuming stacks read it with Fn::ImportValue. Fn::GetAtt reads an attribute of a resource by its logical ID in the same template, not an export. A parameter holds the value it is given, so a default of the export name passes that name, not the VPC ID. A nested stack creates its own resources from a child template, so nesting the network template in each application would create new VPCs.",
+    "tags": [
+      "cloudformation",
+      "cross-stack",
+      "outputs",
+      "intrinsic-functions"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Nest the network template as a child stack inside each application template",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Use `Fn::GetAtt` with the export name in each application template",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Declare an output with an `Export` name for the VPC ID in the network stack",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Add a parameter that defaults to the export name in each application template",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Use `Fn::ImportValue` with the export name in each application template",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudformation-walkthrough-crossstackref",
+        "anchor": "refer-to-resource-outputs-in-another-cloudformation-stack",
+        "sha256": "5d707a55a662b12c022d36142d53ad082f0a2c6623df62321e18a363e632ee95"
+      },
+      {
+        "sourceId": "cloudformation-using-cfn-nested-stacks",
+        "anchor": "split-a-template-into-reusable-pieces-using-nested-stacks",
+        "sha256": "bbf112299b3a2a536a166bad3d9e5cf87a762230f16810fb3b51a996baff6eed"
+      },
+      {
+        "sourceId": "cloudformation-resources-section-structure",
+        "anchor": "resource-properties-getatt",
+        "sha256": "973c268e33de9d186fa6f72cd4b66689b604bb600dbc5a047d4c65cf60e7883f"
+      },
+      {
+        "sourceId": "cloudformation-parameters-section-structure",
+        "anchor": "parameters-section-structure-properties",
+        "sha256": "2a497cb77c3f2140d1141ed4d58595a4f0daafa0dfbf46b8366cb75ff11a5730"
+      }
+    ]
+  },
+  {
+    "key": "infrastructure-as-code-sam-alias-parameter-change",
+    "topicSlug": "infrastructure-as-code",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "An AWS SAM function uses `AutoPublishAlias`, and one of its environment variables is set with `!Ref` to a template parameter. When a deployment changes only the parameter value, `$LATEST` is updated but the alias stays on the old version. What should the developer change so that the alias moves?",
+    "explanation": "SAM decides whether to publish a version by comparing property values in the template, and for intrinsic functions it compares the unresolved reference, so a parameter-only change publishes nothing. Adding the AWS::LanguageExtensions transform before the SAM transform resolves the reference before the version hash is computed. AutoPublishAliasAllProperties widens which properties count, but SAM still sees the unresolved reference. Declaring the variable in Globals leaves the same reference in place. A DeploymentPreference controls how traffic shifts to a new version, not whether one is published.",
+    "tags": [
+      "sam",
+      "lambda",
+      "versions",
+      "transform"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Set `AutoPublishAliasAllProperties` to `true` in the function's properties",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Move the environment variable with its `!Ref` into the `Globals` section",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a `DeploymentPreference` to the function so that traffic moves to the alias",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add the `AWS::LanguageExtensions` transform ahead of the SAM transform",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "serverless-application-model-sam-resource-function",
+        "anchor": "sam-resource-function-properties",
+        "sha256": "6153a0cf3f6fc55c6350fb4e6b8f073eb08a5ffbccea927c2f349372470b2ea5"
+      }
+    ]
+  },
+  {
+    "key": "infrastructure-as-code-cdk-construct-moved",
+    "topicSlug": "infrastructure-as-code",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A developer refactors an AWS CDK app by moving an existing DynamoDB table construct into a new custom construct, without changing any table property. The next deployment would create a new table instead of keeping the existing one. Why?",
+    "explanation": "The CDK builds each CloudFormation logical ID from the construct's path in the tree plus a hash. Moving a construct into another scope changes the path, so the logical ID changes and CloudFormation does not treat it as the same resource. Bootstrapping provisions the bucket, repository and roles the CDK uses to deploy; it does not name application resources. Construct levels differ in abstraction and defaults, and wrapping a construct does not change its level. Deploying through a change set is the default and only previews and applies the template differences.",
+    "tags": [
+      "cdk",
+      "constructs",
+      "logical-id"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "The environment's bootstrap stack still records the table under its earlier construct",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "The custom construct turns the table into an L3 construct, which CloudFormation replaces",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "The table's logical ID is derived from its construct path, which the move changed",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "The default change set deployment method recreates any resource whose code has moved",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cdk-apps",
+        "anchor": "apps-tree",
+        "sha256": "c2c4a434f1fa628669566e37c6be45f9911f8363a13ab011c2033f081028e6ae"
+      },
+      {
+        "sourceId": "cdk-configure-synth",
+        "anchor": "how-synth-default",
+        "sha256": "f48ac2e0508c49b31c459ee0a0a2f1efd6668a5c0d801cfe9291d42990e1b6b0"
+      },
+      {
+        "sourceId": "cdk-bootstrapping",
+        "anchor": "bootstrapping-what",
+        "sha256": "66b90d42539d1634b51dce1d73a0d1396e66f859fdc7f706af3a38aca92f5a54"
+      },
+      {
+        "sourceId": "cdk-constructs",
+        "anchor": "constructs-lib-levels",
+        "sha256": "03b66ecf4ef3c68033f5f25830477f23b52690922667a0ce82449b744f030374"
+      },
+      {
+        "sourceId": "cdk-ref-cli-cmd-deploy",
+        "anchor": "ref-cli-cmd-deploy-options",
+        "sha256": "4257228d2c5b1c25e29d91cef24edc2dedf9fd6484758802d9b94e04ea39f212"
+      }
+    ]
   }
 ]

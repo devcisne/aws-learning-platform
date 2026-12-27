@@ -1918,5 +1918,170 @@
     "id": "codebuild-run-build-locally",
     "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/use-codebuild-agent.md",
     "title": "Run a build locally"
+  },
+  {
+    "id": "cloudformation-overview",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.md",
+    "title": "How CloudFormation works"
+  },
+  {
+    "id": "cloudformation-template-anatomy",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.md",
+    "title": "CloudFormation template sections"
+  },
+  {
+    "id": "cloudformation-resources-section-structure",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.md",
+    "title": "CloudFormation template Resources"
+  },
+  {
+    "id": "cloudformation-parameters-section-structure",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.md",
+    "title": "CloudFormation template Parameters"
+  },
+  {
+    "id": "cloudformation-outputs-section-structure",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/outputs-section-structure.md",
+    "title": "CloudFormation template Outputs"
+  },
+  {
+    "id": "cloudformation-mappings-section-structure",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.md",
+    "title": "CloudFormation template Mappings"
+  },
+  {
+    "id": "cloudformation-conditions-section-structure",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.md",
+    "title": "CloudFormation template Conditions"
+  },
+  {
+    "id": "cloudformation-transform-section-structure",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-section-structure.md",
+    "title": "CloudFormation template Transform section"
+  },
+  {
+    "id": "cloudformation-pseudo-parameter-reference",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.md",
+    "title": "Get AWS values with pseudo parameters"
+  },
+  {
+    "id": "cloudformation-walkthrough-crossstackref",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/walkthrough-crossstackref.md",
+    "title": "Refer to resource outputs in another CloudFormation stack"
+  },
+  {
+    "id": "cloudformation-using-cfn-nested-stacks",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.md",
+    "title": "Nested stacks"
+  },
+  {
+    "id": "cloudformation-using-cfn-updating-stacks-update-behaviors",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.md",
+    "title": "Understand update behaviors of stack resources"
+  },
+  {
+    "id": "cloudformation-using-cfn-updating-stacks-changesets",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.md",
+    "title": "Update stacks using change sets"
+  },
+  {
+    "id": "cloudformation-stack-failure-options",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.md",
+    "title": "Stack failure options"
+  },
+  {
+    "id": "cloudformation-using-cfn-rollback-triggers",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-rollback-triggers.md",
+    "title": "Roll back your stack on alarm breach"
+  },
+  {
+    "id": "cloudformation-using-cfn-updating-stacks-continueupdaterollback",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.md",
+    "title": "Continue rolling back an update"
+  },
+  {
+    "id": "cloudformation-using-cfn-stack-drift",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.md",
+    "title": "Detect unmanaged configuration changes with drift detection"
+  },
+  {
+    "id": "cloudformation-protect-stack-resources",
+    "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.md",
+    "title": "Prevent updates to stack resources"
+  },
+  {
+    "id": "serverless-application-model-what-is-sam-overview",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam-overview.md",
+    "title": "How AWS SAM works"
+  },
+  {
+    "id": "serverless-application-model-sam-specification-template-anatomy",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.md",
+    "title": "AWS SAM template anatomy"
+  },
+  {
+    "id": "serverless-application-model-sam-specification-template-anatomy-globals",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy-globals.md",
+    "title": "Globals section of the AWS SAM template"
+  },
+  {
+    "id": "serverless-application-model-sam-resource-function",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.md",
+    "title": "AWS::Serverless::Function"
+  },
+  {
+    "id": "serverless-application-model-sam-specification-generated-resources-function",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-function.md",
+    "title": "CloudFormation resources generated for AWS::Serverless::Function"
+  },
+  {
+    "id": "serverless-application-model-sam-specification-intrinsic-functions",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-intrinsic-functions.md",
+    "title": "Intrinsic functions for AWS SAM"
+  },
+  {
+    "id": "serverless-application-model-serverless-policy-templates",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-policy-templates.md",
+    "title": "AWS SAM policy templates"
+  },
+  {
+    "id": "serverless-application-model-using-sam-cli-deploy",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.md",
+    "title": "Introduction to deploying with AWS SAM"
+  },
+  {
+    "id": "cdk-home",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.md",
+    "title": "What is the AWS CDK?"
+  },
+  {
+    "id": "cdk-apps",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/apps.md",
+    "title": "AWS CDK apps"
+  },
+  {
+    "id": "cdk-stacks",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/stacks.md",
+    "title": "AWS CDK stacks"
+  },
+  {
+    "id": "cdk-constructs",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/constructs.md",
+    "title": "AWS CDK constructs"
+  },
+  {
+    "id": "cdk-bootstrapping",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.md",
+    "title": "AWS CDK bootstrapping"
+  },
+  {
+    "id": "cdk-configure-synth",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/configure-synth.md",
+    "title": "Configure and perform CDK stack synthesis"
+  },
+  {
+    "id": "cdk-ref-cli-cmd-deploy",
+    "url": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.md",
+    "title": "cdk deploy"
   }
 ]

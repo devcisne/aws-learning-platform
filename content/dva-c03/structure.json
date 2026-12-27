@@ -474,6 +474,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html"
             }
           ]
+        },
+        {
+          "slug": "infrastructure-as-code",
+          "title": "Infrastructure as code",
+          "description": "CloudFormation templates and stacks, safe updates and rollback, sharing between stacks, and the AWS SAM and CDK ways of generating templates.",
+          "lessons": [
+            {
+              "slug": "cloudformation-templates",
+              "title": "Templates and intrinsic functions",
+              "summary": "Template sections, parameters, mappings, conditions, pseudo parameters and the functions that compute values.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html"
+            },
+            {
+              "slug": "cloudformation-stack-updates",
+              "title": "Updating stacks safely",
+              "summary": "Update behaviors and replacement, change sets, stack policies and drift detection.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+            },
+            {
+              "slug": "cloudformation-rollback",
+              "title": "Failures and rollback",
+              "summary": "Automatic rollback, preserving resources, alarm-based rollback triggers and recovering a failed rollback.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html"
+            },
+            {
+              "slug": "cloudformation-multiple-stacks",
+              "title": "Splitting into multiple stacks",
+              "summary": "Outputs, cross-stack references, nested stacks and how to operate a hierarchy.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html"
+            },
+            {
+              "slug": "sam-templates-and-cdk",
+              "title": "AWS SAM templates and CDK basics",
+              "summary": "The SAM transform and generated resources, then CDK constructs, synthesis, bootstrapping and deployment.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html"
+            }
+          ]
         }
       ]
     },
