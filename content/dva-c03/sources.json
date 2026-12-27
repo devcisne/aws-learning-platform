@@ -863,5 +863,170 @@
     "id": "iam-reference-sigv-authentication-methods",
     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.md",
     "title": "Authentication methods"
+  },
+  {
+    "id": "cognito-what-is-amazon-cognito",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.md",
+    "title": "What is Amazon Cognito?"
+  },
+  {
+    "id": "cognito-identity",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.md",
+    "title": "Amazon Cognito identity pools"
+  },
+  {
+    "id": "cognito-identity-pools-authentication-flow",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.md",
+    "title": "Identity pools authentication flow"
+  },
+  {
+    "id": "cognito-identity-pools-iam-roles",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.md",
+    "title": "IAM roles"
+  },
+  {
+    "id": "cognito-role-based-access-control",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.md",
+    "title": "Using role-based access control"
+  },
+  {
+    "id": "cognito-user-pools-with-identity-pools",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-integrating-user-pools-with-identity-pools.md",
+    "title": "Accessing AWS resources using an identity pool"
+  },
+  {
+    "id": "cognito-user-pool-tokens",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.md",
+    "title": "User pool tokens"
+  },
+  {
+    "id": "cognito-id-token",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.md",
+    "title": "ID tokens"
+  },
+  {
+    "id": "cognito-access-token",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.md",
+    "title": "Access tokens"
+  },
+  {
+    "id": "cognito-refresh-token",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.md",
+    "title": "Refresh tokens"
+  },
+  {
+    "id": "cognito-token-revocation",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.md",
+    "title": "Revoking tokens"
+  },
+  {
+    "id": "cognito-verifying-a-jwt",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.md",
+    "title": "Verifying a JSON web token"
+  },
+  {
+    "id": "cognito-managed-login",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.md",
+    "title": "Managed login"
+  },
+  {
+    "id": "cognito-authorization-endpoint",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.md",
+    "title": "Authorize endpoint"
+  },
+  {
+    "id": "cognito-token-endpoint",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.md",
+    "title": "Token endpoint"
+  },
+  {
+    "id": "cognito-oauth-grants",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.md",
+    "title": "OAuth 2.0 grants"
+  },
+  {
+    "id": "cognito-using-pkce",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/using-pkce-in-authorization-code.md",
+    "title": "Using PKCE"
+  },
+  {
+    "id": "cognito-identity-federation",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.md",
+    "title": "Third-party IdP sign-in"
+  },
+  {
+    "id": "cognito-social-idp",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp.md",
+    "title": "Social identity providers"
+  },
+  {
+    "id": "cognito-saml-idp",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp.md",
+    "title": "SAML providers"
+  },
+  {
+    "id": "cognito-oidc-idp",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.md",
+    "title": "OIDC providers"
+  },
+  {
+    "id": "cognito-attribute-mapping",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.md",
+    "title": "Mapping IdP attributes"
+  },
+  {
+    "id": "cognito-lambda-triggers",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.md",
+    "title": "Lambda triggers"
+  },
+  {
+    "id": "cognito-lambda-pre-sign-up",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-sign-up.md",
+    "title": "Pre sign-up"
+  },
+  {
+    "id": "cognito-lambda-post-confirmation",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-post-confirmation.md",
+    "title": "Post confirmation"
+  },
+  {
+    "id": "cognito-lambda-pre-token-generation",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.md",
+    "title": "Pre token generation"
+  },
+  {
+    "id": "cognito-lambda-migrate-user",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-migrate-user.md",
+    "title": "Migrate user"
+  },
+  {
+    "id": "cognito-resource-servers",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.md",
+    "title": "M2M and scopes"
+  },
+  {
+    "id": "cognito-user-groups",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.md",
+    "title": "Adding groups to a user pool"
+  },
+  {
+    "id": "cognito-accessing-api-gateway",
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-accessing-resources-api-gateway-and-lambda.md",
+    "title": "Accessing API Gateway resources"
+  },
+  {
+    "id": "apigateway-apigateway-enable-cognito-user-pool",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enable-cognito-user-pool.md",
+    "title": "Integrate a REST API with an Amazon Cognito user pool"
+  },
+  {
+    "id": "apigateway-apigateway-invoke-api-integrated-with-cognito-user-pool",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-invoke-api-integrated-with-cognito-user-pool.md",
+    "title": "Call a REST API integrated with a user pool"
+  },
+  {
+    "id": "apigateway-rest-api-jwt-authorizer",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.md",
+    "title": "JWT authorizers"
   }
 ]

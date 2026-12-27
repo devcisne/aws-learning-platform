@@ -2802,5 +2802,515 @@
       "auditing-presigned-url": "b766becb945f9bca4d90d97b5e78d66c826b684f7b560bee4d21521ee5b58211",
       "PresignedUrlFAQ": "62e08778eaee39be35157cc07dc78b0c5c1d60141c06832150c0ab699288c3dc"
     }
+  },
+  "apigateway-apigateway-enable-cognito-user-pool": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enable-cognito-user-pool.md",
+    "fetchedAt": "2026-12-27T07:55:57.606Z",
+    "etag": "\"LLkUGVIUp6Rp3bR+uoKS1OWaT60=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:37 GMT",
+    "sections": {
+      "integrate-a-rest-api-with-an-amazon-cognito-user-pool": "f31b15ad1e55e5fad50e12bcd76de2067735a61a649c09ff8acce54d5c55e929",
+      "openapi-3-0": "c0f87d968cf6cfdef0acb639f6ce863286d06e751326f51dff7017b9c2214ce8",
+      "openapi-2-0": "998c0507c4e47973692bd5bb6580d5a5739be622bced4a9a680cacb6bb96f610"
+    }
+  },
+  "apigateway-apigateway-invoke-api-integrated-with-cognito-user-pool": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-invoke-api-integrated-with-cognito-user-pool.md",
+    "fetchedAt": "2026-12-27T07:55:58.588Z",
+    "etag": "\"NCABfTRDb6ZA/2uI41FKUYHWvHA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "call-a-rest-api-integrated-with-an-amazon-cognito-user-pool": "5625a8d7c1ee318e881eca5df4a07cc596826ba8b6e6f93565ca2f5b08eb0b41"
+    }
+  },
+  "apigateway-rest-api-jwt-authorizer": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.md",
+    "fetchedAt": "2026-12-27T07:55:59.606Z",
+    "etag": "\"kDJm9dTly2LyzUDfxMCC9xVywnk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:39 GMT",
+    "sections": {
+      "control-access-to-rest-apis-using-jwt-authorizers": "a80985d8556d871cd306e5874f890d373761e6e60a21fece8ddb9fe60d82fe09",
+      "rest-api-jwt-authorizer.evaluation": "0c13baae0ae7f292a3d21e874580b01d1049d4da52b1aa39d47268e63264b280",
+      "rest-api-jwt-authorizer.algorithms": "24b47f141011c3ca2fde04c77614882b702402fa1851fb122310725398fa553d",
+      "rest-api-jwt-authorizer.choosing": "1c895903485408ae90585e865bf8a925b17a6b23a85f5b50b46107dde291a424"
+    }
+  },
+  "cognito-access-token": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.md",
+    "fetchedAt": "2026-12-27T07:55:35.558Z",
+    "etag": "\"xWnlT7feHg4dVubf3RZD08PnFbs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "understanding-the-access-token": "792bead586d373339799601d997ff292f24b6915abeb6a536e9a8fa11d017214",
+      "user-pool-access-token-header": "551fedbd1c34fa20a44ac993c21a6d1f86455fbd315ca5d6a75728c2bb9bb5b8",
+      "user-pool-access-token-payload": "dc6eb3896153ced689d2e708b97df0ef1eea1abfaa2c424169af5832bf03556d",
+      "user-pool-access-token-payload-m2m": "900dd297ba1638524831dea3534f1f9a46eee2843e02b48a1f32b1500543150c",
+      "user-pool-access-token-signature": "5d6617dc01d04002bed18116513f6baade5354f7b91c2d138432157ae1955e45"
+    }
+  },
+  "cognito-accessing-api-gateway": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-accessing-resources-api-gateway-and-lambda.md",
+    "fetchedAt": "2026-12-27T07:55:56.592Z",
+    "etag": "\"iS5Pg/BHB4GlMtG4Q/OrOM1Onfc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "accessing-resources-with-api-gateway-after-sign-in": "e6aa153324ab07f3b302fa176a3df89a8c63278b5f4eac60d8a66bf5da72536a"
+    }
+  },
+  "cognito-attribute-mapping": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.md",
+    "fetchedAt": "2026-12-27T07:55:48.535Z",
+    "etag": "\"T/Tt/9teVRDulK0Ocjd4vN2uWXI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "mapping-idp-attributes-to-profiles-and-tokens": "7c78749dd07ebd60d17757a57b0637a197d20d04b7988373af3c85713c6a48bc",
+      "cognito-user-pools-specifying-attribute-mapping-requirements": "0774f21d8d0691b338608362c271269bbd6c35be8226d9e0d05f551460b2b2a1",
+      "cognito-user-pools-specifying-attribute-mapping-console": "f280dd6ba42580b6fb5a7215533191b81b9c0718cf7fd27b2ca687d33290019c",
+      "cognito-user-pools-specifying-attribute-mapping-cli-api": "0bafea0d330157cd2a86a481bf2938704721749a4eb0164d2a6d16ed44ed0985"
+    }
+  },
+  "cognito-authorization-endpoint": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.md",
+    "fetchedAt": "2026-12-27T07:55:40.601Z",
+    "etag": "\"FMRDTbyjVxu5RqRazL+uJvIkgKE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "the-redirect-and-authorization-endpoint": "70630960f63f001bba3be186f2ed8e19e4be5394d1438396997e741af6220ad2",
+      "get-authorize": "cdc753690a1e0d190abb1580d42e1585ed1fea391f8f1ddb7378e3c58b9b81d7",
+      "get-authorize-request-parameters": "3aa59152accbd6d5271578c488c31c727aa424f1818320772face21350735b2c",
+      "sample-authorization-code-grant": "a3069e4c87283c277b902ec4d5f8721c26bdf5bfa5c00da95d719191e3ed8000",
+      "sample-authorization-code-grant-with-pkce": "a993c4eb776d36a225ca27db3cef4bd8e2339fef6e5947c568fd8d54745b0e13",
+      "sample-authorization-code-with-prompt-login": "8f5045d9d5810e4d1a862db2d312b6d803394d119eda4af72516ff11c7f0f242",
+      "sample-authorization-code-with-prompt-none": "bc9efb7591877590052339d544c09171b9d3e7a986ad7dec64f98b3a0e952070",
+      "sample-authorization-code-with-resource-binding": "72300673927b57b3809ac6e5a0f2586b00c923f7d00f4b2c0ed225f8502cb59b",
+      "sample-token-grant-without-openid-scope": "85403fb82257dacfa664d5e9d1bcf6ddffeed8adfbdfc881e639f2eeb32e5c62",
+      "sample-token-grant-with-openid-scope": "a4c6f323cf0103c6cb9ed96b9ed141a26c609bd00d01c608e43c1c3929fd34fa",
+      "get-authorize-negative": "f760f91ace79b9a3f73d7e69c617e70da261b09b590f9d18ae5e09a2241274ec",
+      "authorization-endpoint-step-up": "b96320a350addf5f21fbd118fb8a2eb7539aeabcf4d7939e4ae6485f20466ee3"
+    }
+  },
+  "cognito-id-token": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.md",
+    "fetchedAt": "2026-12-27T07:55:34.561Z",
+    "etag": "\"jbKfUMPvzt2qmHXFb26VmrottQs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "understanding-the-identity-id-token": "55a1d166a082566e20aaef9d1a38d2e8826855a16ad199e74a8126cd2468c172",
+      "user-pool-id-token-header": "0584cbb5d5c39c6d73f917d27bbeaccaf740799126685382aff2818430ca25ac",
+      "user-pool-id-token-payload": "aa3118ae3892ca02756805871eb7c9e24240fd5a8325ddea65a34b13012c89d5",
+      "user-pool-id-token-parse-safely": "0886fd5d7de8ea008db9dbf4edda55a683779257eafca27011c980c0666fe835",
+      "user-pool-id-token-examples": "f7760379df34459bacbb22a39dccd38f31b42317d533a60a84353bb7fa10e062",
+      "user-pool-id-token-example-baseline": "fd0eb08adec0a5acd577663d39a39162a2fa4548e6666a7661002905a6732107",
+      "user-pool-id-token-example-groups": "2de5e464482bb401c8b11f2605fa76f94c2dee0c3da7f4c34ae11cb8dd946a23",
+      "user-pool-id-token-example-federated": "d8cb5b4c907a0b9ed07ecbbb0292ca8e732eabb5866ce5b1772f68617c37871b",
+      "user-pool-id-token-example-step-up": "22cd7efebcb5dc6f0e31620e82a1e8f1095f332bf7dcd66f14dbc244151fe30c",
+      "user-pool-id-token-signature": "a0b4c8f2e9da71661705ddbb716342eba566d5e86c12eae2064dda843aa62a18"
+    }
+  },
+  "cognito-identity": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.md",
+    "fetchedAt": "2026-12-27T07:55:28.538Z",
+    "etag": "\"he1uRanZrfHSvT4gPWMDsW3j5HE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "amazon-cognito-identity-pools": "95db8107e3c96dbbd39513a9ea2aff7329af5dbf3583703b849acf038b7b7842"
+    }
+  },
+  "cognito-identity-federation": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.md",
+    "fetchedAt": "2026-12-27T07:55:44.584Z",
+    "etag": "\"UzrbNjF+vRGKVlNNDMrGXjQo2w8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:58 GMT",
+    "sections": {
+      "user-pool-sign-in-with-third-party-identity-providers": "dea5698f59d9f3c1260234067bd925a6e2b090ed433f531a69fbef54f064c4a9",
+      "cognito-user-pools-identity-federation-how-it-works": "42965c305fe72c29fae5d4f8001fe312514c804368b332555862953831306417",
+      "cognito-user-pools-identity-federation-how-it-works-app-responsibilities": "8461e7d672f437ef94c6804db04b5f7485fe9e6909cc21bc95a13da64329bfbc",
+      "cognito-user-pools-identity-federation-how-it-works-considerations": "810a0bcd0c7078aca06838cf58cd260796cde5f2a00c47f269a8af324ba78f68"
+    }
+  },
+  "cognito-identity-pools-authentication-flow": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.md",
+    "fetchedAt": "2026-12-27T07:55:29.430Z",
+    "etag": "\"j3Dvl9UiGNVfzGFXszM0Q3Ohyy0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "identity-pools-authentication-flow": "7cf3f94c6b2ce975ee6fa763421bb87c262ef5c031b75c7c81c23b23d36288e0",
+      "authentication-flow-enhanced": "bfd516f2278179e1d57698cfa1314bb6039539ae85c55c874512e62d076eed49",
+      "authentication-flow-basic": "640033ea6f4e34ae611b8e94a20093aa70e3c4bb62566f3c4577ab56c2e1043f",
+      "authentication-flow-developer": "74518bf7fdd58f2d273bd7bf92e35ee157ad5832dfbb94ee3b43c12105a9668a",
+      "authentication-flow-choosing": "7368e8ddfdb8576c61b383c08e47a1e6b1b55e0748924bb77bbbf3c94aa6a4ca",
+      "authentication-flow-operations": "3b81acd028ecd327604432fdc0fcd8eafc62a4117890b06abd62cbaf67e46475"
+    }
+  },
+  "cognito-identity-pools-iam-roles": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.md",
+    "fetchedAt": "2026-12-27T07:55:30.550Z",
+    "etag": "\"7gQLj0Q/aS4aRxG49VOaTqlpT/M=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "iam-roles": "1972606a80326900f7a8955a1e7cc1d98494219aa84654aca0ec8f5aa505fde2",
+      "trust-policies": "2798fb6243a7badc594ee5d75eb073dc9256dcb867ad66a1540e381670ca2090",
+      "json": "4c9c4bbcb6272d84194181194b574f89aa0a5b63d2816657c2e488187cecad9d",
+      "trust-policies-classic": "a80909328eaf2ba6708756ef8f0969587131b45275e038304015f1b6ed3a383e",
+      "json-2": "ecbb0a74e2074f1568f8cca6cad87ad9bf6feb6a0c82571e8558cbc29b18c2f1",
+      "trust-policies-examples": "b354a4a544d159f6a7db021581dd1e15d0803b70e224cc59c4860d7257b434ae",
+      "access-policies": "59f8b7db1ab7eb010721fe81b4a2ac084f191a0e6b8ab391d907858a09d8b07d",
+      "access-policies-scope-down-services": "088c18bece92fd63d8ce845f97445f0afd8ff464815841a71f44f6e3cf40add2",
+      "access-policies-inline-policy": "7ff09d3be8bf1b1c4f3e8af2319a97ccd20a9714d05bf4021da096ca30b9ff1a",
+      "json-3": "503adf36406e6d41b8e880354adfce837f32aa4bffe2cd2c1b822cccef549500",
+      "access-policies-managed-policy": "35e72e59bec034db29eb37d6cf994f3c59d7e6c654048414fa6e0afa57ea31bc",
+      "json-4": "ba7035f3cf77574a518e67cd09e44e64bff3b1180277c1fd588f8aa27e673321",
+      "access-policy-examples": "0390a051db0ad0b6714a235383262f738011752d164fb0a1952fa7b53802fc17",
+      "json-5": "7205d965acdf9d02a930ea307152da7081e12ff7ced2921591ca78f5c07e299b",
+      "json-6": "465e1a923b74c05ef1bd4f8f5562286fed9523d4d1bf7efa9d4e669181f46b79",
+      "json-7": "15d1e339b972a32b4672ba4b28305586dde763eb2db6b519811875989090ffdc",
+      "json-8": "172980b62a216e126b7ad1168b927f73b88488237651079586c7b3b988a6ff34",
+      "json-9": "0efcf719e4ceea2cf77fee73a77ca3626783ac356a895157e2f8efdc7c3a9715",
+      "json-10": "af5b0fa3bee99f02279003aee05afb81cf63a74665ecd2ee27fe01415fa868ef",
+      "role-trust-and-permissions": "ad9d7586aae4ed6cc4942255c0f623f1921a172f4710da65f3f12bb238db6117",
+      "json-11": "7bb050b0bc64392471d95c7f4d6a7498b587f44f1d38bf62329ff9a3e62f73bb"
+    }
+  },
+  "cognito-lambda-migrate-user": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-migrate-user.md",
+    "fetchedAt": "2026-12-27T07:55:53.601Z",
+    "etag": "\"WUG/uj7tzBx7lalai4qrbG/ZzkA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:58 GMT",
+    "sections": {
+      "migrate-user-lambda-trigger": "1bed21ecae81e7da00c576b777487d12a91428379ac19837b043ba1ee0333887",
+      "user-pool-lambda-migrate-user-trigger-source": "1b3b9dc2be1023714087f3dc1b70c23ad6190a6087fe4d59b41343b6b891aac1",
+      "cognito-user-pools-lambda-trigger-syntax-user-migration": "13e39f58b8babb9dd80034c088222090eb87bb7a59d577d522b6f45b9fdb6838",
+      "json": "d0bf9382316562114bbabf39081daf0133c0a1c9d921bbff2b51dcdcce4b9bde",
+      "cognito-user-pools-lambda-trigger-syntax-user-migration-request": "1dc1433ff1d68cf74360cb91ffe6208336ee3947d0ea7e0020539588ded45f3e",
+      "cognito-user-pools-lambda-trigger-syntax-user-migration-response": "a01c07912d18e079d0b7878fb02177856d71ebec071e6951caf977d4c3ad41b7",
+      "aws-lambda-triggers-user-migration-example-1": "e91e50eac4a993e8267bc7e43accbef838294bde18c52f9d2e25597e404046eb",
+      "node-js": "8e1bb0958ac610e2619053e7fbe17b16a456b7e653d35ebb864b9e8f5e0ea804",
+      "user-pool-lambda-migrate-user-troubleshooting": "5fbca0df5ba409b00312291f20ea3fb55df2f93674f490f586810709f9fa14d2"
+    }
+  },
+  "cognito-lambda-post-confirmation": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-post-confirmation.md",
+    "fetchedAt": "2026-12-27T07:55:51.589Z",
+    "etag": "\"t/IR2K38oBDTWEbA6rLxqZg0NqY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:58 GMT",
+    "sections": {
+      "post-confirmation-lambda-trigger": "d0367537b671f4c1598801c379ad1872943d81a5b1d2a74e3dadc51290876635",
+      "cognito-user-pools-lambda-trigger-syntax-post-confirmation": "c7fca06a705268fcc7f5ce60aa128c28d97969e32506932b474e16745fc378be",
+      "json": "7179c982bb885bfe3e43110f18cdfe877ee3312400e3959612a67da368e6e402",
+      "cognito-user-pools-lambda-trigger-syntax-post-confirmation-request": "00434d31d800ed263545649e880736f1656636400c4493430f20f25892e51cfb",
+      "cognito-user-pools-lambda-trigger-syntax-post-confirmation-response": "63d0e199e99377c9f535fed5888650e816d67891e6f9d7a06cfec45e39a504c9",
+      "aws-lambda-triggers-post-confirmation-example": "72b0e51d2f9f26919c34efce6ff159ca5a89f290f0a202547502936fb230f30f",
+      "node-js": "45ee12696152c0523323999bb5af6dc50bc1de163402eeb66fcb1514e02bcd67",
+      "json-2": "618ea0262b274d969cb634ef1d785d75794c6452676a164e04d23d0635b55bd9"
+    }
+  },
+  "cognito-lambda-pre-sign-up": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-sign-up.md",
+    "fetchedAt": "2026-12-27T07:55:50.593Z",
+    "etag": "\"HYIwBK3ZMfbymiP4U7ZNLrQcqG8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "pre-sign-up-lambda-trigger": "d6cd224bd6d5d9492c7453b3ea6700ce19d46f1270f2c97d2fa2bd7264377d74",
+      "cognito-user-pools-lambda-trigger-syntax-pre-signup": "3f2c62e7232a4baa927e2fb214f2e8e44599f2e4affbf13d1c134bac7f301769",
+      "json": "3392423e8a8b376830a53aeef56afee408c922deaaae18f42a8856f6887cf111",
+      "cognito-user-pools-lambda-trigger-syntax-pre-signup-request": "cb425e9075e3cc9494d193579cdef63412f29ff79bddca1026812d042f9b3a6e",
+      "cognito-user-pools-lambda-trigger-syntax-pre-signup-response": "8c4eba1a7c683d50ddeef17546422163519ece57b1da1abf9852f7654e89947b",
+      "aws-lambda-triggers-pre-registration-example": "8f03e07fe493656357a32a8ed517a56060d31901ab22c38444e7ff4267479567",
+      "node-js": "89e4f82a44d69e0bd63bb040f293aa30cae25d3ed41a7b03d748038288b4a977",
+      "python": "a137ede3c296e3bf81754a9cbf79031ddd9e888aba5cb8adad7805eeefffe264",
+      "json-2": "5db6161ec78b5c9f81c75df9108a8743aea730064016631bdc4bbdbbda244d82",
+      "aws-lambda-triggers-pre-registration-example-2": "d2322cddbc1f11a32ed9861d689dc1f2768c9a2f50706288d3c52b49237b6773",
+      "node-js-2": "b1496cfebfb7c762a44f53915329b7e008a0c36407fa615422b3bf47df435a14",
+      "python-2": "7bfd93b6880a7a4a7f12b52d76cdd813162d4f8f0a6ea0a6f38495e4dffbd7bc",
+      "json-3": "17a01e87f29aabddec8003ae14a8fdf185816585729983cc8c84bdebdeff6fb5",
+      "aws-lambda-triggers-pre-registration-example-3": "f6f6b26fe8d696397cfc05b26eceaa02ad16c0bcca00decec0a803f8fc4a1c94",
+      "node-js-3": "2144c34c31a2517367f4263767ff893a19fbcca5a13fb84dd14031b18651c7da",
+      "python-3": "c5782860f63f64fb18b9a744c74d31bbac3c1dea8e3f556495feb665519ec2fc",
+      "json-4": "0273b1d593d2d4e79677b56b83aee9920dc2acf81f3120633694c83ddb703ac0"
+    }
+  },
+  "cognito-lambda-pre-token-generation": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.md",
+    "fetchedAt": "2026-12-27T07:55:52.608Z",
+    "etag": "\"yaqTRRlP/E8+wuCB163iDn8UKMM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "pre-token-generation-lambda-trigger": "6140f064def38ad3835dde4b906c1b8007ed8ffb0086b547c53f22b6d5c31a80",
+      "user-pool-lambda-pre-token-generation-event-versions": "151ff7d02c0c882c88fcc7cde55174d4a5e66ac7aeab25f033e08764f2183c38",
+      "user-pool-lambda-pre-token-generation-excluded-claims": "226ac1bf9b9372fdb5df68b2dedd7a643f8cca62cf2bcec916336d1479d79cb3",
+      "user-pool-lambda-pre-token-generation-idtoken": "73dc8a40145a4e15da6b6c5ebcde5f442fea5f6f810b6400f9878ed2a5ca27b6",
+      "user-pool-lambda-pre-token-generation-accesstoken": "13eae5a7380395fcde84a0b3a423a827ad86600959bcc591770b7929c4905219",
+      "aws-management-console": "cf6f1ca0385976419842e581192ae3cb8f134c002bdd17becb273c3244063dfb",
+      "user-pools-api": "1d9f5bb645c31706e1a841a70ace0a86251e659ef46900dfcda5afe881c1837d",
+      "user-pool-lambda-pre-token-generation-trigger-source": "d271ec5422f809831f77c29694d922dc4a916a0d41d823eae0a18a82a0c0f2b4",
+      "cognito-user-pools-lambda-trigger-syntax-pre-token-generation": "b8193f00301587ac26f865489d1f3c5d3b1a37a7e75d00fca672313f533338a1",
+      "version-one": "97f82bee0cbf37b9a5986765ef61b30356c1adec52f581c9faef19fd755d61d0",
+      "versions-two-and-three": "6a071837dc1fc3e7451c687450e07163f9d673f423be2a0e19392635b1612d29",
+      "cognito-user-pools-lambda-trigger-syntax-pre-token-generation-request": "85bbfc1889622478d052231793eb09220225c34288d14dfd0645e2e3aec5b8ee",
+      "cognito-user-pools-lambda-trigger-syntax-pre-token-generation-response": "20584c0c552767165c75375cc7c8d39ba4706ca3973887223e2020620b3ab1ae",
+      "aws-lambda-triggers-pre-token-generation-example-version-2-overview": "0f09960ea231303107282f73bce11fe28d18a5b3f3064c10baf78b34aee794fc",
+      "javascript": "02e0b8718149539fb9b7df7ab9dd9861e375fc81cc12519e738d11421da9cf85",
+      "json": "1cba4526a949a46beebdda54bcc0a8aa6c1e98a7d2982111652c04c8d871acff",
+      "aws-lambda-triggers-pre-token-generation-example-version-2-complex-objects": "337fd36ba346abc7ec6dbadf1ab1c99278346069eb3c657d568d1f1d31c29d49",
+      "javascript-2": "163d600f21d4ce6ad66d074b1e43e61da180048d79fb851f11ae95030e8329b2",
+      "json-2": "3255ff66f31d64b728ea5177f0aff7c4e20752203efa3978ca52f5e72fced906",
+      "aws-lambda-triggers-pre-token-generation-version-1-add-claim": "728f39b390d3de6a48e8401c79487988e188ec9c87f80132ef0f0c24b8f5396a",
+      "node-js": "bb162003fcb6fac67a8018b1120889f48a61472ead9e3c30ca4b646d2f6e19f8",
+      "json-3": "03f66d678a444b045b631f1255473a58572fe22839ff0debf67238d2780c3a7a",
+      "aws-lambda-triggers-pre-token-generation-version-1-change-group": "930e6a2ff8dcc110d1f34605ba750e8afc474e3b0e3a5e069ca4ea36a57d96c4",
+      "node-js-2": "198bffb4ceb2edc27ec78646860143df7d1844f81088683c1ec0c23642c77e38",
+      "json-4": "03f66d678a444b045b631f1255473a58572fe22839ff0debf67238d2780c3a7a"
+    }
+  },
+  "cognito-lambda-triggers": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.md",
+    "fetchedAt": "2026-12-27T07:55:49.585Z",
+    "etag": "\"F5KUtV5WIX4asx4DOZiEmZeWzAE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "customizing-user-pool-workflows-with-lambda-triggers": "2817daaddad4ebc39456bff56be909d7b64b3f96e16e19137553a975f4f0cbc7",
+      "important-lambda-considerations": "d062395fd07345934fe681445da242877154680325b8ea8ac5ea36baa79ae1f2",
+      "json": "6a4ce0cd69e5becb9ba964a60f28d4f9b03c93eb6ef6cd1330ea76f90339a7ae",
+      "triggers-working-with-lambda": "1d485de19a595f3a0880561476dadc2341b2ca97a7aecb0fc0a89ace7ea94010",
+      "cognito-user-pools-lambda-trigger-event-parameter-shared": "75568e794319358f7608df339ccdc24de1d1238777dfef15bd9842b7e59481c5",
+      "json-2": "53785ef1fc554971075336cb951c82bff68a666893f0f9d89232acd9da7c1fbf",
+      "cognito-user-pools-lambda-trigger-syntax-shared": "5f0e2157751b2d3845d213d63791f562ce150db32a5b3c2dc74cb8dc14bc03c0",
+      "working-with-lambda-trigger-client-metadata": "72f133bd348f13ce9bf17d995a225014efbbf432061024d9e70523d4cd5e21c2",
+      "signup-request": "2389042d75fcc39226171d55dc48efac6ffbad79883e4adf7180fd809d5dd9a8",
+      "lambda-trigger-input-event": "bf238274e61765d8e50f7c3dc584aaa9977560fa46a14611f29fcc8592845c51",
+      "lambda-triggers-by-event": "dc5627249b2df2353ebedea308db50446fcdc2fb5d23cc9baa71b700bd7e013b",
+      "lambda-triggers-native-users-native-api": "feb2d2cda729b6d03e41899d48e225f35b3c47f122340921d3c832f3079dece8",
+      "lambda-triggers-native-users-hosted-UI": "b3fde4207fa6ed1ea9ed6db3a2cf0fa30c2e1acdd2875330552e5c5b56c3f38a",
+      "lambda-triggers-for-federated-users": "ce136f343d827753b48042c53674824871efa1f3ee9742875f14339ac2783bd6",
+      "working-with-lambda-trigger-sources": "c05eb5a5f0182fb1d0c36cf670703fbb3df99f402dfd9fd0672a27d0338507e6"
+    }
+  },
+  "cognito-managed-login": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.md",
+    "fetchedAt": "2026-12-27T07:55:39.576Z",
+    "etag": "\"f08nVyCVkJqhXOBuVsdjgB2S0AA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "user-pool-managed-login": "c62c6d826af137829391b9a60c7110281cf76ea74f4d6c3de0c3e584aae2738f",
+      "set-up-managed-login": "01d8465d1e3ec69bd06aa909a6ee5776243f110381f01cb4a0a858adb9ac9f60",
+      "cognito-user-pools-app-integration-amplify": "c2c95c3c1951c756f6fe7b01ed1ac27f779c0649886b9784551e4cfe9ddad267",
+      "view-login-pages": "7fb6d9965bc94d36400d300dedbf3b28e3e36480bce57795ad57ef9b65c7547c",
+      "managed-login-branding-update": "20836665c43587be0e2a0b6da5bbe9540ce65b579cd6b322ea8f0e8f3d5c85f7",
+      "amazon-cognito-console": "4b0a932040c0d20bfced6c657503d3881c04295e1bbaafacc277feb1a8225e2b",
+      "amazon-cognito-user-pools-api": "d47bb9f81dee3ae226a8d29d1e166b05fd0f94a05913833bb88763d2a69d09a8"
+    }
+  },
+  "cognito-oauth-grants": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.md",
+    "fetchedAt": "2026-12-27T07:55:42.573Z",
+    "etag": "\"4IFihDOZuEwxWNU8d+TpoHqp18k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:32 GMT",
+    "sections": {
+      "oauth-2-0-grants": "c29da1a415fc33553e39dbbd166be7dd924d33af562ae3fe0f770c6d37447049"
+    }
+  },
+  "cognito-oidc-idp": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.md",
+    "fetchedAt": "2026-12-27T07:55:47.773Z",
+    "etag": "\"Rtny5Y98eF4tcCv02RKAJR0ozOk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "using-oidc-identity-providers-with-a-user-pool": "69a6d68e9ca8717cf87d07fba1de6f5ffe54a342d064dec691b6620570707e0e",
+      "cognito-user-pools-oidc-idp-prerequisites": "32f91aee949d000e24b297380b874ab72e0c301b0229628b88a5d4365837f378",
+      "cognito-user-pools-oidc-idp-step-1": "6f8e4110191e6328594ce7071d7bd72291a88d8d8996231074746fe63f0a511a",
+      "cognito-user-pools-oidc-idp-step-2": "f1e0722a3e8eef93e2e26a7c198b7ea3275a3cb11601b47aa5b36111337fb70e",
+      "amazon-cognito-console": "6155858c52c31ac3bee6e130a9c698627b80a72d81bd5fd026c4c8684b78ed53",
+      "api-cli": "aa31fe2b8128f4043f889867444741897d53252b69d134b3e56ae55c07c02b2e",
+      "cognito-user-pools-oidc-idp-step-3": "b1ec6f9f4c709ff86f8532a438bb47f840027fa90eff81f5a7b2d0009b6591e5",
+      "cognito-user-pools-step-up-federation": "f325294e0cc525cec056be1f069aa9abb0ace7c2fc22f2fee72024bf4727d262"
+    }
+  },
+  "cognito-refresh-token": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.md",
+    "fetchedAt": "2026-12-27T07:55:36.568Z",
+    "etag": "\"CgDsbZE/jsEZM87s/PIPZzJb4WU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "refresh-tokens": "7a1ac58b49e9ef88f748f6f9946d396e02dc48388a94541ff82063cf36ba60cd",
+      "amazon-cognito-user-pools-using-the-refresh-token_initiate-token": "fa3b5fa10cae6beca37571a0b2db92ea0e75fe21311dd2c42e03fa087cd76776",
+      "using-the-refresh-token-rotation": "c430a5b90c454dd600ef1b0d2b9a61cd5e8c1bba20d74043878f51c5ef4b3977",
+      "enable-refresh-token-rotation-console": "4c40f5dc1220702890bc5cb1b1df21124fc7af0dbff931b04a4ba1eb6b198492",
+      "enable-refresh-token-rotation-api": "3dc2a002eb1d3cadcb5cf1c0184fcee2bb9e7f6a3940084d42a8db770759ea56",
+      "using-the-refresh-token-api": "0712dbd2efffd5b849a9724d0fe926a4cbd352ebe390bcd5bfda5a37a3cfe713",
+      "gettokensfromrefreshtoken": "614b75e3ad962a4e0ce44858088b19cabd3fa0f2dcd123a30bc959c611628034",
+      "admininitiateauth-initiateauth": "f68e491e466f5fe3e219d676adec739cda0b3745c8b84dedcf63ffc25c1329f7",
+      "using-the-refresh-token-oauth": "86bb0448cc496eeddb65c7a12fc0e7e66205703707bf6b44678d17d9538d5915",
+      "amazon-cognito-identity-user-pools-revoking-all-tokens-for-user": "e03e87bab138c97e89e46b3800dad6f2680891e0f798b74f9c4563dd1020ffbc"
+    }
+  },
+  "cognito-resource-servers": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.md",
+    "fetchedAt": "2026-12-27T07:55:54.595Z",
+    "etag": "\"K/YcD0aXsLuq3q8WQavfRmABmvA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "scopes-m2m-and-resource-servers": "2f7e4e1162c207f342e347aa6479644397ece59e30f6a51b4a368684ae2dce5d",
+      "cognito-user-pools-define-resource-servers-about-api-authz": "f8984ccd48b50551124cdc589b9c178b10c667b255d7e1cc34cb8eed01c5bfc4",
+      "cognito-user-pools-define-resource-servers-about-m2m": "66356645df72b543d2b05de0073806e9b22695f31aeff545c37d0833089a174c",
+      "get-client-token": "404146c54c2f6fbad06cffa7ac1cd6b48f107a3081d0e2a6758ed6cb11bb2f98",
+      "cognito-user-pools-define-resource-servers-about-scopes": "1ced519b8126e5df5b412163db8d53bbfff66712c90be8770f7241a830ff4c37",
+      "cognito-user-pools-define-resource-servers-about-resource-servers": "c180b7af71bade2a8e0796d340b773ba2716420ec7248b62c6ee720c1b8dbd32",
+      "cognito-user-pools-define-resource-servers-console": "0149ca51f98c6c46f8010600282224d158128f163f15b8ab1f14af7fafd29f51",
+      "cognito-user-pools-define-resource-servers-cli-api": "5d8eb6774b20b87f7b40384730ed480b733ec61c5202009bc3f25837e6cebf06",
+      "cognito-user-pools-resource-binding": "a59da09d6b7a951ec7dda2879b00843fba96462ca5a74df7eb450976c2662088"
+    }
+  },
+  "cognito-role-based-access-control": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.md",
+    "fetchedAt": "2026-12-27T07:55:31.564Z",
+    "etag": "\"Q6JeuSKUAkDD9+p4PV0KvT0aoBQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "using-role-based-access-control": "e82d360fa12a2cc8c54e53247eee924b2ac29ab7eb70355d8df4a262be7e7d57",
+      "creating-roles-for-role-mapping": "ae0777e33e623331a548b59de43e8cdb15e6c18335f303b58a849fb3f29af65c",
+      "json": "caf3455170423ab62c73ecf9a4f3ac9b3f733d7cc564cdebc67d05b72a2935c2",
+      "granting-pass-role-permission": "f91a98a3f4c6961cbceb1bacee61b9be89b784f0ac0db0708a045a1d239e52e9",
+      "json-2": "e0eafec6a75f9e9fafde77d8fb8f493851623fae16b803717adb640f834e61b7",
+      "using-tokens-to-assign-roles-to-users": "af7bdd5e7eb55c46546ee831d2cbb3aeb7895825efcac86327809cd82e025fd4",
+      "using-rules-to-assign-roles-to-users": "e9fa6bb74cc36a5e306f2650d2508875ac518d7688a64f1166b87da65206b76c",
+      "token-claims-for-role-based-access-control": "9b1788ef75a9f731d36385db961441c350c21f595496be548226f1cd25d9afe7",
+      "best-practices-for-role-based-access-control": "5ee7d6835fbafa8cf146e368d5a736a864060a62655e86829e14292a03095686"
+    }
+  },
+  "cognito-saml-idp": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-saml-idp.md",
+    "fetchedAt": "2026-12-27T07:55:46.579Z",
+    "etag": "\"LAXVQxX95tbhKLwnbSk2NWaiVr0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:25 GMT",
+    "sections": {
+      "using-saml-identity-providers-with-a-user-pool": "bafe29c86de94c7b915682e7c4b18abd1f7f9b561fa849e5a2bd62bd7c2afe15",
+      "cognito-user-pools-saml-idp-reference": "1521aafa4e013203daa7c0dd6a35a1242392e92c14fea78f4442e0fe52187d7d",
+      "saml-nameid-case-sensitivity": "d18b68b028a59e2827f76a2f5dbd4cffbacdaa58cac68810c0c29cb7c68f279f"
+    }
+  },
+  "cognito-social-idp": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp.md",
+    "fetchedAt": "2026-12-27T07:55:45.575Z",
+    "etag": "\"zR5HnnaWpyVyYf3iQFfD3akcNSE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "using-social-identity-providers-with-a-user-pool": "a3ab781e8c2b5a0a427a0865eb715b7bf5e252d6835e6852611eedfce3054546"
+    }
+  },
+  "cognito-token-endpoint": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.md",
+    "fetchedAt": "2026-12-27T07:55:41.570Z",
+    "etag": "\"62ZNPgEopt+Uy4nWo61ai8SMXFI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "the-token-endpoint": "09b4738ed8cdf89ef054ec66a29e589c374471c55601b3045b91674ce5c33998",
+      "token-endpoint-oidc-differences": "5ba47a3ea7900a61f28b1ffa09c236219090de6c52145d511efdb123ad46aeac",
+      "post-token": "43974ace1d2ebe730db338a9f4c37348084eb69bc28a2c31cee8a54330eea3f2",
+      "post-token-request-parameters": "8620ba7c187ea6395858ff6e78ca4d1d05cfaae20d63e57d42707de382988d38",
+      "post-token-request-parameters-in-body": "eb5d9abe3a5ff532b552f7100019217ed586c891e69cb593a51bece0df152ba2",
+      "post-token-positive-exchanging-authorization-code-for-tokens": "410b9fb2f06c778d77fb88e22c9f7a88755193a2676dc1f818020902bb53fd92",
+      "exchanging-client-credentials-for-an-access-token-in-request-body": "1cdc9fed41572f473c8931d7931ae72fe2e3a0283f37529c7910b564acb24516",
+      "post-token-positive-exchanging-client-credentials-for-an-access-token-in-request-body": "31bb24503453376b3a30b94024e2b7973a0aad5846bb1c2d1f0c4452063e6d8c",
+      "post-token-positive-exchanging-authorization-code-grant-with-pkce-for-tokens": "2588c83233672033eb6fc285562901eda828157cf47a03920bf082b946b67445",
+      "post-token-positive-exchanging-a-refresh-token-for-tokens": "2a91d6d388975b64a1279da1eff1e42597db556bb39383b32a05c81aa6af3875",
+      "post-token-positive-refresh-token-rotation": "92f935d5b9f7260292f62a7c917543bd957b0abdae6cb24ab4531bd20af2334b",
+      "post-token-negative": "87f5be9474ae95ee85496f23f7c85958edf5614ffa3a7536a3a5b1867e43b787"
+    }
+  },
+  "cognito-token-revocation": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.md",
+    "fetchedAt": "2026-12-27T07:55:37.558Z",
+    "etag": "\"4bKusHZxjh3O10gtTB3b3+sqtTQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "ending-user-sessions-with-token-revocation": "cc085b5c2fb368292fc096eff0ddaf5323a154066ae9d89febd2347fbfeb7625",
+      "enable-token-revocation": "de296c2f841977cc909e769f2fa2059ed0c4237556f8a46c77481b76060dac44",
+      "revoke-tokens-api": "c4f52656950138d308bc90ccd413aec209f1d91037bb7073bdf6281813835ba9"
+    }
+  },
+  "cognito-user-groups": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.md",
+    "fetchedAt": "2026-12-27T07:55:55.600Z",
+    "etag": "\"VNl+7fJtBspw2LQNur9wVXoShgk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "adding-groups-to-a-user-pool": "c8bde70134758e2d947914269b0918ef19aa3ed0843160f81299844ae44533a8",
+      "assigning-iam-roles-to-groups": "884f2ab97187b64506820e431404a203986342ae15a4aa0470bcacb7727befe2",
+      "assigning-precedence-values-to-groups": "b47b6d0e685b729d89cc74212e26cb7a77cefcba432c6492001338dd675b151c",
+      "using-groups-to-control-permission-with-amazon-api-gateway": "4213ce125c70eac803f6d969ab22d9fc800f3619673831221fbcc78b17411e66",
+      "user-pool-user-groups-limitations": "4ba026334243edb1d3a17855f45f35ab28285df0bac2f1dbeca30b4707f16225",
+      "creating-a-new-group-using-the-console": "cfe9fa09e2316a320817aa8914c412add326a0fc2c9142e5fbb7507a5ea3fc07"
+    }
+  },
+  "cognito-user-pool-tokens": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.md",
+    "fetchedAt": "2026-12-27T07:55:33.557Z",
+    "etag": "\"q/vGWpxi3GxoWH1oTiCk3hKdJTk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:30 GMT",
+    "sections": {
+      "understanding-user-pool-json-web-tokens-jwts": "8083450dce5f872aaedd37c0fe91acf32af181b698b59fa1b1da0577c04e3b48"
+    }
+  },
+  "cognito-user-pools-with-identity-pools": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-integrating-user-pools-with-identity-pools.md",
+    "fetchedAt": "2026-12-27T07:55:32.561Z",
+    "etag": "\"V4uXv7Ud1cx1zj8ra21ivm/bAQg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "accessing-aws-services-using-an-identity-pool-after-sign-in": "f4194431ac03dbd6fb7062432f8f2aa27582a925c4e046be586c96d1b2dd66ba",
+      "amazon-cognito-integrating-user-pools-with-identity-pools-setting-up": "dc65c64a8a859a4695de617f95aacfe9ba7962186e4b3c05bdd55be7be45b852",
+      "amazon-cognito-integrating-user-pools-with-identity-pools-configuring": "d9d00a2680c26190fe37d3c045aa2dacf943da7aefd7c116585207e284dc5f27",
+      "amazon-cognito-integrating-user-pools-with-identity-pools-using": "d1ae7a83862ef3677515f4d92b347e195efe02032f701f173293a74547dd8280",
+      "javascript": "0be477f53dff7144a0d8a968c3a22af36576e666d38913d6dba8e86ec4711bed",
+      "android": "98e7ac93751813a32f6def63bbe3b88971f5abe4d22a5670664bf58e6e44a03a",
+      "ios-objective-c": "eea1bfc2b32c80ce50b6e011143bc226a37369f56756343fd44d6dd5a26a032b",
+      "ios-swift": "def59986b2f2513dd26ef9b14cde55caf3d0a1f50bcb5540753d069cd5d3de45"
+    }
+  },
+  "cognito-using-pkce": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/using-pkce-in-authorization-code.md",
+    "fetchedAt": "2026-12-27T07:55:43.580Z",
+    "etag": "\"x2ncpYotzV/sIJYUJsWKvG/4Yp0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:26 GMT",
+    "sections": {
+      "using-pkce-in-authorization-code-grants": "79001e25d0c84e53ce0bd9c2974bb5a4e1194aeb491207297e8c50e8be002092",
+      "how-pkce-works": "351a06d2a6623b8714193ab294249d07d984152def9e2030d312d535b5301832"
+    }
+  },
+  "cognito-verifying-a-jwt": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.md",
+    "fetchedAt": "2026-12-27T07:55:38.588Z",
+    "etag": "\"59UqqFPjQvS70O8rTL8iewFuQSw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "verifying-json-web-tokens": "6ca9d23e9b1354b692f51196b8cbdad7749091c7f30cbf220cabc5ff772d4588",
+      "amazon-cognito-user-pools-using-tokens-prerequisites": "cfb8b58fc3c1cf4062e3bcfc552d040bcdb6bdc66da994e407c4b294c98bb012",
+      "amazon-cognito-user-pools-using-tokens-aws-jwt-verify": "6272454b0c9a5823e5300056930ec3fac75a8bccfb113345568fd575a5a58e41",
+      "amazon-cognito-user-pools-using-tokens-manually-inspect": "0dc15f11ddcd1365d0b3879a8caa4f27da11563459df78e333f232b3c50a339c",
+      "amazon-cognito-user-pools-using-tokens-step-1": "45e6de862be2c3520556dd91ed326ac8e1724c770135fd7e556f2c60b68fa42e",
+      "amazon-cognito-user-pools-using-tokens-step-2": "8fc9c2bb9ba6ac5389ad54bf522eef548e1e67f8dec081b58bb2dc5962a9fab3",
+      "amazon-cognito-user-pools-using-tokens-step-3": "3dda5ae68a12a86b220f3ab6bf058811ba07d89b68a711f3aa463d15a6565bcc"
+    }
+  },
+  "cognito-what-is-amazon-cognito": {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.md",
+    "fetchedAt": "2026-12-27T07:55:27.539Z",
+    "etag": "\"nMKZb1dPmq6QTDyAmJrxMUKH/oo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "what-is-amazon-cognito": "791ea9dc30228d6cf0649c1efc6fc22704df64c9398a74f573d186dac6d5dbe6",
+      "what-is-amazon-cognito-choosing": "707c9c36a7c26e6f653d18565f5693a1984d04bede24444bb29b3f829b574130",
+      "what-is-amazon-cognito-common-scenarios": "686710011ebbf05283dab694f9ec5336876fb1a0c87d9ef4f5ebe5e3c71a2b4b",
+      "what-is-amazon-cognito-user-pools": "7f7e3eb604be002d6a3c94ecaef92b8e2df29767eeae7960dc8180b12fae575f",
+      "what-is-amazon-cognito-identity-pools": "901c5fb05299b11060d06b029e288eb3c371bad5566776a3b3f1c2daedf79ec9",
+      "what-is-amazon-cognito-identity-pools-used-together": "51f4ac754a271e07773795c93d554c1d4835ae53c22055cdea1defcb902462d4",
+      "what-is-amazon-cognito-features": "c25ef41911e50c257215ebe38021225264ec23e1440533b27771d3c9ee28b181",
+      "what-is-amazon-cognito-features-user-pools": "abedd565854574955f0b0620e68be516ab05b18eba13cf6136e82313ffab0c99",
+      "what-is-amazon-cognito-features-identity-pools": "f4f52b41202ccd136c492ccb6a1ec189b0d488e732f05334d52bc76f074ff5b4",
+      "what-is-amazon-cognito-features-comparison": "49a257c814083cac5cd3c143acd6dbf0c7017257040bdb7c44e73b708fdb0019",
+      "getting-started-overview": "cf55f17c59554ae83a4bb06e2c7cddb4af934a7b83c13a1f3a2cd127b65efa76",
+      "getting-started-regional-availability": "20d74ca4f8c23b633a62b46543fa276b6ceb6956427cd7c84ca31b72b6972f03",
+      "pricing-for-amazon-cognito": "a6ee2d7ea0c7b77e43a64ab85e367e23c8700629398617bee876c0e69f0c2841"
+    }
   }
 }

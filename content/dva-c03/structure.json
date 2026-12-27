@@ -192,6 +192,43 @@
           ]
         },
         {
+          "slug": "cognito-and-federation",
+          "title": "Cognito and federation",
+          "description": "User pools versus identity pools, tokens, hosted sign-in and federation, using tokens with APIs, Lambda triggers and AWS credentials.",
+          "lessons": [
+            {
+              "slug": "cognito-user-pools-and-tokens",
+              "title": "User pools, identity pools and tokens",
+              "summary": "Which component does what, the ID, access and refresh tokens, their lifetimes, revocation and MFA.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html"
+            },
+            {
+              "slug": "cognito-managed-login-and-federation",
+              "title": "Hosted sign-in and federation",
+              "summary": "Managed login, OAuth grants and PKCE, social, OIDC and SAML providers, and attribute mapping.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html"
+            },
+            {
+              "slug": "cognito-tokens-with-apis",
+              "title": "Using tokens with APIs",
+              "summary": "ID versus access tokens at an authorizer, scopes and resource servers, groups and verifying JWTs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.html"
+            },
+            {
+              "slug": "cognito-lambda-triggers",
+              "title": "Lambda triggers",
+              "summary": "The trigger contract and limits, sign-up, token customization and user migration.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html"
+            },
+            {
+              "slug": "cognito-identity-pools",
+              "title": "Identity pools and AWS credentials",
+              "summary": "Credential flows, guest and authenticated roles, role selection and per-user access.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+            }
+          ]
+        },
+        {
           "slug": "presigned-urls",
           "title": "Presigned URLs",
           "description": "Time-limited access to private content with S3 presigned URLs and CloudFront signed URLs and cookies, and the access controls around them.",

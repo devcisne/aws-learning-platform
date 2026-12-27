@@ -690,5 +690,375 @@
         "sha256": "62e08778eaee39be35157cc07dc78b0c5c1d60141c06832150c0ab699288c3dc"
       }
     ]
+  },
+  {
+    "key": "cognito-corporate-saml-signin-for-user-pool-api",
+    "topicSlug": "cognito-and-federation",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application's REST API uses an Amazon Cognito user pool authorizer. Employees must now sign in with accounts from the company's SAML 2.0 directory, without the application handling their corporate passwords or the API's authorizer changing. What should the developer do?",
+    "explanation": "A user pool can federate with a SAML 2.0 identity provider: it reads the assertion, creates a profile and issues its own user pool tokens, so the existing authorizer keeps working, and federated users sign in through the authorization or login endpoints. An identity pool turns a SAML assertion into AWS credentials, not user pool tokens, so the user pool authorizer cannot accept the result. Federated users cannot sign in with InitiateAuth, which would also require the application to collect their passwords. A migrate user trigger moves users into the pool from another directory and relies on the function seeing the password the user typed into the application.",
+    "tags": [
+      "cognito",
+      "federation",
+      "saml"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add the directory as a SAML provider to an identity pool and send the returned credentials to the API",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add the directory as a SAML provider to the user pool and sign employees in through its authorization endpoint",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Add the directory as a SAML provider to the user pool and sign employees in by calling InitiateAuth",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add a migrate user trigger to the user pool that checks each employee against the directory at sign-in",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cognito-identity-federation",
+        "anchor": "cognito-user-pools-identity-federation-how-it-works",
+        "sha256": "42965c305fe72c29fae5d4f8001fe312514c804368b332555862953831306417"
+      },
+      {
+        "sourceId": "cognito-identity-federation",
+        "anchor": "cognito-user-pools-identity-federation-how-it-works-considerations",
+        "sha256": "810a0bcd0c7078aca06838cf58cd260796cde5f2a00c47f269a8af324ba78f68"
+      },
+      {
+        "sourceId": "cognito-what-is-amazon-cognito",
+        "anchor": "what-is-amazon-cognito-features-comparison",
+        "sha256": "49a257c814083cac5cd3c143acd6dbf0c7017257040bdb7c44e73b708fdb0019"
+      },
+      {
+        "sourceId": "cognito-lambda-migrate-user",
+        "anchor": "user-pool-lambda-migrate-user-troubleshooting",
+        "sha256": "5fbca0df5ba409b00312291f20ea3fb55df2f93674f490f586810709f9fa14d2"
+      }
+    ]
+  },
+  {
+    "key": "cognito-custom-scope-with-api-signin",
+    "topicSlug": "cognito-and-federation",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A mobile app signs users in from its own form with InitiateAuth and sends the access token to a REST API method that has the authorization scope orders/read on a Cognito user pool authorizer. Every call returns 401. The user pool uses the Essentials feature plan and the sign-in form must stay. What should the developer do?",
+    "explanation": "An access token from a sign-in made with the user pools API carries only the aws.cognito.signin.user.admin scope, so it never matches orders/read. A pre token generation trigger with a version 2 event can add scopes to the access token. A version 1 event customizes the ID token, and a method with authorization scopes expects an access token. Allowing the scope on the app client does not change what an API sign-in issues; custom scopes come from the authorization server or from the trigger. A post authentication trigger is for actions such as logging after sign-in and does not set token scopes.",
+    "tags": [
+      "cognito",
+      "scopes",
+      "lambda-triggers",
+      "api-gateway"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a pre token generation trigger with a V1_0 event that adds orders/read to the ID token, and send that token",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add orders/read to the app client's allowed scopes and keep sending the access token that InitiateAuth returns",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a pre token generation trigger with a V2_0 event that adds orders/read to the scopes of the access token",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Add a post authentication trigger that adds orders/read to the access token after each successful sign-in",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cognito-access-token",
+        "anchor": "user-pool-access-token-payload",
+        "sha256": "dc6eb3896153ced689d2e708b97df0ef1eea1abfaa2c424169af5832bf03556d"
+      },
+      {
+        "sourceId": "cognito-lambda-pre-token-generation",
+        "anchor": "user-pool-lambda-pre-token-generation-accesstoken",
+        "sha256": "13eae5a7380395fcde84a0b3a423a827ad86600959bcc591770b7929c4905219"
+      },
+      {
+        "sourceId": "cognito-lambda-pre-token-generation",
+        "anchor": "user-pool-lambda-pre-token-generation-event-versions",
+        "sha256": "151ff7d02c0c882c88fcc7cde55174d4a5e66ac7aeab25f033e08764f2183c38"
+      },
+      {
+        "sourceId": "cognito-lambda-triggers",
+        "anchor": "customizing-user-pool-workflows-with-lambda-triggers",
+        "sha256": "2817daaddad4ebc39456bff56be909d7b64b3f96e16e19137553a975f4f0cbc7"
+      },
+      {
+        "sourceId": "apigateway-apigateway-enable-cognito-user-pool",
+        "anchor": "integrate-a-rest-api-with-an-amazon-cognito-user-pool",
+        "sha256": "f31b15ad1e55e5fad50e12bcd76de2067735a61a649c09ff8acce54d5c55e929"
+      }
+    ]
+  },
+  {
+    "key": "cognito-signed-out-token-still-accepted",
+    "topicSlug": "cognito-and-federation",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "An application signs users in with InitiateAuth, and a service verifies their access tokens with a JWT library that checks the signature and claims. After an administrator calls AdminUserGlobalSignOut for a user, the service keeps accepting that user's access token until it expires. Which changes would close or shorten this period? (Select TWO.)",
+    "explanation": "User pool JWTs are self-contained, so an offline check of signature and expiry cannot see revocation. Checking the token's status with Amazon Cognito, for example with a call that the token authorizes, rejects revoked tokens, and a shorter access token lifetime limits how long a revoked token passes offline checks. The refresh token is already revoked by the global sign-out, so changing its lifetime or rotating it does nothing to an access token that was already issued. The signing keys do not change when a user signs out, so fetching them again gives the same result.",
+    "tags": [
+      "cognito",
+      "tokens",
+      "revocation"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Call GetUser with each access token and reject the request if the call fails",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Set a shorter refresh token expiration on the app client",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Download the user pool's JSON Web Key Set again for every request",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set a shorter access token expiration on the app client",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Turn on refresh token rotation for the app client",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cognito-verifying-a-jwt",
+        "anchor": "amazon-cognito-user-pools-using-tokens-step-3",
+        "sha256": "3dda5ae68a12a86b220f3ab6bf058811ba07d89b68a711f3aa463d15a6565bcc"
+      },
+      {
+        "sourceId": "cognito-token-revocation",
+        "anchor": "ending-user-sessions-with-token-revocation",
+        "sha256": "cc085b5c2fb368292fc096eff0ddaf5323a154066ae9d89febd2347fbfeb7625"
+      },
+      {
+        "sourceId": "cognito-access-token",
+        "anchor": "understanding-the-access-token",
+        "sha256": "792bead586d373339799601d997ff292f24b6915abeb6a536e9a8fa11d017214"
+      }
+    ]
+  },
+  {
+    "key": "cognito-browser-app-oauth-grant",
+    "topicSlug": "cognito-and-federation",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A single-page application signs users in through a user pool's managed login. Tokens must not appear in the browser's address bar, and someone who intercepts the sign-in redirect must not be able to obtain tokens with it. Which configuration should the developer use?",
+    "explanation": "The authorization code grant returns only a code in the redirect and the tokens come from the token endpoint. PKCE is the extension for public clients that guards against redeeming an intercepted code, because the exchange also needs the code verifier, which was never in the redirect. The state parameter protects against cross-site request forgery but does not stop another party from redeeming a stolen code. The implicit grant puts tokens in the redirect URL whatever parameters are added; a nonce only helps detect replay of an ID token. The client credentials grant authorizes an application with no user and does not sign users in.",
+    "tags": [
+      "cognito",
+      "oauth",
+      "pkce"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "The implicit grant, with a nonce value that the application checks in the ID token",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "The authorization code grant, with a state value that the application checks on return",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "The client credentials grant, with custom scopes that the application requests",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "The authorization code grant, with a code challenge and verifier created for each sign-in",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cognito-oauth-grants",
+        "anchor": "oauth-2-0-grants",
+        "sha256": "c29da1a415fc33553e39dbbd166be7dd924d33af562ae3fe0f770c6d37447049"
+      },
+      {
+        "sourceId": "cognito-using-pkce",
+        "anchor": "using-pkce-in-authorization-code-grants",
+        "sha256": "79001e25d0c84e53ce0bd9c2974bb5a4e1194aeb491207297e8c50e8be002092"
+      },
+      {
+        "sourceId": "cognito-using-pkce",
+        "anchor": "how-pkce-works",
+        "sha256": "351a06d2a6623b8714193ab294249d07d984152def9e2030d312d535b5301832"
+      },
+      {
+        "sourceId": "cognito-authorization-endpoint",
+        "anchor": "get-authorize-request-parameters",
+        "sha256": "3aa59152accbd6d5271578c488c31c727aa424f1818320772face21350735b2c"
+      }
+    ]
+  },
+  {
+    "key": "cognito-migrate-users-keeping-passwords",
+    "topicSlug": "cognito-and-federation",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A company is replacing its own user directory with an Amazon Cognito user pool. Users must be moved one at a time as they sign in through the application's form, and must keep their current passwords. Which steps meet these requirements? (Select TWO.)",
+    "explanation": "The migrate user trigger runs when a user who is not yet in the pool signs in with a password, and returning a final status of CONFIRMED lets the user keep that password. The function must receive the password to check it against the old directory, so the app client has to use a flow such as USER_PASSWORD_AUTH. With SRP the password never reaches the function and the trigger is not invoked. A pre sign-up trigger runs when an account is being created by sign-up, not when an unknown user signs in. A post confirmation trigger runs after a user confirms a sign-up or a password reset, not when an unknown user signs in, so it cannot create users at that point.",
+    "tags": [
+      "cognito",
+      "lambda-triggers",
+      "migration"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Sign users in with the USER_SRP_AUTH flow so that the trigger can verify them securely",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a migrate user trigger that checks the old directory and returns a final status of CONFIRMED",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Add a pre sign-up trigger that checks the old directory and sets the response to auto-confirm",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add a post confirmation trigger that copies each user's password from the old directory",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Sign users in with the USER_PASSWORD_AUTH flow so that the trigger receives the password",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cognito-lambda-migrate-user",
+        "anchor": "cognito-user-pools-lambda-trigger-syntax-user-migration-response",
+        "sha256": "a01c07912d18e079d0b7878fb02177856d71ebec071e6951caf977d4c3ad41b7"
+      },
+      {
+        "sourceId": "cognito-lambda-migrate-user",
+        "anchor": "user-pool-lambda-migrate-user-troubleshooting",
+        "sha256": "5fbca0df5ba409b00312291f20ea3fb55df2f93674f490f586810709f9fa14d2"
+      },
+      {
+        "sourceId": "cognito-lambda-pre-sign-up",
+        "anchor": "pre-sign-up-lambda-trigger",
+        "sha256": "d6cd224bd6d5d9492c7453b3ea6700ce19d46f1270f2c97d2fa2bd7264377d74"
+      },
+      {
+        "sourceId": "cognito-lambda-post-confirmation",
+        "anchor": "post-confirmation-lambda-trigger",
+        "sha256": "d0367537b671f4c1598801c379ad1872943d81a5b1d2a74e3dadc51290876635"
+      }
+    ]
+  },
+  {
+    "key": "cognito-per-user-s3-prefix",
+    "topicSlug": "cognito-and-federation",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A mobile app signs users in with an Amazon Cognito user pool and must upload files straight to one S3 bucket with the AWS SDK. Each user must be unable to read or write other users' files, and users register on their own. Which solution meets these requirements?",
+    "explanation": "An identity pool exchanges the user pool ID token for temporary credentials of an IAM role, and the cognito-identity.amazonaws.com:sub policy variable scopes that single role to a prefix named after each identity. User pool tokens are not AWS credentials, so S3 does not accept a group role or an access token sent to it directly; group roles also take effect only through an identity pool and would need one group per user here. A role that allows the whole bucket leaves isolation to the client code, which a user can bypass with the credentials.",
+    "tags": [
+      "cognito",
+      "identity-pools",
+      "s3",
+      "fine-grained-access"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Use an identity pool whose authenticated role limits object access to a prefix with the identity ID policy variable",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Create a user pool group with a prefix-limited IAM role for each user and send the ID token with every S3 request",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Use an identity pool whose authenticated role allows the bucket and have the app build each object key from the user's ID",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add a bucket policy that limits each prefix by user and send the user pool access token with every S3 request",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cognito-user-pools-with-identity-pools",
+        "anchor": "accessing-aws-services-using-an-identity-pool-after-sign-in",
+        "sha256": "f4194431ac03dbd6fb7062432f8f2aa27582a925c4e046be586c96d1b2dd66ba"
+      },
+      {
+        "sourceId": "cognito-user-pools-with-identity-pools",
+        "anchor": "amazon-cognito-integrating-user-pools-with-identity-pools-using",
+        "sha256": "d1ae7a83862ef3677515f4d92b347e195efe02032f701f173293a74547dd8280"
+      },
+      {
+        "sourceId": "cognito-user-groups",
+        "anchor": "assigning-iam-roles-to-groups",
+        "sha256": "884f2ab97187b64506820e431404a203986342ae15a4aa0470bcacb7727befe2"
+      },
+      {
+        "sourceId": "cognito-identity-pools-iam-roles",
+        "anchor": "access-policies",
+        "sha256": "59f8b7db1ab7eb010721fe81b4a2ac084f191a0e6b8ab391d907858a09d8b07d"
+      },
+      {
+        "sourceId": "cognito-identity-pools-iam-roles",
+        "anchor": "access-policy-examples",
+        "sha256": "0390a051db0ad0b6714a235383262f738011752d164fb0a1952fa7b53802fc17"
+      },
+      {
+        "sourceId": "cognito-identity-pools-iam-roles",
+        "anchor": "json-6",
+        "sha256": "465e1a923b74c05ef1bd4f8f5562286fed9523d4d1bf7efa9d4e669181f46b79"
+      }
+    ]
   }
 ]

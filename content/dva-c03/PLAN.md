@@ -23,7 +23,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 |---|---|---|---|
 | IAM policies | `iam-policies` | 2.1 | done |
 | Roles and temporary credentials | `roles-and-credentials` | 2.1 | |
-| Cognito and federation | `cognito-and-federation` | 2.1 | |
+| Cognito and federation | `cognito-and-federation` | 2.1 | done |
 | Presigned URLs | `presigned-urls` | 2.1 | done |
 | Encryption and certificates | `encryption-and-certificates` | 2.2 | |
 | Secrets and sensitive data | `secrets-and-sensitive-data` | 2.2 | |
