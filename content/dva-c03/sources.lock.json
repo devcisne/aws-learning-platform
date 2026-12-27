@@ -1,4 +1,267 @@
 {
+  "apigateway-api-gateway-api-endpoint-types": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.md",
+    "fetchedAt": "2026-12-26T07:49:43.143Z",
+    "etag": "\"rhuXkusqfHgGBkdtNlNdUqVLUiU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "api-endpoint-types-for-rest-apis-in-api-gateway": "19878a502f280d5fae2a56233c0332ca96ab9e6deb1343adc53b96539a67f46e",
+      "api-gateway-api-endpoint-types-edge-optimized": "00dc8699bf786424b1bf47a0319b3df53408123c0f14992c2efc3410e39c3ba1",
+      "api-gateway-api-endpoint-types-regional": "cbc3129268124ea5152dc0eab9c4f3ed6aace92ecf9f306f67afbc5815951973",
+      "api-gateway-api-endpoint-types-private": "b8c6b872bfddf0a6834a59024b7d4c5fd78aa3596ba774d8780a244147d7c75a"
+    }
+  },
+  "apigateway-api-gateway-api-integration-types": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.md",
+    "fetchedAt": "2026-12-26T07:49:44.155Z",
+    "etag": "\"Q2HcQoURvQqBuXUuwJo75lkZ6sM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:44 GMT",
+    "sections": {
+      "choose-an-api-gateway-api-integration-type": "2fd81be330de12abf9fff436036ef30350291923a700be932d2b833725abfd04"
+    }
+  },
+  "apigateway-api-gateway-api-usage-plans": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.md",
+    "fetchedAt": "2026-12-26T07:49:59.161Z",
+    "etag": "\"Obuy5Fi2mem7UidmkqtzFbwujpg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "usage-plans-and-api-keys-for-rest-apis-in-api-gateway": "c96c501684d3c96c93327c93f1d3e8aadb7af4217882bfe17af177c0fc249fdb",
+      "api-gateway-api-usage-plans-overview": "c564ddbc433ca424533fda988c502bf7c99db5856bb11e04fd25c1f8c04f763e",
+      "apigateway-usage-plans-best-practices": "2b59c1af38932302e55821a2d6951f1a15adc738faafc222c375c2827cb536f7"
+    }
+  },
+  "apigateway-api-gateway-caching": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.md",
+    "fetchedAt": "2026-12-26T07:49:57.159Z",
+    "etag": "\"iirbTBybPqii2qLV/haX4Mfqj5E=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:39 GMT",
+    "sections": {
+      "cache-settings-for-rest-apis-in-api-gateway": "72cd43077df4ddacc0bd1707694d74800d9a4bce6cba4643b00ff116bca689f7",
+      "enable-api-gateway-caching": "17c344c50a55783a80b0a41b2c48acb8782ccaca2ed3c735a835f4f7227a59d6",
+      "aws-management-console": "45f8f13a76cd1eee90e8c7f60db94e522b84aee78da18e4199a72cc513bff756",
+      "aws-cli": "30aee68f7466a192ab4c7064621819a85159c80f3043c32c5de1f5c246eb8880",
+      "override-api-gateway-stage-cache-for-method-cache": "f0e91574b50f022dc72ab8f41a00b7ec47ce1ddc51056bb096b8dbec763592d0",
+      "aws-management-console-2": "d22711905a0e025c3df98c2c6c2ab3032361e203a5cfe9c17348d8801827462f",
+      "aws-cli-2": "ffee0942c11cf175e4736ebe7fa9e9015af11575eb309cd2636bfbd8c6eb65c9",
+      "enable-api-gateway-cache-keys": "fe1468bc5a8c1eafe9a0e74c11da59c15ca5118f57b38e715d7f47ab9962354b",
+      "aws-management-console-3": "29c418a563c1cdc97da2f45d83b7697dab0fe71fa30a77762c8154318aca5887",
+      "aws-cli-3": "88287b49ffbabd23f5135defecb4357354bcfa9848232ca139482a8fb0cc4376",
+      "flush-api-caching": "f1371d48b261dc876a81fb021c81a3957138ebab2b16b2c295a535e30021fac7",
+      "aws-management-console-4": "60c72befa2cc89f73fe58714ab64bc5415382d8e268ed249586358fdc3b46440",
+      "aws-cli-4": "24d2e0e9c031aaa814602d287f5c3b77dd141ca02c39e166d53c17bac7b3a65d",
+      "invalidate-method-caching": "d024b30a02d80dc9e188096e25df7232c530d6579ee894eb56d74685a9cc2dab",
+      "json": "15a889f87a88d04fe6dc1b7dcbabc798585edc9fc35cb27bdad5a5a98b8c815e",
+      "aws-management-console-5": "ba7a3feee79a0a99f2b3fa9840e66ce8686883fa587e726cb1eb0246892a9e72",
+      "aws-cli-5": "468d5eb79116e5d67e749992f8697eb03bdfd57c9ab106283f968aaad777d3dc",
+      "cfn-cache-example": "fd48b361804cee3aacf09c8ac42b979c68371505c55e6755fb569d691ce2ac60",
+      "cfn-cache-example-code": "2e0cd50d3c0614c52e3b38d351943259b1b5720da2403913fc606fbe3371cf70"
+    }
+  },
+  "apigateway-api-gateway-execution-service-limits-table": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.md",
+    "fetchedAt": "2026-12-26T07:50:00.164Z",
+    "etag": "\"ROMLdyKK3I56K5u30V07tgG/m48=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:12 GMT",
+    "sections": {
+      "quotas-for-configuring-and-running-a-rest-api-in-api-gateway": "70fca5be5c1448f1bb1f793d35b99687ecea66131656fe1b04b85445cda224bb",
+      "api-gateway-execution-service-limits-best-practices": "af0dea9323ab08d1a320e9315ca71b73ca4bb0939f0a23fbe296487d0e324193"
+    }
+  },
+  "apigateway-api-gateway-method-request-validation": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.md",
+    "fetchedAt": "2026-12-26T07:49:52.148Z",
+    "etag": "\"Y0eOxtZoih+BRod6K7BHZlUnNgs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "request-validation-for-rest-apis-in-api-gateway": "c5bbc3d9af499d631344ddaca7463c502f6954ad27ac0c2fe0db120b4d256180",
+      "api-gateway-request-validation-basic-definitions": "73f1c61cbc6a60340f359532884c764d1bccc106710e40f75eaa51c1376526bb"
+    }
+  },
+  "apigateway-api-gateway-request-throttling": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.md",
+    "fetchedAt": "2026-12-26T07:49:58.153Z",
+    "etag": "\"LcYgXgtFSzaM5abSW4rI7QL1HAY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:11 GMT",
+    "sections": {
+      "throttle-requests-to-your-rest-apis-for-better-throughput-in-api-gateway": "0f45c7ef146df3ecc5b3563f9a0e6b6f5be5961aba96a7f315aa4958737c6a4d",
+      "apigateway-how-throttling-limits-are-applied": "909db44042211417e9d3897b9a97a428607ed180602ca231c9d49929569055eb",
+      "apig-request-throttling-account-level-limits": "b124b0a7ecb7dd15a39da95f200e76e9e5e16ecde3d976bd829b077cbad72f2f",
+      "apigateway-api-level-throttling-in-usage-plan": "b96a4030631558bcdcb43025e6bbfa6296a4983c6ec8af0100dd5867ca4c5f8c",
+      "apigateway-stage-level-throttling": "23d008ae6e306e5f48f2bea4cd0d92f711a3ba1d892dc2eac5e5f6203c79791b",
+      "apigateway-method-level-throttling-in-usage-plan": "60d72db79c7c172f0e1987a8fbda014d7d05fd4691948a559c9a3f6129918f80"
+    }
+  },
+  "apigateway-apigateway-integrate-with-cognito": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.md",
+    "fetchedAt": "2026-12-26T08:17:07.165Z",
+    "etag": "\"gMQFBlLUn3cw68whhYqeAAgol98=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:40 GMT",
+    "sections": {
+      "control-access-to-rest-apis-using-amazon-cognito-user-pools-as-an-authorizer": "5fc12e1677d4abe31bfb0be3d5f5553eb2ac43cae3f80565fb08c66d4a28612b"
+    }
+  },
+  "apigateway-apigateway-private-apis": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.md",
+    "fetchedAt": "2026-12-26T07:50:07.172Z",
+    "etag": "\"/VefJqVxzRUmtgi9vOO30xBVwts=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:36 GMT",
+    "sections": {
+      "private-rest-apis-in-api-gateway": "99d37b8f5f7baee1aec62b2fb8bf1189ef6b6af61c64d8607555bfad771a3209",
+      "apigateway-private-api-best-practices": "17b1a16dab4b8871e903c0d14669427338570b2539804d8e2a1680ca32d9f092",
+      "apigateway-private-api-considerations": "df58fb02d73b28c99a3b9d3809c0d8fa2c54b228a3bda62c35478a4f340b93aa",
+      "apigateway-private-api-next-steps": "9438dc7abce8a384d9f01e2da5e93f04d1f1370a4c2b96670de0733d4d6d1779"
+    }
+  },
+  "apigateway-apigateway-use-lambda-authorizer": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.md",
+    "fetchedAt": "2026-12-26T07:50:04.163Z",
+    "etag": "\"IOzgyb45UHr97HQuFzEHIhhHU9o=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:06 GMT",
+    "sections": {
+      "use-api-gateway-lambda-authorizers": "3200b36f3778aae85e0cbeb942a840c39e4053a1eaaaebcfeb37f89b2cebb58f",
+      "api-gateway-lambda-authorizer-flow": "1741a2b255687a8ab28f7101318896205c7b71d0700afaee5f213ba7d9715704",
+      "api-gateway-lambda-authorizer-choose": "9fc265014081d7d4d093d8335cb1737e0ad02c05c002f704a0956c01a7263e90",
+      "api-gateway-lambda-authorizer-request-lambda-function-create": "254f66fd7e2dfb7eb5c9ba1575425882d50bd1d7c18523e55a6ebfd0fdb3b6c3",
+      "node-js": "d4a32f89c57c892f2b53e9da261bf419f7aaa84ff547e33cb217a5f68119ef82",
+      "python": "72f965f83b8ad168977d4df7f6984db1549803eff311d525c6eecb0141ec98a8",
+      "json": "100c4914040fd27771136181daa96575d3257a446beeefe5e9a205bace5c32c9",
+      "api-gateway-lambda-authorizer-token-lambda-function-create": "f996c3e40bd1412662e252a54853f3ac6877225fd6000bce94b510d10b09831f",
+      "node-js-2": "6ba483ef1532ac515413f650aba87e3031d08ad93973ca7852ad47b6da082537",
+      "python-2": "943ead1d30a0e04fa2a90557310f478adb528f8f54ceea43b0230eab029bf279",
+      "json-2": "2ab48e20010d2e629781ede99a72284f4986ab1a3f9c00e94707212a4b2c689b",
+      "json-3": "6cf9ff0dc7df4a8e91d7d19676db088d6d34c4e8ce444b857e1365acdea43c0e",
+      "api-gateway-lambda-authorizer-lambda-function-create": "baa89d087aa1a5521f452b98869ef9d775fb87b8d59a6fb377598a101a124661"
+    }
+  },
+  "apigateway-canary-release": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.md",
+    "fetchedAt": "2026-12-26T07:49:56.159Z",
+    "etag": "\"AHmqMLdOs/FkwCc0INlvhWoc5RQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "set-up-an-api-gateway-canary-release-deployment": "94517cfbc7dbf36438a8b9f3c381da42e5dedd8a4dc6c5aa2fd08230b617800b",
+      "api-gateway-canary-release-deployment-overview": "58f9f297bd9a2ca664287cdc67a9ca7f23effd591b4852d75dbaac57b47a184e"
+    }
+  },
+  "apigateway-handle-errors-in-lambda-integration": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/handle-errors-in-lambda-integration.md",
+    "fetchedAt": "2026-12-26T07:49:48.338Z",
+    "etag": "\"KZU2Y6daguQTNCXCPYvmdLI7fzA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "handle-lambda-errors-in-api-gateway": "c1996b933564d73e79d639d7c870166a78dd89efb392b510d81aed74327a536e",
+      "handle-standard-errors-in-lambda-integration": "8cabc3e22015157971c1a42fb1282a8c150147e4101807fe7beccc65d0d8812e",
+      "handle-custom-errors-in-lambda-integration": "bebe5a5d0d2b4a3cf19629e6376eda3be9d95275152507f85a115fec81ddf7e7"
+    }
+  },
+  "apigateway-how-to-cors": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.md",
+    "fetchedAt": "2026-12-26T07:50:02.352Z",
+    "etag": "\"ncbNltUxj9G5iZ2UINPyNGdr3EQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:13 GMT",
+    "sections": {
+      "cors-for-rest-apis-in-api-gateway": "df8403ee84885833d3669d6df3b7a89432eada1a12bff89303694a229b957c6a",
+      "apigateway-cors-request-types": "4b3542b9594a054b90065e77e92c9155d00e582422b2677bc11e9624f85b0d39",
+      "apigateway-cors-simple-request": "d9ef8ebf5046b5b345526ce258bfc22ef1125fdb3deddc2d2ba5a5e37f06ef8c",
+      "apigateway-enable-cors-non-simple": "0a509639c59bb1b5afe90499b93c63a15baebe93d37cdae3f1450a1545470bb7",
+      "apigateway-enable-cors-mock": "30dbd8e6acc09e374e5fa71e3dc82b9b1c174fd783176dc72753f2d0258d3b16",
+      "apigateway-enable-cors-mock-console": "373413d8ec2875bb471672b7b63d6b5e5b2ff363dd0140ffcfd67baab90cabd5",
+      "apigateway-enable-cors-proxy": "234dd5dec0635cd594887dd9558b24d45eed9a48140c2c769786a694627b62e8",
+      "node-js": "f3c6c8c3f3b328f94e10181b4df61f384b8515c1b1de5b47859e7dd1658913ed",
+      "python-3": "fe4e893e1b0f92da59683e60ca31b23bb78a7c7f65cb246c6be0297c1285f5f2"
+    }
+  },
+  "apigateway-how-to-deploy-api": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.md",
+    "fetchedAt": "2026-12-26T07:49:53.337Z",
+    "etag": "\"uVonOXeJOPPn7mkXTSJCSfcnyuQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "deploy-rest-apis-in-api-gateway": "5242e3073ff89579737d170f92ca6bbff8d0eb516b66cc8570cdb1413703fb64"
+    }
+  },
+  "apigateway-how-to-mock-integration": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.md",
+    "fetchedAt": "2026-12-26T07:49:49.153Z",
+    "etag": "\"N8lihAuR3Ck/fUAHCfKn/poYnHE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:36 GMT",
+    "sections": {
+      "mock-integrations-for-rest-apis-in-api-gateway": "2fb9f93262be963ea143f3322aef458095e96ea0870e3eedf891f90619904c0f"
+    }
+  },
+  "apigateway-http-api-cors": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.md",
+    "fetchedAt": "2026-12-26T07:50:03.166Z",
+    "etag": "\"rmzn36W6nLwwGQl7a9bjDBXSxjc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:11 GMT",
+    "sections": {
+      "configure-cors-for-http-apis-in-api-gateway": "6f6a2b0fac9c2d610050050abdd1d15ed79e52635ada466d7b78bc8459377ab7",
+      "http-api-cors-default-route": "897e81d844e57ca42fc20b4e2bd234723a77ac0a4e7fdbed04c09381f79202a2",
+      "http-api-cors.example": "ee26f18d0cc1dcf0429225bc1536e5aa152ded24b2d3a8d29938d5b45e5c70b4"
+    }
+  },
+  "apigateway-http-api-jwt-authorizer": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.md",
+    "fetchedAt": "2026-12-26T07:50:05.174Z",
+    "etag": "\"OBESWxB3nJEVzhcHGPHISUeHW6o=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "control-access-to-http-apis-with-jwt-authorizers-in-api-gateway": "a0df07d052dcfe18df1a66ecfc9a4a92a951bd14e37d61843880708b85e9c91e",
+      "http-api-jwt-authorizer.evaluation": "7467ac0fc77ea001fdb5367f59809812ebfb713cc950d037cdc3ea3e4a9ad578",
+      "http-api-jwt-authorizer.create": "db06488757d9554421232e3d8bfe90d8a735dc018fe29addc779d4b2ec35b655",
+      "http-api-jwt-authorizer.create.console": "1f5220a24824fa04dfdef5d44563106bb75f8293ff1ac009cb575dc408d68554",
+      "http-api-jwt-authorizer.create.cli": "f622f55bfbda7bc34f0728ac94459afff5905a8ba8500f02b07404750a93b43a",
+      "http-api-jwt-cfn.create": "70c09720c8fe456574abc39e0882085f0964ca8844005e7569b8d941f63c1543",
+      "http-api-jwt-cfn-example": "6a9229fe8d57f1c4741842dab264191de94566c50451a73af26b74ce7137c807",
+      "http-api-jwt-authorizer.create.route": "28258a99afaae5f5f0981a2d82d50b1249924f2ca0ee72a8e0fc4f5d8fcba046",
+      "http-api-jwt-authorizer.create.route-2": "a07f1f33417f40644c8e6858afe5ee2c9e81117cdf9b81566063fef1b6e54297",
+      "http-api-jwt-authorizer.create.route-3": "fea255f0c77c20e445bba0957e520f9bc5af9d90e79af62b9551fd0952ab4b2b"
+    }
+  },
+  "apigateway-http-api-lambda-authorizer": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.md",
+    "fetchedAt": "2026-12-26T08:17:07.983Z",
+    "etag": "\"kkyBJZflKMOVCDQjnCykL3ng2B0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "control-access-to-http-apis-with-aws-lambda-authorizers": "58a64680def44a0877db0d12354f8a75b6ac54a20a722cd33adde9839c73849b",
+      "http-api-lambda-authorizer.payload-format": "3fdedcbefad3e4a384d003ed759eb4169be537a3ab09978ba3d6c0ffe4971c1c",
+      "2-0": "0c6ba86095db292f4eaf7ba3f8caedaf1e5b10b544a37f5c372532040f4a990f",
+      "1-0": "ff1bdd029ed0bf615f92deeac23f98399e2522f351bc644e563e751af921c76e",
+      "http-api-lambda-authorizer.payload-format-response": "f9db1b0fa14b292dfd719ee1e6cb2e9cd7bc53ba4ebeba77ad8deaf4bccee6da",
+      "http-api-lambda-authorizer.v1": "4133bcf160dfdbff8dc823d74e9c53e677ac7ac267fc8a1d1d63553cd7810fc8",
+      "json": "0bd293ac4a502e83cb97417faacb893857bee7b20771f2b8f2a29db905e6894c",
+      "http-api-lambda-authorizer.v2": "8c7b990868dbc8710a9f5e35957605c5fa71f406795a0b098940d0d2dd635f06",
+      "simple-response": "4e6090ea637a7227f2a63ff38b356ce7bfa04cb2cbbda3dd914012a8b212b8b0",
+      "iam-policy": "f036d9939407499b703fce9c9b38e003a438f0b44d5dcbedb280d52b59fb34b2",
+      "http-api-lambda-authorizer.example-code": "225530786fe6bf3bca3433676cc53905df931901c6dbc9e788e4664b99a8e145",
+      "simple-response-node-js": "cf401452b01c5fe9edb5fcaa7370c223e7023fc3ff4a3f049bfd704e90313639",
+      "simple-response-python": "e66f9ff3f6391a00d3aafbf70129bfe2a54ab9c63c5d1c660b59fdc61ebaf84e",
+      "iam-policy-node-js": "81e7448b66fad490d8bce4bf0b2db1bbbf053da14fd533920c4f986d519d701b",
+      "iam-policy-python": "5361b9836d68947911da66124e1f147ff4ccc6d386eed90afbb327faf6e80de5",
+      "http-api-lambda-authorizer.identity-sources": "770233ba4d77afb041c82b959f0bb04d2bfbbe2d828afad6da87bb1a4163ecd8",
+      "http-api-lambda-authorizer.caching": "84f764fb5deab46f4c590b8a1a5ea71832f231f4cb727dabccd7e47ce97b5b2a",
+      "http-api-lambda-authorizer.example-create": "a5f0f62126ac149e5f5211c68b1d0beea12dea0a9364df1df6f7f5573da3ed39",
+      "http-api-lambda-authorizer.troubleshooting": "e3dc62d26e9773ff54ec846962ec1ab58be723f077643005ca5975d9b0b3b468"
+    }
+  },
+  "apigateway-http-api-vs-rest": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.md",
+    "fetchedAt": "2026-12-26T07:49:42.153Z",
+    "etag": "\"qAL5uoTJaMpIigewtzJdj9FcpgE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:35 GMT",
+    "sections": {
+      "choose-between-rest-apis-and-http-apis": "afe081d1c33bdf26ceeb40720cb490644e60b2eadc921320d71d1c037f9c8c9a",
+      "http-api-vs-rest.differences.endpoint-type": "d9ef4122d697ab21992e34527eba665ffd8aecf0558cdc3cab5e476069421fac",
+      "http-api-vs-rest.differences.security": "7ff0ad191cad2942b3a51317f4b89b4c268723bceadfc8d05b1500ff52993c70",
+      "http-api-vs-rest.differences.authorization": "6501b0d8971a683a1d7af1bf4e21f9d8037a12b18b384c1678515134639727e5",
+      "http-api-vs-rest.differences.management": "0f16221630444431ea69cced0d8853189138bbd1cc622788849a55db427679b1",
+      "http-api-vs-rest.differences.development": "24c0cee01f81b134e67e41656e669164bc12e11f76a98395fb2cc80403c5f225",
+      "http-api-vs-rest.differences.monitoring": "f49725c0aef3151e8752f3639dd0f91601f43213bd467758e4e5c076b481d1a2",
+      "http-api-vs-rest.differences.integrations": "9660d9bc51498c9508c00bce82f10678ffe7f539bf19f0aa8126af504904a946"
+    }
+  },
   "apigateway-lambda-proxy-integration": {
     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.md",
     "fetchedAt": "2026-12-25T22:25:10.819Z",
@@ -10,6 +273,713 @@
       "apigateway-multivalue-headers-and-parameters": "f16aff6667299e5577375bd8c70c074da63e53bfe33d7f89838a31de94dbbfba",
       "api-gateway-simple-proxy-for-lambda-input-format": "d5544753aaff2e85da800dd609c2d76dc184cf6c68f46fb714a98183ee71a44e",
       "api-gateway-simple-proxy-for-lambda-output-format": "7aa904c68d48d31afde0b9aa00749c4c83ae6fee3e1da24e47f7b6811c3bfa46"
+    }
+  },
+  "apigateway-limits": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.md",
+    "fetchedAt": "2026-12-26T07:50:01.170Z",
+    "etag": "\"Shlk/gLW1bovEtvPc7S9fiYleN0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:05 GMT",
+    "sections": {
+      "amazon-api-gateway-quotas": "19beb95b4876c91d04c0a4ef656223e7e6a3aaa7ed59dd81dc57674c3d7f949a",
+      "apigateway-account-level-limits-table": "13fa11b783475d302796ec94b5846486079a7d5f767a3e2b4d90955d1f765244",
+      "api-gateway-control-service-limits-table": "1b1c96bf3f6b9c07bf4e93d39002377b326021fdb350a88d5766a6943c6b0b28"
+    }
+  },
+  "apigateway-models-mappings": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.md",
+    "fetchedAt": "2026-12-26T07:49:50.164Z",
+    "etag": "\"ycaJl8b+9S6piwuQft5s2mO9xD4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:40 GMT",
+    "sections": {
+      "mapping-template-transformations-for-rest-apis-in-api-gateway": "df94460c3aec5865ac3eb15c2e12dc2dd20ef937ce421ebc24443ada626fe518",
+      "models-mappings-request": "8588f104ad1ccbb65d6ab4d6585ae748f9fdeacfb9e7fff93cda198a0ae96d86",
+      "models-mappings-response": "f33cfb424300ee467dc429e037ce0e01ac5f19c58e35356f0f0349c71bc8982f"
+    }
+  },
+  "apigateway-monitoring-cloudwatch": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/monitoring-cloudwatch.md",
+    "fetchedAt": "2026-12-26T07:50:09.180Z",
+    "etag": "\"pQNIDQ+Ykdcrjo8iE6hwErV1wlE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:45 GMT",
+    "sections": {
+      "monitor-rest-api-execution-with-amazon-cloudwatch-metrics": "eac8ab9d76e591669be0f507dc2acb64cceca7a08069dec11696ab7b98d559e4"
+    }
+  },
+  "apigateway-rest-api-parameter-mapping": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-parameter-mapping.md",
+    "fetchedAt": "2026-12-26T07:49:51.157Z",
+    "etag": "\"3EAq6B2PYdncpICI3BzTPF6lzU4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "parameter-mapping-for-rest-apis-in-api-gateway": "1efac90a06e2bae47d50d32baf218704e6b896e87e75e69b36329c841d25e853"
+    }
+  },
+  "apigateway-set-up-lambda-custom-integrations": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-custom-integrations.md",
+    "fetchedAt": "2026-12-26T07:49:46.334Z",
+    "etag": "\"Yho9AH6xY1UsyZtS44zzII1pZcM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:49 GMT",
+    "sections": {
+      "set-up-lambda-custom-integrations-in-api-gateway": "1cc4a29cd19a6f703ab6b668b71090dd9525131d0898fee7a1db3b22c35eacbe",
+      "node-js": "a8f26290f01b71bda7c8a23e44624270a2363ede2f4914151891d2231a0be11a",
+      "python": "322432dbc8e1342ae995c9462b3406ad21cc166fdb6224e456486ac0b4495af9"
+    }
+  },
+  "apigateway-set-up-lambda-integration-async": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integration-async.md",
+    "fetchedAt": "2026-12-26T07:49:47.164Z",
+    "etag": "\"ndJrAzeAXuUy2/LC1nxRnO81MFc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:39 GMT",
+    "sections": {
+      "set-up-asynchronous-invocation-of-the-backend-lambda-function": "46f2481e329a3423dcc2c6d1549c1c1ccdf4430b28c1f739d4de069fa3dafc38",
+      "asynchronous-invocation-console-examples": "b73c26ccc0fc81702d4bd911f424c47df104580d2419e0a83c7cf5f00532aee7",
+      "asynchronous-invocation-OpenAPI-examples": "2e403cc2afb6ecf6e7ba11f9489337e29f5522566bee02e59f488e918f2e52fc",
+      "asynchronous-invocation-cfn-examples": "4429d8aafce5e506501f35a30c6cd70258535bda0d37ecf9304bcd0a3b01b5e9"
+    }
+  },
+  "apigateway-set-up-lambda-integrations": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integrations.md",
+    "fetchedAt": "2026-12-26T07:49:45.149Z",
+    "etag": "\"Dllh2oOs1xSTLq1l+BxUSUepJdw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:35 GMT",
+    "sections": {
+      "lambda-integrations-for-rest-apis-in-api-gateway": "a2f303b812a6ccf96408857b8669e75c321c6348d2b9bd80c380719b26e24e3a"
+    }
+  },
+  "apigateway-set-up-logging": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.md",
+    "fetchedAt": "2026-12-26T07:50:08.164Z",
+    "etag": "\"IT1vu0lADwJCNkir5r+eSfB3qBg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:35 GMT",
+    "sections": {
+      "set-up-cloudwatch-logging-for-rest-apis-in-api-gateway": "6409318fcf7d5e4002e5573a2455e24ba437c23f4cca17c23a1d340ae414016a",
+      "set-up-access-logging-permissions": "f4f816169f9a2087eea311d3b3c92b0e4781e93db42ee88e30b5037767ec24e0"
+    }
+  },
+  "apigateway-set-up-stages": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.md",
+    "fetchedAt": "2026-12-26T07:49:54.174Z",
+    "etag": "\"eg5qdLVnT9MzQvPjYW7jE+o4DsU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:02:10 GMT",
+    "sections": {
+      "set-up-a-stage-for-a-rest-api-in-api-gateway": "a135468bfb808d8823a89f0944c93af3ade36dbfd58343cba4e2df305d04803f",
+      "how-to-create-stage-console": "b22f59fb9a350627e2ac3d284bcf89ea8cba95e96ad7e9beb7a055dc2bacae9d",
+      "how-to-stage-settings": "3cd4b80806035d2b1acb3b20974d826f3af3a1609da84bb3452a16720a5cb9de",
+      "how-to-method-override": "809372e164543c7fdaecf5427cda1872e6c0ceec3fe533155562677a40ff3c36"
+    }
+  },
+  "apigateway-stage-variables": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.md",
+    "fetchedAt": "2026-12-26T07:49:55.163Z",
+    "etag": "\"7nwipcLxKUaRFTbS1XmCe4y/xns=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:39 GMT",
+    "sections": {
+      "use-stage-variables-for-a-rest-api-in-api-gateway": "857147ff7a6395597124e365ef38287ec98872b3574f67c68712f7e5ce2b65a5",
+      "use-cases": "c1c78288e48c3a7ef83e785a344190a822f5ff6e9e30a6cdaef36fe0e07de83f"
+    }
+  },
+  "apigateway-supported-gateway-response-types": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.md",
+    "fetchedAt": "2026-12-26T07:50:06.166Z",
+    "etag": "\"NKqI6o7IoY9DfQb/hgwwgzhgpSs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "gateway-response-types-for-api-gateway": "c91f02438c937a8e8d4deb08dca8ef9784368f547a6166e8e61da8951ff670e5"
+    }
+  },
+  "dynamodb-bestpractices-optimisticlocking": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.md",
+    "fetchedAt": "2026-12-26T07:50:32.193Z",
+    "etag": "\"yOsUVY55KwgwAgN9U7Xr0rbu6Rk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:58 GMT",
+    "sections": {
+      "optimistic-locking-with-version-number": "bcd1b8293414439be24c07edf2f760eba455bf15aca64860c6ffdedcee7670ec",
+      "BestPractices_OptimisticLocking_WhenToUse": "0ccd59573515b93f8b6fe81b98f6a5fc447ee1c419751986faebbf6ccb09ff33",
+      "BestPractices_OptimisticLocking_Tradeoffs": "f6bda6178cd580383690e49cbe51f4abaa3e38134c1d1c56d8286fecfd733d86",
+      "BestPractices_OptimisticLocking_PatternDesign": "46898c95af74e01af04e0c097cc5d0d5849690d0e40ebbf4d2d34bb98bce1f3c",
+      "BestPractices_OptimisticLocking_Implementation": "71d6469cbfc9c187da4efaebe5f4c8b29c91dc872852e63b08154baaeefe2662"
+    }
+  },
+  "dynamodb-bp-partition-key-design": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.md",
+    "fetchedAt": "2026-12-26T07:50:17.179Z",
+    "etag": "\"ji9Edd6sZbT0nIMof4tetzYxa48=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:44 GMT",
+    "sections": {
+      "best-practices-for-designing-and-using-partition-keys-effectively-in-dynamodb": "8e477b73e85b050f9b3ffa785adb4693237df2b05eb8992badcc8eb810a143d7"
+    }
+  },
+  "dynamodb-bp-partition-key-sharding": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.md",
+    "fetchedAt": "2026-12-26T07:50:18.177Z",
+    "etag": "\"OqtFIRLg7qCby6PKr5kLNCSspT0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:06 GMT",
+    "sections": {
+      "using-write-sharding-to-distribute-workloads-evenly-in-your-dynamodb-table": "b0838ac05ffe117966005c3a51fba620b211f8c9886d673d11ff09aea3881fb3",
+      "bp-partition-key-sharding-random": "d27e1df55a3ead72f45c3752583622eb7c1784dd7a47b363299f2a0429a5b37d",
+      "bp-partition-key-sharding-calculated": "1233b65b70173a6a27f0e079deccc663439d893b1b3cd976ffbccd328c3ab2e6"
+    }
+  },
+  "dynamodb-bp-query-scan": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.md",
+    "fetchedAt": "2026-12-26T07:50:23.190Z",
+    "etag": "\"WxP41WDmuShVMsg69xrWsT9GBrU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:07 GMT",
+    "sections": {
+      "best-practices-for-querying-and-scanning-data-in-dynamodb": "9a3bfcd18355f3797d3991cf103360fad7d35748220c6d6aa9213320d82167d6",
+      "bp-query-scan-performance": "78147d32cd69b7c49de7cdfd02f4fabb047b2f9994a943018b59a372ac6809e5",
+      "bp-query-scan-spikes": "2d01f3729c837fe21665ac116e4279ffadb6b27ae9e0d268b60f48f6dd88b970",
+      "bp-query-scan-parallel": "ab8b5b1e98e844604be1f7860ec86076e6866d55f4f08d368c27a94e5462afe9",
+      "bp-query-scan-parallel-total-segments": "5b193385a98b45e8ac048756f40c9636d53d47f36fe5a0c71ca5f726f7a113d3"
+    }
+  },
+  "dynamodb-bp-use-s3-too": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.md",
+    "fetchedAt": "2026-12-26T08:17:05.972Z",
+    "etag": "\"nqQX1OL5chfvokz0cqCPgw4Gbj8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:56 GMT",
+    "sections": {
+      "best-practices-for-storing-large-items-and-attributes-in-dynamodb": "e30c5ac285ac84aa700600c04363bc296509791c498f5902866d97a3260b7e0f",
+      "bp-use-s3-too-or-compress": "fe1ee5ca765ee22db58347119916b4fc213499abc9e7764ec565610de0313fe6",
+      "bp-use-s3-too-vertical-partitioning": "42d10ec4a567def9e6b8900067360d656416ffb4c5780c29deda49e758b59a55",
+      "bp-use-s3-too-large-values": "542b947181467a7916723e702ba6034cbe2585c9c3f1bb5e5b98bb6ec923ff2f"
+    }
+  },
+  "dynamodb-burst-adaptive-capacity": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.md",
+    "fetchedAt": "2026-12-26T07:50:16.177Z",
+    "etag": "\"UJXBess7/OQLAimk1xR3vU7HJEY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "dynamodb-burst-and-adaptive-capacity": "38e22b4163362008740b76f87e5dc81acccd2c42af8da2474a0e8c7f2508cf9b",
+      "burst-capacity": "339ab498846b78c80e8d27690b7095380adb76d99f9949c1eeef5f6034a4c5fc",
+      "adaptive-capacity": "14479ba894aef0c46566d2c720c51ce59f4f19b3b4117c31f8c1711b29cdaf34",
+      "isolate-frequent-access-items": "b2595cc15b9a358e1c210a7fff40965418030cb6aa3c2024d256140c29a20539"
+    }
+  },
+  "dynamodb-capacity-mode": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.md",
+    "fetchedAt": "2026-12-26T07:50:13.167Z",
+    "etag": "\"517cxuifV2h+OhfHuP3ePt0TbbA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "dynamodb-throughput-capacity": "2c3bdbfecc44f7f38b32869a972f4d08db7939a4d14a462adc079f39ddae1362",
+      "capacity-mode-on-demand": "9176b1858f1f653b51688aa10c4ee78e62950fdc4285515b4e9d24567f2415e4",
+      "capacity-mode-provisioned": "5f638c2901e4e5b79679919b6d0bf9a6720a0641d1174f56ded3acf1aa93bc84"
+    }
+  },
+  "dynamodb-constraints": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.md",
+    "fetchedAt": "2026-12-26T07:50:41.203Z",
+    "etag": "\"/bVK522mHkOvcRRFusZesMS0XCI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:35 GMT",
+    "sections": {
+      "constraints-in-amazon-dynamodb": "6ee50ed3f8f8fe4f24185fcc4c94550f8728922b6c9247c7c3ccc84cfb12da77",
+      "default-limits-capacity-modes": "f449a947160255d2bc731118279d6a9e27ab07f1e1e9e70c0ea9dac1d7316638",
+      "limits-capacity-units": "3a6736f8c7990c0576f1cc23ee6c8fddfbda60d94237d01da136250fe8a0bc75",
+      "limits-request-units": "784542a63722cb6e766fde13fb81eb193b61a5d32919bccf2e4ae842081feef9",
+      "limits-secondary-indexes": "3d6cd57d91ecd64981fc956405ad8b573e4c37e4066c1240d5de19185e7ee8e1",
+      "limits-tables-projected-secondary-index-attributes": "b61547a6d3d1444c89096a85f5aafc940a40ce3d45e18d99e986349994e398ee",
+      "limits-partition-sort-keys": "369246e574993f0276e6822057a062790ea0ff90184a3d12f933ad0cd1016329",
+      "limits-partition-key-length": "ead7960711382695d0402afe0c40dc171f0ec7306e14f9880c1a95b669081f93",
+      "limits-partition-key-values": "b71640ab42933a7e6699cae9f061b3c35dc2b222779429401fc1fb41f94e66ba",
+      "limits-sort-key-length": "28f2f6ecdf4245c41dd45c1e43d023c027accc881c06a6be58b43c1bba0376b9",
+      "limits-sort-key-values": "3604ec97942f145cb1ccd6d2e95c643cf0479f2fe47af75c2e0c90808a29c5f1",
+      "limits-naming-rules": "b1958b600eaf7c35ac7c479ebe5c29e383ba1e6fc3f9b1d3d196bbf99962ea98",
+      "limits-naming-rules-tables-secondary-indexes": "1ca3cc0a989a58b2932df40a1604c2caf88d21a6a7366a854f76d1d873c1b99e",
+      "limits-naming-rules-attributes": "4f4c6ad29d7d821b5f7db389f86068c9f43a27ac768a277a3a85248688729a3f",
+      "limits-data-types": "7c101220544bb75f8f36e2dc3c2986f57ec12398a8d7231c97bfb5c9f50094ca",
+      "limits-data-types-strings": "59d46a43f15546cb563aa6420e1f76737474123cab45d5348ca0fab4f056c238",
+      "limits-data-types-numbers": "308c24716fc5d193f9126f33bc89dc75124851f74e5d8a107b57024cd73e303b",
+      "limits-data-types-binary": "3e2a8717a56a6aa32317ed77ab8479fb3a950027c2f230aca471c5d30f88c8f2",
+      "limits-items": "2fb8a5117b54012d3d9b89eb4fc698f4205b2ba33b3eb2339963175b1bc03d25",
+      "limits-items-size": "1a73b87992527f36ecb2c5f2a450fcbdd6d30ffdc252fdc84a8f644411305e7a",
+      "limits-items-size-secondary-indexes": "5d63ea7f494d4a2dd74d552471757a5800104106b557485907fd340b8ce2de61",
+      "limits-attributes": "da4b8abf4c6955a15a1100e4e2a27f8f3c435333021cdc5895bb2be526038012",
+      "limits-attributes-name-value-pairs": "9b1353ee2aac7dbd852d14323e135e155cad1c69aa00a1ca8a5cc86a2ad49125",
+      "limits-attributes-number": "be9293d969fa19b37f512a313f806ddf45fde3fe4662ba07177d2c98dcb9f4f7",
+      "limits-attributes-values": "372036d22fee2cf29e029be318a2da357d1fec7c8e90459e12b3983d4ead95d4",
+      "limits-attributes-nested-depth": "651caf31a653c0d5c724c96d25c0d71606d9e8085b8f16dab96cb5ceaeaf9723",
+      "limits-expression-parameters": "b1d106ff2b05d11481f886b383fcc08bd9994497f0f49829c373277fcecb8636",
+      "limits-expression-parameters-lengths": "5e2a280d1c7206ae20fb52ebe4eb131230bc64bfb9d96a4dc2aef0c1fa14e6b0",
+      "limits-expression-parameters-operators": "e0cd460b4c44abc99b28e3544596a8555f7ede0bcff445316c7e4dee03e5bb42",
+      "limits-expression-parameters-reserved-words": "75f85549cc5a19f59cf3f0d5d73b28c2a0fbd2d8571b5c07354c58f7bb9b0277",
+      "limits-dynamodb-transactions": "098ab6537851b78a7f4e25b9cadd42871591ab7128ec34bb8321c68f638eb866",
+      "constraints-dynamodb-streams": "5b186dfc013a99dc162058f8e60ba52373abad63fad5e68617b6a181031b21cc",
+      "limits-dynamodb-streams-simultaneous-shard-readers": "2eeac025f2e5da6e8e14daad578a8bdfb3694bee7f6a2fda493f267b68478743",
+      "limits-dax": "f8f18681002d698297de66cb3dbf2cc2967b7d20cb52204e49415dd7e0825676",
+      "limits-dax-regions": "8775387cf827f82def3b715fb03f4d000bd905932015f82d919066ccaafa14d7",
+      "limits-dax-nodes": "f1bee7a521b3a523b38578afe16dd94b2167db92be6d30295f3b78241e2e64f9",
+      "limits-dax-parameter-groups": "5e58bdfe4c509422d5f8f4e90586346faef0695df6acf246cb226dd412b529c0",
+      "limits-dax-subnet-groups": "c9b328a26e0567a5912d908edad6a7b6beb56ae55a6c89d658adc4e337f8426a",
+      "limits-api": "28e9dab6d2bc365e113be8e8ebb7d5bc015df7414edbbe886d5eab518443439a",
+      "limits-dynamodb-encryption": "f1ff0a4393e9df9f8d2161d55c355e62eadc18589dd39d4ff149d8ff1e702d47"
+    }
+  },
+  "dynamodb-dax-concepts": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.md",
+    "fetchedAt": "2026-12-26T07:50:38.236Z",
+    "etag": "\"gCo9azv+iV0Kn8p1sSkOP1BqCEc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "dax-how-it-works": "0af8fea9cfea9f381815ca490df8a8cf621dc7f068ff7c764acbd4c98d0409e3",
+      "DAX.concepts.request-processing": "50215bce5b8d3339106690813a2b9f990e0c75693080d840cd6350c45bbe5e07",
+      "DAX.concepts.request-processing-read": "c4bf220bd0d1117ea829a469c20239686a07c5490b349e5e4419277831e0bb90",
+      "DAX.concepts.request-processing-write": "faa311b3bc20b4153a33ce60ede29773ac13c60067af0fa2ed0d9ff9023b41d3",
+      "DAX.concepts.request-processing-other": "98eb1ead9622f7c4c06da2e1c28b89081d983cb5d973bb318c73ef24c5e9e9fa",
+      "DAX.concepts.request-processing-throttling": "430eb00009b603122f5f9e0f48a38b9af364e4f94d59db5f261502a5a98ad57a",
+      "DAX.concepts.item-cache": "e5ec769f57480999bc0a6f07277b89e67e731fb964dfbc611a00fadc571c3ca6",
+      "DAX.concepts.query-cache": "69f0c436efe55334efedfd93336fa8871455b819af42afd74e1015b239a20c9c"
+    }
+  },
+  "dynamodb-dax-consistency": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.md",
+    "fetchedAt": "2026-12-26T07:50:39.205Z",
+    "etag": "\"vj1tYtikYGEQsav8OakVg9UFG34=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "dax-and-dynamodb-consistency-models": "30c1ec7377478911c3ddedd482b07ee2173dd1782bdfc2e3b83612cb3ae4d1b6",
+      "DAX.consistency.nodes": "a748dcbcf5bc5dbc1cb99a1e8ba52cd61503b27349ed5b8b5ebca04fdeccbc7b",
+      "DAX.consistency.item-cache": "fa1180577c99b8128f062d48dd113a15752df408b3d70d9775bd4d5a3b465660",
+      "DAX.consistency.item-cache.reads": "2f698366d0673c99d9efdf7460a8a36f1aff0b982b6433b66875467bcada690d",
+      "DAX.consistency.item-cache.writes": "7a31b1367e3c868f7abe3858548160e9c0f9261e98f24763f4e83ed4d6354566",
+      "DAX.consistency.item-cache.write-consistency.processing-writes": "c49dc961d664871fb63e40c9e4a8a0a4e7536a4cf084d7242cb5e5064f8ae5a1",
+      "DAX.consistency.query-cache": "d5f6e1ed275c3d204d315ec522ed35c85558ab94f9efd0fa11965927771862df",
+      "DAX.consistency.query-cache.read-consistency": "b2ca9335604b6e0a78911d757e395c3b2583d16f6aa392c5701667500fe5a5f2",
+      "DAX.consistency.strongly-consistent-reads": "df70e9de7c35903dbf889988c49076da3785cf64ac5f25c16fb3a390a3ee60e2",
+      "DAX.consistency.negative-caching": "c41eec38dca48ebb88fa4af96c917a24d6951701920efd5ebf64c987091ca4a3",
+      "DAX.consistency.strategies-for-writes": "650d62dc5f59bc3881e418ff0cb4abdb4eaac050bb2455fb9d80a447425dc4c3",
+      "DAX.consistency.strategies-for-writes.write-through": "fbbf01148f1073b8d7c25d212c8a372831c165ec32abcc29de2485d3758147e7",
+      "DAX.consistency.strategies-for-writes.write-around": "d9bd6f502dea9ddc56bc30ce360e09e91fd21770eec9e4ec77c86bca651ffe65"
+    }
+  },
+  "dynamodb-expressions-conditionexpressions": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.md",
+    "fetchedAt": "2026-12-26T07:50:28.188Z",
+    "etag": "\"LUUvCverk+dj1yV5N8OIVS3t/8U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "dynamodb-condition-expression-cli-example": "3a449562f3407c09afa3911f7de059f846b98db070f0a4be7088dbc3497a7169",
+      "Expressions.ConditionExpressions.PreventingOverwrites": "5d29cb423d9015657460697d5efbe041f740bfbabcf0499d247c9901c0f5700d",
+      "Expressions.ConditionExpressions.AdvancedComparisons": "20617343aed322e5d8cf729dd58183f9f98717639986493f2bfdbb632d397fc5",
+      "Expressions.ConditionExpressions.SimpleComparisons": "d740aee225ec50922c75f0c23496a5fb44e6da91044685455c337d0b4db09949",
+      "Expressions.ConditionExpressions.ConditionalExamples": "3dd46528dcbbb9d37ee5a42f8f838c7f819271d5830482229d5f509c6465913b",
+      "Expressions.ConditionExpressions.CheckingForAttributes": "fad9d43bd96c0c2fc021e4217ed4bea3daade8f12ef1c103decd22aad00861e3",
+      "Expressions.ConditionExpressions.CheckingForAttributeType": "8bac9b87aca7598317eb6c78338478915816a9746a0b64c8e42ba09ea2d8aecb",
+      "Expressions.ConditionExpressions.CheckingBeginsWith": "c79280b9d458ddce47d3d5254dd17d2c08661a95a9f3b7f0ef4ca7a0b058d33c",
+      "Expressions.ConditionExpressions.CheckingForContains": "675dfb5378a6a00b99420f944d22a0b25f045e5eec6039bc6867aa133039efb9",
+      "Expressions.ConditionExpressions.CheckingForSize": "cb16268cbc84b048d8d99bbb5b8dad68f15c892239eaccfa24348a32c07cdf1d"
+    }
+  },
+  "dynamodb-expressions-projectionexpressions": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.md",
+    "fetchedAt": "2026-12-26T07:50:30.196Z",
+    "etag": "\"SG4ALcYiv5mlRIiMHS/UZa09B6g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:06 GMT",
+    "sections": {
+      "using-projection-expressions-in-dynamodb": "a1bf87749d88eedbc7e5ed8c815f43b3ff97df6fc117260c5e6e337290a0f8dd"
+    }
+  },
+  "dynamodb-expressions-updateexpressions": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.md",
+    "fetchedAt": "2026-12-26T07:50:29.194Z",
+    "etag": "\"x70u1pIa5/Paow7KF793T3KDcM0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:30 GMT",
+    "sections": {
+      "using-update-expressions-in-dynamodb": "4172325969a35a9311f93c72ba9d0eac2cb879a0eeac3c5148869b85ad908b8b",
+      "Expressions.UpdateExpressions.SET": "8fe546dfd2be08d3656ea5237791eda3ce8bde17c3f4d083ec01910b4b71293d",
+      "Expressions.UpdateExpressions.SET.ModifyingAttributes": "be712d4be9e5900b8160a99c6e59e0482b72c911a9bcc3ed96f50838971ab25a",
+      "Expressions.UpdateExpressions.SET.AddingListsAndMaps": "c3c7f9aa9115f6eb4b7462b99819d2395652184b6e409fccd347db001ad987a3",
+      "Expressions.UpdateExpressions.SET.AddingListElements": "1fd21d9cf2bf5400a584613cad55198f13d201f3d1000c5b9ab5a1ca53480dc2",
+      "Expressions.UpdateExpressions.SET.AddingNestedMapAttributes": "d080857de764817394b85d28081e663617a0f5132f6bdba544fc8ffb10594709",
+      "Expressions.UpdateExpressions.SET.IncrementAndDecrement": "e870f69ec6e2af72da2500716f73ee8d3174f41a3871ba3762bd2bedc504a36a",
+      "Expressions.UpdateExpressions.SET.UpdatingListElements": "88bb2e59309838ad81eafd2d107c6a40cbcfd740124678e15a250e7e84d01a34",
+      "Expressions.UpdateExpressions.SET.PreventingAttributeOverwrites": "024ab404eeadc9c2eb17f55e8f0e31a9681caddef466bb305c4dbd1aeb986b2f",
+      "Expressions.UpdateExpressions.REMOVE": "b188c84f2eac00ebb09c8a81617cef259f0e21d15f03fd89d309bdb2011ebf4e",
+      "Expressions.UpdateExpressions.REMOVE.RemovingListElements": "01c7fafcebb92ffac1bb6b43429ff8e272d8a9b7fc92b5bba8698652868d52f7",
+      "Expressions.UpdateExpressions.ADD": "400c316c0d90dd996b23d59fa3d3fdbd4d485d73ded12a421bd2933daf9ce33e",
+      "Expressions.UpdateExpressions.ADD.Number": "bbc2e8d870ce6e8c2b03b347167df36bbb7bce009efb10e8e957261603a6d2f4",
+      "Expressions.UpdateExpressions.ADD.Set": "6b6c4a087962b9cf08d19ff18a4529aaef9580c2d0f2dece9bf2f124b76f226d",
+      "Expressions.UpdateExpressions.DELETE": "7e9c37e6a645444a1422299c8fe6c1e5d58605a7839258127db3ec06a8154999",
+      "Expressions.UpdateExpressions.Multiple": "57af8215919b859ecf5af7d5f30b1ba29147c4e7c4d589c5551d619b3ea0ea05"
+    }
+  },
+  "dynamodb-gsi": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.md",
+    "fetchedAt": "2026-12-26T07:50:25.195Z",
+    "etag": "\"SkiGUA/2RKbcP58h8EhAKBHQeZ4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:44 GMT",
+    "sections": {
+      "using-global-secondary-indexes-in-dynamodb": "c9e9fa905b5a7f196e70210c266e3de93525c96f4b1047b4fbb158020210b512",
+      "GSI.scenario": "985905cb4a76f38d4131e8a36e32a2cdfcbabfe309db9c9fcf245a7be4f9087e",
+      "GSI.Projections": "3ac438918adbb78ab74b1542d6922aa6db58779cae1505860f9b2a94efc366ca",
+      "GSI.MultiAttributeKeys": "29d1b91741527272cdaf56178be84805c7b3d5571cb15a09955182c52a4f3d29",
+      "GSI.Reading": "fd089b6025510a615cb0f834d4be16d0590528cb6a40812d114868a76215187c",
+      "GSI.Querying": "3f83be18ad1a0a99e838ad7f02e9759d60272da6c4ac016160b4bf39b98bdb32",
+      "GSI.Scanning": "5ab8a6992cc3f1888b4d4b42b688712e42048ba1a5adb50c54caae475f4baad9",
+      "GSI.Writes": "c9a24330f74250f6eff69c43903838f08fbc6a61544ed074f434b88181b915cb",
+      "GSI.tableclasses": "4c24206ef1eac818ac892fd8c6992dfe5bb2556073067f66f5a9855475b5d012",
+      "GSI.ThroughputConsiderations": "4683021181e787d4c9a19b36e1daf4da6f8a2060479e18000144c0f8417c119d",
+      "GSI.ThroughputConsiderations.Reads": "29ecca4d731136989b8fb57b529640cba9fdbc237ebbf99e9a3b3060b6ff59c8",
+      "GSI.ThroughputConsiderations.Writes": "a37a3e7d91e4695dae4a0772c4979da6f31b766bcd602cfe9885ed9c81837007",
+      "GSI.StorageConsiderations": "9876c84e4adc40033dbda7e52f8908832e461a2cae230d05269c881e07a31979"
+    }
+  },
+  "dynamodb-gsi-throttling": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gsi-throttling.md",
+    "fetchedAt": "2026-12-26T07:50:27.191Z",
+    "etag": "\"3o6nQs9ws2d60JP5CsJ0O9PwT5M=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "understanding-global-secondary-index-gsi-write-throttling-and-back-pressure-in-dynamodb": "f180cd2d205c913b80892688b66c642aa285d5cde7e5e253eda202ede0df4bf2",
+      "gsi-backpressure-understanding": "dd39933a61e8b6ef638eee3826dd0a504e9a85e4bd36d761edb6631bfde27d60",
+      "gsi-throttling-types": "735778b4a223f7d5565f9de1f44382f2cd10582aba5301c49d615e1bf37322ff"
+    }
+  },
+  "dynamodb-howitworks-corecomponents": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.md",
+    "fetchedAt": "2026-12-26T07:50:10.170Z",
+    "etag": "\"T6HZq5RCaUyE/zn1bD4Vx8KJPhM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:02 GMT",
+    "sections": {
+      "core-components-of-amazon-dynamodb": "3bcf36ee4afe942ddc5635f76658e92b38e39e9077b6b61c160d2cb276a25c09",
+      "HowItWorks.CoreComponents.TablesItemsAttributes": "f9d28b4202843d2346db1bb00d08f888b6a67a518862e66f1564c5262a6a9260",
+      "HowItWorks.CoreComponents.PrimaryKey": "bf6f836aaca65a72ecae5a4767d25f76e1502d4f5e101aec26dd9df7aad9bccc",
+      "HowItWorks.CoreComponents.SecondaryIndexes": "a5023acc8cee9dfb8f9eb5fd6d79028d23dbc4d3e7c0c0f255f7f27135e4c811",
+      "HowItWorks.CoreComponents.Streams": "970921779a0b907f0088dcb839d7bd79cf0685b56aac178c41d9831ef9878ee8"
+    }
+  },
+  "dynamodb-howitworks-partitions": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.md",
+    "fetchedAt": "2026-12-26T07:50:11.360Z",
+    "etag": "\"m2ZxogVcGsphin2l4c3/WeASrrs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "partitions-and-data-distribution-in-dynamodb": "7dca42f9154a178c9a632acbd986441588457a8ee3d36e1319c94e48c22f0a26",
+      "HowItWorks.Partitions.SimpleKey": "0f150ee9e1d34c2ef55a16a2d16dc862478dd563553acfb0263aca8ed4ebff2b",
+      "HowItWorks.Partitions.CompositeKey": "1406b961362bd1d2209f4bad2367023f650ba3ba43001dcd02a46c3a2d1bd237"
+    }
+  },
+  "dynamodb-howitworks-readconsistency": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.md",
+    "fetchedAt": "2026-12-26T07:50:12.170Z",
+    "etag": "\"5RpoAHhO7C+SEAIrjlO5UHJJ8QQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "dynamodb-read-consistency": "3c587657bd24d956f9677bea4a67d04e8fbdde3f622d2bbc10f76bf610a08006",
+      "HowItWorks.ReadConsistency.Eventual": "7108fd440168bc7485ae59fe7a9352a5118225d8587e2a791def272d3261489f",
+      "HowItWorks.ReadConsistency.Strongly": "4f54265bb6e3be51e23d8747b2db14437658ff8538c2690464b2b5bb9c5293d4",
+      "HowItWorks.ReadConsistency.Global": "b7e185c86229fb92c40573bc84441afc6f8059f2ce2706fd51c22b97f78b4ba1"
+    }
+  },
+  "dynamodb-lsi": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.md",
+    "fetchedAt": "2026-12-26T07:50:26.192Z",
+    "etag": "\"7WriwkQweHrbNxdcC8ERoel4DO8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "local-secondary-indexes": "5e2bb3be94513b2964afac4c30424b4f78972d6553495166d278abbfc96f23d8",
+      "LSI.Scenario": "8e84017fbed3bc9b0936ced6eefe4ee198ec48665b959b37ecf59919592792ac",
+      "LSI.Projections": "3b6cbd14e1d885c8958e473afc2f694b7c0c472f7b9163ec05901ec61a1849a9",
+      "LSI.Creating": "7bab2e68fad35380f14219fed967a0703818837d6c22c36bfcb84a52c57e574d",
+      "LSI.Reading": "e7aaaadc5faa20efb8425a81c0d0aec3b289676fe597f3b341d701c1f44288e6",
+      "LSI.Querying": "37a0d4b8f973b9298485bfe0f86256c1518e50721d02798947f9c8c505ba72b5",
+      "LSI.Scanning": "7ce6135886f0560176c9f516b2a17e9573357e89818482884e41a206f303c915",
+      "LSI.Writes": "0d5f8d3f423ce70c8e7befb44823d5ede734d1df46f9c9558d4f2938698fe651",
+      "LSI.ThroughputConsiderations": "f7ed5de761890a920036d39d7f1e16c85354a6346fb8b70e743caa9645ba36db",
+      "LSI.ThroughputConsiderations.Reads": "5372b354ff744757e4a4ea50cc860075f30aa32607559945721a3bb7801df963",
+      "LSI.ThroughputConsiderations.Writes": "57acf3af6d6a6d966140f27383fad3fdbd3dec24580c1903b086a520f8dfcec0",
+      "LSI.StorageConsiderations": "74e8c84a8bbbac577fdf439e5ec9a1d36e8747c0ff0ac95176b5acc988491c5c",
+      "LSI.ItemCollections": "2771ab9c3a68adcf29081a0067fb881de062439595bb92c74c2d7c3d7a9e85d8",
+      "LSI.ItemCollections.SizeLimit": "2bf0874500ea483070b6ffe0b03353e0ac34c2d1d73618de68fe0a0cd61db01e",
+      "LSI.ItemCollections.OnePartition": "0a5d5cae602c32343e5c74c253e63a22611b28934fd4a9c11a3ecd27bd743992"
+    }
+  },
+  "dynamodb-on-demand-capacity-mode": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.md",
+    "fetchedAt": "2026-12-26T07:50:15.178Z",
+    "etag": "\"ogaHBpMlmtmCpqyPeCfvvQIl+h4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:30 GMT",
+    "sections": {
+      "dynamodb-on-demand-capacity-mode": "166f904242bc1c794f415e20cd6292dc023a4aa1318f205fb0d089d1a90a1655",
+      "read-write-request-units": "ddf4c3f4b009111f9a4886389dd3836a4e2eaeed775793af307d345fa7d6c4cb",
+      "on-demand-capacity-mode-initial": "08175452365a52927f7a146e417b7c79146e3d185bea46c35ee5ec9e570e2d6b"
+    }
+  },
+  "dynamodb-programming-errors": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.md",
+    "fetchedAt": "2026-12-26T08:17:01.915Z",
+    "etag": "\"P+hOQ8NVJT3sJY4eqoDtdC3+91k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "error-handling-with-dynamodb": "84870b432159991931ce7615b5a787b9d6fa08f950cc068dca7cefcac9a3038e",
+      "Programming.Errors.Components": "3ecb613e00525f63c5b759a05d282ee2f9fc72e212abf18bc06c41dda93d62ed",
+      "Programming.Errors.TransactionalErrors": "f1a3fe59b6d405bdca21b6adc4ee564aff3d0a8d62d5c13650f85f345ca37995",
+      "Programming.Errors.MessagesAndCodes": "c115e250b92367ea5e0cc2ef456920bb77fb50ab6e793ca1c7ff350dcc932eb5",
+      "Programming.Errors.MessagesAndCodes.http400": "3ada1ee82d770d5e3944ad9bbf69d66f3c98a843425bcd0670328d3a2c7678f0",
+      "Programming.Errors.MessagesAndCodes.http5xx": "4166cf82f18e1178088d670d46583a0cd12684d3d5637cf0e4098dafa9d485e1",
+      "Programming.Errors.Handling": "8eb79ebb9f955b273c6a119b2116c665f41dab015810cec798acaea1e5ecbd3c",
+      "Programming.Errors.RetryAndBackoff": "a82558b7474d97bc1948735881509558ac30a902f8495840fb839080e55e8080",
+      "Programming.Errors.BatchOperations": "c9e7ea1982ab23ca2ff27148a0ac696b56fe256e2d369b1703b6ca52ded4261e"
+    }
+  },
+  "dynamodb-provisioned-capacity-mode": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.md",
+    "fetchedAt": "2026-12-26T07:50:14.167Z",
+    "etag": "\"xh6OA1McPNFKOXrrwZ1MWAGVUC0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "dynamodb-provisioned-capacity-mode": "e0381b6e3fbc2a0a6cbf4de98e654ab0341e99aa2f3bf9fc48ec008374e330a1",
+      "read-write-capacity-units": "787c13c52805412c5afb6c0a893f77791c5dd0e9a71a495b2089e04ef5a9aa19",
+      "choosing-initial-throughput": "15ee79d5472e900c9011908b8990e6080405acce006b87542360eec5e56293f4",
+      "ddb-autoscaling": "c2ea86033f0c6641d180c95177d0bcfe520d0ec18139bd9711096668c4754346",
+      "ddb-autoscaling-utilization-rate": "4b6b32947c761458e2bce9a0b057a060f4c0f80437a5a429b86eaace24fabfcf"
+    }
+  },
+  "dynamodb-query": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.md",
+    "fetchedAt": "2026-12-26T07:50:19.362Z",
+    "etag": "\"wdeiXjbPp82eNmA1+rPws5NNajQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "querying-tables-in-dynamodb": "5903cf7e648d510dae853cf8f7fb1fee36817c2f95c7c6c3d6218e53eafa5798"
+    }
+  },
+  "dynamodb-query-filterexpression": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.md",
+    "fetchedAt": "2026-12-26T07:50:20.126Z",
+    "etag": "\"KljCi5yWuOplxRUGvCDdnFqJhYo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "filter-expressions-for-the-query-operation-in-dynamodb": "68041115a3a73b60875c68623d260415f64e9dcc8f4b3f9db5f002f9a30a1a95"
+    }
+  },
+  "dynamodb-query-keyconditionexpressions": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.md",
+    "fetchedAt": "2026-12-26T08:17:03.975Z",
+    "etag": "\"KOiEetRkZoHOmBFjP9+WhBk6ru0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "key-condition-expressions-for-the-query-operation-in-dynamodb": "0624021e634d0be473627f17abdb58c342eb99547cac7601b911fd6454a8bc91",
+      "Query.KeyConditionExpressions-example": "49f6d8c655e84d4a635643fd705112d2f98268f77e3abe4645770a54939b1652"
+    }
+  },
+  "dynamodb-query-pagination": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.md",
+    "fetchedAt": "2026-12-26T07:50:21.182Z",
+    "etag": "\"MXdwOVSsxFf6IF3/U6o2pZk/Lcc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "paginating-table-query-results-in-dynamodb": "414495f2c16ff338fe125189cf418e21e9cc77c9fe9f831f7be5c1c9861e60a8"
+    }
+  },
+  "dynamodb-read-write-operations": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.md",
+    "fetchedAt": "2026-12-26T08:17:02.967Z",
+    "etag": "\"fsLlihYrklm35zZmfZgUKNURe9Q=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "dynamodb-read-and-write-operations": "7659d85b25772c923ddabbd74d1e3210770fb7465c8ce53be3427f3d81c0e0f7",
+      "read-operation-consumption": "c7c2e1c4156de55c77fef91332b8d91f0e664d18bb20fe82d5d8fe8e41080ae8",
+      "write-operation-consumption": "3147cf6f199d0469b0c3c14f2d3bef0380b42aad615cb98ee042a702817c7440"
+    }
+  },
+  "dynamodb-scan": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.md",
+    "fetchedAt": "2026-12-26T07:50:22.129Z",
+    "etag": "\"hCEXzTHIK1bpMpKobRllP1PhGes=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "scanning-tables-in-dynamodb": "318e67dfe493e1b82f2de45062d768dab4948dfe6c67b9de9cb80d155c3e532b",
+      "Scan.FilterExpression": "bf48643cb12730ac107c2cac84cc9753cea122835f4ecef116c7abc1fe5d0f63",
+      "Scan.Limit": "bfa91a693e6ce4629acb78963fa623c59bf02f3dca567aa1192f716a99904f54",
+      "Scan.Pagination": "111b7ded79b7236ba956b91c61b91a793c6489a364bdfdade8ab6c9781b03f88",
+      "Scan.Count": "623a344b3e4fe8ba52c76de2dd60d8a499923577a115c7ccfc3607d0c13dcedd",
+      "Scan.CapacityUnits": "a1b0c76fd367cd9d2f1e8c3e3456be399ddc4c94fe610d2374479e1d3a8c28cd",
+      "Scan.ReadConsistency": "5685aab27fce0103fe51f410144830be09521c10237a9528b51ec62a92e73717",
+      "Scan.ParallelScan": "b3ffced7434f8cd107ad91e42e48a9bfbefcfbaf73a3c77cfd62549a67b9a8fc"
+    }
+  },
+  "dynamodb-secondaryindexes": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.md",
+    "fetchedAt": "2026-12-26T07:50:24.193Z",
+    "etag": "\"uVzzA83jBYhSlFkqVRHvRbzHrmc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:55 GMT",
+    "sections": {
+      "improving-data-access-with-secondary-indexes-in-dynamodb": "e9222039d0cc9e0fc6b2a36e1d01095ce989b18ed3973c2ee20e5b52e2acb1e4"
+    }
+  },
+  "dynamodb-servicequotas": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.md",
+    "fetchedAt": "2026-12-26T07:50:40.378Z",
+    "etag": "\"gjyiNPQQ6V5GWLfmbPGkh4o8Ebw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "quotas-in-amazon-dynamodb": "dafc6a1cc66a9d7f2abd1986027e2223e02198a82a3335a0ec754f878cc77139",
+      "default-limits-throughput-capacity-modes": "fe78365d02d7e01329d25db573cf9b142d116b7ac91643d3f12019f3f0e5f471",
+      "default-limits-throughput": "59e018dd815ed66342bb00e7cd9b7f7c3507bb410f8ada5e45f4dc7c9f63e006",
+      "decreasing-increasing-throughput": "a8b4713d9ea1f5d96731d55a75cc344e1db7d0292d12e345110a6a819ff0bd72",
+      "limits-increasing-provisioned-throughput": "637e4d63e2141bee01acea3e215949f167264dd7e996853ee104042ebd852ddc",
+      "limits-decreasing-provisioned-throughput": "21324668d4a6ec20eb3999f518674668a07ad98a7621a60b445d29624e37d68d",
+      "reserved-capacity": "8b5dc76a45a7fbc680182ec15ac46320f120f3163ef81157ade5156d366005d9",
+      "limits-tables": "0d3b2b75400e2fab76bfc79574c28528faac895dcbc361996cdbc8fd55bca7cc",
+      "limits-table-size": "07b35eaf71081dc9d4511d249d9a38a0c7c65388562819c9fa22e1431496f30c",
+      "limits-tables-per-account": "11ceffa4b4a8002e6f955d08db24e50e9130765e30dc3467bebda67ec9958885",
+      "gt-limits-throughput": "0d2f178034dd340e1fc6fb9f86b52d37f9a7562a19e1885b918a422551bcbbfb",
+      "limits-secondary-indexes": "7209134277608e45d71ae792c91691b283e1172134949c0ea81dfc06999e1e85",
+      "limits-vector-indexes": "6cbd07d6650046e27ddd759bbd5f46ab7da8d9cab943ba40e0c7140ee0f8aaa5",
+      "projected-secondary-index-attributes": "bb6fecae25b86d5aa233654bc03bcc3afe1c808adb4716f6a930e805321432c7",
+      "limits-dynamodb-streams": "5b186dfc013a99dc162058f8e60ba52373abad63fad5e68617b6a181031b21cc",
+      "limits-dynamodb-streams-simultaneous": "e75f0042ffbbc1888058220132cafb2d2d3da32db768666787ad0ae5c47f44e4",
+      "limits-dynamodb-streams-max-write-capacity": "d6b64b690c370865ec2c2866578a2ddbf4bf5e4f83e7e9c6f420c4476f396100",
+      "import-limits": "2f9a4518e4590b9a94229c647124e8a18d10ab8250613b8134a4d45744c21778",
+      "limits-table-export": "910f08fcf4ee8e49a6bd04e5015c61672137d7f8a1bf5283e046c7fcc0d7bbaa",
+      "limits-bulk-put-items": "627f4423724d97b1fa883eb2966d3f43b3098f3c26ca0de0570d6841b0c2e612",
+      "limits-backup-restore": "5f974bb098b4b3da09e605c61487301ef942ee49dc469c3c95fc9b2f33cc09d5",
+      "contributor-insights-quotas": "f070f67ddf83c2cc0c2fe86adfeb3279e9e1ae273e512794dd0c2a4d80d7fe90"
+    }
+  },
+  "dynamodb-specifying-conditions": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.md",
+    "fetchedAt": "2026-12-26T08:17:04.909Z",
+    "etag": "\"WCQZV45tbE4q8a+2KOeOkvVK/Y4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:08 GMT",
+    "sections": {
+      "using-iam-policy-conditions-for-fine-grained-access-control": "f0260e69927ee6d3c1b5cc2c3197b4e0730f4f36a1129a09192c858674adc606",
+      "FGAC_DDB.Overview": "ce741d2122c27042b978b681ece7b8eef9965170097bf5482435091dc677a61d",
+      "FGAC_DDB.OverviewUseCase": "c24e78e20222810b7a20b320bfa07c0d770517e7001f60f5dbf89150094df3f4",
+      "FGAC_DDB.UnderstandingFineGrainedAccess": "4cdeb958e0990ec068a61428299bf18a8623b978132c3d892be67318ff8c1e65",
+      "FGAC_DDB.ConditionKeys": "424e3af5f73644f3a97f5dba7bcc574fa5989741266b70307b649ee76bbaa434",
+      "FGAC_DDB.EnsuringAttributeRestrictions": "7c67d6909d6459b68cfd8bc66f2daa6f4a7dd5cc442c79834af552f93c610637",
+      "FGAC_DDB.LimitingAccess": "9947668179eab83f7edce9e4eecf2adf048e1fd37d14751b3072747cfa3810cc",
+      "FGAC_DDB.Examples": "61084f2bb66db675ce695a85ae6560f192f5576a1a9cf7818f4b66fd51285658",
+      "FGAC_DDB.Examples.BasicPartitionKeyAccess": "4fa00c049937126fa19dc124d27a21b5128db2b8240b7ca259267e50dd60c0aa",
+      "json": "f08d0dcd7a9be7759d104bd5dbf44755b1b84004e102a7d791f3d1229ec4e638",
+      "FGAC_DDB.Examples.PartitionKeyValue": "0826a1dd1312b9c9068f004d256d02f30ea328605dffbec06786a0bd580f4fbb",
+      "json-2": "22e89b411b4aa314da91fac3db5f7d067e4841e9154313ed3c2df40040708f81",
+      "json-3": "12c891fad7badd3cdf0d936b0f42e47fb8105364555ebd79080153a3077d3b13",
+      "FGAC_DDB.Examples.SpecificAttributes": "a0b9d12e4f1caa4c227d9362f100a86e8ab152521b150e90c5a95377f6effa66",
+      "json-4": "05f0f9564e51d0716823a824477869bf8629a92dcb871002284195f52c2f6900",
+      "FGAC_DDB.Examples.PreventUpdates": "c4ca778ea9f39c2a61e0909247e968820a153f2c61945f4320e4b60525a2c904",
+      "json-5": "a15550545bd05f0361b3c9dd147b613ade4bfa9fb5be4316d582a1c70e7c0c76",
+      "FGAC_DDB.Examples.QueryProjectedAttributes": "772e78f92a2dc424f9bcc85e720c342c8e2539d6b2323ab198d9dc678292d3d6",
+      "json-6": "98f7e3a4dcbc7b61b7338cf6cff073e51899cfa4ebceac8cdd7a2bc1a21c9a73",
+      "json-7": "5d192197031a7471eb7671575afb35d25c0e668ffce1f287fb9f1e061f7d86f5",
+      "FGAC_DDB.Examples.AttributesAndKeyValues": "db44718e0194ae8dc71342de3fb1c8fe221dd29eada40336d26f33b632a53385",
+      "json-8": "472d251d5854d0aacff0c29a4da2c465f7960b24fa6740bdee0d9ada3fe95cc5",
+      "FGAC_DDB.Examples.DenySpecificAttributes": "97256d70ac9faf4e59edbde934c59b609f14e0ed73873cfe443bfbf5d6a57399",
+      "json-9": "1d79bf9bc5e0a195dc567ca08b711cbcea240b7594647de799078c7fac9d2163",
+      "FGAC_DDB.Examples.NumberAndBinaryPartitionKeys": "4d402e11e9fc1806607d2b9f2fc5f25ee1022d17a5bbea6f8709a083a77316b7",
+      "w2aac37c21c15c11": "7c224b623d04878341d00e810cde81ab2dc5b230bb48ea58ef149f82707a9eeb"
+    }
+  },
+  "dynamodb-streams": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.md",
+    "fetchedAt": "2026-12-26T07:50:36.076Z",
+    "etag": "\"yD9byyAtfE6RHTNswf/5LS9difk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:02 GMT",
+    "sections": {
+      "change-data-capture-for-dynamodb-streams": "bac6b0fb97f95e97358d6de3100351f8cb932ad942128af527d13651dcd1ea3e",
+      "Streams.Endpoints": "f6f2d86fa4ed44ebeddd4af51de3b541f50f2f045506309f2aa4cc218af49873",
+      "Streams.Enabling": "0b7f87a763dfe4fc57c9610007cd9ff779371b687b89ed4648e114175424f246",
+      "Streams.Processing": "72421ed52bb79a583660ca1653fe8f2b79a1ee1080ec996d5ebb0a2e4a8898b5",
+      "Streams.ShardDiscovery": "68783fd4fdd9ac5dd40b9275bbade46a107e0546e92068f571a44df638144ebe",
+      "Streams.DataRetention": "4f2dad94f865dd15a8b212b3f8887e77d1f8f52e5ecb1917411a267cc3ca673c"
+    }
+  },
+  "dynamodb-streams-lambda": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.md",
+    "fetchedAt": "2026-12-26T07:50:37.191Z",
+    "etag": "\"D15uz2sIeUvKhcJ2XFpJdtcUPWw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:07 GMT",
+    "sections": {
+      "dynamodb-streams-and-aws-lambda-triggers": "e4fb782e2eb8565add29ea6275e99d076f589ca4e51a2cf91bae5c83cd66fc3f"
+    }
+  },
+  "dynamodb-time-to-live-ttl-streams": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.md",
+    "fetchedAt": "2026-12-26T07:50:35.196Z",
+    "etag": "\"JYDVK6FoCbMdYteR5TTjnpcrTM4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:04 GMT",
+    "sections": {
+      "dynamodb-streams-and-time-to-live": "c25923be0dc02aad5d41b19a1c1a2dfcb116497ac1f173d9ead6ad3206f566d9",
+      "streams-archive-ttl-deleted-items": "f454a518c12e16bc428f7242f3085c24eb1a0c28f21f5c780de9ed4f84d7b124",
+      "ttl-event-filter-pattern": "6a191e455d1bd2f09aa93c00a145e6e86593c1fb541fd11bb093dd9d21499b42",
+      "create-event-source-mapping": "35ce26148fed0c09ae66d400b386db7e6aa54e7fe3a0588e38b6bcf975f78ba4",
+      "aws-cli": "eaf88709951798288aeadc9933503ca5d2dba688405eceba07a08288e598b61b",
+      "java": "d6e71131d38f81b9bde3c283e26176fdf37450dadd31d8ad4b7ec0c75118cbb1",
+      "node": "378d6c2f7c5abdfb536208a46f5a3c4bb89b2e2dca34a38d620d65bc12e02f65",
+      "python": "a9e72453bd340dd7708e589967d88618091808506bb4c1631ccd48c73c29bf5f",
+      "json": "7d1e58b58bc5327854e27721ccacea3f25d4c05fff42d77503225409b9e9b74f"
+    }
+  },
+  "dynamodb-transaction-apis": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.md",
+    "fetchedAt": "2026-12-26T07:50:33.137Z",
+    "etag": "\"abNxGzyzwXrgDa1hvxh1wed6KLo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:07 GMT",
+    "sections": {
+      "amazon-dynamodb-transactions-how-it-works": "5ec0b394fc6d8a91e309d4bc68406db354f205cd2f4f1da8627cf8b1e01df5a9",
+      "transaction-apis-txwriteitems": "d8d55cb280af4a8b8bef45edce29dd52e200beaa4a62bcc87452db77f0f0476c",
+      "transaction-apis-txwriteitems-idempotency": "b4f4c225f32db23cf3e24758e1c494b73fe42b5a18904a2804961b57a917087c",
+      "transaction-apis-txwriteitems-errors": "611dd68c5664dd4980499846383e24e2d0e7b7a2d09b84504c1701a01e366e6c",
+      "transaction-apis-txgetitems": "24673c0bc4528c3a77504d28692f52b2a736a37f57f8aba0c7c31e263367df8a",
+      "transaction-apis-txgetitems-errors": "5ff7816f785e9de8ffb8002a62dc1b25cfd0a199ffb406ec7e2a1860f0093423",
+      "transaction-isolation": "7bd25e519efd0f9a092858b31402f6e07d9ccebdc1cb8fc0953e3e55bdcb7d6f",
+      "transaction-isolation-serializable": "0c09950827d7bda49f9b430fdca55bc1ab83d595a55de84057c07b8421d4d18f",
+      "transaction-isolation-read-committed": "1f37b8c665261ab0660a4b37413aea36ced4cd4d588daf964a03e1d5d5dd84b7",
+      "transaction-isolation-table": "f0b933c1f7ecac6d620b5df72ce3c30e8563b69b1751596d3b4cb98ee6341535",
+      "transaction-conflict-handling": "6971309d294eb0462267c569fabdb3c2f68b8788be30cb08e45ec129493ec78c",
+      "transaction-apis-dax": "a0a6b46895cabb12667a07382edf9d451b2c4351794b0bd25b94bb87359a6a0e",
+      "transaction-capacity-handling": "0de6136f889b5a4bcd202541b0def0770893138b92623e06a58f5abdafa74c37",
+      "transaction-best-practices": "4251ad79c8c792602df885b0c1d6565406984381bdf306009ab05b4f5032248e",
+      "transaction-integration": "6c23ab93ae80ffcb323582d606c9267fef64fcafbaed2e48363a7728d360da61",
+      "transaction-vs-library": "666b22424cdea78603f8dc2e7fcde7159cdcc058cf9b76c71a4c999fa2b886d3"
+    }
+  },
+  "dynamodb-troubleshootingthrottling": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.md",
+    "fetchedAt": "2026-12-26T07:50:42.203Z",
+    "etag": "\"ULF69oUUv4uoBlwrD1CcElUrk8I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "troubleshooting-throttling-in-amazon-dynamodb": "ba3415f9a1ff376a2dba54774e393b4bf8bdec26df051ed43618d68936ee576f"
+    }
+  },
+  "dynamodb-ttl": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.md",
+    "fetchedAt": "2026-12-26T07:50:34.197Z",
+    "etag": "\"UjFYNJ04mG5lMbJnOBM+W1l6308=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "using-time-to-live-ttl-in-dynamodb": "c1d82d9570fe0f25446f37d31c9c255651ebf7e34564bd911e9e7520aac378e5"
+    }
+  },
+  "dynamodb-workingwithitems": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.md",
+    "fetchedAt": "2026-12-26T07:50:31.185Z",
+    "etag": "\"QvDaGAAm/z+LmvR6NO9G6hUIIT0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "working-with-items-and-attributes-in-dynamodb": "99018a7b73e1d6e488bdadca6030927e18117483d9d66d0ecaf351aa28a7a1ed",
+      "WorkingWithItems.ReadingData": "e024c4bd627530942fdfb2288fc420976382af129be0c7478f5d12b0b79d367e",
+      "WorkingWithItems.WritingData": "0226e5cbfff7cc3426c1ed21982bca03a8f99564d2df6f9fde9cbbf0e2e416ba",
+      "WorkingWithItems.WritingData.PutItem": "d9a3ef75cc1a931a59c19ded91dba2b2b73e82e06e85168fa651293acdbccca0",
+      "WorkingWithItems.WritingData.UpdateItem": "54b16ce5a8bdddf2640caff884c50f15df34b021d420a04cfaee42072b86ae3e",
+      "WorkingWithItems.WritingData.DeleteItem": "39b2181481c942b92e8431634782c55438ef98ed0046fcd90e587aa4a273bb8a",
+      "WorkingWithItems.ReturnValues": "2e248f20aa38c6bede95a1bca286165190e02c9f52dbed91d55f3198fcf61055",
+      "WorkingWithItems.ReturnValues.PutItem": "d343cdeaf0957d78fd8dd2dfa5ceacc391cd264d1cbaee6159548ccb49cb4926",
+      "WorkingWithItems.ReturnValues.UpdateItem": "a625368809207578573e1967702c79b5daeaae2ca5964ce0980d64bd1a76167d",
+      "WorkingWithItems.ReturnValues.DeleteItem": "d203b3f322a279bdd08de206c974cd6aa8df85a11c0e1e7a590f77fc9e0c45d4",
+      "WorkingWithItems.BatchOperations": "55e135df9fe8fb5654a431653e83e25ea0f6048791697aca7d03f97c5789826f",
+      "WorkingWithItems.BatchOperations.BatchGetItem": "2385b2fd286696efe3eeb35f4b0ceb73a7fe0bc02748854b2317d6853c222a1f",
+      "WorkingWithItems.BatchOperations.BatchWriteItem": "9ba741cfd5ef2fdca57958a42bf2362829c6a30a947efc88d615afc5b699b193",
+      "WorkingWithItems.AtomicCounters": "f95344b80d592a63b6a9798b7964890c6c3e803895614afae1ff285d54a208c9",
+      "WorkingWithItems.ConditionalUpdate": "fb4d863ab215d56bc9ee62107bd5d94232f97d8d85bb08d12aaa601740773ac2",
+      "WorkingWithItems.ConditionalWrites.Idempotence": "99228543373b14b88792793789f42a6b8949f11529f0b8c1c32034a22e4998fa",
+      "WorkingWithItems.ConditionalWrites.ReturnValuesOnConditionCheckFailure": "a068e49a4fa84da1bbe566739358190fdcc409c96db816be86c9c96992177295",
+      "WorkingWithItems.ConditionalWrites.ReturnConsumedCapacity": "eae066c8ad009214a2cd1c120f9c4485e74ff57daf225a536093cbefda1f8f76"
     }
   },
   "iam-policy-evaluation-deny-allow": {
@@ -68,6 +1038,17 @@
       "concurrency-test-2": "28f866adbbb006ce3c72b5027de247dd267fe191c522e80968e6751bd56af0ba",
       "concurrency-test-2-answer": "660163c31fe2009064fa257fabac0f3b1ec946f0e8152d7db6d5d52aae19559f",
       "concurrency-quotas": "97ea588f2d9020d300ce54d4680dd2453f5c373668e9af78716a9c653b2117d4"
+    }
+  },
+  "lambda-configuration-aliases": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.md",
+    "fetchedAt": "2026-12-26T07:49:40.139Z",
+    "etag": "\"ACvAa9z79Zc36W4/nAoEa+zt2ic=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "create-an-alias-for-a-lambda-event-function": "c85ca066a468fd0b29ef8141fa354905de3ffe46947ec213c7383abf1f3c21ce",
+      "console": "227ab7b35769dd78ad3464a6707e582f020c77da299c723dad6692e7bd29575a",
+      "aws-cli": "4f0bfe3787fe34a4e15614ab6606aba4850ffae13b3219e4c9b0253955439c5d"
     }
   },
   "lambda-configuration-envvars": {
@@ -134,6 +1115,33 @@
       "configuration-timeout-sam": "bb81397b4cec36bd61c2e5a51f6918938171efae4392ea5890862ba9547b1cfe"
     }
   },
+  "lambda-configuration-versions": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.md",
+    "fetchedAt": "2026-12-26T07:49:39.145Z",
+    "etag": "\"7bf3fJgdCmJLmfZ9jVL1RHSW914=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "manage-lambda-event-function-versions": "7dc3a8a17679d8676be78e2f3b68fbd633c24c6d34f02da08f7e49f3ab7b4814",
+      "configuration-versions-config": "7c7fe3b4d38c42a4ced69db5c403cf204d4f2f5e5c9fcd5a1f4bb31638dd4bbc",
+      "versioning-versions-using": "7e8db16c873f805d852d06ba48a72dea56512bd05c1343cd8444608a58f944cf",
+      "versioning-permissions": "7cab3077c27112729455250e29d5c810d389b6693460d8518f768a627dd0c72a"
+    }
+  },
+  "lambda-configuring-alias-routing": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.md",
+    "fetchedAt": "2026-12-26T07:49:41.149Z",
+    "etag": "\"2+gmLMX7WxFw2pEHylFwAlQSCVg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:18 GMT",
+    "sections": {
+      "implement-lambda-canary-deployments-using-a-weighted-alias": "b23451a161df33a2c3d6b1e2c0968cb36853970e318b7783094ad0b90c05a124",
+      "create-weighted-alias": "a5991ea75eb249cb0feeca0458d425bd9839f05062bebd1c71ab0b4df77e223d",
+      "console": "aa9be7959c6171cf0ac4740d873cfb78df4055f8f5f5f299f9f2c900dbd89009",
+      "aws-cli": "116b7b4327bf31bccc81dbd839f744fff9b0c67c49e343c22bb3fa9160fa339c",
+      "determining-routing-version": "dc5fd9aaa051f6976c21c007f620f02b5a04eaa30cb07bcc0dc298a0f7c00b7a",
+      "lambda-rolling-deployments": "5f1eb24fd220cfcd32bfa7ab977040dacf8fc4898efe4603a99d167747e5f504",
+      "sam-template": "b8b05a9e07a2589b1677c1a4686bfa146aa710090c7670a84283142f8dcb4fe9"
+    }
+  },
   "lambda-ephemeral-storage": {
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.md",
     "fetchedAt": "2026-12-25T22:26:11.760Z",
@@ -189,6 +1197,144 @@
       "running-code-with-lambda": "6ee09d921c7fb19592ef08532796c173b1ee1da22a7f93439e75cfead844eb30",
       "concepts-progmodel-overview": "a99495994911932cc76b0271776860bf69029899bd801a5dd2558781cc8e1440",
       "concepts-exec-env-overview": "642335c142bf1e2fb93ed78f8c38479ed2480a242612b4c66b7a863920a94311"
+    }
+  },
+  "lambda-invocation-async": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.md",
+    "fetchedAt": "2026-12-26T07:49:18.307Z",
+    "etag": "\"7UzCiA3bmMebOJRoX5GYlrJETrM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "invoking-a-lambda-event-function-asynchronously": "400120f644f29ffd9f44186c31bb6a4559bb6457eb08db7412181a92d250f429"
+    }
+  },
+  "lambda-invocation-async-configuring": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.md",
+    "fetchedAt": "2026-12-26T07:49:19.130Z",
+    "etag": "\"GnfS8jyvHjyrzvSDf1MqRjBwoMM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "configuring-error-handling-settings-for-lambda-asynchronous-invocations": "efa9512464814f91c114430a5cc13b61fc5732d9dadbccde08a36b2ac6747db9",
+      "console": "ec08a4aa24546bc0c2ac08986c0f9c7eab0268cd51bdf544ac4dd582cee0ec5f",
+      "aws-cli": "2ca473a99de8d5f34c52ba3e0450309bdf8c599e2aabb2bdd51f080c844f4fef"
+    }
+  },
+  "lambda-invocation-async-error-handling": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.md",
+    "fetchedAt": "2026-12-26T07:49:20.123Z",
+    "etag": "\"hCXDrkRp5pbvbvoluom624nT9do=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "how-lambda-handles-errors-and-retries-with-asynchronous-invocation": "af54e552c37aec4f254a119fcb3d08eaf1ce8b8b0df37eb982baa98af8e369ac"
+    }
+  },
+  "lambda-invocation-async-retain-records": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.md",
+    "fetchedAt": "2026-12-26T07:49:21.139Z",
+    "etag": "\"q4ejpHXdaB7xMacVhKaSCRa+zVw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "capturing-records-of-lambda-asynchronous-invocations": "c108884d0b51d1a20e852e2c8f4c63d8176bb2eed92f54c552bf6192b5518cea",
+      "invocation-async-destinations": "4405e920d13a19061f418a1ed344eb81a61b18fcff7281bbafbd5775af6734e5",
+      "console": "03edcf72f3794f63331963596e47141ffad7b0e8b3ff95872451102a858fa9f8",
+      "aws-cli": "81c95bb5c11473cdc50aabc0ab2a86bfaeb1fe9a56714d27060820a84fe13cd7",
+      "s3-destination-security": "e45add25a727ffd29d31c96ad0a034ca60879150af0796c4c7a039f0e28c9cfc",
+      "console-2": "6b07f74f5059f3067800d53f1e6ff42b2945d041f5d8f0486f16a86a1e7a2da7",
+      "aws-cli-2": "83831081cfed386af4771811021e58f21485678acf35c3ba61fff8356a6fc59e",
+      "destination-example-record": "bef4cea0d0b598504457c58f7e1ec8d2c1da4feb2bd7eb70e77ef2387c53e932",
+      "destinations-tracing": "e67ca6c43c7a731da3449c138c02539dfb5d7719ce7e30a72d17971190af33bd",
+      "invocation-dlq": "23f844d51548ea0f697ae7fb73608b3b307974f618d633f5c1939b1589da5e17",
+      "console-3": "6066b924f39724dd4483a408d79a6cd9e59088bcf72d62e2e4d64f8d6f3ffbc1",
+      "aws-cli-3": "e4b1f614caa29944f106cef9a3545c373cc1dc3c3cdd35937048bc98460a43f4"
+    }
+  },
+  "lambda-invocation-eventfiltering": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.md",
+    "fetchedAt": "2026-12-26T07:49:24.139Z",
+    "etag": "\"Mav5dGZkYiQydfh50XVlowV1WRo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:20 GMT",
+    "sections": {
+      "control-which-events-lambda-sends-to-your-event-function": "d83e6368365b775a710e589f942a089bb92662beadb26d818b1ad219373bb9da",
+      "filtering-basics": "6e48a236229b06ac5874118331b93af26df67ce263c0f76b357cf9ba42a26219",
+      "filtering-criteria-not-met": "e92eaba9635132cc536d77bf49db09573295a27db37533e4d7dd936c5590eb43",
+      "filtering-syntax": "48fd1f28647ba64452ce9b7b594efdb0bc0ddbe7c2cbaa85a7d31470ad2e1016",
+      "filtering-console": "308a9fc0b970a2edaac57f41123ceedbb3cff61bfb8b7ca58594e00bf2b7517f",
+      "filtering-cli": "62455b4457c747fc2b14babde45013606876012a70652b0fe1937c4ec8476c58",
+      "filtering-sam": "39af41734077f63811a5309947fb6db7266fd306c6220921367677d977d5fa03",
+      "filter-criteria-encryption": "c0a23e78214c6264d5193f86a9c356a4cc7329a457f6604b6b174a6402b15f41",
+      "json": "8e24cbefc9cd5c65f7ea6f5b3ad9c731aa7f18e09306dfe15f5a6cc983f32a3e",
+      "filter-criteria-encryption-cloudtrail": "833f09254e3293225a8f51f0773576f69719ae0fb7c7349fed83c6dd50c60b47",
+      "filtering-by-service": "cd1db2252d803da5a8fa7f703bcacbf63f29d2e4c7786841c1d8b8ee0e424350"
+    }
+  },
+  "lambda-invocation-eventsourcemapping": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.md",
+    "fetchedAt": "2026-12-26T07:49:23.132Z",
+    "etag": "\"5Ni+fDguQWqUN6KmqRT+yj9e1yg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "how-lambda-processes-records-from-stream-and-queue-based-event-sources": "a4bd14d03663839b2ea1cd09a2516329489a6df92b79041de1e100fcbc47f045",
+      "eventsourcemapping-trigger-difference": "b5232d37ea53ace1ad0771cf6b03805d70f8f99e31111d5f01b2a9dc4cf63ba3",
+      "invocation-eventsourcemapping-batching": "e3846d4b9a5b68646f3189661f5ccd3828050d4d644da6089e824fcf546d3900",
+      "invocation-eventsourcemapping-provisioned-mode": "1e0a892d1fbbb4068777c58770a2b007b3cbe316c5a4d7260d44332112859f9a",
+      "event-source-mapping-api": "47ce09235b9802f2662933ae56e22169887301887f23e8c77072efc51c69b361"
+    }
+  },
+  "lambda-invocation-recursion": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.md",
+    "fetchedAt": "2026-12-26T07:49:25.141Z",
+    "etag": "\"qyTLYer0ei67ykGFr+2UMcksFOM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "use-lambda-recursive-loop-detection-to-prevent-infinite-loops": "184b58f45847960544576276511bace314bdc450bec069f938914f3049966adb",
+      "invocation-recursion-concepts": "ca03801331e56d174ad59e340c64df7c5e3f92cf726a2d3b1d9d78dfd2c27aa4",
+      "invocation-recursion-supported": "ded35a317efcaeb38905a258c1d0ff1142bc21a389b22b71f10bdd07f52e3d10",
+      "invocation-recursion-supportedservices": "655ddd77e6e9a2f12af1519204cfa69d638f4ec16050c07a2a942680135a0da7",
+      "invocation-recursion-supportedsdks": "f2132454a90c6f1d74169223159f84bc9081a85fa08775db42082fa5688bbda4",
+      "invocation-recursion-monitoring": "66be57e8a0367f256761e01cad524836626260f2ed3eacf3b9273172714d8a1f",
+      "invocation-recursion-phd": "94704d39df56df482257753f62d733832c36f7fe825217c00b262db472cc7eee",
+      "invocation-recursion-email": "3395fc2d379f74e8a7fea856d26c821012d4dbe5451096c73fa38e67eb305db7",
+      "invocation-recursion-cloudwatch": "061d3c6021cfc87ec3176c343fe976de67d687fa9f3ce359785c3d2798b78558",
+      "invocation-recursion-responding": "3c48dacbeae4fbd9cb9ac7f236f76f7f125e25e19ed28476461b9f9c757171f5",
+      "invocation-recursion-disable": "38a7f91303ef72a69f813975401a2ae4ebe4480765a0a56d5cfec92795dcb9b0",
+      "console": "e79cfbf1e1c856580e430c5793cab11b996ce5583c7c96e7bf257b37485e1fd4",
+      "aws-cli": "194e6e7d20c806288eded1a61b8ba147a0ed4004af6f429c6542785103ca0eb4",
+      "console-2": "3d86f09e4de716e07b29e66130052c9844f1484709737fcaef3d74ada4f46d89",
+      "aws-cli-2": "1eb6fc9cf940710919b3cab25269dd895a82eb64f67b97365c03ddda4d88dcbb",
+      "invocation-recursion-regions": "ca6fe8fd8bb50a9c9ae81e536235cedf396c836a3b9c3de75fc2b4cad0c31af5"
+    }
+  },
+  "lambda-invocation-retries": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.md",
+    "fetchedAt": "2026-12-26T07:49:22.134Z",
+    "etag": "\"nAYHaVQQXQP/alvQ4VS2tCKDFkk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "understanding-retry-behavior-in-lambda-event-functions": "57c8b68cea6a32889f49129c0d3c397730f114e137a12f50812f8bc69f8d4381"
+    }
+  },
+  "lambda-invocation-sync": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.md",
+    "fetchedAt": "2026-12-26T07:49:17.116Z",
+    "etag": "\"ej3NSvFUNgdXehWu7v8Bt30lzzU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "invoke-a-lambda-event-function-synchronously": "26298820075028665b117eb48f9bc3fa3b80ceeec6a9c78c36d03dca22cf555e"
+    }
+  },
+  "lambda-kinesis-on-failure-destination": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.md",
+    "fetchedAt": "2026-12-26T07:49:32.146Z",
+    "etag": "\"mPSiHdArcw9d+POU8iy/bEhyCvM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:25 GMT",
+    "sections": {
+      "retain-discarded-batch-records-for-a-kinesis-data-streams-event-source-in-lambda": "baab3833d80f959005ee2046be1f018b507d4bb57de271944be7336b41795846",
+      "kinesis-on-failure-destination-console": "60671a1ba613a861ba4ba7e8bc2859faf3aceb9bd3b5e45a8bd5b35d7de9a8da",
+      "kinesis-s3-destination-security": "e45add25a727ffd29d31c96ad0a034ca60879150af0796c4c7a039f0e28c9cfc",
+      "console": "6b07f74f5059f3067800d53f1e6ff42b2945d041f5d8f0486f16a86a1e7a2da7",
+      "aws-cli": "83831081cfed386af4771811021e58f21485678acf35c3ba61fff8356a6fc59e",
+      "kinesis-on-failure-destination-example-sns-sqs": "254b4864e75dcbc9958c2b82e3644f42f4e2be2b0d730093f3b9166a82999a8f",
+      "kinesis-on-failure-destination-example-sns-sqs-s3": "cb09a7fa65f2975750a10e27cd2791bf9c32da1ec9014c28782eca9b9b946e08"
     }
   },
   "lambda-layers": {
@@ -302,6 +1448,125 @@
       "scaling-rate": "89d8a1c4acc067ada204156284366fd4eab949996506f0bded0b96df0e2f22d7"
     }
   },
+  "lambda-services-ddb-batchfailurereporting": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.md",
+    "fetchedAt": "2026-12-26T07:49:36.143Z",
+    "etag": "\"urTscw04XFJoX5rFtQeJeQu2zxQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "configuring-partial-batch-response-with-dynamodb-and-lambda": "702bbfbccfd78280cc7c4a78384c14c6149bf7336b86fe1d54a45dc31085250d",
+      "streams-batchfailurereporting-syntax": "3fbf253114428fab19eb440175815ee4c43af9b8bb09677c28d9e55f29ad771e",
+      "streams-batchfailurereporting-conditions": "c31a76fff6590f48a4b52318171bebb126697ae22a1f2c04e462277660cd93da",
+      "streams-batchfailurereporting-bisect": "fa960fa74954bb7765a435978efb289f3286de47bdb30a455a5bd882f66262e3",
+      "net": "f80fda70ca514039587d4463048b64567f56dcdffdf2eea67e167c5b3d37b491",
+      "go": "298e91dd0145bdd280fb532e01a77384bf9823b8b85cff6acec78f0cbdc72eaf",
+      "java": "948731b698dbaf160d2f27b43ebbda7f031854cfadc3a653b9d7be0714c19ad7",
+      "javascript": "4b2c8e5da4b29fbfd5d906a2b1dc66aac6b7c5f02921e773d28df13e0383b546",
+      "php": "89f177383aed30578aae6533fefbb68190a360b71de19fcee5e677283cb864f0",
+      "python": "87d537ca69d279665c7246b42e7ae68926f54c6f9df6c599603a35ebd7bbd543",
+      "ruby": "8e17fc5b8304793be79c8e02378be879bd18c4de37f87f0bf19a54fa073bdfa7",
+      "rust": "7da6eac1c04d010ba0e6ec1e37e5765dcc15fe6107073001fa3daa462a89d134",
+      "services-ddb-batchfailurereporting-powertools": "19b7b502ac7886b833c83274ee1a3ec4e3d6478f677eb6a93ff9c06e36110f96"
+    }
+  },
+  "lambda-services-dynamodb-errors": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.md",
+    "fetchedAt": "2026-12-26T07:49:35.133Z",
+    "etag": "\"lYvwwY1PXb8ohCbbaKofPJgrLBU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "retain-discarded-records-for-a-dynamodb-event-source-in-lambda": "f4687383dac5937ccf2c1620e5253219904d109fe4ce14d19b691cf39feed0ac",
+      "dynamodb-on-failure-destination-console": "e9638fd93598957e4ce3c179f6ed79e3c96954653255eb497bb19f64b28a7acf",
+      "ddb-s3-destination-security": "e45add25a727ffd29d31c96ad0a034ca60879150af0796c4c7a039f0e28c9cfc",
+      "console": "6b07f74f5059f3067800d53f1e6ff42b2945d041f5d8f0486f16a86a1e7a2da7",
+      "aws-cli": "83831081cfed386af4771811021e58f21485678acf35c3ba61fff8356a6fc59e",
+      "kinesis-on-failure-destination-example-sns-sqs": "f048f7f0cb0aa2e7de79b85bae161744e2912eb4e90728a222fd135a51ff23c9",
+      "kinesis-on-failure-destination-example-sns-sqs-s3": "1162a5f6c54ddf2a419879ab7b6e4c6eb9e7c9d67ff65d6db654ced287992d42"
+    }
+  },
+  "lambda-services-kinesis-batchfailurereporting": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-batchfailurereporting.md",
+    "fetchedAt": "2026-12-26T07:49:31.134Z",
+    "etag": "\"wz56bu4Qw1qzJoQ7Ao7m/l2Vf0U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:20 GMT",
+    "sections": {
+      "configuring-partial-batch-response-with-kinesis-data-streams-and-lambda": "eee03460613e62993fb88bd31ecf803bfe141b7c545dd03c80ac1fea1795fe37",
+      "streams-batchfailurereporting-syntax": "3fbf253114428fab19eb440175815ee4c43af9b8bb09677c28d9e55f29ad771e",
+      "streams-batchfailurereporting-conditions": "c31a76fff6590f48a4b52318171bebb126697ae22a1f2c04e462277660cd93da",
+      "streams-batchfailurereporting-bisect": "fa960fa74954bb7765a435978efb289f3286de47bdb30a455a5bd882f66262e3",
+      "net": "73ac296eb7e22ed3860cc80042fd60980293420a5e97f20deb1f591f5d2c1988",
+      "go": "013b4639c18ec27298154d360e0b9c342ab28ea54af84496e4ac99370ab6a2fb",
+      "java": "b9733ce4933eddc965fdf532e6b56562addb53d78811ea111b326e5be786bf79",
+      "javascript": "aa49ecd17f44f641f5ba49d34ae87c5966197d3752ea32ea626f148f5466f5d8",
+      "php": "81a9cab0b749f6be7210509e197d9a5611839eabe92fb85bd034e281cdbafc7f",
+      "python": "ee7a231046e9152e39c8b026746095005e9003d7c716ccb649d757dd879550f4",
+      "ruby": "c7d42a81edfa19619bb32fc9e6dbe72ac1628ff9fb1d180a8c63b754f7df9044",
+      "rust": "96d7e08bf26482f99c14bfde7f39fbd1641f12a4279a585c3140ce35c626fada",
+      "services-kinesis-batchfailurereporting-powertools": "49aa9ebcbda624e5c8257e8dc09ec07b04e847d56e5dd6525ae3c0eae00c7010"
+    }
+  },
+  "lambda-services-kinesis-parameters": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-parameters.md",
+    "fetchedAt": "2026-12-26T07:49:33.168Z",
+    "etag": "\"fcolaReSl0NqlP3l2uSAEVE3ZV8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "lambda-parameters-for-amazon-kinesis-data-streams-event-source-mappings": "a51086e2cdc6fcd59407081bca1e5256eb60c56dee27eaf5aab9921deb204e35"
+    }
+  },
+  "lambda-services-sqs-configure": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.md",
+    "fetchedAt": "2026-12-26T07:49:29.135Z",
+    "etag": "\"SP5XHUks2KK1qFQsMz7vaGBYU0c=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "creating-and-configuring-an-amazon-sqs-event-source-mapping": "be6fccd17b770d14719301df1dd80146b46941011ab5b83b165d83c4fdd48067",
+      "events-sqs-queueconfig": "614f2def3ae52e0cdfb9ae24562bc03f9dd38778e196fc4b3344f1653c11d81b",
+      "events-sqs-permissions": "cce0bf3b53ebfb0d932abf3d971bcd510344ed0c270aaa7c6ba207d2404e0ef0",
+      "events-sqs-eventsource": "17f4ca0ed050f94a8ac0fbbb76d2de3c7ddc99fe50e0f0e834acd5774fe28397"
+    }
+  },
+  "lambda-services-sqs-errorhandling": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.md",
+    "fetchedAt": "2026-12-26T07:49:26.125Z",
+    "etag": "\"/8lekpztd/IxFopKtIQUDpwCteg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "handling-errors-for-an-sqs-event-source-in-lambda": "0d316f8438c78a0545c956a44350c6c3bc7962ad9b6cd875b73428200cbd02bb",
+      "services-sqs-backoff-strategy": "25f6b98b46c03d5e18abcf6f40845c606810c5822f38cd091b5a94cd3efca7fa",
+      "services-sqs-batchfailurereporting": "9432a99b473e9ffdc2271b98ef683005ccc2afbc658e1679834d0c441694f151",
+      "net": "b269a0e9d802c88e0b9372be535afb5c85317f7414533168297d25812a51a018",
+      "go": "83b5fe6b9e7d2ecb86168a37150d88b293b38e0b21bb7096bbcee4061c934b46",
+      "java": "c01912d4504eb36781fa16015549318792e240779829d5d6da22799752d16113",
+      "javascript": "8c3a7a0fba52a1fe04982cf897eebed526cbd184e4fbdf70ffbda826eee5ddae",
+      "php": "7c665cea24d3aaa49b582c3547ceb8b6851b66ce18c1274bcff9ce9030ebe2b2",
+      "python": "7cf66ddc81f4fcdeb656c83d733dd67fdebbfb617bf6584c17dc37f57763b946",
+      "ruby": "27a7c66ad497f64bcf993a4be646bd3f9916cc784890fba3e9f2585345315176",
+      "rust": "d9e4a65054d37d3dfa5f9f94e4032a26b8db55e21e4436ec56dbd6f43417a2af",
+      "sqs-batchfailurereporting-conditions": "5cf66577c797ec145ee00cb15ddec7dbac0307c474054866f02c043598ba6f5f",
+      "sqs-batchfailurereporting-metrics": "a5fb828d94e23d901cf15cfdde149b704b0bba556c973583b2a18c42a51a1970",
+      "services-sqs-batchfailurereporting-powertools": "b1ea94c3f392ff3ea7b14205a8f902bf18a76aea1314509454e3626f3f724bcd"
+    }
+  },
+  "lambda-services-sqs-parameters": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-parameters.md",
+    "fetchedAt": "2026-12-26T07:49:28.320Z",
+    "etag": "\"UIsOz1rS0240gvAqS6++TKXFrh8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "lambda-parameters-for-amazon-sqs-event-source-mappings": "67bd336571a8c847604cf36df0a94bb14d74260cb8c0f03c2bf732cb7599e63a"
+    }
+  },
+  "lambda-services-sqs-scaling": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.md",
+    "fetchedAt": "2026-12-26T07:49:27.124Z",
+    "etag": "\"voAXAZfxnnW6mKIekUgBz/j7Uvs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "configuring-scaling-behavior-for-sqs-event-source-mappings": "df7363b9bbfd82edd6d97eb6917373bf637a873be1873d02cfd887861a421902",
+      "events-sqs-max-concurrency": "e48266b27c5f23788c686fd9c783a986f8c5a643e94d8cd9b11f642a658eba04"
+    }
+  },
   "lambda-snapstart": {
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.md",
     "fetchedAt": "2026-12-25T22:26:18.961Z",
@@ -384,6 +1649,52 @@
       "vpc-function-internet-test-existing": "282d3a073427ff6fcafee316defe4f70ccc342c8cb65e244e25d7ae11c3a49cf",
       "node-js-2": "24bdf9979efe41c72fc14b509caf3ff642ce22ffd3e30b88dff09d5db2d8b21f",
       "python-2": "d45e102fe9186ad3a6bf1117f36ef16b1f26771b3df88f7a5bbf723b39291f78"
+    }
+  },
+  "lambda-with-ddb": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.md",
+    "fetchedAt": "2026-12-26T07:49:34.145Z",
+    "etag": "\"81oa1c5gOFtWOkRizyGeHTGCIvQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "using-aws-lambda-with-amazon-dynamodb": "cf047a714bfbc4c4234a141953e8d40c7f416813a7c528224473ebeddd20cc82",
+      "dynamodb-polling-and-batching": "b5d82d30272c8554e9109fb920c63f921e644026af64f02690fa31b03ac7fe39",
+      "dyanmo-db-stream-poll": "58f3e3a888004d6da99a8cbada5c87055a1632266207aa46e369c64bbb48827e",
+      "events-dynamodb-simultaneous-readers": "19c8f1912482d3746b237926fc36cee5b02506406bcec727db1900ee26a99bf1",
+      "events-sample-dynamodb": "056b2fc56120bc373646d8f212e37c7f4dfb6874a894b16675c7a505b26116fa"
+    }
+  },
+  "lambda-with-kinesis": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.md",
+    "fetchedAt": "2026-12-26T07:49:30.136Z",
+    "etag": "\"BuGNIOzfVtGuo6C+s68aNmj5LNg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "using-lambda-to-process-records-from-amazon-kinesis-data-streams": "4300625879a68e2ba1ba51cb2f2be62937f573722bf427be946d9000d501eff6",
+      "kinesis-polling-and-batching": "c346b31094f1877da89642e7a52bff435fb41d6731c60acf57a41848bcd27806",
+      "services-kinesis-event-example": "a555287d6bf968b8816e437eea3f2bd5db16f0aef8e85398415be354ca923381"
+    }
+  },
+  "lambda-with-s3": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.md",
+    "fetchedAt": "2026-12-26T07:49:37.155Z",
+    "etag": "\"wq0fwtSJa746CEK0eQw8ngHFpuk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "process-amazon-s3-event-notifications-with-lambda": "394ad813e3651d11571a16bc7ea7fa3d66b22ad40532fefdadd6c527bdc67e3d"
+    }
+  },
+  "lambda-with-sns": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sns.md",
+    "fetchedAt": "2026-12-26T07:49:38.155Z",
+    "etag": "\"H6INIqkjB6ErGOXY6DiYIxZdp/8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "invoking-lambda-event-functions-with-amazon-sns-notifications": "aae7f1d2dc71b60781e30969caff4709536fe4d4e67c8d71d7479970792fa2e2",
+      "services-sns-powertools-idempotency": "9b48a1324bdf833fffffa90eef257097dd5da9a8104b56e7182f579d21ad937e",
+      "sns-trigger-console": "a52a5c618240f98edd6ebb09e5527ae7f50de69b073cca9038bd96bf128eddd8",
+      "sns-trigger-manual": "5ba97c5f71247a2682272b543aa0fcf49517330b74a00bbb86dbef4f0c3df47f",
+      "sns-sample-event": "1f938285f82975851556b608e5e30cd080a45dcba3241140e241c58c4a1f75d4"
     }
   },
   "lambda-with-sqs": {

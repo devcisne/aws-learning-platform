@@ -7,12 +7,12 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Topic | Slug | Tasks | Status |
 |---|---|---|---|
 | Lambda functions | `lambda-functions` | 1.2 | done, depth approved |
-| Lambda events and errors | `lambda-events-and-errors` | 1.2 | |
-| API Gateway | `api-gateway` | 1.1, 3.1 | placeholder |
+| Lambda events and errors | `lambda-events-and-errors` | 1.2 | done |
+| API Gateway | `api-gateway` | 1.1, 3.1 | done |
 | SQS, SNS and EventBridge | `messaging-and-events` | 1.1 | |
 | SDK calls, retries and Step Functions | `resilient-applications` | 1.1 | |
 | Kinesis streaming | `streaming-data` | 1.1 | |
-| DynamoDB | `dynamodb` | 1.3 | |
+| DynamoDB | `dynamodb` | 1.3 | done |
 | S3 and data lifecycles | `s3-and-data-lifecycles` | 1.3 | |
 | Choosing databases and caches | `databases-and-caches` | 1.3 | |
 | AI services and tools | `ai-services-and-tools` | 1.1 | |

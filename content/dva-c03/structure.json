@@ -44,15 +44,113 @@
           ]
         },
         {
-          "slug": "api-gateway",
-          "title": "API Gateway",
-          "description": "Exposing Lambda functions through API Gateway.",
+          "slug": "lambda-events-and-errors",
+          "title": "Lambda events and errors",
+          "description": "How events reach a function, what happens when it fails, how queues and streams are consumed, and how to release new code safely.",
           "lessons": [
             {
+              "slug": "lambda-sync-and-async-invocation",
+              "title": "Synchronous and asynchronous invocation",
+              "summary": "Who handles an error, asynchronous retries and event age, destinations and dead-letter queues.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+            },
+            {
+              "slug": "lambda-sqs-event-sources",
+              "title": "Consuming SQS queues",
+              "summary": "Event source mappings, batching, visibility timeout, partial batch responses, scaling and FIFO queues.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+            },
+            {
+              "slug": "lambda-stream-processing",
+              "title": "Kinesis and DynamoDB streams",
+              "summary": "Shards and ordering, parallelization, poison records, bisecting, failure destinations and checkpoints.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.html"
+            },
+            {
+              "slug": "lambda-triggers-filtering-recursion",
+              "title": "S3 and SNS triggers, filtering and loops",
+              "summary": "Push triggers and their permissions, event filtering on mappings, and recursive loop detection.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+            },
+            {
+              "slug": "lambda-versions-and-aliases",
+              "title": "Versions, aliases and weighted routing",
+              "summary": "Immutable versions, aliases as stable addresses, canary releases and rollback.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html"
+            }
+          ]
+        },
+        {
+          "slug": "api-gateway",
+          "title": "API Gateway",
+          "description": "Choosing and securing an API, connecting it to a backend, releasing it in stages, and controlling its traffic.",
+          "lessons": [
+            {
+              "slug": "apigateway-choosing-and-reaching-an-api",
+              "title": "Choosing an API and reaching it",
+              "summary": "REST versus HTTP APIs, edge-optimized, Regional and private endpoints, and CORS.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+            },
+            {
               "slug": "http-api-lambda-proxy",
-              "title": "HTTP API Lambda proxy flow",
-              "summary": "Map request/response payloads between API Gateway and Lambda.",
-              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html"
+              "title": "Integrations and the Lambda proxy contract",
+              "summary": "Integration types, the proxy event and response, custom and mock integrations, and asynchronous invocation.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+            },
+            {
+              "slug": "apigateway-authorizers-validation-and-errors",
+              "title": "Authorizers, validation and errors",
+              "summary": "Lambda and JWT authorizers, request validation, mapping templates, error mapping and gateway responses.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+            },
+            {
+              "slug": "apigateway-stages-releases-and-monitoring",
+              "title": "Stages, releases and monitoring",
+              "summary": "Deployments, stage variables, canary releases, CloudWatch metrics and logs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.html"
+            },
+            {
+              "slug": "apigateway-throttling-usage-plans-and-caching",
+              "title": "Throttling, usage plans and caching",
+              "summary": "The token bucket, throttle layers, API keys and quotas, cache keys and invalidation.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+            }
+          ]
+        },
+        {
+          "slug": "dynamodb",
+          "title": "DynamoDB",
+          "description": "Modeling keys, sizing throughput, querying with indexes, writing safely under concurrency, and using streams, TTL and DAX.",
+          "lessons": [
+            {
+              "slug": "dynamodb-data-model-and-keys",
+              "title": "Data model and partition keys",
+              "summary": "Items and keys, how partitions work, hot keys and write sharding, and read consistency.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html"
+            },
+            {
+              "slug": "dynamodb-capacity-and-throughput",
+              "title": "Capacity modes and throughput",
+              "summary": "On-demand and provisioned mode, read and write unit arithmetic, scaling, burst and adaptive capacity.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+            },
+            {
+              "slug": "dynamodb-query-scan-and-indexes",
+              "title": "Query, Scan and secondary indexes",
+              "summary": "Key conditions, filters and pagination, parallel scans, and local versus global secondary indexes.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html"
+            },
+            {
+              "slug": "dynamodb-writes-conditions-and-transactions",
+              "title": "Conditional writes and transactions",
+              "summary": "Condition expressions, atomic counters, optimistic locking, idempotent retries and transactions.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html"
+            },
+            {
+              "slug": "dynamodb-streams-ttl-dax-and-throttling",
+              "title": "Streams, TTL, DAX and throttling",
+              "summary": "Change streams, expiring items, caching with DAX and its consistency gaps, and diagnosing throttling.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html"
             }
           ]
         }

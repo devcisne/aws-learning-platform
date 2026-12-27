@@ -123,5 +123,470 @@
     "id": "lambda-vpc-endpoints",
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-endpoints.md",
     "title": "Connecting VPC interface endpoints for Lambda"
+  },
+  {
+    "id": "lambda-invocation-sync",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.md",
+    "title": "Synchronous invocation"
+  },
+  {
+    "id": "lambda-invocation-async",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.md",
+    "title": "Asynchronous invocation"
+  },
+  {
+    "id": "lambda-invocation-async-configuring",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.md",
+    "title": "Configuration"
+  },
+  {
+    "id": "lambda-invocation-async-error-handling",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.md",
+    "title": "Error handling"
+  },
+  {
+    "id": "lambda-invocation-async-retain-records",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.md",
+    "title": "Retaining records"
+  },
+  {
+    "id": "lambda-invocation-retries",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.md",
+    "title": "Retries"
+  },
+  {
+    "id": "lambda-invocation-eventsourcemapping",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventsourcemapping.md",
+    "title": "Event source mappings"
+  },
+  {
+    "id": "lambda-invocation-eventfiltering",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.md",
+    "title": "Event filtering"
+  },
+  {
+    "id": "lambda-invocation-recursion",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.md",
+    "title": "Recursive loop detection"
+  },
+  {
+    "id": "lambda-services-sqs-errorhandling",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.md",
+    "title": "Error handling"
+  },
+  {
+    "id": "lambda-services-sqs-scaling",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.md",
+    "title": "Scaling behavior"
+  },
+  {
+    "id": "lambda-services-sqs-parameters",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-parameters.md",
+    "title": "Parameters"
+  },
+  {
+    "id": "lambda-services-sqs-configure",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.md",
+    "title": "Create mapping"
+  },
+  {
+    "id": "lambda-with-kinesis",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis.md",
+    "title": "Kinesis Data Streams"
+  },
+  {
+    "id": "lambda-services-kinesis-batchfailurereporting",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-batchfailurereporting.md",
+    "title": "Batch item failures"
+  },
+  {
+    "id": "lambda-kinesis-on-failure-destination",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.md",
+    "title": "Error handling"
+  },
+  {
+    "id": "lambda-services-kinesis-parameters",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-parameters.md",
+    "title": "Parameters"
+  },
+  {
+    "id": "lambda-with-ddb",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.md",
+    "title": "DynamoDB"
+  },
+  {
+    "id": "lambda-services-dynamodb-errors",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.md",
+    "title": "Error handling"
+  },
+  {
+    "id": "lambda-services-ddb-batchfailurereporting",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.md",
+    "title": "Batch item failures"
+  },
+  {
+    "id": "lambda-with-s3",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.md",
+    "title": "S3"
+  },
+  {
+    "id": "lambda-with-sns",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sns.md",
+    "title": "SNS"
+  },
+  {
+    "id": "lambda-configuration-versions",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.md",
+    "title": "Versions"
+  },
+  {
+    "id": "lambda-configuration-aliases",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.md",
+    "title": "Aliases"
+  },
+  {
+    "id": "lambda-configuring-alias-routing",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.md",
+    "title": "Weighted aliases"
+  },
+  {
+    "id": "apigateway-http-api-vs-rest",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.md",
+    "title": "Choose between REST APIs and HTTP APIs"
+  },
+  {
+    "id": "apigateway-api-gateway-api-endpoint-types",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.md",
+    "title": "API Gateway endpoint types"
+  },
+  {
+    "id": "apigateway-api-gateway-api-integration-types",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.md",
+    "title": "Choose an API integration type"
+  },
+  {
+    "id": "apigateway-set-up-lambda-integrations",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integrations.md",
+    "title": "Lambda integration"
+  },
+  {
+    "id": "apigateway-set-up-lambda-custom-integrations",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-custom-integrations.md",
+    "title": "Set up Lambda custom integrations"
+  },
+  {
+    "id": "apigateway-set-up-lambda-integration-async",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integration-async.md",
+    "title": "Set up asynchronous invocation of the backend Lambda function"
+  },
+  {
+    "id": "apigateway-handle-errors-in-lambda-integration",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/handle-errors-in-lambda-integration.md",
+    "title": "Handle Lambda errors in API Gateway"
+  },
+  {
+    "id": "apigateway-how-to-mock-integration",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.md",
+    "title": "Mock integration"
+  },
+  {
+    "id": "apigateway-models-mappings",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.md",
+    "title": "Mapping template transformations"
+  },
+  {
+    "id": "apigateway-rest-api-parameter-mapping",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-parameter-mapping.md",
+    "title": "Parameter mapping"
+  },
+  {
+    "id": "apigateway-api-gateway-method-request-validation",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.md",
+    "title": "Request validation"
+  },
+  {
+    "id": "apigateway-how-to-deploy-api",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.md",
+    "title": "Deploy REST APIs"
+  },
+  {
+    "id": "apigateway-set-up-stages",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-stages.md",
+    "title": "Set up a stage"
+  },
+  {
+    "id": "apigateway-stage-variables",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.md",
+    "title": "Use stage variables"
+  },
+  {
+    "id": "apigateway-canary-release",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.md",
+    "title": "Set up a canary release deployment"
+  },
+  {
+    "id": "apigateway-api-gateway-caching",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.md",
+    "title": "Cache settings"
+  },
+  {
+    "id": "apigateway-api-gateway-request-throttling",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.md",
+    "title": "Throttling"
+  },
+  {
+    "id": "apigateway-api-gateway-api-usage-plans",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.md",
+    "title": "Usage plans"
+  },
+  {
+    "id": "apigateway-api-gateway-execution-service-limits-table",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.md",
+    "title": "REST API quotas"
+  },
+  {
+    "id": "apigateway-limits",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.md",
+    "title": "Quotas and important notes"
+  },
+  {
+    "id": "apigateway-how-to-cors",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.md",
+    "title": "CORS"
+  },
+  {
+    "id": "apigateway-http-api-cors",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.md",
+    "title": "CORS"
+  },
+  {
+    "id": "apigateway-apigateway-use-lambda-authorizer",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.md",
+    "title": "Use Lambda authorizers"
+  },
+  {
+    "id": "apigateway-http-api-jwt-authorizer",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.md",
+    "title": "JWT authorizers"
+  },
+  {
+    "id": "apigateway-supported-gateway-response-types",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.md",
+    "title": "Gateway response types for API Gateway"
+  },
+  {
+    "id": "apigateway-apigateway-private-apis",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.md",
+    "title": "Private REST APIs"
+  },
+  {
+    "id": "apigateway-set-up-logging",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.md",
+    "title": "CloudWatch logs"
+  },
+  {
+    "id": "apigateway-monitoring-cloudwatch",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/monitoring-cloudwatch.md",
+    "title": "CloudWatch metrics"
+  },
+  {
+    "id": "dynamodb-howitworks-corecomponents",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.md",
+    "title": "Core components"
+  },
+  {
+    "id": "dynamodb-howitworks-partitions",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.Partitions.md",
+    "title": "Partitions and data distribution in DynamoDB"
+  },
+  {
+    "id": "dynamodb-howitworks-readconsistency",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.md",
+    "title": "DynamoDB read consistency"
+  },
+  {
+    "id": "dynamodb-capacity-mode",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.md",
+    "title": "DynamoDB throughput capacity"
+  },
+  {
+    "id": "dynamodb-provisioned-capacity-mode",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.md",
+    "title": "Provisioned capacity mode"
+  },
+  {
+    "id": "dynamodb-on-demand-capacity-mode",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.md",
+    "title": "DynamoDB on-demand capacity mode"
+  },
+  {
+    "id": "dynamodb-burst-adaptive-capacity",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.md",
+    "title": "Burst and adaptive capacity"
+  },
+  {
+    "id": "dynamodb-bp-partition-key-design",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.md",
+    "title": "Partition key design"
+  },
+  {
+    "id": "dynamodb-bp-partition-key-sharding",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.md",
+    "title": "Write sharding"
+  },
+  {
+    "id": "dynamodb-query",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.md",
+    "title": "Querying tables"
+  },
+  {
+    "id": "dynamodb-query-filterexpression",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.md",
+    "title": "Filter expressions for queries"
+  },
+  {
+    "id": "dynamodb-query-pagination",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Pagination.md",
+    "title": "Paginating query results"
+  },
+  {
+    "id": "dynamodb-scan",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.md",
+    "title": "Scanning tables"
+  },
+  {
+    "id": "dynamodb-bp-query-scan",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.md",
+    "title": "Querying and scanning"
+  },
+  {
+    "id": "dynamodb-secondaryindexes",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.md",
+    "title": "Working with secondary indexes"
+  },
+  {
+    "id": "dynamodb-gsi",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.md",
+    "title": "Global secondary indexes"
+  },
+  {
+    "id": "dynamodb-lsi",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.md",
+    "title": "Local secondary indexes"
+  },
+  {
+    "id": "dynamodb-gsi-throttling",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gsi-throttling.md",
+    "title": "GSI write throttling and back-pressure"
+  },
+  {
+    "id": "dynamodb-expressions-conditionexpressions",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.md",
+    "title": "CLI example"
+  },
+  {
+    "id": "dynamodb-expressions-updateexpressions",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.md",
+    "title": "Update expressions"
+  },
+  {
+    "id": "dynamodb-expressions-projectionexpressions",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.md",
+    "title": "Projection expressions"
+  },
+  {
+    "id": "dynamodb-workingwithitems",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.md",
+    "title": "Working with items"
+  },
+  {
+    "id": "dynamodb-bestpractices-optimisticlocking",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.md",
+    "title": "Optimistic locking"
+  },
+  {
+    "id": "dynamodb-transaction-apis",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.md",
+    "title": "How it works"
+  },
+  {
+    "id": "dynamodb-ttl",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.md",
+    "title": "Time to Live (TTL)"
+  },
+  {
+    "id": "dynamodb-time-to-live-ttl-streams",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-streams.md",
+    "title": "DynamoDB Streams and TTL"
+  },
+  {
+    "id": "dynamodb-streams",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.md",
+    "title": "Working with DynamoDB Streams"
+  },
+  {
+    "id": "dynamodb-streams-lambda",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.md",
+    "title": "DynamoDB Streams and AWS Lambda triggers"
+  },
+  {
+    "id": "dynamodb-dax-concepts",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.md",
+    "title": "How it works"
+  },
+  {
+    "id": "dynamodb-dax-consistency",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.md",
+    "title": "Consistency models"
+  },
+  {
+    "id": "dynamodb-servicequotas",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.md",
+    "title": "Quotas"
+  },
+  {
+    "id": "dynamodb-constraints",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.md",
+    "title": "Constraints"
+  },
+  {
+    "id": "dynamodb-troubleshootingthrottling",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.md",
+    "title": "Throttling"
+  },
+  {
+    "id": "dynamodb-programming-errors",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.md",
+    "title": "Error handling"
+  },
+  {
+    "id": "dynamodb-read-write-operations",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.md",
+    "title": "Read and write operations"
+  },
+  {
+    "id": "dynamodb-query-keyconditionexpressions",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.md",
+    "title": "Key condition expressions for queries"
+  },
+  {
+    "id": "dynamodb-specifying-conditions",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.md",
+    "title": "Using conditions"
+  },
+  {
+    "id": "dynamodb-bp-use-s3-too",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.md",
+    "title": "Large items"
+  },
+  {
+    "id": "apigateway-apigateway-integrate-with-cognito",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-integrate-with-cognito.md",
+    "title": "Use Amazon Cognito user pool as authorizer for a REST API"
+  },
+  {
+    "id": "apigateway-http-api-lambda-authorizer",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.md",
+    "title": "Lambda authorizers"
   }
 ]
