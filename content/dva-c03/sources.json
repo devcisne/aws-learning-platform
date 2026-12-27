@@ -1028,5 +1028,160 @@
     "id": "apigateway-rest-api-jwt-authorizer",
     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-jwt-authorizer.md",
     "title": "JWT authorizers"
+  },
+  {
+    "id": "secretsmanager-intro",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.md",
+    "title": "What is Secrets Manager?"
+  },
+  {
+    "id": "secretsmanager-whats-in-a-secret",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.md",
+    "title": "What's in a secret"
+  },
+  {
+    "id": "secretsmanager-best-practices",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.md",
+    "title": "Secrets Manager best practices"
+  },
+  {
+    "id": "secretsmanager-hardcoded-secrets",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/hardcoded.md",
+    "title": "Replace hardcoded secrets"
+  },
+  {
+    "id": "secretsmanager-managed-rotation",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.md",
+    "title": "Managed rotation"
+  },
+  {
+    "id": "secretsmanager-rotation-by-lambda",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.md",
+    "title": "Rotation by Lambda function"
+  },
+  {
+    "id": "secretsmanager-rotation-functions",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.md",
+    "title": "Lambda rotation functions"
+  },
+  {
+    "id": "secretsmanager-rotation-strategies",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.md",
+    "title": "Lambda function rotation strategies"
+  },
+  {
+    "id": "secretsmanager-rotation-schedules",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_schedule.md",
+    "title": "Rotation schedules"
+  },
+  {
+    "id": "secretsmanager-rotation-network-access",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-function-network-access.md",
+    "title": "Network access for a rotation function"
+  },
+  {
+    "id": "secretsmanager-troubleshoot-rotation",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot_rotation.md",
+    "title": "Troubleshoot rotation"
+  },
+  {
+    "id": "secretsmanager-caching-python",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-python.md",
+    "title": "Python with client-side caching"
+  },
+  {
+    "id": "secretsmanager-retrieve-in-lambda",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.md",
+    "title": "Get secrets in AWS Lambda"
+  },
+  {
+    "id": "secretsmanager-encryption",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.md",
+    "title": "Secret encryption and decryption"
+  },
+  {
+    "id": "secretsmanager-resource-policies",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.md",
+    "title": "Secrets Manager resource-based policies"
+  },
+  {
+    "id": "secretsmanager-cross-account-access",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.md",
+    "title": "Secrets Manager cross-account access"
+  },
+  {
+    "id": "secretsmanager-abac",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access-abac.md",
+    "title": "Control access to secrets using tags"
+  },
+  {
+    "id": "ssm-parameter-store",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.md",
+    "title": "Parameter Store"
+  },
+  {
+    "id": "ssm-parameter-tiers",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.md",
+    "title": "Choosing parameter tiers"
+  },
+  {
+    "id": "ssm-parameter-hierarchies",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-hierarchies.md",
+    "title": "Working with parameter hierarchies"
+  },
+  {
+    "id": "ssm-securestring-encryption",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.md",
+    "title": "KMS encryption for SecureString parameters"
+  },
+  {
+    "id": "ssm-restrict-parameter-access",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.md",
+    "title": "Restricting access to parameters and paths"
+  },
+  {
+    "id": "ssm-parameter-throughput",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.md",
+    "title": "Managing Parameter Store throughput"
+  },
+  {
+    "id": "ssm-secrets-manager-references",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.md",
+    "title": "Referencing Secrets Manager secrets from Parameter Store"
+  },
+  {
+    "id": "ssm-parameters-in-lambda",
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-integration-lambda-extensions.md",
+    "title": "Using Parameter Store parameters in Lambda functions"
+  },
+  {
+    "id": "lambda-tenant-isolation",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/tenant-isolation.md",
+    "title": "Lambda tenant isolation"
+  },
+  {
+    "id": "cloudwatch-logs-mask-sensitive-data",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.md",
+    "title": "Protect sensitive log data with masking"
+  },
+  {
+    "id": "cloudwatch-logs-data-protection-policies",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-data-protection-policies.md",
+    "title": "Understanding data protection policies"
+  },
+  {
+    "id": "cloudwatch-logs-view-unmasked-data",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-viewunmasked.md",
+    "title": "View unmasked data"
+  },
+  {
+    "id": "iam-session-tags",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.md",
+    "title": "Pass session tags"
+  },
+  {
+    "id": "s3-common-bucket-patterns",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/common-bucket-patterns.md",
+    "title": "Common bucket patterns"
   }
 ]

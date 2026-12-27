@@ -1060,5 +1060,353 @@
         "sha256": "465e1a923b74c05ef1bd4f8f5562286fed9523d4d1bf7efa9d4e669181f46b79"
       }
     ]
+  },
+  {
+    "key": "secrets-rotation-valid-credentials-during-rotation",
+    "topicSlug": "secrets-and-sensitive-data",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A highly available application reads database credentials from AWS Secrets Manager whenever it opens a connection, and a Lambda function rotates them with the single user strategy. Connections occasionally fail during rotation, and the company needs the retrieved credentials to stay valid while it runs. What should a developer do?",
+    "explanation": "The alternating users strategy keeps two database users and updates the password of the one that is not current, so an application that retrieves the secret during rotation still gets a valid set of credentials. A shorter rotation window only changes when rotation may happen; with a single user there is still a moment between the database change and the secret update. A cache returns the previously retrieved password until it refreshes, and with a single user that password stops working once the database is changed. AWSPENDING labels the version being created during rotation, and its password does not work until the database has been changed to match.",
+    "tags": [
+      "secrets-manager",
+      "rotation",
+      "high-availability"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Shorten the rotation window of the single user rotation to one hour",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Cache the secret in the application with the Secrets Manager caching library",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Switch to the alternating users rotation strategy with a superuser secret",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Have the application read the version labeled AWSPENDING during rotation",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "secretsmanager-rotation-strategies",
+        "anchor": "rotating-secrets-one-user-one-password",
+        "sha256": "fc0e7be3713e5277e4f35d0bbced38277d7e16f986c6e27828b76927200ce36c"
+      },
+      {
+        "sourceId": "secretsmanager-rotation-strategies",
+        "anchor": "rotating-secrets-two-users",
+        "sha256": "89ecc960a90bca3fa017679af14c785bcf5a4ffb8840cf69db73f71d5caae4fe"
+      },
+      {
+        "sourceId": "secretsmanager-rotation-schedules",
+        "anchor": "rotate-secrets_rotation-windows",
+        "sha256": "e29fb6cc1f6d0296ddd0db65bb971d349ab6dd3c3b44f65461a863583fc04377"
+      },
+      {
+        "sourceId": "secretsmanager-caching-python",
+        "anchor": "get-a-secrets-manager-secret-value-using-python-with-client-side-caching",
+        "sha256": "0928187593cbec0ea4822dc49e217e5daee28a82a027c92b947b3a4f6b9164db"
+      },
+      {
+        "sourceId": "secretsmanager-whats-in-a-secret",
+        "anchor": "term_version",
+        "sha256": "2f12321af2acd9b6f5cf1ca798db12179f85ae383391dad01eb39bccd5d472d2"
+      }
+    ]
+  },
+  {
+    "key": "secrets-cross-account-aws-managed-key",
+    "topicSlug": "secrets-and-sensitive-data",
+    "taskStatement": "2.2",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A Lambda function in account B must read a secret in account A that is encrypted with the aws/secretsmanager key. The secret's resource policy and the function role's identity policy already allow secretsmanager:GetSecretValue. Which additional steps are required? (Select THREE.)",
+    "explanation": "The AWS managed key aws/secretsmanager cannot be used for cross-account access, so the secret must be encrypted with a customer managed key. The key policy in account A must let the role use that key, and the role's identity policy in account B must also allow kms:Decrypt on it. The key policy of an AWS managed key is set by the service and cannot be changed. A permissions boundary only limits what a role's identity policies grant and gives no access to a key in another account.",
+    "tags": [
+      "secrets-manager",
+      "kms",
+      "cross-account"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Change the key policy of aws/secretsmanager to allow the role in account B",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Encrypt the secret in account A with a customer managed KMS key",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Allow the role to use kms:Decrypt in the key policy of the secret's KMS key",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Attach a permissions boundary that allows kms:Decrypt on the secret's KMS key",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Allow kms:Decrypt on the secret's KMS key in the role's identity policy",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "secretsmanager-cross-account-access",
+        "anchor": "access-aws-secrets-manager-secrets-from-a-different-account",
+        "sha256": "f1686a2eb7784de22b3e3ad5cbae57ea7289428a97855d1314cf369614e0dd5d"
+      },
+      {
+        "sourceId": "secretsmanager-encryption",
+        "anchor": "security-encryption-policies",
+        "sha256": "7d62e7430797ae296a21fb38ab69c6dce0e1a3bf682d0a80da4e53accc5b99e8"
+      },
+      {
+        "sourceId": "iam-permissions-boundaries",
+        "anchor": "permissions-boundaries-for-iam-entities",
+        "sha256": "bb3453836660c7bfdad8b3e5864b118d279f60e42d9a1d1bdce5971775168e9e"
+      }
+    ]
+  },
+  {
+    "key": "secrets-parameter-throttling-lambda-cache",
+    "topicSlug": "secrets-and-sensitive-data",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A Lambda function reads the same SecureString parameter from Parameter Store on every invocation, and traffic spikes now cause ThrottlingException errors. The value rarely changes. Which solution addresses the errors with the LEAST code to write and without additional Parameter Store charges?",
+    "explanation": "The AWS Parameters and Secrets Lambda Extension retrieves the value and serves it from a local cache until the TTL expires, which reduces calls to Parameter Store with only a local HTTP request in the code. Higher throughput raises the request quota but carries additional charges. The advanced tier changes storage limits and features, not request throughput, and is charged. A copy in DynamoDB needs a refresh function, a table and code to read it, which is far more to write.",
+    "tags": [
+      "parameter-store",
+      "caching",
+      "lambda"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Turn on the higher throughput setting for Parameter Store in the Region",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Convert the parameter to the advanced tier to raise its request limit",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Cache the value in a DynamoDB table that a scheduled function keeps current",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add the Parameters and Secrets Lambda Extension and read from its cache",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ssm-parameters-in-lambda",
+        "anchor": "ps-integration-lambda-extensions-how-it-works",
+        "sha256": "ed16a439e3f5726052d7cbe9471ff68a911ee257327f44a3aea04c5a8842c471"
+      },
+      {
+        "sourceId": "ssm-parameter-throughput",
+        "anchor": "w2aac19c22c12c21c15b5",
+        "sha256": "8725eaa8c435b14e782ae44c7ef325a140b1bea1ad262de51bf8b40dc874adb9"
+      },
+      {
+        "sourceId": "ssm-parameter-throughput",
+        "anchor": "parameter-store-higher-throughput",
+        "sha256": "aa3eb7d210d51a4f5c5c124be55146b471c12c9ecb5a70053ce620a6e283e0d6"
+      },
+      {
+        "sourceId": "ssm-parameter-throughput",
+        "anchor": "parameter-store-throughput-tiers",
+        "sha256": "9dbd1291dd92f93f838873589aa49cf68a6b9539726260aaf9f3411b7a495b98"
+      },
+      {
+        "sourceId": "ssm-parameter-tiers",
+        "anchor": "parameter-store-advanced-parameters-table",
+        "sha256": "3f1dd677d39a448c38f14693b25458468a4a6c2142f18e74e82da9f3a9cdc81a"
+      }
+    ]
+  },
+  {
+    "key": "secrets-securestring-path-read-still-possible",
+    "topicSlug": "secrets-and-sensitive-data",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "An application role calls GetParametersByPath on /shop, without requesting decryption, to load its plain String settings. The path also holds a SecureString password that the role must never be able to read in plaintext through any Parameter Store operation. Which approach meets both requirements?",
+    "explanation": "Retrieving a decrypted SecureString value requires kms:Decrypt on the key that encrypted it, whichever operation is used, so denying that permission on a customer managed key blocks every retrieval path while plain String values remain readable. A deny on the parameter's own ARN does not stop a GetParametersByPath call on a path above it from returning the parameter. The advanced tier changes storage limits and the form of encryption, not who may decrypt. Access policies cannot be established for the aws/ssm key.",
+    "tags": [
+      "parameter-store",
+      "kms",
+      "least-privilege"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Deny ssm:GetParameter* on the ARN of the password parameter itself",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Encrypt it with a customer managed key and deny the role kms:Decrypt on that key",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Convert it to an advanced SecureString so that it uses envelope encryption",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Encrypt it with the aws/ssm key and deny the role in the key policy of that key",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ssm-restrict-parameter-access",
+        "anchor": "restricting-access-to-specific-parameters-and-paths",
+        "sha256": "23d85987423e741145969d4fd098254ba5244068816bf12bde06cd7be79f3f33"
+      },
+      {
+        "sourceId": "ssm-securestring-encryption",
+        "anchor": "parameter-policy-kms-encryption",
+        "sha256": "9d63f33bab7d8e586f2134132a1d40f5120ca3c3f127a1eb685377fa655e12f0"
+      },
+      {
+        "sourceId": "ssm-securestring-encryption",
+        "anchor": "kms-encryption-securestring-advanced",
+        "sha256": "870c859b6f11f8640ea2ff65442437fd0ad2b344a44f2acb13faa5a41d0d2267"
+      }
+    ]
+  },
+  {
+    "key": "secrets-mask-card-numbers-in-logs",
+    "topicSlug": "secrets-and-sensitive-data",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A third-party library writes credit card numbers to a CloudWatch Logs log group. Without changing code, new events must appear masked to developers, while a fraud team must still be able to see the original values. Which solution meets these requirements?",
+    "explanation": "A data protection policy masks matching data detected at ingestion at all egress points, and only principals with logs:Unmask can view it unmasked, so that permission goes to the fraud team only. CloudWatchLogsFullAccess includes logs:Unmask, so giving it to developers would let them reveal the numbers. A subscription filter feeding a function requires new code and leaves the original log group as it was. A metric filter and alarm report occurrences but mask nothing.",
+    "tags": [
+      "cloudwatch-logs",
+      "data-masking",
+      "pii"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a data protection policy and attach CloudWatchLogsFullAccess to both teams",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a subscription filter to a function that writes redacted copies for developers",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a data protection policy and grant logs:Unmask only to the fraud team",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Add a metric filter for card numbers and alarm the fraud team on each match",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-logs-mask-sensitive-data",
+        "anchor": "help-protect-sensitive-log-data-with-masking",
+        "sha256": "f6b2f4ee72e1a15007e0b43197d499e63fd9e5b8deb5e64629a0bd175418da99"
+      },
+      {
+        "sourceId": "cloudwatch-logs-view-unmasked-data",
+        "anchor": "view-unmasked-data",
+        "sha256": "1cfbd2fc16527096ba0080cf6ac3f7877250d6d4c42c0b5f54e67520eae17bca"
+      }
+    ]
+  },
+  {
+    "key": "secrets-tenant-isolation-session-tags",
+    "topicSlug": "secrets-and-sensitive-data",
+    "taskStatement": "2.2",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A SaaS application stores all tenants' items in one DynamoDB table whose partition key is the tenant ID. A single IAM role for data access must be limited by IAM to the current tenant's items, even if application code queries the wrong key. Which actions meet this requirement? (Select TWO.)",
+    "explanation": "Passing the tenant ID as a session tag when assuming the role makes aws:PrincipalTag/tenant available to policies, and a dynamodb:LeadingKeys condition compared with that tag limits item access to the matching partition key, so one role serves all tenants. A key condition is written into the request by the application, so it selects whichever tenant ID the code supplies. Lambda tenant isolation separates execution environments, but all tenants still use the same execution role. LeadingKeys is not present in a Scan request, so a Scan reads across partitions and must not be granted this way.",
+    "tags": [
+      "multi-tenant",
+      "session-tags",
+      "dynamodb"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "Add a key condition for the current tenant ID to every Query the code makes",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Pass the tenant ID as a session tag each time the application assumes the role",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Enable Lambda tenant isolation mode and send the tenant ID with each invocation",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Restrict dynamodb:LeadingKeys in the role policy to the tenant principal tag",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Allow only dynamodb:Scan with a condition that compares the tenant principal tag",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-session-tags",
+        "anchor": "pass-session-tags-in-aws-sts",
+        "sha256": "b64ab00bd3419d09bee10fb3628fc262346a3c2cce5ebc39218637146576929d"
+      },
+      {
+        "sourceId": "dynamodb-specifying-conditions",
+        "anchor": "FGAC_DDB.ConditionKeys",
+        "sha256": "424e3af5f73644f3a97f5dba7bcc574fa5989741266b70307b649ee76bbaa434"
+      },
+      {
+        "sourceId": "dynamodb-query-keyconditionexpressions",
+        "anchor": "key-condition-expressions-for-the-query-operation-in-dynamodb",
+        "sha256": "0624021e634d0be473627f17abdb58c342eb99547cac7601b911fd6454a8bc91"
+      },
+      {
+        "sourceId": "lambda-tenant-isolation",
+        "anchor": "tenant-isolation-considerations",
+        "sha256": "cc0fb8e8181486ba9fce202f3fc22891c4a9f794d9ea11efd44a6f3c6f3e9594"
+      }
+    ]
   }
 ]

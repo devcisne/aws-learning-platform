@@ -3312,5 +3312,472 @@
       "getting-started-regional-availability": "20d74ca4f8c23b633a62b46543fa276b6ceb6956427cd7c84ca31b72b6972f03",
       "pricing-for-amazon-cognito": "a6ee2d7ea0c7b77e43a64ab85e367e23c8700629398617bee876c0e69f0c2841"
     }
+  },
+  "cloudwatch-logs-data-protection-policies": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/cloudwatch-logs-data-protection-policies.md",
+    "fetchedAt": "2026-12-27T08:04:38.152Z",
+    "etag": "\"8tuw1+8xrc+JcaTItaT6o99mAbk=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:07 GMT",
+    "sections": {
+      "understanding-data-protection-policies": "8e34be1d9e3b5a3bc754d2c2c02a61040bdf287d074a6fb4c2d457ce843d59c2",
+      "what-are-data-protection-policies": "d3a831058ca320d636bd3fd39296d46149b7674f8c5573c73b51ea090717d8da",
+      "overview-of-data-protection-policies": "3d9b559de74f88648d79f3db02fa54ab23f7d3627837ca1761457cb3a0ba258c",
+      "data-protection-policy-json-properties": "140010ef4318a7ab803fa18ef2f07e574b30fbb94322e5d097ae59e92686bf3e",
+      "policy-statement-json-properties": "3bde9037dbc06f67c6c0d2050e6d27962246dbb438f24ff8d90bffaab7b88332",
+      "statement-operation-json-properties": "05993cf1286c659e4391d6e3b01b7d0b2ced62ede5afa0e9cc3ea52266d1f701"
+    }
+  },
+  "cloudwatch-logs-mask-sensitive-data": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.md",
+    "fetchedAt": "2026-12-27T08:04:36.767Z",
+    "etag": "\"6+lR9IpXAjrBiW1HrAcGWh/L860=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:07 GMT",
+    "sections": {
+      "help-protect-sensitive-log-data-with-masking": "f6b2f4ee72e1a15007e0b43197d499e63fd9e5b8deb5e64629a0bd175418da99"
+    }
+  },
+  "cloudwatch-logs-view-unmasked-data": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-viewunmasked.md",
+    "fetchedAt": "2026-12-27T08:04:38.822Z",
+    "etag": "\"uY72mPNtYa8CPQsKfOHg0HpeIa0=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:08 GMT",
+    "sections": {
+      "view-unmasked-data": "1cfbd2fc16527096ba0080cf6ac3f7877250d6d4c42c0b5f54e67520eae17bca"
+    }
+  },
+  "iam-session-tags": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.md",
+    "fetchedAt": "2026-12-27T08:04:39.766Z",
+    "etag": "\"VevkrpsD+5wyxY/QzR368YZgKII=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:50 GMT",
+    "sections": {
+      "pass-session-tags-in-aws-sts": "b64ab00bd3419d09bee10fb3628fc262346a3c2cce5ebc39218637146576929d",
+      "id_session-tags_operations": "ac4a7b1c219da94a141d219dfbd98dd6417af307f849f5d2f325f7335320ea8b",
+      "id_session-tags_know": "49d6ad5060d9030290b341bfb5e501a45ef455e15be4306cf6b12c1cb0a9b0ea",
+      "id_session-tags_permissions-required": "c508568191e3933f3977e1e8e534834d7654d20584a2be88ba64274b6298df0b",
+      "json": "cdbe516ce1537844def99cd4eadded3f4261097d72e9ec99cd817a71b763594f",
+      "id_session-tags_adding-assume-role": "9f9d7af7c076be8e86451bb6d83c827bcf13393f260bcf3b02c3ffd7976da072",
+      "id_session-tags_adding-assume-role-saml": "906605b39dff6747d4580b8c3e19420ee75503b50e2e04401720da2d024ecd53",
+      "id_session-tags_adding-assume-role-idp": "003482448d6ecf2f860cb22af1a6e73ccc002cb60f96af200f87fc04ee596bf7",
+      "id_session-tags_adding-assume-role-idp-nested-format": "02897902e8811064783615bfff410b47a6ce048d65e92e5db21281f294527cd5",
+      "id_session-tags_adding-assume-role-idp-flattened-format": "3c0655ebb12dd6eae31a54b63175c21fa5d94312009060c356c34cb13ff736b1",
+      "id_session-tags_adding-getfederationtoken": "2c34b02c98cf89b62a1c6cb786ff7a06bcac4d0d90651cc15bce70fdc416718c",
+      "id_session-tags_role-chaining": "dd194e99b7a66c6e3954dca35f03695053559bedc62fd1abee4ada46d535d0bb",
+      "id_session-tags_using-abac": "668a3d81b2533c5179b14a7d16bdff38e32b55c934e0ab4983a70494562430c4",
+      "id_session-tags_ctlogs": "49ecbaf752845b220add8a625eeb2188f57ff8c087e0fea771c3ed115a4fb73e"
+    }
+  },
+  "lambda-tenant-isolation": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/tenant-isolation.md",
+    "fetchedAt": "2026-12-27T08:04:35.821Z",
+    "etag": "\"Naw8kRaCWeufUIJW0OH8DaCPkME=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "tenant-isolation": "47ae0a1ff0ecbcba3774b60910b409e7fa4eb3e423f9c48b5d2db3fe72297bbd",
+      "tenant-isolation-use": "be292b7755b50e455882892a67f20be4fe73a8b13a936324e72667fd8054aa05",
+      "tenant-isolation-features": "15164740f74b79a0ddf645083b25834cad6b67e55f4706180482c13162dbe5d0",
+      "tenant-isolation-regions": "02c152f59af1448b6d1406aaeb6f7c729abfa960723cda17040154879c7d7a50",
+      "tenant-isolation-considerations": "cc0fb8e8181486ba9fce202f3fc22891c4a9f794d9ea11efd44a6f3c6f3e9594",
+      "tenant-isolation-pricing": "2c6dc8423c92de6b31345f2c0c1035549f6a814d1bf1dc7a599b7b896b0f31ac",
+      "tenant-isolation-modes": "f10eab218cb14e778f7c0178cc7503e7a63cfb27406f1c424ab3fa82a39b0a92"
+    }
+  },
+  "s3-common-bucket-patterns": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/common-bucket-patterns.md",
+    "fetchedAt": "2026-12-27T08:04:40.822Z",
+    "etag": "\"sEQ/fkslcpR2aBm2nQq4SE3itIc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:41 GMT",
+    "sections": {
+      "common-general-purpose-bucket-patterns-for-building-applications-on-amazon-s3": "0a6749d787050375137ba397dab2f68c5158afa6751d13e566e06985e9bcb2e6",
+      "multi-tenant-buckets": "7e9eea891bc12d3d2d23ee629deeb1c06fa87cb292ca54e88baa721a86d5d8ca",
+      "bucket-per-customer": "afb96e4270ffc9bc2c8ce52d63b690e07b707e2dc0f7c16160a8a6e9b21f0388"
+    }
+  },
+  "secretsmanager-abac": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access-abac.md",
+    "fetchedAt": "2026-12-27T08:04:26.818Z",
+    "etag": "\"8LjUp4gUDYmKCHi9Ci2ID1fo+9Y=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:11 GMT",
+    "sections": {
+      "control-access-to-secrets-using-attribute-based-access-control-abac": "22d10730a406594ea86ff3d9f47f4de7acd4fa7480502c3c2dc02f9f1a190a8e",
+      "tag-secrets-abac": "9b06d94bbaa201d985f965b9ed6633cdde0af2588d5b07b568daf1c485ef2e29",
+      "json": "5b3c42e6b8af116e8feb7a08b0cb4470501741ce99257e6516d6fca79d18808c",
+      "auth-and-access_tags2": "8ba8fa5dcd9507b21cb80c68895cb255065a25659d78875fe316e30d7c7dd358",
+      "json-2": "9309e94aced191abc5de1d2e0c3f5d4a6b90c97af70b2dc18866f1ac15b6c472"
+    }
+  },
+  "secretsmanager-best-practices": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.md",
+    "fetchedAt": "2026-12-27T08:04:12.986Z",
+    "etag": "\"jG27DTOUYxfGM/AQ4MGYouCTqjQ=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:13 GMT",
+    "sections": {
+      "aws-secrets-manager-best-practices": "60b2c1709dbe01eb82b3da06c60d91a1394c1129669fdbe14ba34e98d3b30d0b",
+      "best-practices-store-secrets-safely": "465ed48b90d6106bcbf85884b31e0eae8841940e92f7bbab21dfe228652c39c0",
+      "w2aab9b9": "ebc0383c5d022bc3b88f344de311cd9c0c0a0fc4e43dd3546ad38587abdff5b6",
+      "w2aab9c11": "48ccdce84d6aac79b4d1c1c3bced6b3e05a9de15fa098ed07a4b3ec8435050e6",
+      "best-practices-caching": "4099f41af0bfa624ceb447a6c513c3cf68f54dd80a6a396e9063d131e7987725",
+      "w2aab9c15": "8fca83dc5e6849b210f1e834230b004e8eb58e3558fd4e30d587cbf293ad2734",
+      "w2aab9c17": "4166d7df36a915d87db7d8ad48d3c16c486a98ec9461f5d7dc65595543cfb423",
+      "w2aab9c19": "1cd2d8a61853d8da3b02d229b79ef2403bbaf260ccf09a6e5f9fd378440593d8",
+      "iam-contextkeys-blockpublicpolicy": "219e5f4bb52c2183cd5c9cd840650d4f367d18e56ca4bb22e3ba9a7f307ccbfe",
+      "json": "8995103e87e2e823f3fa458eb00721e7ccef2d94571028e599c817c54a230c53",
+      "iam-contextkeys-ipaddress": "1ec9f2ebf8ae9b6a3f993436043ccbeddf3e219c048711d5cb73dc743f785afc",
+      "iam-contextkeys-vpcendpoint": "b410ac5a813aef277e3c1af8b18f5a244b0fb15e321a5694eff661c779c2b726",
+      "w2aab9c21": "8e15dcc651141598accd118109f0d61a04cfe5d21969bcd192583d09470315ff",
+      "w2aab9c23": "a651f06cc66951fc10ed100ff9f9e8b57412056c49b2443312035128a8f89815",
+      "w2aab9c25": "d789c98b659ed09e0fdb7916d39d85eb244d8abd921a85445501ad224fda2516"
+    }
+  },
+  "secretsmanager-caching-python": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_cache-python.md",
+    "fetchedAt": "2026-12-27T08:04:21.807Z",
+    "etag": "\"F6OajRnpb3vTKCeEO6oMAjP2T1s=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:13 GMT",
+    "sections": {
+      "get-a-secrets-manager-secret-value-using-python-with-client-side-caching": "0928187593cbec0ea4822dc49e217e5daee28a82a027c92b947b3a4f6b9164db"
+    }
+  },
+  "secretsmanager-cross-account-access": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.md",
+    "fetchedAt": "2026-12-27T08:04:25.816Z",
+    "etag": "\"8Qaqjb/rxtsx71+V44+DGvmerh8=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:11 GMT",
+    "sections": {
+      "access-aws-secrets-manager-secrets-from-a-different-account": "f1686a2eb7784de22b3e3ad5cbae57ea7289428a97855d1314cf369614e0dd5d",
+      "json": "1974adbe542948097889113dc4bf53b8162bae0bfb23ca55e8dd91242f970caa",
+      "json-2": "7933536d48cc660ba19ef3c3c90226c8af8afdcaae9c89a6a676b7b733dfc609"
+    }
+  },
+  "secretsmanager-encryption": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.md",
+    "fetchedAt": "2026-12-27T08:04:23.757Z",
+    "etag": "\"wOrrtUzwfXEPlAgjJV5tYKRLTZk=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:16 GMT",
+    "sections": {
+      "secret-encryption-and-decryption-in-aws-secrets-manager": "59b36d12a371154f46c23eef4bf90a5f7f8c7954126cb6716e7f28cecf6a27d2",
+      "security-encryption-choose-key": "54bd4d1232b3e5aafab3839cd6dee5cbb27b6af12a710019aeda8003b9694931",
+      "secret-value-encrypted": "555656884623b199e4a9209a72134bde1d68b578139310b56c772853bf556fa4",
+      "security-encryption-encrypt": "32a06811738d6588cbc612127a62e48e158d158d5fd89cd5313e93df80ed1983",
+      "security-encryption-authz": "5f566b45912ab9ee360b805b770f266e6d56cfe1fdfc7fa97d6662aa9fe1c977",
+      "security-encryption-using-cmk": "253925613b405f8d784671fdc260caf7f6c72c6b4853bdee8c00bdf81a0aec85",
+      "security-encryption-policies": "7d62e7430797ae296a21fb38ab69c6dce0e1a3bf682d0a80da4e53accc5b99e8",
+      "json": "38c9dc0d3d447d9d9b265a4077e463da99fa87c297c92cf14f915519c39c5610",
+      "security-encryption-encryption-context": "da0e2fe7ee27ecf5981a8782b983eb4d0f5795e1f658b9cd3dfac69359f4e7f7",
+      "security-encryption-logs": "5324a428586d00990ffd31b6e12070936bbe0e9c5e3b571e0681bb6934fed7ae",
+      "security-encryption-cross-account": "a7ef0aeabfa69c26c93e6d4845201e0e6afd3a0deba42a47a43c8ae1adce90e2"
+    }
+  },
+  "secretsmanager-hardcoded-secrets": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/hardcoded.md",
+    "fetchedAt": "2026-12-27T08:04:13.781Z",
+    "etag": "\"GpK5vHLH3p24VeF3YbqMn1FvGsA=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:16 GMT",
+    "sections": {
+      "move-hardcoded-secrets-to-aws-secrets-manager": "9eac931eda0af5066317969e45e00ed40e6b970a2069d0ddceccd3bdec4b094f",
+      "hardcoded_step-1": "a9d917e345afad29c0dc3fe9c2e4cb72647405ee45409d6c798b2e2145e5db57",
+      "api-key": "d5154f1cf0db73b7d920d634ec0163e153231184fa3c53bf9b2fc72129a363f0",
+      "oauth-token": "0d14a074c73d73ce3698ef0ef8cd7c06fe3097303818735c4d0d6db936df4ae1",
+      "digital-certificate": "d81008d89db79b9215cb359a6875f2b9e950512d61c27cfc24509b809fcbc9ad",
+      "private-key": "261352a6ec2c4ac544ec79fd4b2f523038b5108831bc7dfee066061a11c40cf8",
+      "json": "f16df153f88a1cab7268817f55338aa4b79e579d10f00bee23a638954c7e2239",
+      "hardcoded_step-2": "e91456bf8f338df87649f26d1d732040e06ca3f584832fd28dceee445e3d1fc1",
+      "hardcoded_step-3": "51d27e27090380b288fee20de12eaf83d9791855b716d6d6ef6b2c2787075226",
+      "hardcoded_step-next": "50a188709b9ff75520286fdd54552ecf94370d79aad3a8848a99384c5a5f9c26"
+    }
+  },
+  "secretsmanager-intro": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.md",
+    "fetchedAt": "2026-12-27T08:04:10.784Z",
+    "etag": "\"MQxQ50deA+tXl87dWwix1JRFe/E=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:11 GMT",
+    "sections": {
+      "what-is-aws-secrets-manager": "9a0fc40232fe8a68542388d5c3b685cddc7ae7daa9715a816ba59b91d3abe155",
+      "get-started": "49c255f324ab0763f1a60e62e4cca1e3570a54d3dacaab77f7e671bbccf81a38",
+      "compliance": "92e8320812271fa53d4e0cdd9d48f85a0ace9590c6eb5fd73e5273ad9f559764",
+      "asm_pricing": "82f44c0b740cc9710cb24fb57d55515866fd8ed0e54877264403c1fe19af1864"
+    }
+  },
+  "secretsmanager-managed-rotation": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_managed.md",
+    "fetchedAt": "2026-12-27T08:04:14.799Z",
+    "etag": "\"Nvg5Os6f415xIcWxwamnY13UHbU=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:10 GMT",
+    "sections": {
+      "managed-rotation-for-aws-secrets-manager-secrets": "8f73e0e4e000e3a62780fea3b29c9b2230721fc32be74ae7af9b43b0739891e0"
+    }
+  },
+  "secretsmanager-resource-policies": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.md",
+    "fetchedAt": "2026-12-27T08:04:24.814Z",
+    "etag": "\"Zq6sQbIiy8X6O3BDTAu00V1XR10=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:15 GMT",
+    "sections": {
+      "resource-based-policies": "a09e5ebc3b2e71617846e423c96495a8456cdd5cb3261d87fc9124ed05c22c10",
+      "auth-and-access_resource_cli": "e9d585c1fbd916497e9eae1bf3ca1b72accac06e49f8879fc9af25773a74b579",
+      "json": "d3494a9eac144f209ba1580438bd27013f47850e5e8293fea1e620f242a2a22f",
+      "auth-and-access_resource_sdk": "af7b981d4c435fc1e2f1b54681049cfeaa76a0a28210d41b1d6732631e794662",
+      "auth-and-access_resource-policy-examples": "e06cf8f1b6c43131013a8c0af3fc8196017b751c9dd06ed157cf7aa3fe1ea7cd",
+      "auth-and-access_examples_read": "5759186117a7aa596c1af244e505364b2f1aa7cc3cc77e86f5df527b8ef07bb1",
+      "json-2": "6a49ab0b401e7ccda9f07f2e8a7651984134a828b994c8f885e38b249af94f66",
+      "auth-and-access_examples_vpc": "0e4932cbbcf4bdccbf3a4f30ff1196a9719a3b7d5a7f373c3fe260d1e7b7395a",
+      "json-3": "1344a0546dcfdb912cde1c1fc547be37e374123215ba61e2f005929b6b7b261c",
+      "json-4": "fa85b7e4bce9eb41b8fe4c22d610c2c7b8b8d9725957aaf8fbcb6b0480390426",
+      "auth-and-access_service": "4e4a8d2424788e3d1e048a48d3794c3ace269b4a042495867a82ae6e5a94adb4",
+      "json-5": "e3b9dec91bea101bb880eb625a0e5b8711fc6256b684fa7222801994d214c266"
+    }
+  },
+  "secretsmanager-retrieve-in-lambda": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets_lambda.md",
+    "fetchedAt": "2026-12-27T08:04:22.804Z",
+    "etag": "\"wk+6YlrLxriS4K7dwKRI6TSg+GE=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:16 GMT",
+    "sections": {
+      "use-aws-secrets-manager-secrets-in-aws-lambda-functions": "fedc5bee9902caa08f6689afa5eb8dc457af5e8f6ee449cd6e6cd386533086c5",
+      "retrieving-secrets_lambda_getting-started": "dfe27658838c107bc1cfb965d791904e6062ead5490b4e450b2772c2ded65d2e",
+      "retrieving-secrets_lambda_vpc": "64dbc1243e99132e5bd3aaa441928cff325e3fc257a1da2bcacf665c65f5fda3",
+      "retrieving-secrets_lambda_parameter-store": "0a71d940350b49c92e524cd9ec46979e26c702bbac97128a56410f551861e15b"
+    }
+  },
+  "secretsmanager-rotation-by-lambda": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.md",
+    "fetchedAt": "2026-12-27T08:04:15.790Z",
+    "etag": "\"QLy3ODZBvekns+/cY4LwtUWFutI=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:11 GMT",
+    "sections": {
+      "rotation-by-lambda-function": "b75bc30d5941729333c875cedeb13bbd60c88b1b5b5947fe98ac0383a958d37a"
+    }
+  },
+  "secretsmanager-rotation-functions": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.md",
+    "fetchedAt": "2026-12-27T08:04:16.794Z",
+    "etag": "\"hamu9vt8+eJ4MdTvigZ5un3RNp4=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:16 GMT",
+    "sections": {
+      "lambda-rotation-functions": "2ce5da58eb0b451ecd649bd5dec2d10976e9a3f698ea63458121368349263e5b",
+      "rotate-secrets_lambda-functions-code": "fb342b32e19a32565e85eb441bfdcd9e70858abe99807ef53d4db7fd664a0fb4",
+      "w2aac25c11c29c11b5": "4e12c70d31b468243adc2d8d1d107e9c5e645c14468cfab486c5f138ea580fd4",
+      "w2aac25c11c29c11b7": "7aa5de6edb8ba266f39150006daaa82e7f57bf6085d080f3d7dd04dd3b75a52f",
+      "w2aac25c11c29c11b9": "d9a42bdc5dd740a30e438e702ccc738233a42fcd51d4668ff2602bc0d259df80",
+      "w2aac25c11c29c11c11": "b6978693f0f03574c2306d0c60657b121ab4ad3545869001438aafa0b78c4c8e"
+    }
+  },
+  "secretsmanager-rotation-network-access": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-function-network-access.md",
+    "fetchedAt": "2026-12-27T08:04:19.810Z",
+    "etag": "\"H1/AzXHx7UAljakua9uWBz+wdjU=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:11 GMT",
+    "sections": {
+      "network-access-for-aws-lambda-rotation-function": "73f1b6ce6e0106cd1b8ffac182ac6b7062f6860ef144beaa615c5230a99e29d5"
+    }
+  },
+  "secretsmanager-rotation-schedules": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_schedule.md",
+    "fetchedAt": "2026-12-27T08:04:18.805Z",
+    "etag": "\"5FAd3SJ7oCMWI2IKvAtB4AHu8EU=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:13 GMT",
+    "sections": {
+      "rotation-schedules": "08d879021349a3cae912b86c63d502d2041ff6371770f768d2ed52902158827d",
+      "rotate-secrets_rotation-windows": "e29fb6cc1f6d0296ddd0db65bb971d349ab6dd3c3b44f65461a863583fc04377",
+      "rotate-secrets_schedule-rate": "9d4b61c395c8607be300c74ac557b9fb63946e8e0e12c0a087b79bad9dac524d",
+      "rotate-secrets_schedule-cron": "36d676fd0eb14d7f5e5059bb2c06e0815f877c8f6c8d1b5e210c2165fa375131",
+      "rotate-secrets_schedule-cron-ASM": "b8fd64b38f740692999f4b5edd3b90281f7adff87a597dcca021f77b4e0c7408"
+    }
+  },
+  "secretsmanager-rotation-strategies": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotation-strategy.md",
+    "fetchedAt": "2026-12-27T08:04:17.742Z",
+    "etag": "\"7wRvAigALYEmjNSc7KNGjaw8qLw=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:16 GMT",
+    "sections": {
+      "lambda-function-rotation-strategies": "000554e53bd8ca3fab873558439dc6fdf8827240d9f56d425a59b09ac25c7743",
+      "rotating-secrets-one-user-one-password": "fc0e7be3713e5277e4f35d0bbced38277d7e16f986c6e27828b76927200ce36c",
+      "rotating-secrets-two-users": "89ecc960a90bca3fa017679af14c785bcf5a4ffb8840cf69db73f71d5caae4fe"
+    }
+  },
+  "secretsmanager-troubleshoot-rotation": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot_rotation.md",
+    "fetchedAt": "2026-12-27T08:04:20.737Z",
+    "etag": "\"sd5Pse5m8iDpizX4kazx1u8kLXw=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:12 GMT",
+    "sections": {
+      "troubleshoot-aws-secrets-manager-rotation": "c01bccdd339cc73c81413d52ca986b18a9f6031dc3b69e05d2658c6eb187b6b4",
+      "troubleshooting-secret-rotation-failures": "ea4e34a1e63d2140d6d7035c933e94d00efb6ad4c638870fede9109dce85154f",
+      "possible-causes": "9e2a849493d51f224e7aae20008b24b104a3e335573f6c14303912d499a6d4e6",
+      "general-troubleshooting-steps": "d6688d5f3fda2c26cfd6ac5ca964bbe862a32d54aa0d66af541e1e4a1fdf776a",
+      "troubleshoot_rotation_timing-out": "45b71ec7494e30b874a6c576c6027b97876ce46ba95650774ca8bce5ee64aca8",
+      "troubleshoot_rotation_createSecret": "c403d7bf25eda1153d578e785d81d79f52f8281b9c8477d5754231219a1f70d6",
+      "troubleshoot_rotation_kms-key": "46b6680b3f87147f15807aa96a8947ee8137894fb8529610d798d500d49468e7",
+      "tshoot-lambda-mismatched-secretvalue": "aa0f5ab5412303d05cb9bff7353ce3c89c3b4d0aa093d4860b09aae14a4acc75",
+      "troubleshoot_rotation_setSecret": "20c91cce1984fef5f69d5b9443d189cd4ebd872dbb368f7447ef04b2809e17fa",
+      "tshoot-python-version": "51a2a4ca0528ad4f3ccf4449cda82a185eaa73bc9ddbbc39f58982729df2b423",
+      "troubleshoot_rotation_python_latest": "cc265945253b27fd3a363e65adb7643c3f54869f344fe4b5503cead07c6d597d",
+      "troubleshoot_rotation_python_upgrade37": "f17153882fd606ae2122fd4bea3d929fb9efa6fcff4f931f915b6bc58c16cc61",
+      "update-python-opt-1": "50b537a136801a4177825840f8b75262486cbbcba8fb03ac3015f20226f1920c",
+      "update-python-opt-2": "bb5a4f35572bfcbe8772daf1aeea71a9e349db0b2fc376f81e45f87ca9f358fd",
+      "update-python-opt-3": "4497d68ce0e2726facee56a219f2724ea573c500be2a583de21f68ec9176ae14",
+      "troubleshoot_rotation_python_upgrade39_plus": "bf34f5f1bb3a2bbde23319460a93c23e0a906efee0d5415b13cf9158c03df769",
+      "update-python-version-paths": "07f24113f57a1b23583d09a816df7aebf88b9a92ab1821ff04dad8a187353ad4",
+      "aws-secrets-manager-console-deployed-functions": "48280bba4dd0f5e8c63d8a9df8e050aa16c1b85f479f1561b7db81c3c8b71018",
+      "aws-serverless-application-repository-deployments": "7812e71d005d173f4643a4b81e81b3dcc9be48212a2faf432bd0c32e43e40008",
+      "custom-lambda-rotation-functions": "d28c91fdf6681f7aebfdb8332611cccc16c5a633169c550a679730ce64db5e42",
+      "aws-secretsmanager-2024-09-16-transform-macro": "d5fa3a2d9a08e45e59732be162a0d1d606ef269178658065600832b47afd6542",
+      "aws-secretsmanager-2020-07-23-transform-macro": "62a19bf2923f2b55c4367a81332f29878d9b514bbca09011c9151087def51b1f",
+      "troubleshoot_rotation_putsecretvalue": "a8f1708f70f489cd1726d94c0e2c5f1a0f5ce62d1ecd30fe11ee27b913be1ccc",
+      "troubleshoot_rotation_procedure": "2cf48c00b837714f38fe1a7cb84321337bd4fe1a025a22acdb0e71062243d69b",
+      "concurrency-related-failures": "018337dfb601797343091e18fbdae06524120ff2c48c82b4689e432d312e9852",
+      "concurrency-troubleshooting-steps": "9d7b4246fe076ab52cc1b5cbaeb6c7af9e118d8fdf92333197dce494e6eab8b9"
+    }
+  },
+  "secretsmanager-whats-in-a-secret": {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.md",
+    "fetchedAt": "2026-12-27T08:04:11.788Z",
+    "etag": "\"euaJrcsRvwwO6t26rYmKWZMNu10=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:10 GMT",
+    "sections": {
+      "what-s-in-a-secrets-manager-secret": "4fcb14eab569240ba8291a9046475c75e5d071b6bd723736b4d857889a36e3d4",
+      "whats-in-a-secret-metadata": "7484cf8742e8842cff76c391a63aa6b575ef1cb8e66f696cb7924bae34a55a92",
+      "term_version": "2f12321af2acd9b6f5cf1ca798db12179f85ae383391dad01eb39bccd5d472d2"
+    }
+  },
+  "ssm-parameter-hierarchies": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-hierarchies.md",
+    "fetchedAt": "2026-12-27T08:04:29.804Z",
+    "etag": "\"MDJVnc5d13KrWyEcdyTv4F68hZQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:58 GMT",
+    "sections": {
+      "working-with-parameter-hierarchies-in-parameter-store": "4da7fd9b0012e318cdba7cd46e5f06476dd018a1f0094161843a2b7f2f5fdacc",
+      "ps-hierarchy-examples": "fb52424a5c2ce4fd30f880248eb2a5665687865eafdd5c88b374af7c3be35036",
+      "ps-hierarchy-queries": "01a3c805a91a7867c9422675ee285dd6e3cdb84b65841844e42fec886027014b",
+      "sysman-paramstore-walk-hierarchy": "013283e9404fd4d562eed74227cea8bbc12a412ea83beac86cc76c9a6f15aba6",
+      "linux-macos": "600e2e0adcada0d54ae702a2bc8cb26de086f38d1168b8d8701f2abd3053344b",
+      "windows": "51e5376def5dd97ce5e237e185c2d0717372a56c37bbb8eccefa955d767b500d",
+      "linux-macos-2": "92d5398dd73c1443def2530c96b47fc25d494f14a318d146e2523b35278eca2a",
+      "windows-2": "c15301fcf79c953c4bc4643825732033e90fa6c96f217651a7a05cf42adfa722",
+      "linux-macos-3": "96810d4bbf973649cb9c752a7f17deaee7a039da4f59766831325cea712d320a",
+      "windows-3": "203ff94c073a779ecfe1075ec76251fd75c811bfa5e5f016d625795243c17a2b",
+      "linux-macos-4": "f1a061b24b0ba87482bdfd1d1da190c1be32ecdf3fb3bb4dceb41dec3dfde919",
+      "windows-4": "9e4a8bdb628547c3d88d0ce44e7f0654416580ca74d146533aca0e45ea74bfe4",
+      "linux-macos-5": "26296932c43b929a7d1aff31a98ed9f8169b9c4bb6658bdaa6a2940799c94d6b",
+      "windows-5": "6eef4707d88fc38a53cfebbd6cd632134ef69dbbf294c8b08e2db79edc3ab8ea",
+      "linux-macos-6": "09894617a569a837345d8a4f940491f0b63e6284aef580f4db32619a92c57434",
+      "windows-6": "1ceb4eaedf1284bfa47ca46eb6cc44bc92c110e7f6db9d96a48bb2a709b30244",
+      "linux-macos-7": "491430baa3ae375debd4da642e73e46540d115edd60430a0d9a4fd800fef5faf",
+      "windows-7": "73d28d2764c166fd5955a5a5ece90b6342ca7030b33dc5ee787f5b4fa51cf51e"
+    }
+  },
+  "ssm-parameter-store": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.md",
+    "fetchedAt": "2026-12-27T08:04:27.815Z",
+    "etag": "\"S8yWtlDlSQqh9Dz5b+2tIK0jctY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:32 GMT",
+    "sections": {
+      "aws-systems-manager-parameter-store": "44a25f41e143472cfadd5a792702e49b5a74bef820969ec0e48ed17a2ade66d9",
+      "parameter-store-use-cases": "19bfb691573e12b54357dc92a53cbb0aaa49ad9556ec0db6150536b29b0eb684",
+      "parameter-store-features": "2f148503af42dca61900324460497ee377ec1a7f179e31d2c560f7070fd5f077",
+      "parameter-store-tiers-introduction": "d2c5377d11459b77f4d76c0d07990378ff96fa8b3cccd92afe8e14ff6f1cc9ec"
+    }
+  },
+  "ssm-parameter-throughput": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-throughput.md",
+    "fetchedAt": "2026-12-27T08:04:32.814Z",
+    "etag": "\"JkjYLnspdxa7W6GIbQqkw4JT9Bo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:47 GMT",
+    "sections": {
+      "managing-parameter-store-throughput": "ce1377c23cf8134f4200597b799515ba269efccbd3a21e473d034c883a27ceba",
+      "w2aac19c22c12c21c15b5": "8725eaa8c435b14e782ae44c7ef325a140b1bea1ad262de51bf8b40dc874adb9",
+      "parameter-store-throughput-optimizing": "85129ecdd676acd57b5d8a316e81af94eebc44e86a2f639eb3d26a363724e9af",
+      "parameter-store-throughput-reduce-requests": "9eada5d21c565b9d6b6a7d12a59cb25c8a1a4d025c8786d244635c26c59366e6",
+      "parameter-store-higher-throughput": "aa3eb7d210d51a4f5c5c124be55146b471c12c9ecb5a70053ce620a6e283e0d6",
+      "parameter-store-throughput-cost": "9aed11da5beb888af81f50df47d008ae8cf20ff574a2cf4a718234990b585367",
+      "parameter-store-throughput-tiers": "9dbd1291dd92f93f838873589aa49cf68a6b9539726260aaf9f3411b7a495b98",
+      "parameter-store-throughput-increasing": "08985b4bd32bac2067d83d841c6f5257f3e1e99917c52ae88f99bb35cd44090a",
+      "console": "267f934a556f61949e81a3437fd88a5026e2182c71a916f048bb47d32e3e1ee2",
+      "cli": "1d09f93a8108bd02872012381ab05b3b18618ef9457f0c9a33052d6338d57cea",
+      "powershell": "c2b5adca647858bfa2d4b0ee639bb8aaca777cf8d000337f8c42816521f6b6f3"
+    }
+  },
+  "ssm-parameter-tiers": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.md",
+    "fetchedAt": "2026-12-27T08:04:28.822Z",
+    "etag": "\"FFaDg1Mrvg0062ja3DdJ9CsPako=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "choosing-parameter-tiers-in-parameter-store": "4f18a707da9f1a10d000e353981b52994ae784b6179b2ea3e16c7b3168e5b600",
+      "parameter-store-advanced-parameters-table": "3f1dd677d39a448c38f14693b25458468a4a6c2142f18e74e82da9f3a9cdc81a",
+      "parameter-store-tier-settings-overview": "46e48bd6c9f1af1f1884fda2a8f6ff5076220f271984ca0c2ac23084d1699478",
+      "parameter-store-view-tier-settings": "3c220746c1d8a74c5f4c8ee9c43c3be36793d8efcad6566e76fdd1b4db9ef42a",
+      "parameter-store-view-default-tier": "e1778cd23ea6b5e1151e91a4cb5edc12549926009762c50cd63c53b0797063cd",
+      "parameter-store-view-parameter-tier": "df6bf001b514a1f3ae25d4bc752ec0477ceb55b347d514472557a9bcad5a8238",
+      "parameter-store-tiers-limitations": "b0392e41ea41d306695961c7a63a5010edd70cca3ba003a0a25d16191bd70651"
+    }
+  },
+  "ssm-parameters-in-lambda": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-integration-lambda-extensions.md",
+    "fetchedAt": "2026-12-27T08:04:34.829Z",
+    "etag": "\"ABRVcRpX8HnHd3Z3Hg+pPGMUygk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:49 GMT",
+    "sections": {
+      "using-parameter-store-parameters-in-aws-lambda-functions": "4bc0f6de435f8e960189a6ada93c303fd51b5e79df3fd34ec141adcbfb890ade",
+      "ps-integration-lambda-extensions-how-it-works": "ed16a439e3f5726052d7cbe9471ff68a911ee257327f44a3aea04c5a8842c471",
+      "lambda-extension-details": "790d34364239ea426497396a2153fea9f4bdf159a85a2ded89876003ce16278a",
+      "add-extension": "0f0e663375d2c6b39d8f9d9047801e63dc1f81b90d9a85b730c368b6abd76ebb",
+      "ps-integration-lambda-extensions-config": "2832a3541a0afeddefd5881468fd70e0eedd93a243a1e627ec8db0afa04c85ed",
+      "ps-integration-lambda-extensions-sample-commands": "7d80f6925b928b9d9fb5d19a33f9375ad7182cc0e2b532e7f78e5ca566eb68a7",
+      "sample-commands-ps": "a2e175d875a981de5d00bf37df1e40db966b68f953bbf62e42ef605aa3f86728",
+      "ps-integration-lambda-extensions-add": "f14e16778226a6c9646d6c5343dff6ba4e0fbe7174db975c37f59d22a3170482",
+      "ps-integration-lambda-extensions-programmatically-retrieve": "0157168352cc389165b7d3658250e312cf3f9818f069a78d66e8d168bbc60340",
+      "ps-integration-lambda-extensions-manually-retrieve": "0b24a41c7cc715d227cf731d779e57cabb3d1e901b544e71126cdc9abe5ed79f",
+      "intel": "1495bcd704cb30bfad1104b1a0560a6c794470f4c02ceca18669759143608db1",
+      "arm64": "4945fb6b35a98650350056383ba51edf669fc8b47dbb3346af87dd75c56ab1f6"
+    }
+  },
+  "ssm-restrict-parameter-access": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.md",
+    "fetchedAt": "2026-12-27T08:04:31.822Z",
+    "etag": "\"Hn3u71Psfphbimng1gFIkl6Vz+0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:44 GMT",
+    "sections": {
+      "restricting-access-to-specific-parameters-and-paths": "23d85987423e741145969d4fd098254ba5244068816bf12bde06cd7be79f3f33"
+    }
+  },
+  "ssm-secrets-manager-references": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.md",
+    "fetchedAt": "2026-12-27T08:04:34.000Z",
+    "etag": "\"d8SUPZN2mkqMFT5XSckVJq1LAzY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "referencing-aws-secrets-manager-secrets-from-parameter-store-parameters": "07c29547a10fa8bdf311c19feffd932ab9e9ff5c98b73cb67b128b8f806f094f",
+      "integration-ps-secretsmanager-restrictions": "2ff02665b73fbd6f77aae95f8ab47f2fa70d388f7ca4f9f2355243773857fa85",
+      "integration-ps-secretsmanager-create": "46041a8dd41a757dc50f0b1cbf9a6563c10b3f53c36aa75b3666ecab6c3b0e2f",
+      "linux-macos": "f544977c866744e1de826ed07de72c83278001583edf8f2eeb9e6d33b6461ab2",
+      "windows": "68dee8e8a0846e1a9b469d82ff20e49fc7235e0a260375a20607bea157aee2af",
+      "linux-macos-2": "ada5f51277ef7cf261b6374a9b0fb204380f4c86d07b79494fbcbbc6911b2de1",
+      "windows-2": "7593053396d8cb0d330beb37e36d182d190ee46d1792b10c7b0893aa075d54f9",
+      "linux-macos-3": "91f2ec5c7af0b2fc24eae6e9643eee0b14b75cc3a1fa9e8822891813096f21ec",
+      "windows-3": "aa800114dd985b53cb514d45017e0e3763f2ebf972cf60f9eef5198291a64349"
+    }
+  },
+  "ssm-securestring-encryption": {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.md",
+    "fetchedAt": "2026-12-27T08:04:30.821Z",
+    "etag": "\"Pw3VFIrg3JNjd0qQQRKGRJBJdwo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:08 GMT",
+    "sections": {
+      "aws-kms-encryption-for-aws-systems-manager-parameter-store-securestring-parameters": "238651934beafe96d305e49dd75153fbe10d6d00e3e67bd2696ffd4385c126c0",
+      "kms-encryption-securestring-standard": "ddf1c6428c38e7838450e367bd622fd86695b290997005788884f948121167da",
+      "kms-encryption-securestring-standard-encrypt": "5cd9a763951fb3940e9856d57ae9cf691df12fbd64752ae4788fae4ea673fa08",
+      "kms-encryption-securestring-standard-decrypt": "b9ebc0cb436c239ce861e823bf2bbfe0271a166acef37726256110a66c631430",
+      "kms-encryption-securestring-advanced": "870c859b6f11f8640ea2ff65442437fd0ad2b344a44f2acb13faa5a41d0d2267",
+      "kms-encryption-securestring-advanced-encrypt": "763de3d8578aaf2d9f98ee4b7343b3a446a3bd62e327bb2affc9bb2efc604623",
+      "kms-encryption-securestring-advanced-decrypt": "a190aa1958d25b195716e64216ce68fb6118eae6ebde5854a840cfceb369e5cb",
+      "parameter-policy-kms-encryption": "9d63f33bab7d8e586f2134132a1d40f5120ca3c3f127a1eb685377fa655e12f0",
+      "json": "de3a36749ed70ecdc53a002daabce1100af3b091d2e86cbc300a9cce6dd88320",
+      "json-2": "01164b077f21f79c95f68ed6b0b62f4631d2b2c22c82927de820d94dbc9a29a5",
+      "json-3": "3a24541b8da3d15aeeb7c0be1507edddb55c87e53425fe765fc3f8c1eb25eb57",
+      "parameter-store-kms-encryption-context": "d4ceee5ff408e058bc50894eb4e94338a12f48ca4af151c3886d4806defb2905",
+      "json-4": "a40ead8d700281829e81539925caf308f9195d32e7049a560a5e77ae964aba40",
+      "parameter-store-kms-cmk-troubleshooting": "c931412e89f1ceabf8c15ef60aec7eb1f51e6ed0b8eee245380cc1d789eb7e87"
+    }
   }
 }

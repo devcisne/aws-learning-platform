@@ -258,6 +258,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
             }
           ]
+        },
+        {
+          "slug": "secrets-and-sensitive-data",
+          "title": "Secrets and sensitive data",
+          "description": "Storing, reading and rotating secrets, keeping them out of code and logs, masking sensitive data, and keeping tenants apart.",
+          "lessons": [
+            {
+              "slug": "secrets-manager-and-parameter-store",
+              "title": "Secrets Manager and Parameter Store",
+              "summary": "Secrets, versions and labels, parameter types and tiers, and how to choose between the two stores.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html"
+            },
+            {
+              "slug": "secrets-access-control",
+              "title": "Controlling access to secrets",
+              "summary": "KMS keys, resource policies, cross-account reads, access by tag and the parameter path trap.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_examples_cross.html"
+            },
+            {
+              "slug": "secrets-rotation",
+              "title": "Rotating secrets",
+              "summary": "Managed and Lambda rotation, the four steps, single and alternating users, and failed rotations.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.html"
+            },
+            {
+              "slug": "secrets-caching-and-leaks",
+              "title": "Caching secrets and preventing leaks",
+              "summary": "The Lambda extension, client-side caching, refreshing after rotation, and keeping secrets out of code and logs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-integration-lambda-extensions.html"
+            },
+            {
+              "slug": "sensitive-data-masking-and-tenants",
+              "title": "Masking data and isolating tenants",
+              "summary": "CloudWatch Logs data protection, safe logging, Lambda tenant isolation, session tags and S3 layouts.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+            }
+          ]
         }
       ]
     },
