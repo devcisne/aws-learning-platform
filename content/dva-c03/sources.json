@@ -1648,5 +1648,145 @@
     "id": "eks-iam-roles-for-service-accounts",
     "url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.md",
     "title": "Credentials with IRSA"
+  },
+  {
+    "id": "appconfig-what-is-appconfig",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.md",
+    "title": "What is AWS AppConfig?"
+  },
+  {
+    "id": "appconfig-creating-namespace",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-namespace.md",
+    "title": "Creating a namespace"
+  },
+  {
+    "id": "appconfig-creating-environment",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-environment.md",
+    "title": "Creating environments"
+  },
+  {
+    "id": "appconfig-creating-configuration-profile",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-profile.md",
+    "title": "Creating a configuration profile in AWS AppConfig"
+  },
+  {
+    "id": "appconfig-feature-flags-profile",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-feature-flags.md",
+    "title": "Creating a feature flag configuration profile"
+  },
+  {
+    "id": "appconfig-multi-variant-feature-flags-concepts",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags-concepts.md",
+    "title": "Multi-variant feature flag concepts"
+  },
+  {
+    "id": "appconfig-free-form-configurations",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-free-form-configurations-creating.md",
+    "title": "Creating a free form configuration profile"
+  },
+  {
+    "id": "appconfig-validators",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.md",
+    "title": "Understanding validators"
+  },
+  {
+    "id": "appconfig-deployment-strategy",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.md",
+    "title": "Working with deployment strategies"
+  },
+  {
+    "id": "appconfig-deployment-strategy-predefined",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy-predefined.md",
+    "title": "Using predefined deployment strategies"
+  },
+  {
+    "id": "appconfig-deploying",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-deploying.md",
+    "title": "Deploying a configuration"
+  },
+  {
+    "id": "appconfig-deploying-reverting",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-deploying-reverting.md",
+    "title": "Reverting a configuration"
+  },
+  {
+    "id": "appconfig-monitoring-deployments",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.md",
+    "title": "Monitoring deployments for automatic rollback"
+  },
+  {
+    "id": "appconfig-agent",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent.md",
+    "title": "What is AWS AppConfig Agent?"
+  },
+  {
+    "id": "appconfig-lambda-extension",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions.md",
+    "title": "Using AWS AppConfig Agent with AWS Lambda"
+  },
+  {
+    "id": "appconfig-lambda-extension-how-it-works",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-how-it-works.md",
+    "title": "How the AWS AppConfig Agent Lambda extension works"
+  },
+  {
+    "id": "appconfig-data-plane",
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/about-data-plane.md",
+    "title": "Retrieving configuration data without AWS AppConfig Agent"
+  },
+  {
+    "id": "elasticbeanstalk-deployment-options",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.md",
+    "title": "Deployment options"
+  },
+  {
+    "id": "elasticbeanstalk-blue-green-deployments",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.md",
+    "title": "Blue/Green deployments"
+  },
+  {
+    "id": "elasticbeanstalk-rolling-updates",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.md",
+    "title": "Rolling updates"
+  },
+  {
+    "id": "elasticbeanstalk-immutable-updates",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environmentmgmt-updates-immutable.md",
+    "title": "Immutable updates"
+  },
+  {
+    "id": "elasticbeanstalk-configuration-options",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options.md",
+    "title": "Configuration options"
+  },
+  {
+    "id": "elasticbeanstalk-saved-configurations",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-configuration-savedconfig.md",
+    "title": "Saved configurations"
+  },
+  {
+    "id": "elasticbeanstalk-ebextensions",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.md",
+    "title": ".Ebextensions"
+  },
+  {
+    "id": "elasticbeanstalk-ebextensions-option-settings",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions-optionsettings.md",
+    "title": "Option settings"
+  },
+  {
+    "id": "elasticbeanstalk-environment-variables",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-softwaresettings.md",
+    "title": "Environment variables and software settings"
+  },
+  {
+    "id": "elasticbeanstalk-secrets-env-vars",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.secrets.env-vars.md",
+    "title": "Fetch secrets to environment variables"
+  },
+  {
+    "id": "elasticbeanstalk-environment-manifest",
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-cfg-manifest.md",
+    "title": "Environment manifest (env.yaml)"
   }
 ]

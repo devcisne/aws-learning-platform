@@ -5217,5 +5217,331 @@
       "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
       "learn-how-to-deploy-workloads-and-add-ons-to-amazon-eks": "84bef90ac3c33c3cde756b1522f16983034d3c6e50a6d0b16d941b7a744a73d1"
     }
+  },
+  "appconfig-agent": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-agent.md",
+    "fetchedAt": "2026-12-27T12:36:20.961Z",
+    "etag": "\"kFH+bNAtGDZ69PA13kC1uwATEic=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "what-is-aws-appconfig-agent": "855e7872a0135f0943401948410b316768a63502f476e55bffdb5cc090109417"
+    }
+  },
+  "appconfig-creating-configuration-profile": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-profile.md",
+    "fetchedAt": "2026-12-27T12:36:10.948Z",
+    "etag": "\"uFyhmhQLrzCYm+kAiwA/fSXIAOo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "creating-a-configuration-profile-in-aws-appconfig": "a16d3f0c8705629d1a80f28eb7b9d7fe481e13a38f40fcf477853404d4db35f1",
+      "json": "6bb6b503130301d28e281255129abc0984bc8ec5d6b448d9ff66fa217b608a80",
+      "yaml": "ab70c4057d67a35577b0a67b11d650127fb0373c249be9029eabd9d2cc29a484",
+      "json-2": "1bd3f93058447504029f5c83b759d62ddf22ee95af0bd1261d37d9f6c0ac09c0",
+      "yaml-2": "381bbeee30b4b431b8c05d20d7276194115177c98ab31f44bc560c2f4e094565",
+      "json-3": "7e7ee6c2f37aba2d0bc054396279f53cb99cd6e9ca421665f8957972beab9148",
+      "yaml-3": "4188a5e3b324e7d11fde19c8acd4f6192430120b1371189c7b9be85fbe622fa9"
+    }
+  },
+  "appconfig-creating-environment": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-environment.md",
+    "fetchedAt": "2026-12-27T12:36:09.939Z",
+    "etag": "\"EZZBW5BY+yIapucPrrTijVfrFlg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:04 GMT",
+    "sections": {
+      "creating-environments-for-your-application-in-aws-appconfig": "4f51716f0f6598b93a95de1515b0a9254fd553424410e117e952711fa42f7f42",
+      "appconfig-creating-environment-console": "b377918cbf1f07d76e8928f94eafd1f6eca5b8f2081ff27115b7c19b5834f7f9",
+      "appconfig-creating-environment-commandline": "8d3b3473c65ccd5332f71a492ec7839f22441dc04a8435ccaee8bf7b451f3650",
+      "linux": "5603318b850194ce343f2baa1d713abeb29bcef0be88f2b24522328aba20d270",
+      "windows": "ecb926af79da5bc2b1dacf9381b58a27e00014daa52ec2e96f021c44d1b1b1f4",
+      "powershell": "2b7c78d5ff0222eb80c52a37acffbcb8bac3bfba75823b55781232fce71ea2b9",
+      "linux-2": "1d47ec2edaa38f94ae90a179bab5d2c670e146eab5231f49c6bb9acdcd5a337c",
+      "windows-2": "9bd3bf5abcdf67e84f7faa01f10125c32e3df46013069ff6eea1176c5978079c",
+      "powershell-2": "b9dcda9cfa58cb488e36c18afb696672f872a5a50f82870e0e52f432db127e3e"
+    }
+  },
+  "appconfig-creating-namespace": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-namespace.md",
+    "fetchedAt": "2026-12-27T12:36:09.118Z",
+    "etag": "\"o7Q4hY+cd8wbkexNZ+p40A5sayE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "creating-a-namespace-for-your-application-in-aws-appconfig": "267bcf0b84d258e9f1e2cf85d4854302b081ae50c886a551d049341de3a504f0",
+      "appconfig-creating-application-console": "5fc4ae4e8ccda2427a500fee4ce3fea36dbfb67cd3b6d47b423f7c39a8cc786e",
+      "appconfig-creating-application-commandline": "b8dd8da451ba77215640f16e961013ab6a7d78744384a0fa060d3eadcc54ba8b",
+      "linux": "cc460708c9a8deebcbf0c07e7ee14e5b75e3957d7db90cab1166c4094bff1914",
+      "windows": "b9d298a06aae87266b1542b26c0c1b364ca60cf3d7067d2f02eb20669663751a",
+      "powershell": "d2e5656967faacdd93290abd5c4d47ed20d685c03cd48558f5868688cffa7d57",
+      "linux-2": "425ab0723825a1ada88792370ffda6d041133d84fbf13e9574ddf6398b094454",
+      "windows-2": "0b6a89ffa72038872fe2ea6a23bde5561fe868858765b3a0b81b28df591019d2",
+      "powershell-2": "9b7d69d5c06d0465f084712d41a4908348a88d895c62a6dc2f450950f9e56eab"
+    }
+  },
+  "appconfig-data-plane": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/about-data-plane.md",
+    "fetchedAt": "2026-12-27T12:36:23.977Z",
+    "etag": "\"NfzqMStE01DDOrWIbzmOxxWySOE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "retrieving-configuration-data-without-aws-appconfig-agent": "b0c9aa285380d23faadf6f684cee57c2df7fa19638a5522fef0277d7a6de1364",
+      "appconfig-retrieving-the-configuration-example": "acc2302a27631de5119e89e3620b34a4238b999d9b38dea7520caea8a5d8f4a3"
+    }
+  },
+  "appconfig-deploying": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-deploying.md",
+    "fetchedAt": "2026-12-27T12:36:17.961Z",
+    "etag": "\"HnIZgo4R5A8H+dQ/WMTeRnsEoUA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:01 GMT",
+    "sections": {
+      "deploying-a-configuration": "527836af94902042e2270802df2cf1962ccf0284b2cc1f2a5a90b8b7c4d9da51",
+      "appconfig-deploying-console": "5c0d45f2608a9ee6513650ed87e561b19b41fa704ac1eb86b4f085f49412d8ed",
+      "appconfig-deploying-commandline": "8158443625c6d38df580a958895449de3b7c783afc07fc541d57aca5dbe2361e",
+      "linux": "6ec61b83d528ec60c4db81087bf92b6960b94063d4b8bd03ca0e5539c242bb52",
+      "windows": "2fc173541e6c6f219bab0d7a2b0a02c889723219a18b39f0565fd9fa37b2e451",
+      "powershell": "0b3907ddcf01970d0528f8708a4c08c537db8fd45482299015b7449750cf163a",
+      "linux-2": "3f246e5795af9467d684175c8b895c51fb533ef50003705c8e3dafa9659800a8",
+      "windows-2": "b9ee0c7ca5722e431a27befadca3066133d67388090f346af56742d7cedc3fe0",
+      "powershell-2": "90ba7474390fbd0f6cb23483689b9fba058cbe067e4f13be7b4bcbb3b26afe7b"
+    }
+  },
+  "appconfig-deploying-reverting": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-deploying-reverting.md",
+    "fetchedAt": "2026-12-27T12:36:19.193Z",
+    "etag": "\"RQnBL/IHU56HummBsgk6xdMLSZc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:02 GMT",
+    "sections": {
+      "reverting-a-configuration": "6b48192b5a6f20b1a3d1d0affc25d61d147277900cc15061433ca015f62ad2f3"
+    }
+  },
+  "appconfig-deployment-strategy": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.md",
+    "fetchedAt": "2026-12-27T12:36:15.963Z",
+    "etag": "\"cL39jtW3QbnyoPRYQQ4hmuburus=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "working-with-deployment-strategies": "8c2fc702598216eaeaf13c57341b58e5cf02985bc1d5cbb91823067cb57fd949"
+    }
+  },
+  "appconfig-deployment-strategy-predefined": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy-predefined.md",
+    "fetchedAt": "2026-12-27T12:36:16.967Z",
+    "etag": "\"rcy1CYHaT8Skp7jWn5Rw8hFQHjc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:03 GMT",
+    "sections": {
+      "using-predefined-deployment-strategies": "65891edbc24f4e5de69d8e700f8d0f0a58e160464bcfafad8b784beaf38ce076"
+    }
+  },
+  "appconfig-feature-flags-profile": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-feature-flags.md",
+    "fetchedAt": "2026-12-27T12:36:11.951Z",
+    "etag": "\"gC51uMmf1gvvqelec9YBFPFYfmc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:03 GMT",
+    "sections": {
+      "creating-a-feature-flag-configuration-profile-in-aws-appconfig": "ab61be09994423cf5c871b15f2f45dcb86b28d0692cde8f0ab64ab72e6e25260",
+      "appconfig-creating-configuration-profile-feature-flag-attributes": "c744b4e69b28e56d8c4ad2c76348504678b6ace2e9b2a8a3a33511534e259d79"
+    }
+  },
+  "appconfig-free-form-configurations": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-free-form-configurations-creating.md",
+    "fetchedAt": "2026-12-27T12:36:13.962Z",
+    "etag": "\"Xtsz+9BbaFZ2As4406HfpZLc0qs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "creating-a-free-form-configuration-profile-in-aws-appconfig": "8a1fae3c47cdab89d307bb5445e588bf51bc5ad229d2168d360b3d0abc516899"
+    }
+  },
+  "appconfig-lambda-extension": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions.md",
+    "fetchedAt": "2026-12-27T12:36:21.970Z",
+    "etag": "\"jgw/eDz3mA3CuhvGgM1g/omHZsk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:02 GMT",
+    "sections": {
+      "using-aws-appconfig-agent-with-aws-lambda": "26c06dbdfdae18f9b59e7436e7864500c3da3a2683b964c40bac2381c78282af"
+    }
+  },
+  "appconfig-lambda-extension-how-it-works": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-how-it-works.md",
+    "fetchedAt": "2026-12-27T12:36:22.964Z",
+    "etag": "\"VFlIsJZPPQ9qG2rsl1Sh0txesqE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "understanding-how-the-aws-appconfig-agent-lambda-extension-works": "2a38fb8aa4d8c75efb53ad407341c0e175ac0b26129b5195fcaa57f0b37b2c45"
+    }
+  },
+  "appconfig-monitoring-deployments": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.md",
+    "fetchedAt": "2026-12-27T12:36:19.954Z",
+    "etag": "\"PLXF62zRPmK8ZIgHAHaLoB0YTog=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:02 GMT",
+    "sections": {
+      "monitoring-deployments-for-automatic-rollback": "0388a7394cd761ddb23fc94a3c5ba1adf2c0a07bf18847a7f4559a0298b6b663",
+      "monitoring-deployments-metrics": "d9e7f18d195ca1476efe5a4a7737a7148e789d1d4de08ad1caea9331576b0c74"
+    }
+  },
+  "appconfig-multi-variant-feature-flags-concepts": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags-concepts.md",
+    "fetchedAt": "2026-12-27T12:36:12.955Z",
+    "etag": "\"MhyPiTDxWwWVXtMfJtjueYbUqvI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:01 GMT",
+    "sections": {
+      "understanding-multi-variant-feature-flag-concepts-and-common-use-cases": "02eebe411dab48b01937ef5575dafa53f7fd3251f8275f57341c8b19083d1e79"
+    }
+  },
+  "appconfig-validators": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-configuration-and-profile-validators.md",
+    "fetchedAt": "2026-12-27T12:36:14.955Z",
+    "etag": "\"g7FNDYGUn6PUzluEEXvJR1swFgE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:03 GMT",
+    "sections": {
+      "understanding-validators": "3a4ddf778c9410465dc513a1492e31564e2897b0f62217cd0176b130eb0b7a7f",
+      "appconfig-creating-configuration-and-profile-validators-lambda": "ff0da0af0f10c999cd9c1d887e469ff94e7ac0fd09404a8dcbbf76116c39ec6a",
+      "appconfig-creating-configuration-and-profile-validators-json-schema": "76b9443d5092467f8f8386cfeb9903bff625f87ba3852061e63748014b8b79e6"
+    }
+  },
+  "appconfig-what-is-appconfig": {
+    "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.md",
+    "fetchedAt": "2026-12-27T12:36:07.933Z",
+    "etag": "\"xEMVUFO2RL7HSKmkw2w/QIS7pB8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "what-is-aws-appconfig": "34e255185772af740afb6c1049b1204d22c6682a185ca53460700d1e32fe7436",
+      "what-is-how-to-get-started-appconfig": "a75f8f6569f66f0d2a580fd00f8e29f9d76fc3cd3a8247887bc4026e77154ce9",
+      "what-is-appconfig-when-to-use": "80ffbf0da44e699ea2e5cffe830979fa24c94000c3934a017117c5358a43ce03",
+      "what-is-benefits-overview": "28e25dc98e7bdaf9fd155828e3367f1e9b0e129bee2821fd351e8a4f906f9dc2",
+      "what-is-appconfig-how-it-works": "25a757aace84555363378f959869bb6e01ef170ed858e8966d353ff2ed9eea6b",
+      "what-is-appconfig-cost": "8bf690d02fa7b3cdae63e53d06a680a38d17eb27555625dab52f68ceba671164"
+    }
+  },
+  "elasticbeanstalk-blue-green-deployments": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.md",
+    "fetchedAt": "2026-12-27T12:36:25.967Z",
+    "etag": "\"y8ax0lu/a4NdH2IZ6x/rvQpUJlE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:51 GMT",
+    "sections": {
+      "blue-green-deployments-with-elastic-beanstalk": "a30b1eee9e3517872abf72dc8119a6be968f63da217bfdb52b1be60e0b59e370"
+    }
+  },
+  "elasticbeanstalk-configuration-options": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options.md",
+    "fetchedAt": "2026-12-27T12:36:29.148Z",
+    "etag": "\"LbCnHeElEp6DNS1O+P38q+UH0YY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "configuration-options": "68f76fd67e2eb6909512cc38eb38e4b16b11424d536e4e27541faad66d776a1a",
+      "configuration-options-precedence": "dbd62a346d61235c44ddf5158caa5bb92b8654e19d13d3b9cdef9b38f7ec5a7c",
+      "configuration-options-recommendedvalues": "43f506821fcad97d00848e026741c02108abfea465f6e3ce9f1b1695765e24c8"
+    }
+  },
+  "elasticbeanstalk-deployment-options": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.md",
+    "fetchedAt": "2026-12-27T12:36:24.967Z",
+    "etag": "\"unUXnO/SuK4biFUplk2Aqh6ye2U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:48 GMT",
+    "sections": {
+      "deployment-policies-and-settings": "95b6e0b73a7078202af4149540b1d82dfd257d688b43258e7ae5d49abc137bc7",
+      "environments-cfg-rollingdeployments-console": "ed7e31999421d36099e5afd17958a5181c747646f9a0250aee0fce3bcaed4ad4",
+      "environments-cfg-rollingdeployments-method": "82054293882057b0b6b22f2cfae9809c77ac28d527184f3c57bf12614d9f3461",
+      "environments-cfg-trafficsplitting-method": "ac495edbbc3aaf877ffb82f0f047fcbd5ac55ba66948379c1ec5ab78e219f722",
+      "environments-cfg-rollingdeployments-namespace": "636868bdb143b4a6118a90040f31e6165c672305d784046dae4993a409d67103"
+    }
+  },
+  "elasticbeanstalk-ebextensions": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions.md",
+    "fetchedAt": "2026-12-27T12:36:31.168Z",
+    "etag": "\"slgNY+/533U6I+nkaxg9He5X4Lg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:46 GMT",
+    "sections": {
+      "advanced-environment-customization-with-configuration-files-ebextensions": "1e1b4fd2a027620fadbdc6e7d13cb120f8300575666569e62e2e4a932c7b3680"
+    }
+  },
+  "elasticbeanstalk-ebextensions-option-settings": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/ebextensions-optionsettings.md",
+    "fetchedAt": "2026-12-27T12:36:31.978Z",
+    "etag": "\"dmhBA09CF7ObROjyFF6zfIvGkek=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:52 GMT",
+    "sections": {
+      "option-settings": "3941487d5e94d93ac53f6f25acc4f25eba8dc9e7b5b7a37b2e363ba065eac046",
+      "ebextensions-optionsettings-syntax": "ea833539efdc85371846beca80ee721055fef56b0b143aa4fba8a5b84c3e8d42",
+      "ebextensions-optionsettings-snippet": "4faf54760707cc66ef4841525c13e449c496f363bea51e0d9fd23b7e679ac1a3"
+    }
+  },
+  "elasticbeanstalk-environment-manifest": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-cfg-manifest.md",
+    "fetchedAt": "2026-12-27T12:36:34.984Z",
+    "etag": "\"iLjG1ocLCuWCZNFFnnUb3YI8iBg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:47 GMT",
+    "sections": {
+      "environment-manifest-env-yaml": "eb49acd856bfe7c58de25d3dce00129ee1a446f998c4ca86635a8f728ebd1355",
+      "environment-cfg-manifest-format": "6928624fa67d569a8d2b44a5003f3f86fa597b2143d9a87b2e6ae2e0039278f4",
+      "environment-cfg-manifest-apply": "96633d8751f2f527385cb11b4e4dc95e829f60ed771de7f79997f2a27be7aa94"
+    }
+  },
+  "elasticbeanstalk-environment-variables": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environments-cfg-softwaresettings.md",
+    "fetchedAt": "2026-12-27T12:36:32.990Z",
+    "etag": "\"aq0qDj8ojVJGo/AaGefh+i3bnRs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "environment-variables-and-other-software-settings": "e86ed20a28f7275d029968ffc31eebe365467470aa5a6d730977941f25799e32",
+      "environments-cfg-softwaresettings-specific": "4ee6e902afcfb82247f69b1e83d4957d7a98559a44f77527fa1968645ec06518",
+      "environments-cfg-softwaresettings-console": "45864f33a6bfbb140a30e40dbe0c5a77e2e92bf78f5a76a8384191b66c49620d",
+      "environments-cfg-softwaresettings-configfiles": "977296663f1ab39ec394b43dc6b22de662f4a738f8caacb5c16c910098707638",
+      "environments-cfg-softwaresettings-accessing": "ab5a105f995a0ec67ddf08d3394b704ca0e3caa56c7045e2d342056f0c72ca22"
+    }
+  },
+  "elasticbeanstalk-immutable-updates": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environmentmgmt-updates-immutable.md",
+    "fetchedAt": "2026-12-27T12:36:27.969Z",
+    "etag": "\"EXRStOF+L0GUhfTwXJYM7TcD49U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "immutable-environment-updates": "b8a2e91470a64c48579b55d61b8f387ab4c3f78a44b5d8a24bab2dd2477ded5e",
+      "updates-immutable-configure": "78efc5ca9856a0e9568ed672cf182853dd4489fedc40a814d2e04c5c9748042c",
+      "updates-immutable-namespace": "546560e51f39de61b8fdefa8231d6e636a8627b78af906d285c747b728b945bb"
+    }
+  },
+  "elasticbeanstalk-rolling-updates": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rollingupdates.md",
+    "fetchedAt": "2026-12-27T12:36:26.978Z",
+    "etag": "\"QeacbDYROeDMOWgq/KP9m//D474=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:47 GMT",
+    "sections": {
+      "elastic-beanstalk-rolling-environment-configuration-updates": "deb1fbee5c3674b946758a3fedda46e732e0604b3f3455538f200369839b1009",
+      "environments-cfg-rollingupdates-deployments": "f572794e70ff3c34396e22650b827386818accb8e9bccaad526ae757a57b25c5",
+      "rollingupdates-configure": "591c2f1492a7ec92860f7f6449e7b8324029a3739184099bcb1c6f19def397d5",
+      "rollingupdate-namespace": "57cf5e6992d81afe5a702fc1f138234c6aac09a4521a402019f5b2b2bf261bfd"
+    }
+  },
+  "elasticbeanstalk-saved-configurations": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-configuration-savedconfig.md",
+    "fetchedAt": "2026-12-27T12:36:29.977Z",
+    "etag": "\"PzhUQE2ojj5z02+tu5BLtqxB/Y0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:45 GMT",
+    "sections": {
+      "using-elastic-beanstalk-saved-configurations": "99172d57b73b029ad148d65b07c8aae24be3e93589a1726eecd7005d88324575"
+    }
+  },
+  "elasticbeanstalk-secrets-env-vars": {
+    "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.secrets.env-vars.md",
+    "fetchedAt": "2026-12-27T12:36:33.970Z",
+    "etag": "\"cVJA1qObiOBYHpFrStWFpf5VNqk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:04:01 GMT",
+    "sections": {
+      "fetching-secrets-and-parameters-to-elastic-beanstalk-environment-variables": "bd30a95789f18280b34add5c3bdc528130e60d1656410d4a41b5b0bd03c78fe2",
+      "AWSHowTo.secrets.pricing": "307032a8908d2033ecae94e3130e4e1aa2595ea645bb7acaba47ca44c494c28d",
+      "AWSHowTo.secrets.configure-env-vars": "8d2a6ad05eccd9c9135717ea3ffeed6240b510195ce2cd36bf040c826f7661c6",
+      "AWSHowTo.secrets.configure-env-vars.prerequisites": "393e45348a8c36ea60e7f2e1b9e9c294eb3155247299bf8d7f40b85d5650bb58",
+      "AWSHowTo.secrets.configure-env-vars.console": "5ee880c312c34dd3991cdea87787e019c5c1ce35a0403a49deddfb8de75d5800",
+      "AWSHowTo.secrets.configure-env-vars.config-file": "3789793e719fafbc282dab0b410d59681e89a035b1cfbf206faad3051215796d",
+      "AWSHowTo.secrets.configure-env-vars.aws-cli": "bec7206dd10fb39c23baec4b980e682a7752b9928e23871b3e3eb44bcbca648d",
+      "AWSHowTo.secrets.configure-env-vars.aws-sdk": "1ee2a327588446ac400557c06bd47cd0c528cbefd8f064445f1c820295d7ae5d",
+      "AWSHowTo.secrets.json": "e4799d38781137977bc65c2cdaedd8e0ad8944264e010dac4672e05e98b80006",
+      "AWSHowTo.secrets.json.syntax": "bf8c36668820c609447480d75d1126795a7917be114fed6e47649e2d535ec873",
+      "AWSHowTo.secrets.json.limitations": "494228f57734af4a100b2d9c215d73676a7e1aecb369fc54c234d49795a9da0d",
+      "AWSHowTo.secrets.json.example": "5c072ab8a71318c79729d7c65ee803213f3ced08cc54db7c47ee8dc1de6618bd",
+      "AWSHowTo.secrets.rotating-secrets": "89ab78053d86160cb570dccd7dfbc79776a0d32ff9356e0712aa5a3ffefd68e8",
+      "AWSHowTo.secrets.rotating-secrets.refresh-env-vars": "1fe4902f9e15e4e587061219ba612ec96a2b47be69a89168d3b93f4de1c0595d",
+      "AWSHowTo.secrets.rotating-secrets.as-effects": "bcac1321c6996d4b4a1b88ed81a6dcaa2a73e577e65ad99cb24afd27ecbc3126",
+      "AWSHowTo.secrets.multiline": "34ee5753d8edb3e253e0c36e9447a6519abfef1fea3129cc55f48c119871ada9"
+    }
   }
 }

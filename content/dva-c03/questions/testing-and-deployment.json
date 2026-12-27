@@ -572,5 +572,299 @@
         "sha256": "bb0f2a3f428c7c4151b4149e115a94994fdd6ad3961083e7393a5ac9ec0f470b"
       }
     ]
+  },
+  {
+    "key": "appconfig-block-bad-value-and-undo-on-errors",
+    "topicSlug": "configuration-and-environments",
+    "taskStatement": "3.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A team deploys a freeform JSON configuration with AWS AppConfig. A change that names a discount code missing from an Amazon DynamoDB table must never reach the application, and a valid change that raises the error rate during rollout must be undone automatically. Which actions should the team take? (Select TWO.)",
+    "explanation": "A Lambda function validator runs code against the configuration when a deployment starts, so it can look the discount code up in the table and throw an error, which stops the deployment before the targets change. Automatic rollback comes from CloudWatch alarms configured on the AppConfig environment, with an IAM role that lets AppConfig read them: if an alarm triggers during the deployment, AppConfig restores the previous version. A JSON Schema validator constrains the properties of the document and does not query a table. A gradual strategy such as Linear20PercentEvery6Minutes limits how fast a change spreads, but it rolls back on alarms only when alarms are configured. Keeping the data in Parameter Store changes where it lives and adds neither the check nor the rollback.",
+    "tags": [
+      "appconfig",
+      "validators",
+      "rollback"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a JSON Schema validator to the configuration profile for the document",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add an AWS Lambda function validator to the configuration profile",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Deploy the changes with the AppConfig.Linear20PercentEvery6Minutes strategy",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add an Amazon CloudWatch error-rate alarm to the AppConfig environment",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Move the configuration data into a Parameter Store parameter for the profile",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "appconfig-validators",
+        "anchor": "appconfig-creating-configuration-and-profile-validators-lambda",
+        "sha256": "ff0da0af0f10c999cd9c1d887e469ff94e7ac0fd09404a8dcbbf76116c39ec6a"
+      },
+      {
+        "sourceId": "appconfig-validators",
+        "anchor": "appconfig-creating-configuration-and-profile-validators-json-schema",
+        "sha256": "76b9443d5092467f8f8386cfeb9903bff625f87ba3852061e63748014b8b79e6"
+      },
+      {
+        "sourceId": "appconfig-monitoring-deployments",
+        "anchor": "monitoring-deployments-for-automatic-rollback",
+        "sha256": "0388a7394cd761ddb23fc94a3c5ba1adf2c0a07bf18847a7f4559a0298b6b663"
+      },
+      {
+        "sourceId": "appconfig-creating-environment",
+        "anchor": "appconfig-creating-environment-console",
+        "sha256": "b377918cbf1f07d76e8928f94eafd1f6eca5b8f2081ff27115b7c19b5834f7f9"
+      }
+    ]
+  },
+  {
+    "key": "appconfig-lambda-read-flags-with-few-calls",
+    "topicSlug": "configuration-and-environments",
+    "taskStatement": "3.1",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "A frequently invoked AWS Lambda function reads feature flags from AWS AppConfig. The function must pick up newly deployed flags without being redeployed, with as few calls to AppConfig and as little retrieval code as possible. What should the developer do?",
+    "explanation": "The AppConfig Agent Lambda extension, added as a layer, serves configuration from a local cache on localhost port 2772, keeps track of the session tokens and checks for updates according to its poll interval, which reduces both the code and the number of service calls. Starting a session and fetching on every invocation makes far more calls, and a session is meant to be started once per client. Reading only during initialization never sees a later deployment while the execution environment is reused. Copying flag values into environment variables requires updating the function for each change and does not use AppConfig at run time.",
+    "tags": [
+      "appconfig",
+      "lambda",
+      "extensions"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Call StartConfigurationSession and GetLatestConfiguration inside the handler on each invocation",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Call GetLatestConfiguration during initialization and keep the result in a global variable",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add the AWS AppConfig Agent extension as a layer and read the flags from its local endpoint",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Write the flag values to the function's environment variables whenever a flag is changed",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "appconfig-lambda-extension-how-it-works",
+        "anchor": "understanding-how-the-aws-appconfig-agent-lambda-extension-works",
+        "sha256": "2a38fb8aa4d8c75efb53ad407341c0e175ac0b26129b5195fcaa57f0b37b2c45"
+      },
+      {
+        "sourceId": "appconfig-lambda-extension",
+        "anchor": "using-aws-appconfig-agent-with-aws-lambda",
+        "sha256": "26c06dbdfdae18f9b59e7436e7864500c3da3a2683b964c40bac2381c78282af"
+      },
+      {
+        "sourceId": "appconfig-data-plane",
+        "anchor": "retrieving-configuration-data-without-aws-appconfig-agent",
+        "sha256": "b0c9aa285380d23faadf6f684cee57c2df7fa19638a5522fef0277d7a6de1364"
+      }
+    ]
+  },
+  {
+    "key": "appconfig-sticky-percentage-rollout-of-a-feature",
+    "topicSlug": "configuration-and-environments",
+    "taskStatement": "3.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A serverless application reads its feature flags through AWS AppConfig Agent. It must show a new checkout page to 5% of users until the team decides to widen the audience. Each user must keep getting the same experience, and changing the percentage must not require a code deployment. Which actions should the developer take with AWS AppConfig and the application? (Select TWO.)",
+    "explanation": "A multi-variant feature flag can hold a variant with a traffic-splitting rule and a default variant for everyone else. Traffic splitting picks a random but consistent variant from a context value, so the application must send the user ID when it retrieves the flag, and the agent evaluates the rule against it. A deployment strategy with a 5 percent step controls how a new configuration version spreads and carries on to all targets within the deployment window, so it does not hold the audience at 5 percent. A numeric attribute with a maximum only constrains the value that can be deployed and selects no users. Weighted alias routing splits invocations between two published function versions probabilistically, so it needs new code and does not keep a user on one of them.",
+    "tags": [
+      "appconfig",
+      "feature-flags",
+      "traffic-splitting"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Deploy a basic feature flag with a linear strategy that uses a 5 percent step",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Define flag variants with a traffic-split rule and a default variant",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Add a numeric percentage attribute to the flag with a maximum value of 5",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Route 5 percent of the traffic on a Lambda alias to a second function version",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Send the user ID as context each time the application retrieves the flag",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "appconfig-multi-variant-feature-flags-concepts",
+        "anchor": "understanding-multi-variant-feature-flag-concepts-and-common-use-cases",
+        "sha256": "02eebe411dab48b01937ef5575dafa53f7fd3251f8275f57341c8b19083d1e79"
+      },
+      {
+        "sourceId": "appconfig-deployment-strategy",
+        "anchor": "working-with-deployment-strategies",
+        "sha256": "8c2fc702598216eaeaf13c57341b58e5cf02985bc1d5cbb91823067cb57fd949"
+      },
+      {
+        "sourceId": "appconfig-feature-flags-profile",
+        "anchor": "appconfig-creating-configuration-profile-feature-flag-attributes",
+        "sha256": "c744b4e69b28e56d8c4ad2c76348504678b6ace2e9b2a8a3a33511534e259d79"
+      },
+      {
+        "sourceId": "lambda-configuring-alias-routing",
+        "anchor": "implement-lambda-canary-deployments-using-a-weighted-alias",
+        "sha256": "b23451a161df33a2c3d6b1e2c0968cb36853970e318b7783094ad0b90c05a124"
+      },
+      {
+        "sourceId": "lambda-configuring-alias-routing",
+        "anchor": "create-weighted-alias",
+        "sha256": "a5991ea75eb249cb0feeca0458d425bd9839f05062bebd1c71ab0b4df77e223d"
+      }
+    ]
+  },
+  {
+    "key": "beanstalk-ebextensions-value-overridden",
+    "topicSlug": "configuration-and-environments",
+    "taskStatement": "3.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An AWS Elastic Beanstalk environment was created with a minimum of two instances chosen in the console. A developer then deploys a source bundle whose .ebextensions file sets MinSize to 4, but the minimum stays at 2. What should the developer do so that the value in the file takes effect?",
+    "explanation": "Settings applied directly to an environment, including those chosen in the console, take precedence over saved configurations, which take precedence over .ebextensions files. Once the option is removed from the environment's configuration, for example with the AWS CLI or EB CLI, the value from the file in the source bundle is loaded. Alphabetical order only decides the order among configuration files. Elastic Beanstalk reads these files from the .ebextensions folder, so moving the file out of it does not help. A saved configuration made from the environment holds the current value of 2 and also ranks above the file.",
+    "tags": [
+      "elastic-beanstalk",
+      "ebextensions",
+      "precedence"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Rename the configuration file so that it is processed first in alphabetical order",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Move the configuration file out of .ebextensions to the root of the source bundle",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Save the environment's configuration and apply that saved configuration again",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Remove the MinSize option from the environment's own configuration settings",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "elasticbeanstalk-configuration-options",
+        "anchor": "configuration-options-precedence",
+        "sha256": "dbd62a346d61235c44ddf5158caa5bb92b8654e19d13d3b9cdef9b38f7ec5a7c"
+      },
+      {
+        "sourceId": "elasticbeanstalk-ebextensions-option-settings",
+        "anchor": "option-settings",
+        "sha256": "3941487d5e94d93ac53f6f25acc4f25eba8dc9e7b5b7a37b2e363ba065eac046"
+      },
+      {
+        "sourceId": "elasticbeanstalk-ebextensions",
+        "anchor": "advanced-environment-customization-with-configuration-files-ebextensions",
+        "sha256": "1e1b4fd2a027620fadbdc6e7d13cb120f8300575666569e62e2e4a932c7b3680"
+      },
+      {
+        "sourceId": "elasticbeanstalk-saved-configurations",
+        "anchor": "using-elastic-beanstalk-saved-configurations",
+        "sha256": "99172d57b73b029ad148d65b07c8aae24be3e93589a1726eecd7005d88324575"
+      }
+    ]
+  },
+  {
+    "key": "beanstalk-full-capacity-fewest-extra-instances",
+    "topicSlug": "configuration-and-environments",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application runs on eight instances in an AWS Elastic Beanstalk environment. During a deployment all eight must stay in service and as few temporary instances as possible should be launched; running two versions for a short time is acceptable. Which deployment policy should the developer choose?",
+    "explanation": "Rolling with additional batch launches one extra batch before taking any instances out of service, so full capacity is kept while only a batch of temporary instances is added. Rolling adds no instances but reduces capacity by the size of a batch. Immutable and traffic splitting both launch a full new set of instances, eight more here, which is more than the requirement needs.",
+    "tags": [
+      "elastic-beanstalk",
+      "deployment-policies"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Rolling",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Immutable",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Rolling with additional batch",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Traffic splitting",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "elasticbeanstalk-deployment-options",
+        "anchor": "deployment-policies-and-settings",
+        "sha256": "95b6e0b73a7078202af4149540b1d82dfd257d688b43258e7ae5d49abc137bc7"
+      },
+      {
+        "sourceId": "elasticbeanstalk-deployment-options",
+        "anchor": "environments-cfg-rollingdeployments-console",
+        "sha256": "ed7e31999421d36099e5afd17958a5181c747646f9a0250aee0fce3bcaed4ad4"
+      },
+      {
+        "sourceId": "elasticbeanstalk-deployment-options",
+        "anchor": "environments-cfg-trafficsplitting-method",
+        "sha256": "ac495edbbc3aaf877ffb82f0f047fcbd5ac55ba66948379c1ec5ab78e219f722"
+      }
+    ]
   }
 ]

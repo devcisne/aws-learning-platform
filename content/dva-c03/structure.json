@@ -412,6 +412,37 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
             }
           ]
+        },
+        {
+          "slug": "configuration-and-environments",
+          "title": "Configuration and environments",
+          "description": "Changing application behavior safely with AWS AppConfig, and configuring and deploying Elastic Beanstalk environments.",
+          "lessons": [
+            {
+              "slug": "appconfig-profiles-and-feature-flags",
+              "title": "AppConfig and feature flags",
+              "summary": "Applications, environments and profiles, freeform data and feature flags, variants and validators.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html"
+            },
+            {
+              "slug": "appconfig-deployments-and-retrieval",
+              "title": "Deploying and reading configuration",
+              "summary": "Deployment strategies, alarm rollback and revert, the AppConfig Agent, the Lambda extension and the data plane API.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.html"
+            },
+            {
+              "slug": "beanstalk-environment-configuration",
+              "title": "Configuring Elastic Beanstalk environments",
+              "summary": "Option precedence, .ebextensions, environment variables and secrets, saved configurations and env.yaml.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/command-options.html"
+            },
+            {
+              "slug": "beanstalk-deployment-policies",
+              "title": "Elastic Beanstalk deployment policies",
+              "summary": "All at once, rolling, immutable and traffic splitting, configuration updates and blue/green.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+            }
+          ]
         }
       ]
     },
