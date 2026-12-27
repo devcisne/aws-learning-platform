@@ -511,6 +511,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html"
             }
           ]
+        },
+        {
+          "slug": "pipelines",
+          "title": "Pipelines",
+          "description": "Orchestrating releases with CodePipeline, building with CodeBuild, approvals and recovery, deploying across accounts, and Git deployments with Amplify.",
+          "lessons": [
+            {
+              "slug": "pipelines-stages-actions-and-artifacts",
+              "title": "Stages, actions and artifacts",
+              "summary": "Pipeline structure, artifacts, triggers and filters, execution modes, transitions and variables.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.html"
+            },
+            {
+              "slug": "codebuild-buildspec",
+              "title": "Building with CodeBuild",
+              "summary": "The buildspec and its phases, secrets, artifacts in a pipeline, reports, caching and VPC access.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+            },
+            {
+              "slug": "pipelines-approvals-gates-and-recovery",
+              "title": "Approvals, gates, retry and rollback",
+              "summary": "Manual approvals and who may give them, stage conditions, retrying a stage and rolling it back.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html"
+            },
+            {
+              "slug": "pipelines-cross-account-deployments",
+              "title": "Cross-account pipelines",
+              "summary": "The shared KMS key, bucket policy and roles that let a pipeline deploy into another account.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html"
+            },
+            {
+              "slug": "amplify-environments-and-git-deployments",
+              "title": "AWS Amplify environments and Git deployments",
+              "summary": "Environments, branch deployments, pull request previews, variables, secrets and access control.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-core-concepts.html"
+            }
+          ]
         }
       ]
     },

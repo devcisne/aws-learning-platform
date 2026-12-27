@@ -6763,5 +6763,499 @@
       "what-is-sam-learn": "74aa399694b5f1783e0d320b2d826b26b3ec0299c0318d9751be7d032e51c940",
       "what-is-sam-next": "ac9e453d0e035572cacbafe11686063e379c40143a77cf5139ec3443894959dd"
     }
+  },
+  "amplify-access-control": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/access-control.md",
+    "fetchedAt": "2026-12-27T12:53:21.299Z",
+    "etag": "\"NJbcqNyLZSSZB4rdQIGbihk03Lg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:43 GMT",
+    "sections": {
+      "access-control": "34aba774cabf3afd42b62d7d1023f4bc1ef47aa83a61fdcd2a38beebe75b2b1a",
+      "access-control-limits": "60051cf4de87649362ea86119b4a325418d2ad0ea704c5790f5468db3ef4882b",
+      "access-control-identity": "b1d916f2e4835b85da362fb13f0b22fe89684d34fd165a6e5ffd0969245d8a22",
+      "access-control-identity-team": "81f8f253bc610b81c389eb4cb769ad92469c384972e022e1ea9db7934c51e72e",
+      "access-control-identity-oidc": "b498f35f713934f61eed69e82bb2f94c6efc5d90a6145312c29315c3412b11f8",
+      "access-control-identity-change": "5bd5d3122c550292e9c05983824d6e6baa9c25cd78ca2704dbbd9a35ee61ef80",
+      "access-control-enable": "21307019378ddbbbb701e3d53060562ba58503565e6c9654c3b6654d524f3c32",
+      "access-control-scope": "b44718d312c56a43c07e29d16cc3e8b1f87a346bc3a1f4160535d840ad006233",
+      "access-control-rules": "7d7ac57bffbe4ed36877dac63e537e0d27dc8aa6a107adf67225ba4af36c4f34",
+      "access-control-view": "77f5e7da649d37e99e451bc661ea5831dacd80ec0fcee4c8a28a9fd1ab3c965c",
+      "access-control-key-errors": "e04b4984c128b0757ca484af873d913601247545bfca962274365802c520e5ec",
+      "access-control-quotas": "e12a04e661118c0090cbffecaa8cf9a5053f09fea0f68e5dc145bbcad2dd102a"
+    }
+  },
+  "amplify-build-settings": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/build-settings.md",
+    "fetchedAt": "2026-12-27T12:53:15.232Z",
+    "etag": "\"S+5dRqaTVv7HJCrs2B1aTO3jjtw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:35 GMT",
+    "sections": {
+      "configure-build-settings": "1b62384674ae18fac9ff6d929cea281191d71c0d8996a82a4595135f12d159bb",
+      "_update_an_app_using_the_console": "385bec699968cbcc86bd74f45dd27feaf9aadf30e827e2c511fa6bd3ada89ff6",
+      "_update_an_app_using_the_cli": "6ecd20fa940b59c3f5fca89c77436d80ccf4a650637d2fc7952cd221c9400dbe"
+    }
+  },
+  "amplify-continuous-deployment": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/continuous-deployment.md",
+    "fetchedAt": "2026-12-27T12:53:17.289Z",
+    "etag": "\"cuzgqdKJ1UbD2eSqLpB2hZU9SEQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:36 GMT",
+    "sections": {
+      "set-up-continuous-deployment-from-git": "eed346aea21161952c621fc6374416c84fd29dec39a76015cec4757ea602948e",
+      "continuous-deployment-connect": "6292057c9aa68199a1440bc27ab29671a67820bb8a398bf4d196b8aee7456134",
+      "continuous-deployment-branches": "ab91a2ff1899aefb04e09334b64b9e5be5d4927c9676a4d27f11ada1e6e1e4f2",
+      "continuous-deployment-triggers": "7603fb4eb51100451ab7f29e03b623e388c6e1a47910a09ce6359967ad948dd2",
+      "continuous-deployment-skip": "6887f60fec4f64d0e264f3bf2f77c92256aeef536b4bd0e3351b2476997f2676",
+      "continuous-deployment-forks": "03e7e5b6c21ad86341c6deaafcfb70676eff9cfdb1335cf8237c66163ce25ea7"
+    }
+  },
+  "amplify-environment-secrets": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/environment-secrets.md",
+    "fetchedAt": "2026-12-27T12:53:20.298Z",
+    "etag": "\"27UtKOxKJTjVmA6vWjlJj+CqcTI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:35 GMT",
+    "sections": {
+      "manage-secrets": "7b5881fc5581e59d942cd181978b62f2dc59fae4f360221d9fe930e3d6f2d454",
+      "environment-secrets-create": "23a10ae87c30daf2525bce4d74548c759b241fc2ba3ed96ccbcc748865fa3d5d",
+      "environment-secrets-create-console": "6b602503d1e3fc4e352873d6d5266f3ac756083865727893aacb1cf6308f02b6",
+      "environment-secrets-create-cli": "b72f2a9d6e778fb0e16ccfe80223d761213034a83cd1dba94fa13eafb65109a5",
+      "environment-secrets-change": "c5087797bb8c6dde0fa2acc42d6f12974bcb7d925a4de01622b90404bedb08f9",
+      "environment-secrets-delete": "2b746313e10012ac433870a6d92194be8aef2c6363aeb11c130266fbfdda752a",
+      "environment-secrets-best-practices": "ab9c3000eea18bb96b5dff963ba5593d6a78a07d79b4727486669a0f8ca40727"
+    }
+  },
+  "amplify-environment-variables": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.md",
+    "fetchedAt": "2026-12-27T12:53:19.296Z",
+    "etag": "\"tWh0nRlsM2caSqzOQcAqDYNqg/g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:33 GMT",
+    "sections": {
+      "environment-variables": "b1243b2e74913a796edf773e3bb723636a89bbb76323a25e1530e78ba85b54aa",
+      "env-vars-environments": "7d24aa5b6c95121643fd8051b25fbc68ecef36f71cd3e8557a344133677be3b3",
+      "customize-your-app-env-vars-access": "871eff79e7c3ada7dccf985c90a3f0944e64c2ce639fe0db2f8b1e91bef0faeb",
+      "customize-your-app-env-vars-backend": "21e01c87e7c82f52fb5eafcc2b3b49d35527a6bb004e1b089e6c8aea7d5d0727",
+      "env-vars-limits": "e36c39694432056e82b36a65b5a0fa88b053e1530f9e274b0cc387f58faaff8c",
+      "env-vars-best-practices": "2031540586843900dce3815da1905219a143ef7911abd67de0516f982b3e01d8",
+      "env-vars-sign-in": "077c56b0a8e3bfb2c23d7cd37034ee44add1741b813571593b046a0133fa85a8",
+      "customize-your-app-env-vars-manage": "695fb6f1336f39d16f0024ee67a285af13311e97c421be2b6de551174477de68",
+      "customize-your-app-env-vars-view": "85bfb9e0fa605328c7d304a5fa76f17f9acee3e3e9a36d07e4d49078924154bf",
+      "_view_variables_in_the_console": "f109a099e9e90d5ef0a4e5dab7a1d5304f6d499e8c85aa9eb03466979dec4dbb",
+      "_view_variables_using_the_cli": "e0a161af701597f2b09efa8af9099b9ebb968a4cb7d2d722fd4e780356ebdd80",
+      "customize-your-app-env-vars-edit": "4848863101f13c96ff6b20e5022d1e4397b3b272be8754c46a466da55099fade",
+      "_edit_a_variable_in_the_console": "75b63314498f46b469ff5605cfb619186383b9efa3f37748debfc6e22b391794",
+      "_edit_a_variable_using_the_cli": "f7c020b55275f6efd754d6ee204b41b842c8f5fbdd42bca97fe6e0aa3990f9c4",
+      "customize-your-app-env-vars-delete": "19e607001562d2edffcb275e67a824e30fb5c4d0413c20a5c6e47f005977f419",
+      "_delete_a_variable_in_the_console": "a015bf89345d93596f297defd4e22fa9d55cf639efca5b6db90405372b717921",
+      "_delete_a_variable_using_the_cli": "5b75fb8467618f9792b6119b47a3f6aafbaaeb5732487755a554e619673c15d0",
+      "customize-your-app-env-vars-download": "476b4cc87d171cd1939304d8dd9c24bbb26014fcbc72001c4ffe9819693678d6",
+      "_next_steps": "666abe45e9ae7738afc70092e730f86012f8ac046a19e3ceef964668b0b0e7ec"
+    }
+  },
+  "amplify-getting-started-core-concepts": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-core-concepts.md",
+    "fetchedAt": "2026-12-27T12:53:14.288Z",
+    "etag": "\"Kw9wROocUKFieSlltbHVdBsvIMw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:37 GMT",
+    "sections": {
+      "core-concepts": "8876b746c8ffe075eb09bffec56a8d2bad90885bed7ab74129ea6e368f1929c4",
+      "core-concepts-app": "52eb12050b504d573985f6db505e03797fa5093782afe8b30d40949d74544614",
+      "core-concepts-amplifygen3-jsonc": "1a9abcd0739b9f35d231c13320234f11481eacb7288e819b5c0c234e67fa2017",
+      "core-concepts-environments": "69ee2f5673ba1cb5abb82149d2b44b44b3a91055213bbedaebf2ef201b0adee5",
+      "core-concepts-deployments": "52916f2117946033e736e2ad732df31da93d4868e6011e8ac5465ccc9b9d1b67",
+      "core-concepts-backends": "99541aa5f14db294523b0b3181487af3d5317aa686c46b117b7a443e9568e769",
+      "core-concepts-custom-domains": "69e6b6303fa38b200738fa3a52983158fd769d7bba407577f215073453e92f57",
+      "core-concepts-integrations": "f5f97b99a5cb27caa8e923281f69032c4606a316508116b78fad384663f19f49",
+      "core-concepts-next-steps": "2d34da9aefdc64d9efaa3cafc3744f86323666c2f9c21a3ed9f8c350f96ae245"
+    }
+  },
+  "amplify-multi-environments": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.md",
+    "fetchedAt": "2026-12-27T12:53:16.297Z",
+    "etag": "\"LhKsjnVWd9MlVivy7Z0VkBmCzo0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:36 GMT",
+    "sections": {
+      "use-environments-for-your-apps": "7c0e50b1317e8bf17dbf750822479ab62c345c83220d878e04a079b895514620",
+      "_what_is_an_environment": "4275c4f1892bd94e06a13bcc83431ba80e0fadbc4dc930fcbd51c80f16bf7df1",
+      "_preview_environment": "fc17ed1e957af89db5f17d494bcd9122a0cbb56a0d3f2f52db49f978edfb3853",
+      "_production_environment": "1da7f392d683f21465dfcba7f6eba30eaa5ff3ef1c72ed363034b5ca5875e46d",
+      "_custom_environments": "7a369dc3f6a0cb2e4e18fe60756ebceb3017e7b93b363e005842124020604fd9",
+      "multi-environments-backend-data": "77e1a3ba5539969e3e20fa9a93c93b6a607df5a67c6c8526337acb42309a74c1",
+      "multi-environments-backend-which-branch": "be0dc1e4f500529ee09480766a035461766b5a8e6d1e2c16bc0cc4beb865105e",
+      "multi-environments-backend-branches": "b5f8af81378eb18f729e2b5dcaba771da7bfa0472c7b1febd4fc4a3e67201471",
+      "multi-environments-backend-branch-arn": "737910b5e0f2e459f2afec654dd91bb120fa0badb453ea026a76162faac477c9",
+      "multi-environments-backend-settings": "b20120869d14d8b014aabe16435080bb9bf8675c9d0191917f6730528666c352",
+      "_environment_permissions": "67aa3a6aaacdc6834ad801a4fce4a1f26afac3518cbb51b58d9fd09cbe7693e6",
+      "_next_steps": "cc8b8746f12814f61ad9d35a0e9d16c0f5a15c5d38d06caf30e8953e21082d84"
+    }
+  },
+  "amplify-pr-previews": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.md",
+    "fetchedAt": "2026-12-27T12:53:18.296Z",
+    "etag": "\"MH+q6GsILbeszrxgFbupB/5kY7c=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:36 GMT",
+    "sections": {
+      "pull-requests-for-your-amplify-app": "7c048ca16d618c0df1da9b16dfdba7a4295da1f700151bc9bf21c4bc0fb666f4",
+      "_pull_request_previews": "e66a67dfab4058a3b76f7867d94f2eb881d85a36d042c7c6dac24b2e2eb235fa",
+      "_fork_pull_request_deployments": "6303a56e07f4ea5a381a966519f5eac22ba21af0ff8c0b99e3e0b3d051c138b4",
+      "_remove_a_preview_url": "450dd05f1512e586155936b090dfcfadc8329bf29a4669c510d1d56159a6d15e"
+    }
+  },
+  "amplify-welcome": {
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.md",
+    "fetchedAt": "2026-12-27T12:53:13.287Z",
+    "etag": "\"c23he+dmtR3e0sblprToo2qHug0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:35 GMT",
+    "sections": {
+      "getting-started": "1984c5c0cd882b63b14468dfc28ca0e67dc86d897c88079fc6d79ea29cedc064",
+      "introduction-ai-agent": "e1a7c07483cc71b26978ef78fc374b5a18200aaba886569c825815f59b1dcbee",
+      "introduction-what-is-a-app": "c9c6dfba895c055249864e680a2c302236419f9e63435faee8447017f905f455",
+      "introduction-key-features": "bb49c05602fbb5a414576d455e3e5000f639fde9eadff84fca507d7c2fa5dafc",
+      "introduction-core-concepts": "83a08365a36c1b11266fed9277d12cccff7184c9f1f9034f2c66f5b02ff480e4"
+    }
+  },
+  "codebuild-build-caching": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-caching.md",
+    "fetchedAt": "2026-12-27T12:53:09.282Z",
+    "etag": "\"FFf22fFtQkGy5Ql9lRM1Qr6oNs4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:59 GMT",
+    "sections": {
+      "cache-builds-to-improve-performance": "4b23597f5dd7d721d1f6e929377b2caa54c1344fe77049c0d7ba124f2d89681d"
+    }
+  },
+  "codebuild-build-env-ref-env-vars": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-env-vars.md",
+    "fetchedAt": "2026-12-27T12:53:08.466Z",
+    "etag": "\"V/VbmB6eZV0dut4qLds7IT7iWe4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:17 GMT",
+    "sections": {
+      "environment-variables-in-build-environments": "36f7306b9ea04fa4d60c4986d2ad0e3441d6946ae631398af507d62b62f1196e"
+    }
+  },
+  "codebuild-build-spec-ref": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.md",
+    "fetchedAt": "2026-12-27T12:53:07.287Z",
+    "etag": "\"y1CZJ2rHHilY0MdyIHKfUerj/UM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:26 GMT",
+    "sections": {
+      "build-specification-reference-for-codebuild": "79c30a40a6fa0101c18d145579d9133012500f36b6f26d5f0ead0104dd8eb9df",
+      "build-spec-ref-name-storage": "93303bd64a5245c2d8b1a199d35dd6828422c01125ca1ac240a9b9f1dab92d60",
+      "build-spec-ref-syntax": "e46bd12595a42174ea0fc9c4ff6efa6f47c92b30db6569124bc3e45c4b80657f",
+      "build-spec.version": "bb02bc7ff1d1985d40d28a8cfcfdf099ef13b7a65eb5993e965e03855ebdf83d",
+      "build-spec.run-as": "edbc99119bd8cb7c0a9334595e434c0501d82895247c1c0f34902d2ddbf6fce6",
+      "build-spec.env": "027917e37edb2d08d38d5e5c6e6895dca7130b703fef62fd33673eab81ebe5d2",
+      "build-spec.proxy": "a66c5fd93756fbc4d05a20545be3853a29350464e47edeb962654d6d7738d656",
+      "build-spec.phases": "4306dea190f27a8dd3c7d501678cbda96337153f4940e41ff49b424bd4113755",
+      "build-spec.reports": "47ae77f03df65b434338a80b1f5f3827f5471d34986c6b42452f77d95263e649",
+      "build-spec.artifacts": "7c37f5b175864384cbc3ca51161bd698fd9c925cb5122039027fc511d33efd24",
+      "build-spec.cache": "6247b6cd6cda4a8b50d0aa78515e8dd6339cca6ed4ae582f38aedf7f66163f9a",
+      "build-spec-ref-example": "9342110930cff2c373b666f5f691505d1f91115188a47e735a9f07ec3fb0cc19",
+      "build-spec-ref-versions": "42dbdfefaf507e82615be3c21fa5ae7bf5f76d6f6eedffabcf9c9814a27d9ef6"
+    }
+  },
+  "codebuild-concepts": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/concepts.md",
+    "fetchedAt": "2026-12-27T12:53:06.279Z",
+    "etag": "\"NSGiRQohJvhs0DVJngz1Bvr4C/Q=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "aws-codebuild-concepts": "674bfb3b0a43db1a8b234f2f0cb9d8acc956295748de6642210b38fd99497979",
+      "concepts-how-it-works": "f93ecf5a058cda74e74eca20ef73abf3885a1d2a484af7bc26877a60fc86586c",
+      "concepts-next-steps": "753b0cb850a155bfa5febd7c7d177f2e85e5aa521ba03dda182325b6eceb2438"
+    }
+  },
+  "codebuild-how-to-create-pipeline": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/how-to-create-pipeline.md",
+    "fetchedAt": "2026-12-27T12:53:12.284Z",
+    "etag": "\"HqjCxvyYmu870FfCKSdWTvpwyKI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "use-aws-codebuild-with-aws-codepipeline-to-test-code-and-run-builds": "6d56c3103aab3c8ebcf2ee454b9fde93c32b430551d0389d0604f2ab1a52486d",
+      "how-to-create-pipeline-prerequisites": "e5731d18f51d9e21d43d994044ed575b06315b3aa4a73d130b572175c330a922"
+    }
+  },
+  "codebuild-vpc-support": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/vpc-support.md",
+    "fetchedAt": "2026-12-27T12:53:11.286Z",
+    "etag": "\"0RZ2T+3APqKYphR2q3iCrwwqun4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:53 GMT",
+    "sections": {
+      "use-aws-codebuild-with-amazon-virtual-private-cloud": "ffe116da0b43a8f21c6626644fa0dbc7db8f272d8c5e4af0332e9c2af5d6e756",
+      "use-cases": "5dd9d16d71f34081c0e8573e33fd52ceda07d1325715bab776adb5524f2026aa",
+      "best-practices-for-vpcs": "7218aab5f8e9a02e38ab4b99c09fde9b7bd836c5e94906a534ecd694a5f19504",
+      "vpc-limitations": "fcde6e94ae75e52534c3075d2caea2ad855dce4a1cb7a7ec7f9fce294d52b424"
+    }
+  },
+  "codepipeline-action-reference-codebuild": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.md",
+    "fetchedAt": "2026-12-27T12:52:52.255Z",
+    "etag": "\"cXKLWVids54bfO+G2lhEuPUpFg4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "aws-codebuild-build-and-test-action-reference": "7131d3c23cb980e1cfaeeefaccd0697632ba2e2628539cd9980c12ddcf9e8e8c",
+      "action-reference-CodeBuild-type": "36831afff9fec8c8b369757d80dff0e61e903905a023dc178e52e1bf027c86d6",
+      "action-reference-CodeBuild-config": "5ffbd444ba00f0bf0a89a8a556c8202ff87f48103c77edf7d880c6f1ba4310d6",
+      "action-reference-CodeBuild-input": "5f825d6c4cfb990a6377ef8cbcf920f1f435b985254b6180133236c9669cbfc7",
+      "action-reference-CodeBuild-output": "7c5d26835e050ebb31013a84336b2e7fd188731a20f42920afa699fa639d87bc",
+      "action-reference-CodeBuild-variables": "686cc3507be91421cd5a4694088a5cf987dd625c3fb4da53279051a9e28984ad",
+      "edit-role-codebuild": "3e29fdcaed2aa0ab57b6dbdc4c77656bc3f884a0e507aa9da33376866bf90465",
+      "json": "10b465e9f14ea4997e9550423e31e44982c0b2103a198aa1959b2fe13c9bdce9",
+      "action-reference-CodeBuild-example": "748e086f2738021e83d51ced87e0df2f176128907a89a1810b5023793b423adb",
+      "yaml": "5982527219ac29a0a86f57b7d4f8eefaeae822f30132708bfc6937fbcffbdce0",
+      "json-2": "05a9d2e50c6c59ec3f0f932625396fa49c699bb6e0ea42c5ab5ae0552bf578b6",
+      "action-reference-CodeBuild-links": "d5ac3db1fbfc4ba0f701ddee69451746c9dc814274c147bb528440f32c181954"
+    }
+  },
+  "codepipeline-actions-variables": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-variables.md",
+    "fetchedAt": "2026-12-27T12:52:59.270Z",
+    "etag": "\"XG9wPCDR2cSohojU+NBMlnC4Mgk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "working-with-variables": "c9e63ef185df8c38194f309c1d2a924915aeee80310f35b61815b066fc10900d",
+      "actions-variables-create": "f877c64356573df444f1d032c859a9508473ba205fb70270813c8e25ed292325",
+      "actions-variables-create-console": "15af44fe40a5c8bbd89b4a7b30d7e9e0e4cb686e417d9e95a3781887c561fe31",
+      "actions-variables-create-cli": "fc9c0017f4987bcace27df604ef50faa544818ae7d2610192369ff3766aadc51",
+      "actions-variables-view": "9962b3f8d2920f5f50c83a2f11a534cdcee3d1890111aec639662d12f21f8317",
+      "actions-variables-view-console": "9987b2b6b7e199aa0263aec5a2e343db1d3caee62ec834afc3a13176ff10ef27",
+      "actions-variables-view-cli": "8f71d11d035d6c762df2084f6c7ddee0281ceee163c17f522621c14582a44946",
+      "actions-variables-examples-approvals": "2cca66d5241491ef1a94af2b6392ec7a33b580a366d91cccda5ec1954381f0aa",
+      "actions-variables-examples-env-branchname": "8cf2454694b626c51e99d20a9e288cd84fd718ee74378c21767023272fcc9fbd"
+    }
+  },
+  "codepipeline-approvals": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.md",
+    "fetchedAt": "2026-12-27T12:53:00.263Z",
+    "etag": "\"wCrOfzS2GwRIqtGIxvKXHZ+LaLI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:17 GMT",
+    "sections": {
+      "add-a-manual-approval-action-to-a-stage": "4f17e39b2d9b7da7a0cb70275c050667a0a1308cc2a898a64e6892a64f70c31f",
+      "approvals-configuration-options": "20199075fd7ea43175ce0cc8bcebe40c686d0e7f8b9ac4c5cf29269b047b618c",
+      "approvals-overview": "e41c7c8706f703427df0f0e3f5d28b0ec59f5e6b146563b3a37bde7aad073efc"
+    }
+  },
+  "codepipeline-approvals-action-add": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-action-add.md",
+    "fetchedAt": "2026-12-27T12:53:01.275Z",
+    "etag": "\"4MwMQdo0KY0jBBhjaoJsqaWLZPc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:21 GMT",
+    "sections": {
+      "add-a-manual-approval-action-to-a-pipeline-in-codepipeline": "34ec8bdf38207fffdfbe35daca0c2e92f48d18da4d670a7b2d6983035c06a1d6",
+      "approvals-action-add-console": "6fb405d95f289bcc159a37c3b70da5b6a26cdf04abd47cdc9988ae487bccdd58",
+      "approvals-action-add-cli": "9c1058a9f78c88b4ff986dbb16b1133654c52d93986b929239a8dfb925471313"
+    }
+  },
+  "codepipeline-approvals-approve-or-reject": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-approve-or-reject.md",
+    "fetchedAt": "2026-12-27T12:53:02.271Z",
+    "etag": "\"FUOjaFBCd8r4lOFhgUu5JHrvG24=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:14 GMT",
+    "sections": {
+      "approve-or-reject-an-approval-action-in-codepipeline": "61cc3a62a266249b20f478208691a6c9de811d4fe5c1256f91bfb879fed92d76",
+      "approvals-approve-or-reject-console": "8e26872558167768b158af367d1b35ddd5330fdd6367590b92ca7a103a891347",
+      "approvals-approve-or-reject-cli": "2fee62476dfc415da714fbc620eed0901e45d0d2af3fc6defc0d655a082324c4"
+    }
+  },
+  "codepipeline-approvals-iam-permissions": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-iam-permissions.md",
+    "fetchedAt": "2026-12-27T12:53:03.262Z",
+    "etag": "\"ubv2PWiTdpiAttCExXyPG7JkX+E=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "grant-approval-permissions-to-an-iam-user-in-codepipeline": "711c92483c3a07e24d0ec3f4104e11241209532bb0de11534c753f09cc9cb040",
+      "approvals-iam-permissions-all": "7be061c1a0191beb30daff7bfde63193639828f08741e40586691d3354bf2a83",
+      "approvals-iam-permissions-limited": "15df41428084509e6bcc270e5e1a0ea078d583c9e975d58c29a8f8bdb3494e30"
+    }
+  },
+  "codepipeline-concepts": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.md",
+    "fetchedAt": "2026-12-27T12:52:48.263Z",
+    "etag": "\"7S14FAqmIeLUUKL08LSn0cSilBQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:32 GMT",
+    "sections": {
+      "codepipeline-concepts": "1dbd7c44eea5298bde3dc34819c44307b3d71e42ec5556c2637d82474da3c985",
+      "concepts-pipelines": "abd0a29348189e13c96449b3e76712dd9aaf46c941a3da6a5f89e1844e7d63bc",
+      "concepts-stages": "72d4c7deca84d860ece302d85bd9205dbbb3c5c3677ff070bf46bb3fcd4f0ba3",
+      "concepts-transitions": "54780310d9a6bf3dbef966bc53a4ec7b565f96e324b1e1cb8985f76ff984d074",
+      "concepts-actions": "e9e1f57df8e4fa4d7ecf2689a01fde4295d1166a47427ff4701c9248c2edb349",
+      "concepts-executions": "40c32c4f0d37c472f2658cda5e3efe0e0ba4542d796b7e008e778d4fe27deea4",
+      "concepts-executions-stopped": "2a365b74ffffc222e1fd15fbaa44169219045751e813484e9659006e34a9bb07",
+      "concepts-failed": "f0f77825c15d52e6bfb9778e811de5e72909ba42e5619363f20a34363c1d3698",
+      "concepts-superseded": "db42ef1b0491c1c14b0b2e5242341a05e1ea7b85eb9a222c65f3704cb28f56b1",
+      "concepts-stage-executions": "eb59985db0c1a8e230f80e8729c4f51507aeca28d7053e9f2fec394718490cfe",
+      "concepts-action-executions": "dd5287ca5685bae92956bc8f970b528409bbfaf131ff1346c063dfe77c3f71f7",
+      "concepts-execution-types": "1e469eb2a4864ca0ae2a305bb2e8647b4fa51160e64863706b4d3326a445d72d",
+      "concepts-action-types": "42d67b71ad81d4633f3afc9ca345a7cd0c5f0fa8914fb7ed19a8fc3704eca766",
+      "concepts-artifacts": "f0520e9a0f6d4737d36304bad956a1b2d65b61a51056ff15d5374af47862f026",
+      "concepts-source-revisions": "6bf6b3889f3398d0dfd9ce9785e9eb43b83df2f6e93b7597f5822b6bcc9dd3f5",
+      "concepts-triggers": "de301e93469d1b20fd4ba9c6c786cb29ae9cf411fb98736610b24f385f22bab7",
+      "concepts-variables": "29b7225a53d3ad21b735ef9bbe87a424fd3d204a9bca1cf691389d7f78815e4d",
+      "concepts-conditions": "48b48714e3db0a4813582959429a311c5f528f5f5e13e38efa84c988ade51508",
+      "concepts-rules": "111657e78b5324806a931d426b9e668604970e21ac0e141889f69f07e153a333"
+    }
+  },
+  "codepipeline-concepts-how-it-works": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.md",
+    "fetchedAt": "2026-12-27T12:52:49.250Z",
+    "etag": "\"7RYlX8GX7y9XC4OXET95JdJT+ao=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "how-pipeline-executions-work": "ebfb5191fc4fbb91365fb439084d82f5d0beeec86e460abfb766f740a7d086b3",
+      "concepts-how-it-works-starting": "4620f0176a62cf7f9d05ad9757b4c36fbbf3c79b6b058afd33e3d08eb6dcd11b",
+      "concepts-how-revisions-processed": "afe539d00bbe42fb33c1ca70995803e9bbd2047af48f97f1438310323bdb8681",
+      "concepts-how-source-overrides-work": "6ba6f6fe5c3ac8f9b4213490093cab5909455d6896d12c8629da3b4d0921bcfd",
+      "concepts-how-it-works-stopping": "13d95896a132696af37399569c5b8c358bc360d6705274d3fd71c3f237b6679f",
+      "concepts-how-it-works-executions": "51d413de0fe30325fe2a1e2544cac21deddd61aeb2d1b2abdd7ac06735d7787d",
+      "concepts-how-it-works-executions-queued": "b2e614b10c6334221156fabfc21d44d43cad3b92f997bf1d5b905ab31773a538",
+      "concepts-how-it-works-executions-parallel": "00f51c41b6f89e6ef8465896c2c2d414be34787b12d9fb3403aeb52a5a73bb61",
+      "concepts-how-it-works-transitions-approvals": "fb3731c19f3c62208ba2160a57a4bf5825db38d79d0427ba48dbbb54649a7008",
+      "concepts-recommended-pipeline-method": "da49f2b013d228dbdb37b5067f4937145f55eda128c2abe425eb5a3795269c37",
+      "how-it-works-inbound-executions": "2e0114a0b6bd468f775ad8947d67d8cf16f304c6e0c006d1cf7dadbd7d85e32c"
+    }
+  },
+  "codepipeline-execution-modes": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/execution-modes.md",
+    "fetchedAt": "2026-12-27T12:52:54.262Z",
+    "etag": "\"zdHxg0RKbsEkoDC101fPQi7BgTw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "set-or-change-the-pipeline-execution-mode": "ce02933801658437e1a38030bc3501df891810f006ea1e65f0ecc3a3eea2007d",
+      "execution-modes-viewing": "82dc146b438c800d7536fa0d8cd753a107827c51003d0ac367ead0e2e2da900f",
+      "execution-modes-switching": "2f96ffeef92d4910b482142ab955d2b1a6d919b65d2a6fe07a26f70f04936cfc",
+      "execution-modes-console": "cc3c484e5a321a379fd1582145f9086737d6a62c55a62677cbcca3c169de159f",
+      "execution-modes-cli": "e6a01103fc9c2c1680c4d2d612549499a291dfe5bd1ead1f8fdb0ab16c5571d2"
+    }
+  },
+  "codepipeline-pipelines-create-cross-account": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.md",
+    "fetchedAt": "2026-12-27T12:53:04.279Z",
+    "etag": "\"LWZYoHq1xwB749x1s5i3OupiKVA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "create-a-pipeline-in-codepipeline-that-uses-resources-from-another-aws-account": "9a5d9033f67aa467c3a16e1ab0c3cbfca4d9c7bbaeb726f21ae4055a5e3ae4e1",
+      "pipelines-create-cross-account-create-key": "33498f9f968cd2c9b7d57c3f319b4328119ef5818d333d9f8c671228a21b9bb3",
+      "pipelines-create-cross-account-setup": "e72236dbb31e1ba7d5f59c76769fe943876f038cbcac44d01c4b4ed33f03775c",
+      "pipelines-create-cross-account-setup-accounta": "0c41c5c1c22518dc4e386ac31b9a1e5a9c8c07a19b01eb3f5b5300ea6914ec1d",
+      "json": "b2b6d32760950bf7ea896ee889e2e7863640c1bdc6079eb21752eac18256aa2f",
+      "pipelines-create-cross-account-setup-accountb": "94927f75ec308d5b2202c3549b9af29b171d509bdbfb9096f1e9cb7779145c18",
+      "json-2": "590d932cc5bbb59d75a302a1cbd93c22a7a49c41355a8d8354169dfbbfe1f5ab",
+      "json-3": "dcd55d833944e63f4f125431cc193387427713ea70aee42c3b4c9dc789d4994d",
+      "json-4": "cd741c5e7750912f0bc3b6f74f42b56d28cd71728bcc12172ddb7701134e4391",
+      "json-5": "075123af1ddf6c360f83cc589d821084a22eee7ca37c64be99eca9a07d5a6a1c",
+      "pipelines-create-cross-account-create": "7b8328536d9d8e32d16e4f36cff91e52ee93f3b43168253b71bca13c171a8feb"
+    }
+  },
+  "codepipeline-pipelines-filter": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.md",
+    "fetchedAt": "2026-12-27T12:52:53.262Z",
+    "etag": "\"a2Nj2CbHDQMrZ07d5PMHgdGIgNA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:21 GMT",
+    "sections": {
+      "add-trigger-with-code-push-or-pull-request-event-types": "8f7c79fa12e7924ca1f896a116ae0d1936b168a505cd3dcc9edaeef431906e40",
+      "pipelines-filter-console": "7852606430f930634c4467de3ed035c613a3346d3250cf59b28063e15b6f4112",
+      "pipelines-filter-cli": "50dd64a2e3db18ce580c3711068f780d7caf00286a9444001f99bbb2ccc984ea",
+      "pipelines-filter-cfn": "e4c3bb2ee01c76f74241b7917238c255048c26e7da711a0ad7ed9077fde6cccc"
+    }
+  },
+  "codepipeline-s3-artifact-encryption": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/S3-artifact-encryption.md",
+    "fetchedAt": "2026-12-27T12:53:05.284Z",
+    "etag": "\"bXJSxi+otYzb2to6+vZ0a3EUlPc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:17 GMT",
+    "sections": {
+      "configure-server-side-encryption-for-artifacts-stored-in-amazon-s3-for-codepipeline": "cc4e96981a0aa0e833eb16b62e43b52d25cf8f796e1e87c239cfc24621b3b0fa",
+      "json": "cf34acfb38fd305e42ae83e8dde5d11236f852847bef4e5b671fea619b754a27",
+      "S3-view-default-keys": "d984fc1c87c4827ba27077eb7b6bbc2126e68e88db16d49c9479e0f0f9df5507",
+      "S3-rotate-customer-key": "c349ca36176abc490d0774166b81e096c6ecd32ef8e026b980d0c8fb1983d6d7"
+    }
+  },
+  "codepipeline-stage-conditions": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-conditions.md",
+    "fetchedAt": "2026-12-27T12:52:56.254Z",
+    "etag": "\"HpIm1zJbQhZNKBM/weXkhn2aEqo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:13 GMT",
+    "sections": {
+      "configure-conditions-for-a-stage": "57317295fa2883630caf0159321622ee51f90033711ff70c7db92a7278577986",
+      "stage-conditions-cases": "010f4817f32b648c0caa3182e4d06186c100cd5f01023774bcfa5374ac4c9e17",
+      "stage-conditions-considerations": "52a25839ca52b4098bc41a8608fadc9d5991a29468f19bc13128180576f325c3",
+      "stage-conditions-considerations-rules": "77b63c53683af1708d02d8b9f9792dc0f2b113d78c49a39cf924d77a58bbae5c",
+      "stage-conditions-entry": "b54f6c492424430eb16fb3d5b32692b9398a43f736b593743014acbe26c0a9d7",
+      "stage-conditions-entry-console": "4de1455dc8672d810d4bccf9d52fff829707f28f7f769eaff08538ed23af67bf",
+      "stage-conditions-entry-skip": "158ae33d51e99d579e6cc3e7a9244ad9fceea19a29ca3a01200057988019b200",
+      "stage-conditions-entry-cli": "686346ec754fa8ac5977518476d005754896b50b5fd10f9a8b7c3309a2073dcc",
+      "stage-conditions-entry-cfn": "025938570fce720e6b4a764dca325934dffc1ed0d8f3f22a5191b756de7b9c7e",
+      "stage-conditions-onfailure": "856f2fc137cc56dcd2f536575c89717e0f99209be03b587e285d9513e997f6c5",
+      "stage-conditions-onfailure-console": "3bffc4f55c0ad714ee7edf6c642e0c7f1becfe6e23f35802a2d0cdc873a32fc1",
+      "w2aac36c27b7": "cfb8d4833deb41aa8a302569c5f9b214658df3bb9e0b1a92673eff56eeef96d4",
+      "stage-conditions-onfailure-cli": "d3803b218a022559ece2ce0b4de1605a830f8f07e9e10a4e36e95a80155dd9fb",
+      "stage-conditions-onfailure-cfn": "9235843b2ad7c075be6197036a1c6f3603903bd44d8c3d5d826459fd50087201",
+      "stage-conditions-onsuccess": "81adf72f141e6145ba8f09a9f342ae80bebdf8fed8f71b70fb0d7f44a5838ac5",
+      "stage-conditions-onsuccess-console": "89c2dc05f6c8d88f5379b8db2db46c4c2eac58a4f15fa895f2d7818436445475",
+      "stage-conditions-onsuccess-cli": "767a199a0b77d8548d4954365d6056efa1b9f55d99ac6a1550aed2050bb6f7ca",
+      "stage-conditions-onsuccess-cfn": "208ff61a7998b13b19584eb6e6718b635acc0e0481482af3eaceab7421afe1a6",
+      "stage-conditions-delete": "c160860f1a3ecf18b51c703f77ce6452c197e495f276afdeda86372d48e10e8d",
+      "stage-conditions-override": "c6f68afbb0a38107a72fe8e6107d26a2e907ab7b44362fac02257ea64b01aabd"
+    }
+  },
+  "codepipeline-stage-requirements": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-requirements.md",
+    "fetchedAt": "2026-12-27T12:52:51.256Z",
+    "etag": "\"H1JdLl6+KwnyDsJvFHS7x0+ZU3g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:15 GMT",
+    "sections": {
+      "stage-declaration": "97bc56d29fdd3fd2625bbb382da39bcaaef1426730212f36f5549791e4339611",
+      "yaml": "a6cf2970a8cf870774dd6c44d55a306a2376502e7817a0f0aa168e65ee714e0c",
+      "json": "8d6fdc457971b62dda0372c87286f8b5645e178bd3fbf7f5c4181bb3f04977b0",
+      "stage.name": "4aa292cd30287887a23c19ea043ceba90d2d761c6dd7f8cabc38064c9ea9d0f9",
+      "stage.actions": "56b021353631bf67658c298574be8059f839e7900c1c6b9f5140c239331db51f",
+      "stage.conditions": "c9fe8c9157213fa206729046c87daebad5b9236acff22661f3d00c00917ec8ab",
+      "stage.rules": "f5634c956d91e722f9dbb64baff114e9871882fdbe35ba4bd2f4bb8901491111"
+    }
+  },
+  "codepipeline-stage-retry": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-retry.md",
+    "fetchedAt": "2026-12-27T12:52:57.259Z",
+    "etag": "\"uWZeBjI9j5L3xiVtMusGQB+2nDY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "configuring-stage-retry-for-a-failed-stage-or-failed-actions": "27cc77c10bd45e9c7ecd078ae40b58b331661825b5df46c48d4e8446a276ad5d",
+      "stage-retry-considerations": "1c6a7c876a5ebc102a962632609f557b39cbec88fdca7880f9e64f54d68a8b45",
+      "stage-retry-manual": "9cdf9b7585831afa1271c3938ebf81f96ac5c6c04aede580ef973c025a64c6d7",
+      "stage-retry-console": "140145f0a15e5df5b94bf751c0345aed3e510becd2930c63a076ec8e4d53ef6e",
+      "stage-retry-cli": "6111c048f906020639ae828b6d3f763c6f2cdd018781e06a977b94ce7c2a3a3e",
+      "stage-retry-auto": "0239c2a6ae1cbc6994b4cdc5ee10e4ec4edace3317a8b37fde90f9f4ddda51b8",
+      "stage-retry-auto-console": "25c92e7191fdf2ed7c38887ed1a833914083bef68a2f4f9fa207aec4e09343b0",
+      "stage-retry-auto-cli": "f5bf2080ae91f7a3cfa334e88725506f7258bd20d8775f77257eee16fec69e86",
+      "stage-retry-auto-cfn": "9dde86c8118362d1002c5f16e9b5ce4512f693ded64f066456bb4d0a96f04474"
+    }
+  },
+  "codepipeline-stage-rollback": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-rollback.md",
+    "fetchedAt": "2026-12-27T12:52:58.270Z",
+    "etag": "\"8H4/BTKT5WerfEqDrRgabcsMoeg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "configuring-stage-rollback": "a84937a9ea57933ad3c0048c4523d21b09c02f4cdc3e94361ff67ccbee358f59",
+      "stage-rollback-considerations": "f73d11ecfb7ebaf15e443caa2dc45b7129d702063f7f98c23d31e8f1f5570307"
+    }
+  },
+  "codepipeline-transitions": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/transitions.md",
+    "fetchedAt": "2026-12-27T12:52:55.249Z",
+    "etag": "\"P6U77zaU8XA8WPNbAwJXLjHhdfg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "working-with-stage-transitions-in-codepipeline": "3e670ff872a2f00b8babeff7ccc94715b4a0424a0c9e35a5cf6a45cdbe725ce4",
+      "transitions-disable-enable-console": "554c8a142ca28bd6dc3db0dc152cb659f27362c8abba430b7d9dc4ba221b12c5",
+      "transitions-disable-enable-cli": "0b208c1f7007eef763a0e3b3cd49ceb6dcd5932cff78a9cd56d5f20b696797e4"
+    }
+  },
+  "codepipeline-welcome-introducing-artifacts": {
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome-introducing-artifacts.md",
+    "fetchedAt": "2026-12-27T12:52:50.254Z",
+    "etag": "\"dalkZTndde/28m1dFhpEjaF7PTg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "input-and-output-artifacts": "b3227e39f6d4fda796de3b38a31411eb9de830b9d9ffae4e9589933d73139386"
+    }
   }
 }

@@ -38,7 +38,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Configuration and environments | `configuration-and-environments` | 3.1, 3.2 | done |
 | Testing | `testing` | 3.2 | done |
 | Infrastructure as code | `infrastructure-as-code` | 3.3 | done |
-| Pipelines | `pipelines` | 3.3 | |
+| Pipelines | `pipelines` | 3.3 | done |
 | Release strategies and rollback | `release-strategies` | 3.3 | |
 
 ## Troubleshooting and Optimization (22%)

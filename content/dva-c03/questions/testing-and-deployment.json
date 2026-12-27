@@ -1468,5 +1468,290 @@
         "sha256": "4257228d2c5b1c25e29d91cef24edc2dedf9fd6484758802d9b94e04ea39f212"
       }
     ]
+  },
+  {
+    "key": "pipelines-cross-account-artifact-decrypt",
+    "topicSlug": "pipelines",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A pipeline in account A deploys to Amazon EC2 instances in account B with AWS CodeDeploy. The roles and bucket policy already allow S3 access, but the instances cannot decrypt artifacts that use the pipeline's default encryption. What should a developer do?",
+    "explanation": "By default the artifacts are encrypted with the AWS managed key for Amazon S3, which cannot be changed, so it cannot be shared with another account. A cross-account pipeline needs a customer managed KMS key that is set on the artifact store, and account B must be allowed to use it. Allowing `kms:Decrypt` on the AWS managed key in account B, or trying to edit that key's policy, cannot open it to account B. The artifact bucket must be in the pipeline's account, so a store in account B is not an option. More S3 permissions do not help, because S3 access is already in place and decrypting needs access to the key.",
+    "tags": [
+      "codepipeline",
+      "cross-account",
+      "kms",
+      "artifacts"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Allow `kms:Decrypt` on account A's `aws/s3` key in the instance role that is in account B",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add account B to the key policy of the `aws/s3` key that account A uses for the artifacts",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Encrypt the artifacts with a customer managed key in account A that account B may use",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Move the pipeline's artifact store to a bucket in account B that the instances can read",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codepipeline-s3-artifact-encryption",
+        "anchor": "configure-server-side-encryption-for-artifacts-stored-in-amazon-s3-for-codepipeline",
+        "sha256": "cc4e96981a0aa0e833eb16b62e43b52d25cf8f796e1e87c239cfc24621b3b0fa"
+      },
+      {
+        "sourceId": "codepipeline-s3-artifact-encryption",
+        "anchor": "S3-rotate-customer-key",
+        "sha256": "c349ca36176abc490d0774166b81e096c6ecd32ef8e026b980d0c8fb1983d6d7"
+      },
+      {
+        "sourceId": "codepipeline-pipelines-create-cross-account",
+        "anchor": "pipelines-create-cross-account-setup-accountb",
+        "sha256": "94927f75ec308d5b2202c3549b9af29b171d509bdbfb9096f1e9cb7779145c18"
+      },
+      {
+        "sourceId": "codepipeline-welcome-introducing-artifacts",
+        "anchor": "input-and-output-artifacts",
+        "sha256": "b3227e39f6d4fda796de3b38a31411eb9de830b9d9ffae4e9589933d73139386"
+      }
+    ]
+  },
+  {
+    "key": "pipelines-production-approval-by-managers",
+    "topicSlug": "pipelines",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "Every release in an AWS CodePipeline pipeline must wait before production until a release manager accepts it. The managers must get an email, and the company's other pipelines must stay outside their control. Which steps meet these requirements? (Select TWO.)",
+    "explanation": "A manual approval action stops the execution until someone approves or rejects it, and it can publish to an SNS topic, which delivers to email subscribers. Permission to respond is `codepipeline:PutApprovalResult`, which can be limited to the ARN of one pipeline, stage and action. `AWSCodePipelineApproverAccess` grants approval on all pipelines and actions, which is more than allowed. A disabled transition holds executions but does not ask anyone to accept each release or send a notification. The comments field is text shown to reviewers; addresses written there receive nothing, because notifications go to the SNS topic set on the action.",
+    "tags": [
+      "codepipeline",
+      "approvals",
+      "sns",
+      "iam"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Attach the `AWSCodePipelineApproverAccess` managed policy to the release managers' IAM role",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a manual approval action that notifies an SNS topic with the managers' email subscriptions",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Disable the inbound transition of the production stage and enable it when managers ask by email",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Add a manual approval action that lists the managers' email addresses in its comments field",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Give the managers' role `codepipeline:PutApprovalResult` on the ARN of the approval action",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codepipeline-approvals",
+        "anchor": "approvals-configuration-options",
+        "sha256": "20199075fd7ea43175ce0cc8bcebe40c686d0e7f8b9ac4c5cf29269b047b618c"
+      },
+      {
+        "sourceId": "codepipeline-approvals-iam-permissions",
+        "anchor": "approvals-iam-permissions-all",
+        "sha256": "7be061c1a0191beb30daff7bfde63193639828f08741e40586691d3354bf2a83"
+      },
+      {
+        "sourceId": "codepipeline-approvals-iam-permissions",
+        "anchor": "approvals-iam-permissions-limited",
+        "sha256": "15df41428084509e6bcc270e5e1a0ea078d583c9e975d58c29a8f8bdb3494e30"
+      },
+      {
+        "sourceId": "codepipeline-transitions",
+        "anchor": "transitions-disable-enable-console",
+        "sha256": "554c8a142ca28bd6dc3db0dc152cb659f27362c8abba430b7d9dc4ba221b12c5"
+      }
+    ]
+  },
+  {
+    "key": "pipelines-buildspec-encoded-secret-in-log",
+    "topicSlug": "pipelines",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A buildspec reads a password from AWS Secrets Manager, Base64-encodes it for a tool, and prints the tool's configuration. The encoded password is readable in the build logs. The configuration must still be printed. How can a developer keep the value hidden?",
+    "explanation": "CodeBuild masks only the exact value stored in Secrets Manager or Parameter Store. Encoding produces a different string that is not matched. Storing the value already encoded, and using it without transforming it, means the logged string equals the stored one and is masked. Parameter Store values are masked the same way, so with the raw password there the encoded string still differs from the stored one. A `json-key` selects which field of a secret is retrieved, and the stored field is still the unencoded password. Exporting a variable passes it to later pipeline actions and does not add its value to what is masked.",
+    "tags": [
+      "codebuild",
+      "buildspec",
+      "secrets-manager",
+      "logging"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Store the Base64 form of the password in the secret and use that value as retrieved",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Move the password to a SecureString parameter and map it under `env/parameter-store`",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Add a `json-key` to the secret reference so that only the password field is retrieved",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "List the encoded result under `env/exported-variables` before the file is printed",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codebuild-build-spec-ref",
+        "anchor": "build-spec.env",
+        "sha256": "027917e37edb2d08d38d5e5c6e6895dca7130b703fef62fd33673eab81ebe5d2"
+      }
+    ]
+  },
+  {
+    "key": "pipelines-build-value-in-later-action",
+    "topicSlug": "pipelines",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A CodeBuild action computes an image tag while it runs. A later action in the same AWS CodePipeline pipeline must receive that tag in its configuration. Which steps are required? (Select TWO.)",
+    "explanation": "A CodeBuild action produces as output variables the environment variables that the build exports, so the tag must be listed under `env/exported-variables`. The variables can be referenced downstream only if the action has a namespace, using the `#{Namespace.Key}` syntax. A value under `env/variables` is a fixed definition and does not export anything computed during the build. Artifacts carry files, and a file in one does not become a `#{...}` variable. A pipeline-level variable takes its default or an override given for the execution, and the build does not set it.",
+    "tags": [
+      "codepipeline",
+      "codebuild",
+      "variables",
+      "buildspec"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "List the tag under `env/variables` in the buildspec and assign it during the build phase",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Write the tag to a file in the output artifact and refer to it as `#{BuildArtifact.IMAGE_TAG}`",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "List the tag under `env/exported-variables` in the buildspec and set it during the build",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Declare a pipeline-level variable for the tag and assign its value from the build commands",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Give the build action the namespace `BuildVariables` and use `#{BuildVariables.IMAGE_TAG}`",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codebuild-build-spec-ref",
+        "anchor": "build-spec.env",
+        "sha256": "027917e37edb2d08d38d5e5c6e6895dca7130b703fef62fd33673eab81ebe5d2"
+      },
+      {
+        "sourceId": "codepipeline-action-reference-codebuild",
+        "anchor": "action-reference-CodeBuild-variables",
+        "sha256": "686cc3507be91421cd5a4694088a5cf987dd625c3fb4da53279051a9e28984ad"
+      },
+      {
+        "sourceId": "codepipeline-actions-variables",
+        "anchor": "actions-variables-create-cli",
+        "sha256": "fc9c0017f4987bcace27df604ef50faa544818ae7d2610192369ff3766aadc51"
+      },
+      {
+        "sourceId": "codepipeline-concepts",
+        "anchor": "concepts-variables",
+        "sha256": "29b7225a53d3ad21b735ef9bbe87a424fd3d204a9bca1cf691389d7f78815e4d"
+      }
+    ]
+  },
+  {
+    "key": "pipelines-rollback-after-successful-deploy",
+    "topicSlug": "pipelines",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A production stage deploys a release and then runs a load test. For some releases every action passes, but an Amazon CloudWatch error alarm is in ALARM when the stage finishes. The stage must then return to its previous successful release without manual work. What should a developer configure?",
+    "explanation": "An on-success condition is evaluated after the stage succeeds. With a CloudWatch alarm rule and a Rollback result, a firing alarm sends the stage back to an earlier successful execution. An on-failure condition is evaluated only when the stage fails, and here every action passes. An entry condition is checked before a change enters the stage, so it can block a release but does not revert the one that was just deployed. Automatic retry applies to a failed stage and runs the same release again.",
+    "tags": [
+      "codepipeline",
+      "rollback",
+      "cloudwatch",
+      "stage-conditions"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "An on-failure condition on the stage with a CloudWatch alarm rule and a Rollback result",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "An entry condition on the stage with a CloudWatch alarm rule and a Fail result",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Automatic retry on the stage with a retry mode that runs all of its actions again",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "An on-success condition on the stage with a CloudWatch alarm rule and a Rollback result",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codepipeline-stage-conditions",
+        "anchor": "configure-conditions-for-a-stage",
+        "sha256": "57317295fa2883630caf0159321622ee51f90033711ff70c7db92a7278577986"
+      },
+      {
+        "sourceId": "codepipeline-concepts",
+        "anchor": "concepts-conditions",
+        "sha256": "48b48714e3db0a4813582959429a311c5f528f5f5e13e38efa84c988ade51508"
+      },
+      {
+        "sourceId": "codepipeline-stage-retry",
+        "anchor": "stage-retry-auto",
+        "sha256": "0239c2a6ae1cbc6994b4cdc5ee10e4ec4edace3317a8b37fde90f9f4ddda51b8"
+      }
+    ]
   }
 ]

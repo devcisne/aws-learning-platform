@@ -2083,5 +2083,170 @@
     "id": "cdk-ref-cli-cmd-deploy",
     "url": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.md",
     "title": "cdk deploy"
+  },
+  {
+    "id": "codepipeline-concepts",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts.md",
+    "title": "Concepts"
+  },
+  {
+    "id": "codepipeline-concepts-how-it-works",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.md",
+    "title": "How pipeline executions work"
+  },
+  {
+    "id": "codepipeline-welcome-introducing-artifacts",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome-introducing-artifacts.md",
+    "title": "Input and output artifacts"
+  },
+  {
+    "id": "codepipeline-stage-requirements",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-requirements.md",
+    "title": "Stage declaration"
+  },
+  {
+    "id": "codepipeline-action-reference-codebuild",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.md",
+    "title": "AWS CodeBuild build and test action reference"
+  },
+  {
+    "id": "codepipeline-pipelines-filter",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.md",
+    "title": "Add trigger with code push or pull request event types"
+  },
+  {
+    "id": "codepipeline-execution-modes",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/execution-modes.md",
+    "title": "Set or change the pipeline execution mode"
+  },
+  {
+    "id": "codepipeline-transitions",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/transitions.md",
+    "title": "Working with stage transitions"
+  },
+  {
+    "id": "codepipeline-stage-conditions",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-conditions.md",
+    "title": "Configure conditions for a stage"
+  },
+  {
+    "id": "codepipeline-stage-retry",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-retry.md",
+    "title": "Configuring stage retry for a failed stage or failed actions"
+  },
+  {
+    "id": "codepipeline-stage-rollback",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-rollback.md",
+    "title": "Configuring stage rollback"
+  },
+  {
+    "id": "codepipeline-actions-variables",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-variables.md",
+    "title": "Working with variables"
+  },
+  {
+    "id": "codepipeline-approvals",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.md",
+    "title": "Add a manual approval action to a stage"
+  },
+  {
+    "id": "codepipeline-approvals-action-add",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-action-add.md",
+    "title": "Add a manual approval action"
+  },
+  {
+    "id": "codepipeline-approvals-approve-or-reject",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-approve-or-reject.md",
+    "title": "Approve or reject an approval action"
+  },
+  {
+    "id": "codepipeline-approvals-iam-permissions",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-iam-permissions.md",
+    "title": "Grant approval permissions to an IAM user in CodePipeline"
+  },
+  {
+    "id": "codepipeline-pipelines-create-cross-account",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.md",
+    "title": "Create a pipeline that uses resources from another account"
+  },
+  {
+    "id": "codepipeline-s3-artifact-encryption",
+    "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/S3-artifact-encryption.md",
+    "title": "Configure server-side encryption for artifacts stored in Amazon S3 for CodePipeline"
+  },
+  {
+    "id": "codebuild-concepts",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/concepts.md",
+    "title": "Concepts"
+  },
+  {
+    "id": "codebuild-build-spec-ref",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.md",
+    "title": "Buildspec reference"
+  },
+  {
+    "id": "codebuild-build-env-ref-env-vars",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-env-vars.md",
+    "title": "Environment variables in build environments"
+  },
+  {
+    "id": "codebuild-build-caching",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-caching.md",
+    "title": "Cache builds"
+  },
+  {
+    "id": "codebuild-vpc-support",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/vpc-support.md",
+    "title": "VPC support"
+  },
+  {
+    "id": "codebuild-how-to-create-pipeline",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/how-to-create-pipeline.md",
+    "title": "Use CodeBuild with CodePipeline"
+  },
+  {
+    "id": "amplify-welcome",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.md",
+    "title": "Getting started"
+  },
+  {
+    "id": "amplify-getting-started-core-concepts",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-core-concepts.md",
+    "title": "Core concepts"
+  },
+  {
+    "id": "amplify-build-settings",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/build-settings.md",
+    "title": "Configure build settings"
+  },
+  {
+    "id": "amplify-multi-environments",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.md",
+    "title": "Use environments for your apps"
+  },
+  {
+    "id": "amplify-continuous-deployment",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/continuous-deployment.md",
+    "title": "Continuous deployment"
+  },
+  {
+    "id": "amplify-pr-previews",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.md",
+    "title": "Pull requests"
+  },
+  {
+    "id": "amplify-environment-variables",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.md",
+    "title": "Environment variables"
+  },
+  {
+    "id": "amplify-environment-secrets",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/environment-secrets.md",
+    "title": "Manage secrets"
+  },
+  {
+    "id": "amplify-access-control",
+    "url": "https://docs.aws.amazon.com/amplify/latest/userguide/access-control.md",
+    "title": "Access control"
   }
 ]
