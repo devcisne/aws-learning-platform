@@ -866,5 +866,319 @@
         "sha256": "ac495edbbc3aaf877ffb82f0f047fcbd5ac55ba66948379c1ec5ab78e219f722"
       }
     ]
+  },
+  {
+    "key": "testing-local-s3-event-before-deploy",
+    "topicSlug": "testing",
+    "taskStatement": "3.2",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "A developer is writing a Lambda function in an AWS SAM project that will process Amazon S3 object-created notifications. Before anything is deployed to AWS, the developer wants to run the handler with input structured like a real notification. What should the developer do?",
+    "explanation": "sam local generate-event s3 put produces a sample in the same structure as the event that S3 creates, and sam local invoke --event runs the function locally with it. sam local start-lambda only starts a local endpoint that waits to be invoked through the AWS CLI or an SDK, so uploading an object does not call it. sam local start-api serves the API routes of the template over HTTP; it does not deliver S3 notifications. An environment variables file overrides the function's variables, for example a bucket name, but supplies no input event.",
+    "tags": [
+      "sam",
+      "lambda",
+      "test-events",
+      "local-testing"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Serve the function with sam local start-lambda and upload an object with the AWS CLI",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create an S3 sample with sam local generate-event and pass it to sam local invoke",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Serve the function with sam local start-api and send it the notification with curl",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Name the source bucket in an environment file and pass that file to sam local invoke",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sam-local-generate-event",
+        "anchor": "using-sam-cli-local-generate-event-generate",
+        "sha256": "679a129af1a6e92165127d3ff899bbfce2af6e2e18ac4b65b42e5998fef0f399"
+      },
+      {
+        "sourceId": "sam-local-generate-event",
+        "anchor": "using-sam-cli-local-generate-event-use",
+        "sha256": "1019b80fbbaabfab3f086ff1594ad235dd08978071aea2af855d369165cf9da1"
+      },
+      {
+        "sourceId": "sam-local-invoke",
+        "anchor": "using-sam-cli-local-invoke-options-events",
+        "sha256": "f461a1d0fdb12d426a9fdb74dc3af95a8ad9dde2e2c6db8e404ef4ce98b078db"
+      },
+      {
+        "sourceId": "sam-local-invoke",
+        "anchor": "using-sam-cli-local-invoke-options-env",
+        "sha256": "e848dfffde3a6035ec57efc754b8b1052dada10e1ceef03a0106d76ac06defeb"
+      },
+      {
+        "sourceId": "sam-local-start-api",
+        "anchor": "using-sam-cli-local-start-api-use",
+        "sha256": "59548f4f89c4137580dc3310f549679cd67c442f0b9a17b553a648e5178ca4c7"
+      },
+      {
+        "sourceId": "sam-local-start-lambda",
+        "anchor": "using-sam-cli-local-start-lambda-use",
+        "sha256": "191fbc1be58ea183ab2fc48807b818e4bddc1ccd225d76698a616e4dbbd91861"
+      }
+    ]
+  },
+  {
+    "key": "testing-same-sdk-tests-local-and-deployed",
+    "topicSlug": "testing",
+    "taskStatement": "3.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A team's integration tests call a Lambda function through an AWS SDK. The same test code must run against the function on a developer's laptop before deployment and against the deployed stack in a CI/CD pipeline. Which actions meet these requirements? (Select TWO.)",
+    "explanation": "sam local start-lambda starts a local endpoint that emulates the Lambda invoke endpoint, so SDK tests can call it. Reading the client's endpoint from configuration lets the identical tests target that local endpoint or AWS. sam local start-api emulates an HTTP API front end, not the Lambda invoke API that the SDK calls. sam local invoke runs a function once and starts no endpoint for the tests to call. Changing the Region does not point the SDK at the laptop; the local run is reached by setting the endpoint URL.",
+    "tags": [
+      "sam",
+      "lambda",
+      "integration-testing",
+      "ci-cd"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Run sam local start-lambda on the laptop before the tests are started",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Run sam local start-api on the laptop before the tests are started",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Run sam local invoke on the laptop once before the tests are started",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set the SDK client's Lambda endpoint from a value for each environment",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Set the SDK client's AWS Region from a value for each environment",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sam-automated-tests",
+        "anchor": "automate-local-integration-tests-with-aws-sam",
+        "sha256": "0dcb3e429581b1aac2e8aa331150c54be23026cb2079ebb7d9be6ab9d57461d0"
+      },
+      {
+        "sourceId": "sam-local-start-lambda",
+        "anchor": "using-sam-cli-local-start-lambda-use",
+        "sha256": "191fbc1be58ea183ab2fc48807b818e4bddc1ccd225d76698a616e4dbbd91861"
+      },
+      {
+        "sourceId": "sam-local-start-api",
+        "anchor": "using-sam-cli-local-start-api-use",
+        "sha256": "59548f4f89c4137580dc3310f549679cd67c442f0b9a17b553a648e5178ca4c7"
+      },
+      {
+        "sourceId": "sam-local-invoke",
+        "anchor": "using-sam-cli-local-invoke-use",
+        "sha256": "2d9bf272b1f932f2c6d4905bace253900520e66038dd0d5691dc81278a42b77e"
+      }
+    ]
+  },
+  {
+    "key": "testing-verify-queue-to-function-path",
+    "topicSlug": "testing",
+    "taskStatement": "3.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A Lambda function consumes an Amazon SQS queue and writes results to Amazon DynamoDB. A release must be blocked if the deployed configuration or permissions would stop queued work from producing results. Which test should the developer automate?",
+    "explanation": "Sending a message to a deployed queue and waiting for the resulting item exercises the event source mapping, the execution role's permission to read the queue and write to the table, and the code together. A local invocation with a generated SQS event, even against a cloud table, passes the payload straight to the handler: it uses neither the queue nor the deployed function's role. Invoking the deployed function with an SQS-shaped event uses that role to write to the table but skips the queue, so it would not notice that messages never reach the function. A returned message ID only shows that the queue accepted the message, not that anything processed it.",
+    "tags": [
+      "integration-testing",
+      "event-driven",
+      "sqs",
+      "lambda"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Invoke the function locally with a generated SQS event and a test table in the cloud",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Invoke the deployed function with a sample SQS event and check for the table item",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Send a message to the queue in a test stack and poll the table until the item appears",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Send a message to the queue in a test stack and check that a message ID is returned",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-testing-guide",
+        "anchor": "example-lam-function-processes-messages-from-an-sqs-queue",
+        "sha256": "0749e562d7e19211555ecd4fbc066eaf62e67f2c683d5b50f536ede9830de4bf"
+      },
+      {
+        "sourceId": "lambda-testing-guide",
+        "anchor": "example-lam-function-creates-an-s3-bucket",
+        "sha256": "1e1b7cca3e010c22c4679f85ecd2e1f5997436c9817519cc67408e472c7de127"
+      },
+      {
+        "sourceId": "lambda-testing-guide",
+        "anchor": "focus-on-integration-tests-",
+        "sha256": "9a634b383f56a9214a4675e36ec06e199c8d17001111b661e4394b9206d85df2"
+      },
+      {
+        "sourceId": "lambda-testing-guide",
+        "anchor": "testing-with-local-containers",
+        "sha256": "8f684af30a4205cca5d7c816c87f2a4722af1eebc3864579195b3332cfd92d2d"
+      },
+      {
+        "sourceId": "sam-remote-invoke",
+        "anchor": "using-sam-cli-remote-invoke-use-sqs",
+        "sha256": "1b872c434968b5210dfed33196c9f83f2dec891cf81bad9d947a03e73654bc37"
+      }
+    ]
+  },
+  {
+    "key": "testing-mock-partner-api-errors",
+    "topicSlug": "testing",
+    "taskStatement": "3.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application depends on a partner API that is not available for testing. Testers need a stand-in, built as an Amazon API Gateway REST API with no backend compute, that returns either a success or a server error depending on a query string parameter. What should the developer configure?",
+    "explanation": "A mock integration answers from API Gateway with no backend. Its integration request mapping template can return a different statusCode depending on the request, and the matching integration response supplies the body. A gateway response customizes errors that API Gateway itself generates, not a result chosen by a test parameter. A canary release splits traffic by percentage, so the caller cannot choose the outcome. A Lambda integration could produce both results but adds backend compute, which the requirement excludes.",
+    "tags": [
+      "api-gateway",
+      "mocking",
+      "testing"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "A custom gateway response for 5XX errors that reads the query string parameter",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "A canary release on the stage that sends a share of requests to a failing version",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "A Lambda proxy integration with a function that reads the query string parameter",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A mock integration whose request mapping template sets the status from the parameter",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "apigateway-how-to-mock-integration",
+        "anchor": "mock-integrations-for-rest-apis-in-api-gateway",
+        "sha256": "2fb9f93262be963ea143f3322aef458095e96ea0870e3eedf891f90619904c0f"
+      },
+      {
+        "sourceId": "apigateway-supported-gateway-response-types",
+        "anchor": "gateway-response-types-for-api-gateway",
+        "sha256": "c91f02438c937a8e8d4deb08dca8ef9784368f547a6166e8e61da8951ff670e5"
+      },
+      {
+        "sourceId": "apigateway-canary-release",
+        "anchor": "api-gateway-canary-release-deployment-overview",
+        "sha256": "58f9f297bd9a2ca664287cdc67a9ca7f23effd591b4852d75dbaac57b47a184e"
+      }
+    ]
+  },
+  {
+    "key": "testing-teststate-retry-backoff",
+    "topicSlug": "testing",
+    "taskStatement": "3.2",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A Step Functions Task state invokes a Lambda function and has a Retry rule with exponential backoff. A developer calls the TestState API at the DEBUG inspection level and, without invoking the function, wants to see the wait that applies before the second retry. Which settings should the request also include? (Select TWO.)",
+    "explanation": "A mock with errorOutput makes the state fail with the chosen error without calling the service. retrierRetryCount in the state configuration tells TestState how many retries have already happened, so a value of 1 reports the backoff before the second retry. A mock with result simulates success, so no retry applies, and result and errorOutput cannot both be given. errorCausedByState names the failing sub-state when testing a Map or Parallel state, not a single Task state's retry count. revealSecrets exposes the secrets of an HTTP Task connection, requires the TRACE level and cannot be used together with a mock.",
+    "tags": [
+      "step-functions",
+      "teststate",
+      "mocking",
+      "retries"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "A mock that returns a result for the Lambda integration",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "A mock that returns an error output for the Lambda integration",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "A state configuration that names the Task in errorCausedByState",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "The reveal secrets setting to expose the retry details of the task",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "A state configuration that sets the retrier's retry count to 1",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "step-functions-test-state",
+        "anchor": "simulating-retry-attempts",
+        "sha256": "5b33bcb03338369bd73191d5c906899ecaf1bfb169241b39a4cadd902bac0a09"
+      },
+      {
+        "sourceId": "step-functions-test-state",
+        "anchor": "basic-mocking-syntax",
+        "sha256": "d545103402b53422134216f7e4a03d96e17c2abec77aaf1df38c08b48f265bb5"
+      },
+      {
+        "sourceId": "step-functions-test-state",
+        "anchor": "specifying-error-source",
+        "sha256": "257e309ed489827bdbe64d2dfe59c893defa785cf5a0bc34126bdc283d3362a2"
+      },
+      {
+        "sourceId": "step-functions-test-state",
+        "anchor": "test-state-trace-level",
+        "sha256": "d554b7d68e55aa230688b01200206e29642d07ba9c5dc8f568df36b8a5311117"
+      }
+    ]
   }
 ]

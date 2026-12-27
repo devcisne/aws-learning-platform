@@ -443,6 +443,37 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
             }
           ]
+        },
+        {
+          "slug": "testing",
+          "title": "Testing",
+          "description": "What to test where, running serverless code locally with SAM, testing deployed and event-driven applications, and mocking APIs and workflows.",
+          "lessons": [
+            {
+              "slug": "testing-strategy-and-mocks",
+              "title": "What to test, and where",
+              "summary": "Unit, integration and end-to-end tests, mocks versus emulators, testable handlers and isolated environments.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html"
+            },
+            {
+              "slug": "testing-locally-with-sam",
+              "title": "Local testing with SAM",
+              "summary": "Test events, sam local invoke, start-api and start-lambda, environment variables, debugging and the limits of local runs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html"
+            },
+            {
+              "slug": "testing-deployed-applications",
+              "title": "Testing deployed and event-driven applications",
+              "summary": "Console test events, sam remote invoke, sam sync and checking the side effects of asynchronous flows.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-invoke.html"
+            },
+            {
+              "slug": "testing-apis-workflows-and-reports",
+              "title": "Mock APIs, workflow tests and reports",
+              "summary": "API Gateway mocks and method tests, the Step Functions TestState API, and CodeBuild test and coverage reports.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html"
+            }
+          ]
         }
       ]
     },

@@ -5543,5 +5543,443 @@
       "AWSHowTo.secrets.rotating-secrets.as-effects": "bcac1321c6996d4b4a1b88ed81a6dcaa2a73e577e65ad99cb24afd27ecbc3126",
       "AWSHowTo.secrets.multiline": "34ee5753d8edb3e253e0c36e9447a6519abfef1fea3129cc55f48c119871ada9"
     }
+  },
+  "apigateway-create-canary-deployment": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/create-canary-deployment.md",
+    "fetchedAt": "2026-12-27T12:41:24.516Z",
+    "etag": "\"LrPyJxuUMw2z7f9jPJLYveLtHLg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:41 GMT",
+    "sections": {
+      "create-a-canary-release-deployment": "62431a56d2938a67613e9027616676a0e00625824f133c57379b7a1b59cc7f2d",
+      "create-canary-deployment-using-console": "b3703bc94a0d4479d84114092cdaa4fbe1554b28f1717ebd480c39d75661c351",
+      "create-canary-deployment-using-cli": "3f7ae9c9eab95b3a697bef12355915c1b790fc3d009307a0e5de4cdcbd8db847"
+    }
+  },
+  "apigateway-mock-integration-console": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration-console.md",
+    "fetchedAt": "2026-12-27T12:41:22.521Z",
+    "etag": "\"RqCS9qL4ktvsP4H/7lIaUzAX/kk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:50 GMT",
+    "sections": {
+      "enable-mock-integration-using-the-api-gateway-console": "75a402f9e06e5ff09ddf0cebb4e9166b2a09aa8ccdd7ab9ce54a0ede6c7cd546"
+    }
+  },
+  "apigateway-promote-canary-deployment": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.md",
+    "fetchedAt": "2026-12-27T12:41:25.516Z",
+    "etag": "\"G+geXOYjYgZQnjQeoTSWOcHZDvA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:37 GMT",
+    "sections": {
+      "promote-a-canary-release": "bbe0d53139159189aa300f2028b1692783aa5265ea68f61361d09b5c2daa3d9d",
+      "promote-canary-release-deployment-console": "62b6ebd510f58840eb8125775bb3a6cf9f5c32aac3f62acef39ef3ff472593bd",
+      "promote-canary-release-cli": "eb00defb5a1de38c600f90ed93809480c3c65a5cda106ae19ca62ba93790a721"
+    }
+  },
+  "apigateway-test-method": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.md",
+    "fetchedAt": "2026-12-27T12:41:23.503Z",
+    "etag": "\"lid07hAYodpkVCygkWJitK7LT6w=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:47 GMT",
+    "sections": {
+      "use-the-api-gateway-console-to-test-a-rest-api-method": "fa38c9f735d29c31dee3a08afeab3deb30fafa785b1853c48f2f1b143e354667",
+      "how-to-test-method-prerequisites": "c336dcdb85eb1e1a599b4c5db932f09cf2821f72ba16d5b60f01ee239cb64801",
+      "how-to-test-method-console": "5c36a7226b8dc1736b85b23f7709422f3d30ac1c497975d7e6972ec7a1d4f164"
+    }
+  },
+  "codebuild-code-coverage-report": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/code-coverage-report.md",
+    "fetchedAt": "2026-12-27T12:41:32.526Z",
+    "etag": "\"kke7djF/5gv3986faNBfgSW0Glk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "create-code-coverage-reports": "74b00e94751ce493a7d2b19d25a368b9a1fe5d6194b230158fb60c12809410e5",
+      "code-coverage-report-create": "38d2da448b9daa6e8b40a876994d7ab8e2d26b9a4f5f95eb54f7748a8983c38d"
+    }
+  },
+  "codebuild-report-create": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/report-create.md",
+    "fetchedAt": "2026-12-27T12:41:31.531Z",
+    "etag": "\"G0e5qW39RldJoJN+44VyABniiF0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "create-test-reports": "a947a735e8b00f6ff53172479dba3a884f4e691d3212ec7de18c94e08b308b12"
+    }
+  },
+  "codebuild-run-build-locally": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/use-codebuild-agent.md",
+    "fetchedAt": "2026-12-27T12:41:33.539Z",
+    "etag": "\"9HQGOZ9FP8OxGvLIc6h6WWS8gcI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "run-builds-locally-with-the-aws-codebuild-agent": "04db49c5c21bb7f962e978040e16be08d7b93e7e4c2313e1a22f2404bb9e40f6",
+      "use-codebuild-agent.prerequisites": "404a52af85afe2e6bdf70d84515df460814b31ef8ef70c9834c2a12c27caba61",
+      "use-codebuild-agent.setup-image": "08af350b672d5c45ae90616851bafeec690e1dddc2669627b1d85e1039ae3922",
+      "use-codebuild-agent.run-agent": "062f7bc388d32765196e3b9f6845514ba46ef9047b50fbcc440048127298dcec",
+      "receive-codebuild-agent-notifications": "305f117d74de68e914dfed341af51fe65920f40867687adce569b9f6e2c14bad"
+    }
+  },
+  "codebuild-test-reporting": {
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.md",
+    "fetchedAt": "2026-12-27T12:41:30.515Z",
+    "etag": "\"Ia5J0iwy+wdS1nKq/gMHEvNw7l0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:52 GMT",
+    "sections": {
+      "test-reports-in-aws-codebuild": "577be0021c4df01b76400996c04a49fe9c1bf875405340649ff851259f03a6ff"
+    }
+  },
+  "lambda-testing-functions-console": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.md",
+    "fetchedAt": "2026-12-27T12:41:21.511Z",
+    "etag": "\"dHZko2zyf/t3653Wdlzb3t2Xy0Y=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "testing-lambda-event-functions-in-the-console": "901bcf2f122e4d8da10261a156d35f915fac9db1b2193c1b2c7b5e525f811571",
+      "invoke-with-event": "6658a1c9c5a15f51a36aab6de5903ee9911c0a3c0bc75baf7c18c34b80f90d8e",
+      "creating-private-events": "737c533db9a50718574c594b72088e7cb2ebc8edf396ab872d7fac6882d22f72",
+      "creating-shareable-events": "d666609f1bee833939866c0848150e597872975116062186813bc01b106392fe",
+      "deleting-test-schemas": "73a34ba393e03f7931990aa86c1a5bb839793b6c30451233e5cfbec967753015"
+    }
+  },
+  "lambda-testing-guide": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.md",
+    "fetchedAt": "2026-12-27T12:41:20.507Z",
+    "etag": "\"uawelmAVQ3rzqkBLK4Km2lnDmFQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "how-to-test-serverless-functions-and-applications": "b85fe12b9c5c32fb8db58214a73540ced20c2853f28aebc1b4cc6cee855c4c1b",
+      "why-testing-matters": "5801fb4500b103a5ba8ab9e7995b0c65e7ce675c534fa5991fa21a0bcd1551e5",
+      "what-to-test": "f736803c99fb31100a939e52f096c622d77dea5c05c2e8550e21856b2970bd18",
+      "how-to-test": "02f01514a795ccd65e84b8f27d0dea4439d8ffa76b646d2050e39aa4e99d2588",
+      "testing-techniques": "7b02ce2423422b9752ddbba38cbc6b4e8b8be5a5f77f5541f831ef02f73ffef1",
+      "testing-in-the-cloud": "34cc3cf1a41300c1d0ecd78c3f28a7e2d447028cf2abd94548002e48cd193c52",
+      "testing-with-mocks": "5eeb5e8120079b1bf667aa4077800f33204f6e8326cebc2df6101dde32fefa88",
+      "testing-with-local-containers": "8f684af30a4205cca5d7c816c87f2a4722af1eebc3864579195b3332cfd92d2d",
+      "testing-with-emulation": "e1d88a1ff329dc83fc10b6c859be1b43de09390728e0f39202674d93736f027a",
+      "best-practices-for-testing": "caf63fee15174ea7bb19d0d48dd006b63416a7aa681bdc2e4538905fdc04dd52",
+      "prioritize-testing-in-the-cloud": "f91cadf7d0fe36031b443ecc40e4fc858e751bd74a50c9ea27b4889d6b246e7b",
+      "structure-your-code-for-testability": "5624a60aa5e44e2f468f8534601323e235dd5cac206588e28d61d4b4f4579aa1",
+      "accelerate-development-feedback-loops": "ff3c89b708585c43a9b39f7c5eef8309e292356f24752d2410e9f4cb8de7f77d",
+      "focus-on-integration-tests-": "9a634b383f56a9214a4675e36ec06e199c8d17001111b661e4394b9206d85df2",
+      "create-isolated-test-environments": "4686b1816891f93b7462bdd4971605d403b930aacd1fce7c8bd6678e9bb479ea",
+      "use-mocks-for-isolated-business-logic": "9593fd18a3c6a0a8a6f30c4a06da9eb3b1ed36d82f0b3c2b0a8278e765a2772f",
+      "use-emulators-sparingly": "5a4f8af891e271b1fd8ea89f0bfe981b9cd32a83d674d12a1fb87eeb9458174f",
+      "challenges-testing-locally": "b6c2522de321cb5424121b032406fb90f5745925c37391ea2c04bdc2214297c4",
+      "example-lam-function-creates-an-s3-bucket": "1e1b7cca3e010c22c4679f85ecd2e1f5997436c9817519cc67408e472c7de127",
+      "example-lam-function-processes-messages-from-an-sqs-queue": "0749e562d7e19211555ecd4fbc066eaf62e67f2c683d5b50f536ede9830de4bf",
+      "faq": "77e6dc475e90c4ae8abb3c122a68dabe2f0b330dfccfb9292787b6eb62a47b37",
+      "next-steps-and-resources": "c1b1f82d67f2f09b7a24ed75e9fb6eec912f7374a7cdc2ad848482f0a2f7ae09"
+    }
+  },
+  "sam-automated-tests": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-automated-tests.md",
+    "fetchedAt": "2026-12-27T12:41:17.505Z",
+    "etag": "\"xHIi8uoFvJu5rOICvquKHJGJGB4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "automate-local-integration-tests-with-aws-sam": "0dcb3e429581b1aac2e8aa331150c54be23026cb2079ebb7d9be6ab9d57461d0"
+    }
+  },
+  "sam-local": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.md",
+    "fetchedAt": "2026-12-27T12:41:09.496Z",
+    "etag": "\"iowlOJseN1GuJL+4GIAhNJSRW5I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "introduction-to-testing-with-the-sam-local-command": "5e8cdfa45677cc407bdae6f51f6393c9ce5393b93decc842cc6c44eea75f25f5",
+      "using-sam-cli-local-prerequisites": "7b83b5cbed01b93640d19293ca98b56300b97ecedea3afe6bea2407670bb0245",
+      "using-sam-cli-local-command": "30915c9b9d3e1eba32f88864171e1eaea19eb0268f828a680f3e2250b88b1f20"
+    }
+  },
+  "sam-local-debugging": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-debugging.md",
+    "fetchedAt": "2026-12-27T12:41:19.501Z",
+    "etag": "\"CwKaVuVxc/LxisiSwsdmK890Brg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:00 GMT",
+    "sections": {
+      "locally-debug-functions-with-aws-sam": "b4a3b3ec8956a4a35bc505984eb4f00f325eff3e1f142a393a09afd7ab48f255",
+      "serverless-sam-cli-using-aws-toolkits": "5e25f34cf746e2fcf7b27c74dfe1f82ab6bae6d8e6b679e389c8e1032820f960",
+      "serverless-sam-cli-running-locally": "53700946d9567e115bc79b9d7f7042272d9342589f25ea08d6d816aa84a39f7c"
+    }
+  },
+  "sam-local-generate-event": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-generate-event.md",
+    "fetchedAt": "2026-12-27T12:41:10.491Z",
+    "etag": "\"ORVjYlednEbQQq8pIDqez0euakE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:41 GMT",
+    "sections": {
+      "introduction-to-testing-with-sam-local-generate-event": "5b0028e3ff6dcbc5f1108136d6334709ea654e2a805d95ec047c4c1800c7f619",
+      "using-sam-cli-local-generate-event-prerequisites": "1df22d7c15129282345e64c1cd8475e9a5bc35854e27cb4337ffa7dd8fb601f2",
+      "using-sam-cli-local-generate-event-generate": "679a129af1a6e92165127d3ff899bbfce2af6e2e18ac4b65b42e5998fef0f399",
+      "using-sam-cli-local-generate-event-use": "1019b80fbbaabfab3f086ff1594ad235dd08978071aea2af855d369165cf9da1",
+      "using-sam-cli-local-generate-event-learn": "6b52a78486501518ff19f95225f1b504a0ba7fdd1491869d2fd1817a995f371e"
+    }
+  },
+  "sam-local-invoke": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.md",
+    "fetchedAt": "2026-12-27T12:41:11.437Z",
+    "etag": "\"x6aZqWSGn3g5Uj4Yzkk5iObsg5o=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "introduction-to-testing-with-sam-local-invoke": "6c4a7e0db030d8946191519d32ca6c015d9ad0063dfce0ab0d1a5249b0d0ca7a",
+      "using-sam-cli-local-invoke-prerequisites": "edd4087f444309a69bc3fa573603ee4b41542c1d64d6c59a3826167c2652ace6",
+      "using-sam-cli-local-invoke-use": "2d9bf272b1f932f2c6d4905bace253900520e66038dd0d5691dc81278a42b77e",
+      "using-sam-cli-local-invoke-logs": "76d81d3c2d7d5757be83210f5fd72a091e49107d6896c346f3fa84e217bf332e",
+      "using-sam-cli-local-invoke-options": "d3ad6f781ec8b0fe8c2d7d95680b32ce762b74b231ddabfcf25927951c0caf0c",
+      "using-sam-cli-local-invoke-options-events": "f461a1d0fdb12d426a9fdb74dc3af95a8ad9dde2e2c6db8e404ef4ce98b078db",
+      "using-sam-cli-local-invoke-options-env": "e848dfffde3a6035ec57efc754b8b1052dada10e1ceef03a0106d76ac06defeb",
+      "using-sam-cli-local-invoke-options-specify": "c9eac2f2ec6fe8ce496a210bd7c52627e8ed00c84d284d8de602ccd464963d56",
+      "using-sam-cli-local-invoke-options-terraform": "43a32b2ab825ddde4e9ac617b82a988eb73748a906ad6dd4ce5bb3330a776ade",
+      "using-sam-cli-local-invoke-best": "ca6a17df249543b142cfbc374f86bd927a383c58658e85549a33631a2978ca50",
+      "using-sam-cli-local-invoke-examples": "0d19ab46319785768005536313f02bd3b9b779aaed82eeac5bf7a7f796ad3ef1",
+      "using-sam-cli-local-invoke-examples-api": "8e89266cb10f0dfef3bc630e50886108288fb422d76ebf146554d9e654ae8d8d",
+      "using-sam-cli-local-invoke-examples-env": "2d918439ed91cbe2e53a2d842a31b87f6606b45e97b02183a4097621144ffd69",
+      "using-sam-cli-local-invoke-learn": "450fc3380d13b1bc08d48942cc790c60bb88201a051bb84fc9454b2d8a0ee740"
+    }
+  },
+  "sam-local-start-api": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.md",
+    "fetchedAt": "2026-12-27T12:41:12.496Z",
+    "etag": "\"SDmAnVJiq4AYKv2g9KDplMPU/Bo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "introduction-to-testing-with-sam-local-start-api": "d21843bfa8a83c602ffd83a0cce08e56bb8779b9f7f8e3903b0fdd1bc653357b",
+      "using-sam-cli-local-start-api-prerequisites": "f175f91fe2eeea3b055e2bdd3623d6c24d84cb0c05d9b4b3b3b18c2084c88d1b",
+      "using-sam-cli-local-start-api-use": "59548f4f89c4137580dc3310f549679cd67c442f0b9a17b553a648e5178ca4c7",
+      "using-sam-cli-local-start-api-authorizers": "ec2c533fb9452dc0b73b82f20613de5e9e00284d5081111e15f0e84835546ff1",
+      "using-sam-cli-local-start-api-options": "d3ad6f781ec8b0fe8c2d7d95680b32ce762b74b231ddabfcf25927951c0caf0c",
+      "using-sam-cli-local-start-api-options-warm": "b38a6fb74572d78b97e764a422e1e64d9d71c81285d1703a2a43e27aa955fe44",
+      "using-sam-cli-local-start-api-options-specify": "f469a369be6c4d3dcf6e7776b49bd629f4fd7e44c235c041d698045732fcc9ba",
+      "using-sam-cli-local-start-api-options-template": "a97ad35458552a7e4fa006a4dfb9d9e9e1a4ddd5dc296137892c138e107d4c2a",
+      "using-sam-cli-local-start-api-options-dev": "5fb317c30fb708d318d12fec2d06d56ca79be04a5b792eb5be956d90c2608e09",
+      "using-sam-cli-local-start-api-best": "36d1eddf4d149445d1dd74ec82cc11d9d05730d0a9f84a239a1f3da7cd806492",
+      "using-sam-cli-local-start-api-learn": "240a7e54d67c7797d0557c3aacd737fc02cef3cb32e2916974250a2e3ee7ad9f"
+    }
+  },
+  "sam-local-start-lambda": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-lambda.md",
+    "fetchedAt": "2026-12-27T12:41:13.504Z",
+    "etag": "\"2dfKpEY7hCunRHcfX27M6iyBu1I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:50 GMT",
+    "sections": {
+      "introduction-to-testing-with-sam-local-start-lambda": "6350337a268a6b3fce0be2f451e6856f9272cc9c8b2ca25a3286e06dd7c4a0f3",
+      "using-sam-cli-local-start-api-prerequisites": "1814f2c07d90e538b44c9947f0660c5e9421367c167db35392efb3cbd25d50b8",
+      "using-sam-cli-local-start-lambda-use": "191fbc1be58ea183ab2fc48807b818e4bddc1ccd225d76698a616e4dbbd91861",
+      "using-sam-cli-local-start-lambda-options": "d3ad6f781ec8b0fe8c2d7d95680b32ce762b74b231ddabfcf25927951c0caf0c",
+      "using-sam-cli-local-start-lambda-options-template": "4fad867867295863db686939f49603c62e5c2f7fe766e11419cb781e3beeeb35",
+      "using-sam-cli-local-start-lambda-best": "0b4a6d39f1b0dfdd1f458aaa0f4d7881e678ab038623eb410e4ddf471818bcd3",
+      "using-sam-cli-local-start-lambda-learn": "0d55a85d41fb5b2885f0d5ad13f12f31acbb6eda546a37c031ccb8e723cfdf4c"
+    }
+  },
+  "sam-locally-invoke-functions": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-invoke.md",
+    "fetchedAt": "2026-12-27T12:41:14.502Z",
+    "etag": "\"AI9apFlLSCfGqRE5pIe2T/5c01w=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:55 GMT",
+    "sections": {
+      "locally-invoke-lambda-event-functions-with-aws-sam": "d7cd0776a1c3ae7584c8ebd7fc098b43e36b0c0640e7a4cd3f898a764cebae00",
+      "serverless-sam-cli-using-invoke-environment-file": "68c1a1d34a1541734e5a77d3f17c5cb9da671994bc4c01cc775e08035242d5d1",
+      "serverless-sam-cli-using-invoke-environment-file-declaring": "ee7e6ef53c06f7597ab5672e097f9c253022f47bdaa45149bcb1ed7e11897c35",
+      "serverless-sam-cli-using-invoke-environment-file-dotenv": "832eb0ca36abc0f70b085f1ba179d81dadbd735b426a2a7d9294cac9ed0ce713",
+      "serverless-sam-cli-using-invoke-environment-file-override": "c27333a3d9b99478208a749d6da36353bacaf5482fae788f597d931aaa709d2f",
+      "serverless-sam-cli-using-invoke-layers": "4a0877325bd0ab19d0398d9a4f23649f1a319e46713404c8efec4065d61e21aa",
+      "serverless-sam-cli-using-invoke-learn": "ed252ac9b472eb40f55f0202a25cb50e68ca974b0b607e643ac8cab454e0d8b2"
+    }
+  },
+  "sam-remote-invoke": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-invoke.md",
+    "fetchedAt": "2026-12-27T12:41:15.499Z",
+    "etag": "\"6Hn2VnSkhvPVJo2/1Jr0gauQ/wc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:54 GMT",
+    "sections": {
+      "introduction-to-testing-in-the-cloud-with-sam-remote-invoke": "787193d70dcb813ba3454e73af1e25007b8daacdc38a5a619ef3b6988dc15109",
+      "using-sam-cli-remote-invoke-prerequisites": "74f9edaaa3b58727066a28fc9ec7327228b7465df2bdeebf5ead886ace310000",
+      "using-sam-cli-remote-invoke-use": "09ca9bef6d551094b96db007e4e3dd2060ec0e3f752651c883b21ada354a4a22",
+      "using-sam-cli-remote-invoke-use-kinesis": "f1bf2981dc84a7d8927834811b0e0afee5bb0f1dc1968ff6851d2a7ffd99c482",
+      "using-sam-cli-remote-invoke-use-lambda": "b740fdd360e40f36eb60bf2f26bfd545a41b752a1206b371a4274b8c7848258b",
+      "using-sam-cli-remote-invoke-invoke-stream": "752b7a9e38eb8322bdcd80f11bfb5827203eff9b1fcc2a7ebc19aba7a2edfa18",
+      "using-sam-cli-remote-invoke-shareable": "10ba4b3911c654f362e359772e18248e331bb78d980c8b1993cfa95ae7b2e276",
+      "using-sam-cli-remote-invoke-shareable-access": "df49a5a16fc2eb92696c7fabf3c5d2de292a2a8e51d733536c300b06428cadad",
+      "using-sam-cli-remote-invoke-shareable-pass": "9b576b72819c945ba600a8b8a08fdc9687ad12b6cf8ba0cbe2f2f6bd7257f870",
+      "using-sam-cli-remote-invoke-use-sqs": "1b872c434968b5210dfed33196c9f83f2dec891cf81bad9d947a03e73654bc37",
+      "using-sam-cli-remote-invoke-use-sf": "73a0d3b2eb1c90fcf9db60466f55ab0a49862e53c2b33d487bb7d66df515139f",
+      "using-sam-cli-remote-invoke-options": "ca9b9972e18615bcde0d593b1348ff7b734061fb06e461613438be1d0babe753",
+      "using-sam-cli-remote-invoke-options-event": "d94012fb824b7e981b943a06a463c9a1cbd4b7596c338ea8f1c7bacfde6a12d4",
+      "using-sam-cli-remote-invoke-options-event-lambda-examples": "69569999b8cffdd60fee1804176c39d535244b8d6d9a8f5786c1157f1b10dfd5",
+      "using-sam-cli-remote-invoke-options-output": "220c5c11ff38e534e7d58a4f62d95333538cc7f5ab3c8d74539339296de91ef6",
+      "using-sam-cli-remote-invoke-options-boto3": "a30c8104cabee9de5fa31ef85d5cce648240a79e45581610dc0c1c4a0dfa5784",
+      "using-sam-cli-remote-invoke-options-boto3-examples": "9518198f4eb55157334e706e4f3cb8c5f60fd9fc400ee9dc70864cf1c8c77a23",
+      "using-sam-cli-remote-invoke-options-other": "f4156fb8e87f7b8a9f9d7d0bc9b5e40cbad9856278bc80a49c44d038b17a3c56",
+      "using-sam-cli-remote-invoke-configure": "b9045393f634be3cfa715eb48085b308477fd072dfa6840ea8bf31813606541c",
+      "using-sam-cli-remote-invoke-examples": "28f5b56fe0815d2e3228a602c8285d5fd83217c6c9e21c516dedb1b8076ebc4a",
+      "using-sam-cli-remote-invoke-examples-kinesis": "a6bd04c87539705a285d04e936d4892573e351a4d8498dba2c21fbfe135b6ae0",
+      "using-sam-cli-remote-invoke-examples-kinesis-basic": "d6443b30f888c1446f98305e4f20b55a5feba0f45450fdbcfe308d9feaff5db4",
+      "using-sam-cli-remote-invoke-examples-lambda": "b489d2a38ab57fde55135839afb37a32abfe7fad0b345459bdc7dacbe641ee96",
+      "using-sam-cli-remote-invoke-examples-lambda-basic": "6477875c4ca35620c3a23cc2b6ad04e62e3710d4036be26fe1a6abab3658da75",
+      "using-sam-cli-remote-invoke-examples-lambda-stream": "af559c84a11a4dadec4d4a5dbe959b0e966a8541b7201e2156385e17b6c654d9",
+      "using-sam-cli-remote-invoke-examples-sqs": "d6e38b0656c61d0407b9ea57e35bd39e7c1cb09f4e6649fa551188f97f0943d8",
+      "using-sam-cli-remote-invoke-examples-sqs-basic": "70bac8ac5ffd6aed7ba18e8332d57ecaeb1b3799a41a1c6551809d459e4d654c",
+      "using-sam-cli-remote-invoke-examples-sf": "354c2ba49d3c7fafbab4cc111084b221923a8f465b6bf5bfdf311856eb33e702",
+      "using-sam-cli-remote-invoke-examples-sf-basic": "18b9a2920cfda0e3d859a1c4fc779c1c009e0522c40398af4795770af092db08",
+      "using-sam-cli-remote-invoke-links": "36ca8c3217db30dec4c083179b51c018d8745fc4035ba45dec2c45fdd8e95714"
+    }
+  },
+  "sam-remote-test-event": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-test-event.md",
+    "fetchedAt": "2026-12-27T12:41:16.497Z",
+    "etag": "\"BSViIETiGJyPwARY2NavejAAYrw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "introduction-to-cloud-testing-with-sam-remote-test-event": "4f9a16e287855def6acea8bb606a6ff9d7c641f3cce6a7968bfe0d98c0279bcd",
+      "using-sam-cli-remote-test-event-prerequisites": "61c2ed4ec75e37b042ea34a18b4e5242f58376d45a26ecb83c29e851f18abb98",
+      "using-sam-cli-remote-test-event-setup": "52a46433db0405188402e02984359e296998d3b3d0ed6b036fe3b8dcf36f74da",
+      "using-sam-cli-remote-test-event-use": "3e3db4becd72a303de600008447e36b08fa8aca43462753db43e973ca84e65f5",
+      "using-sam-cli-remote-test-event-use-delete": "d95acc989cacf8f1b5735361ff353e333f36f35a3481812b1c6bded90884f324",
+      "using-sam-cli-remote-test-event-use-get": "13fc55a0b2dfa437609aa07a3bdbc8f00009b78a61ae50cb16b43a5adf2fb2b4",
+      "using-sam-cli-remote-test-event-use-list": "3567afc63e88a2da98f13d052501d9c3b01eb57107e6bf9dd2d7ecd96fe7b93d",
+      "using-sam-cli-remote-test-event-use-put": "cb3f8aacd8e0780a7f557402611b358c6d7b7b1a553b395cf70628be426e794d",
+      "using-sam-cli-remote-test-event-invoke": "13b3b0ccb0716e999c7b425c7462c6db2465a699f4af9fe5af0ef4b87ef0d361",
+      "using-sam-cli-remote-test-event-manage": "d5056376aaa668bc3a36edd20a178aa7a1a2bc3d5f9bacb3d3e77e1a880de059",
+      "using-sam-cli-remote-test-event-manage-example1": "b56a98fb076ef844be980d7e174545d228585d692e5dd1f18cebaab759c08d1a",
+      "using-sam-cli-remote-test-event-manage-example2": "54ffb41b5c85c979aa6928480b29eba5d03700f2340c028b3825f63ee2f55a01"
+    }
+  },
+  "sam-sync": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.md",
+    "fetchedAt": "2026-12-27T12:41:18.503Z",
+    "etag": "\"OrFOAGft7LYYkU2UAoVmQ3HyEK0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "introduction-to-using-sam-sync-to-sync-to-aws-cloud": "48c45050f5a5828a889021eababde43e346f73e6052c8ff012ca723778d017da",
+      "using-sam-cli-sync-auto": "984df5a8739f267970b964090e48f368ddbc072cfe49a96f9c2a8cf36217b014",
+      "using-sam-cli-sync-customize": "0854e7e9f4e54accc4ae4c7c7d00ead48d992411df9606667b83ce9bf2c21914",
+      "using-sam-cli-sync-test": "9ddd3e301a92d2d8fd475b67a46e35a297120a2fab1597db12ebc21deb244ca0",
+      "using-sam-cli-sync-options": "948281d53c16a40d7be67825b81572ba1f50a965d423b2eac52b8b7b29b895ae",
+      "using-sam-cli-sync-options-single-deploy": "9786417abfd9e4951e8eb04ce8e4f7c1d7cb39a069ba4c1a4bb76bae80d1162e",
+      "using-sam-cli-sync-options-skip-deploy-sync": "8878c294e64076cf285bc443f107b77fbf46e1c99d4c0a28dc19720671be6e1a",
+      "using-sam-cli-sync-options-nested-stack": "8a6e8cad49f45c879f4853a7071fefdb23bb5134eeb92a957be8f9f5bdd26caa",
+      "using-sam-cli-sync-options-stack-name": "733ba636f1f90986f98c7baf36fbd9baa33351fa25c7214b1b9c2398573a149d",
+      "using-sam-cli-sync-options-source": "b5a425331ace5fd3ac027cc8eb45da0ca674ae668bb80417197ce20e10fb3d2b",
+      "using-sam-cli-sync-options-exclude": "7f772df108353dabbe0572923c32352ee0d0b7c14f2f37cd1f40ea54b0d03e9d",
+      "using-sam-cli-sync-troubleshooting": "0e266b52aedc508c139e18a6d8b6a45ed1f8bd84b51ae0be0343cbf3314fd706",
+      "using-sam-cli-sync-examples": "0d19ab46319785768005536313f02bd3b9b779aaed82eeac5bf7a7f796ad3ef1",
+      "using-sam-cli-sync-examples-example1": "52aba95e92e752da8df3f4b9cdd3570b2d4c44f191d5ed68eb0ac006fe909fb7",
+      "using-sam-cli-sync-learn": "6c087754b3d38773a90da6d0b094272fbcb649aa733222376e2a8ef6db0f3aec"
+    }
+  },
+  "sam-test-and-debug": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-test-and-debug.md",
+    "fetchedAt": "2026-12-27T12:41:08.491Z",
+    "etag": "\"CN9KQPEYTLuvg+CRCKorv2ozmD0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:00 GMT",
+    "sections": {
+      "test-your-serverless-application-with-aws-sam": "63ca83824748e9f9b2a1337fb49b7103b5c08210709ff653013ac7289fca0a19"
+    }
+  },
+  "step-functions-local": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/sfn-local.md",
+    "fetchedAt": "2026-12-27T12:41:28.698Z",
+    "etag": "\"ASOa8T2hI9PnunB5Nl4IzHSSQGE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:27 GMT",
+    "sections": {
+      "testing-state-machines-with-step-functions-local-unsupported": "bc1a246e5e681c524deed3c072e6c9f5ce2846b2687f238b0fe4b5a3330763b7",
+      "sfn-local-docker": "257a4a8ad383c6beaf451c397382885c49a33ba3a155bbf8da7786cdfacb4f93",
+      "sfn-local-jar": "a1b1ff9c3105bde561249150c143d4ae7cb991429ec4144e9ff435118037226e",
+      "sfn-local-config-options": "49fd024be93eac7a7f07933bfaff9d1eaf116336b37ec18186e74bbf16513d1c",
+      "sfn-local-config-options-table": "5b1e597f9c9146d81826702a1847eb13b8a84a11d591fe8e9fb18fa071c0a592",
+      "docker-credentials": "6f0b85ba29ee3d9da8c6b236e28fb1302a42c4f2168fc306bbea6525826ec879",
+      "sfn-local-computer": "929d4b62c3ae66739a95098d1d35ceb628e5e3f4caa6d8cb75ef743e113678f5",
+      "sfn-local-heloworld": "ffdcad426c6bab8fcf41be87b70276e607242c5f73587d79c3af2c7497990c77",
+      "with-lambda-local": "a9838b892cd82e76ec00feded1608e9be4fd20ab360cfd9803f76256eda49224"
+    }
+  },
+  "step-functions-local-mocked-integrations": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/sfn-local-test-sm-exec.md",
+    "fetchedAt": "2026-12-27T12:41:29.524Z",
+    "etag": "\"AOrO/AWVgks5U++1hZMIf6fLrDQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:27 GMT",
+    "sections": {
+      "using-mocked-service-integrations-for-testing-in-step-functions-local": "346078c0147686b0ddd88f32fbca794d695788ec8242f67b843bcb67bcf95546",
+      "mock-resp-struct-req": "34c1338f0655db613c556f96d197fbf2707cfa760f5a071c650055b61b5c01bd",
+      "create-mock-config-file": "0ff5e849e3ea90addf3af221eb7f05ed6822c7ce42f482177d946a0582a84dd7",
+      "mock-configuration-file-example": "a519aca0f6276a1e7f52f3999f92cc869be9c83ede51a97f24b369612d5edf81",
+      "state-machine-definition": "b05f9b171bd5ea9f1419aab5266d478029e7599d6e90f827817586ce35ddfb72",
+      "supply-mock-config-file": "18cc684d97b1caca476d0aac6b8bc49f634e4ef6dd312620f0051a27ff4d2dfa",
+      "docker": "5a81a9b7dbeac2d9f9a88b005058b1e931239e06e363dea047ce3df74058f2b1",
+      "jar-file": "af493c4cca6b29f0e89bff2bab57ed54ecdfb340f75ae728e620f7f912ccb1dc",
+      "run-mocked-serv-integ-tests": "9b7b469fe2eeee658ba2d83d3144e15663395380724e3299992349a01ac21e15",
+      "sfn-local-mock-cfg-file": "de7e041590874e7f7f1b18e40a6a8bec761a95a287e2209c635ac7d13db988d7",
+      "mock-cfg-struct": "c765f99a3f8eb355f6f120be54c3d5117ea1f5cacfc038837c5baa1f2b810400",
+      "mock-cfg-field-ref": "a1da49ef0409768d762b3b4d4cbe08c8f0b3a78ab741ede063be150e2afa7a44",
+      "mock-cfg-sm-sect": "7b5438fc0b1b81a937706c1a361d6a1470d3ad4aaa9f695ccb040aa58f55abb8",
+      "mock-cfg-sm-test-case": "ded2697f8b8a6fd3f01419220800f3e468029ae7095ec7130bbf71591c818a32",
+      "mock-cfg-mckd-resp-sect": "e8116d4004d64d939bca3ec1a872857a88b52e84fffcd93a6afe4086ab68431f",
+      "mock-cfg-resp-return": "0eb56ad302a5791243db8949d5378e6999c1c8ef111704c4ca3a3ea0a7504c0c",
+      "mock-cfg-resp-throw": "56e2ed46db4db62b90e5856fdcd3eccd7fdabb5f60300f8248318ef782f6dc63"
+    }
+  },
+  "step-functions-test-and-debug": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.md",
+    "fetchedAt": "2026-12-27T12:41:26.512Z",
+    "etag": "\"U3dymS7S7w9jTfl6iPEn6CtVpSs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:50 GMT",
+    "sections": {
+      "testing-and-debugging-step-functions-state-machines": "151e4c229f4ee5b6b337e2f19301798f14a5e73c0ddc08c7d49e3251f1a8aab1",
+      "test-with-teststate": "7a01afaae86db3ec9f940cd4561298a21c940e381d9ef03351e2c0afed15ffdc",
+      "use-data-flow-simulator": "cb8c5db7b617eed53c403a77811b09c374bbba024192cc0e4cb16f3652d6e2dc",
+      "sfn-local-summary": "c7f17b654db1a9001a550875692d654777e051c3625fa96e4cd7531727860dd3"
+    }
+  },
+  "step-functions-test-state": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.md",
+    "fetchedAt": "2026-12-27T12:41:27.519Z",
+    "etag": "\"4jfTYVpXwlaU7Clm67ZmLRYQSl8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:56 GMT",
+    "sections": {
+      "testing-state-machines-with-teststate-api": "2ddeab1c594dca00e02e17f2d519234316e169d23c859d0afdfffe6e0b1f5f01",
+      "test-state-overview": "bfa40b80a7c7362ce0ad8da61ce0802902e1d5d730fc1787bdc4ab5a784bbfc7",
+      "how-test-state-works": "50f1b4406947bde786e286a6b7f0d8215d94cd5f6764c75ac6429f5cc43ef322",
+      "test-state-info-level": "df3109466124b59ee033bc1c124bfbd3d41e3437c02f9193a1702f68599f246c",
+      "test-state-info-success": "72a2c673ada9be66a81bb1ad2a55cb2f7d6ac4c9f5d6578ebe42fa299d5c1cd6",
+      "test-state-info-failed": "76b2a6fb5da60486d8833ede12206736b7aef8eabe0544eb9ea8d807b2a13771",
+      "test-state-debug-level": "ea8f830d5fb1ef151557ab007b02d8e159ef3a6ce5cca989626df86210cb4ac0",
+      "test-state-debug-success": "f122bd5fd13d9fe59cb745239ba3f21a7c379825d4b408020cfbc4ffb00013bc",
+      "test-state-debug-failed": "290efabffa064ecae99f7f6ec5bc6ce7ebf0c316b25424b7a6de914d99dfeecf",
+      "test-state-trace-level": "d554b7d68e55aa230688b01200206e29642d07ba9c5dc8f568df36b8a5311117",
+      "test-state-trace-success": "db48b5dd4d70bcb944db96a7bb330fef9d416fc021ffc938e1e4f76b2fa64ed1",
+      "test-state-permissions": "10badac2e7fbea7872067034e07521e9213c6cf6d0dc50287a30e364ffd0b3e6",
+      "test-state-console": "06a328ddd6df51fc77dec3c0ab287287dae57d992261f93543395af1868866c5",
+      "test-state-cli": "97470f3d19a94af9776d275d121c767a8a08eafdd3bb70e0fb8564d20ac23c55",
+      "test-info-level-cli": "4ac92824ce39f360a49b4a8aa833ff0521dde8697681fc234ab6f324d3ee541a",
+      "test-debug-level-cli": "28d01a916eb49f520b8289d19a3d47bca8b02cbb1894518c9e431124db3e2d79",
+      "test-trace-level-cli": "ae7c432a722cf822e1ca72695d7ae6b4f723911c47dd59bc8a4014a80ced6397",
+      "cli-readable-output": "df18379479c79477cd2cfc3c33abf484e2eaf5b40174caf0b5d235c100664fa3",
+      "test-state-input-output-dataflow": "7e07891654a89309ce1baf3f55a66bfa165d2e32b7f0423cbbc6f803cc8d74a3",
+      "test-io-flow-concepts": "b45d97eede1347df42a2212f6c7c4044dca56fa42f654e7c959ea057e8da15e6",
+      "use-test-io-process-inspect": "346e204d349e46150d84dea8b13ddb9f85ab4f5b71777da31ec81834d464f761",
+      "understanding-map-inspection-data": "6526aae55992aec8310ee229477480fbc973efffbe91f57821bec4e4594ba6cd",
+      "what-you-can-test-assert": "7e773fb12f00d7d68d4ef9a49ddc5c5efdd75369c9468435daa2d21a54c6eb68",
+      "error-handling-catch-retry": "4fb31f774599481a5a17600275a5c9863fe543ed746de6f12ee48c17021b38fa",
+      "data-transformations-assert": "75e97fbf9162a9094c11d76afab7813906f0bade66c51b2c4d11296bee090d8b",
+      "map-state-transformations-assert": "821fb73d2fb6693dfc985adb66a075dba16582847d0ce8fe8fc8582bc6d04b31",
+      "map-failure-thresholds-assert": "9e6f6755b4ace40660ee9df95ca1b2a0eb1c972e5c46c6476cbdcda6ca00ad00",
+      "error-propagation-assert": "e3b449e7090b719752b6ebd66d0c88ed18b34766a59fc156d8693445264383a4",
+      "specifying-error-source": "257e309ed489827bdbe64d2dfe59c893defa785cf5a0bc34126bdc283d3362a2",
+      "mocking-service-integrations": "81d794edea21b10dbda1ef48bd43d608c44bca05189501e93a9df765732b3d78",
+      "when-to-use-mocking": "5d6ae58a9d4ca4a067428916c9b1da716ecc5159a00cf7ed9f01f80958fdb421",
+      "basic-mocking-syntax": "d545103402b53422134216f7e4a03d96e17c2abec77aaf1df38c08b48f265bb5",
+      "mock-validation-modes": "8ab0610782e86b864b76ad264be226b1b63f7ca33025131ef4dcc8e45dd6a8a1",
+      "testing-map-parallel-states": "94ac92449d99d7b8c7c096723ca0593155ef52dbbd44fa9d89a18b221cf76d0c",
+      "understanding-map-state-testing": "b56b670c4226addb1ab993f110613c3b020a3d0f9b4309ae53c37289930bbdd7",
+      "testing-map-state-as-whole": "ebbba243a78936c55b874452037871f73cb056ef9c9a139a2c219ba72964167d",
+      "testing-distributed-map-states": "2cb64935bbaf55df9fa348f40e5a45ef35246d7a3c63e09d496501153d2e9e53",
+      "automatic-context-population": "132360815043f048d983ca6a40e91c5fe4be4304e411d5afe84aed9d6fc977de",
+      "testing-parallel-states": "7f621973d2224475683e5f1557a6d91385743d57188123e857632c5dcc0b3112",
+      "testing-activity-sync-waitfortasktoken": "5ff98f0dff6541e1e12850c692a912af4b051577e3fdec9766a68b00a8b90dc1",
+      "iterating-through-state-machine-definitions": "9247f9d3a8d11014ff64114fbe49fecf4c3eb80538c4eefdc97c742c105876ba",
+      "using-context-field": "800602e2ab0f07500f25f74f03b01e8ba3188513362b5024caa91106d791673b",
+      "testing-retry-error-handling": "c1f102ae15242947911c827acca137d9027d59cd18e72e60201e60778cc8dc50",
+      "simulating-retry-attempts": "5b33bcb03338369bd73191d5c906899ecaf1bfb169241b39a4cadd902bac0a09",
+      "testing-catch-handlers": "7cc07fc4db79f5a1ac8d3e0b5905e8149d78f31386185b06c580cc50261ebe42"
+    }
   }
 }

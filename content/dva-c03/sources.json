@@ -1788,5 +1788,135 @@
     "id": "elasticbeanstalk-environment-manifest",
     "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-cfg-manifest.md",
     "title": "Environment manifest (env.yaml)"
+  },
+  {
+    "id": "sam-test-and-debug",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-test-and-debug.md",
+    "title": "Test your application"
+  },
+  {
+    "id": "sam-local",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.md",
+    "title": "Intro to sam local"
+  },
+  {
+    "id": "sam-local-generate-event",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-generate-event.md",
+    "title": "Intro to sam local generate-event"
+  },
+  {
+    "id": "sam-local-invoke",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.md",
+    "title": "Intro to sam local invoke"
+  },
+  {
+    "id": "sam-local-start-api",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.md",
+    "title": "Intro to sam local start-api"
+  },
+  {
+    "id": "sam-local-start-lambda",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-lambda.md",
+    "title": "Intro to sam local start-lambda"
+  },
+  {
+    "id": "sam-locally-invoke-functions",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-invoke.md",
+    "title": "Locally invoke functions"
+  },
+  {
+    "id": "sam-remote-invoke",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-invoke.md",
+    "title": "Test with sam remote invoke"
+  },
+  {
+    "id": "sam-remote-test-event",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-test-event.md",
+    "title": "Test with sam remote test-event"
+  },
+  {
+    "id": "sam-automated-tests",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-automated-tests.md",
+    "title": "Automate integration tests"
+  },
+  {
+    "id": "sam-sync",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.md",
+    "title": "Intro to sam sync"
+  },
+  {
+    "id": "sam-local-debugging",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-debugging.md",
+    "title": "Locally debug functions"
+  },
+  {
+    "id": "lambda-testing-guide",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.md",
+    "title": "Testing Lambda functions"
+  },
+  {
+    "id": "lambda-testing-functions-console",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.md",
+    "title": "Testing in console"
+  },
+  {
+    "id": "apigateway-mock-integration-console",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration-console.md",
+    "title": "Enable mock integration using the API Gateway console"
+  },
+  {
+    "id": "apigateway-test-method",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.md",
+    "title": "Use the console to test a REST API method"
+  },
+  {
+    "id": "apigateway-create-canary-deployment",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/create-canary-deployment.md",
+    "title": "Create a canary release deployment"
+  },
+  {
+    "id": "apigateway-promote-canary-deployment",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/promote-canary-deployment.md",
+    "title": "Promote a canary release"
+  },
+  {
+    "id": "step-functions-test-and-debug",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-and-debug.md",
+    "title": "Testing and debugging"
+  },
+  {
+    "id": "step-functions-test-state",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.md",
+    "title": "Testing with TestState"
+  },
+  {
+    "id": "step-functions-local",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/sfn-local.md",
+    "title": "Step Functions Local (unsupported)"
+  },
+  {
+    "id": "step-functions-local-mocked-integrations",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/sfn-local-test-sm-exec.md",
+    "title": "Testing with mocked service integrations"
+  },
+  {
+    "id": "codebuild-test-reporting",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.md",
+    "title": "Test reports"
+  },
+  {
+    "id": "codebuild-report-create",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/report-create.md",
+    "title": "Create test reports"
+  },
+  {
+    "id": "codebuild-code-coverage-report",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/code-coverage-report.md",
+    "title": "Create code coverage reports"
+  },
+  {
+    "id": "codebuild-run-build-locally",
+    "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/use-codebuild-agent.md",
+    "title": "Run a build locally"
   }
 ]
