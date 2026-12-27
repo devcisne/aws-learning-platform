@@ -336,5 +336,359 @@
         "sha256": "c678e3d0f56b5f02d38bc21ae3935952bf08e3e412db14ee2acd8bf48111d7f6"
       }
     ]
+  },
+  {
+    "key": "presigned-report-links-expire-with-role",
+    "topicSlug": "presigned-urls",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A Lambda function emails customers S3 presigned URLs with a 3-day expiry, signed with its execution role, but the links stop working within hours. Customers can sign in to the company's web application, links in the email must work for 3 days, and long-term access keys are not allowed. What should a developer do?",
+    "explanation": "A presigned URL cannot outlive the credentials that signed it, so a URL signed with temporary role credentials ends when they expire, whatever expiry was requested. Emailing a link to the application, which checks the customer and signs a new short-lived URL at each click, meets the 3-day requirement without long-term keys. Raising X-Amz-Expires, even to the SigV4 maximum of seven days, does not extend the credentials. The s3:signatureAge condition key is used to deny old signatures; it cannot lengthen the life of a URL. CORS MaxAgeSeconds only sets how long a browser caches a preflight response.",
+    "tags": [
+      "s3",
+      "presigned-url",
+      "temporary-credentials"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Raise the expiry of each presigned URL to the Signature Version 4 maximum of seven days",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a bucket policy that allows signatures up to 3 days old by using s3:signatureAge",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Email a link to an authenticated endpoint that signs a new short-lived URL on each click",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Add a CORS rule to the bucket that sets MaxAgeSeconds to the number of seconds in 3 days",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "who-presigned-url",
+        "sha256": "b31b7ca954b554a216a3de8b19f582a1b82621018332ea0b88ac19d0f311cd79"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "PresignedUrl-Expiration",
+        "sha256": "8d8f5c451834d0bc4f352172c47d5f17284596e42981f22cecba45b4afe3f381"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "PresignedUrlUploadObject-LimitCapabilities",
+        "sha256": "8ef557d20624a20addad304d424cc2416d59077ef1ea5e3ac414b8113d261dac"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "auditing-presigned-url",
+        "sha256": "b766becb945f9bca4d90d97b5e78d66c826b684f7b560bee4d21521ee5b58211"
+      },
+      {
+        "sourceId": "s3-manage-cors-using",
+        "anchor": "cors-max-age",
+        "sha256": "c40eff2077920d321bfa40e2fe83ca9a70296dbbaec8880412d3e70c1af4be5f"
+      }
+    ]
+  },
+  {
+    "key": "presigned-url-maximum-signature-age",
+    "topicSlug": "presigned-urls",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Several applications create Signature Version 4 presigned URLs for one S3 bucket with different expiry times. Without changing application code, a security team needs every URL to keep working for 10 minutes after signing and to be refused after that. What should a developer do?",
+    "explanation": "The s3:signatureAge condition key gives the age of a Signature Version 4 signature in milliseconds, so a Deny with NumericGreaterThan 600000 refuses requests made more than 10 minutes after signing, whatever expiry the URL asked for. A value of 600 would refuse URLs after less than a second. aws:MultiFactorAuthAge measures how long ago an MFA-authenticated temporary credential was created and is absent for credentials created without MFA, so it does not limit URL age. Signing with 15-minute credentials requires changing the applications and still lets URLs live longer than 10 minutes.",
+    "tags": [
+      "s3",
+      "presigned-url",
+      "bucket-policy"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Add a bucket policy that denies requests when s3:signatureAge is greater than 600",
+        "isCorrect": false
+      },
+      {
+        "id": "a",
+        "content": "Add a bucket policy that denies requests when s3:signatureAge is greater than 600000",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Add a bucket policy that denies requests when aws:MultiFactorAuthAge is greater than 600",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Have each application sign its URLs with temporary credentials that last for 15 minutes",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "PresignedUrlUploadObject-LimitCapabilities",
+        "sha256": "8ef557d20624a20addad304d424cc2416d59077ef1ea5e3ac414b8113d261dac"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "json",
+        "sha256": "cee38418fd8bfdaa3abc70b8968014c3a8e64e948429258dad39ec4a714aebe9"
+      },
+      {
+        "sourceId": "s3-example-bucket-policies",
+        "anchor": "example-bucket-policies-MFA",
+        "sha256": "c3bfe037a05beb9c21594e51244f8ea86349f222f88f341c1503bbfdd86b2006"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "who-presigned-url",
+        "sha256": "b31b7ca954b554a216a3de8b19f582a1b82621018332ea0b88ac19d0f311cd79"
+      }
+    ]
+  },
+  {
+    "key": "presigned-browser-upload-cors-and-keys",
+    "topicSlug": "presigned-urls",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A web page on app.example.com uploads files to a private S3 bucket with presigned PUT URLs that use each file's name as the key. The URLs work with curl, but the browser blocks the page's request before sending the file, and some users' files are replaced by other users' files. Which changes fix both problems? (Select TWO.)",
+    "explanation": "The page calls another origin, so the bucket needs a CORS rule that allows the page's origin, the PUT method and the headers sent. Uploading to an existing key replaces the object, so the backend should sign a unique key for each upload. Matching the signed Content-Type prevents SignatureDoesNotMatch errors from S3, not a block by the browser. An aws:Referer condition limits which web pages requests may come from but adds no CORS permission. A separate role session per user changes which session appears as the signer in logs; users with the same file name still write the same key.",
+    "tags": [
+      "s3",
+      "presigned-url",
+      "cors",
+      "uploads"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "Sign each file's Content-Type into its URL and have the page send the same value",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a CORS rule to the bucket that allows PUT requests from the page's origin",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Add a bucket policy condition on aws:Referer that names the address of the page",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Have the backend sign a newly generated unique object key for every upload",
+        "isCorrect": true
+      },
+      {
+        "id": "h",
+        "content": "Have the backend sign the URLs for each user with a separate role session",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-cors",
+        "anchor": "cors-eval-criteria",
+        "sha256": "4d62a55284dd106e00b4fd2e372c38b015113652e21f4fb7d6ef7b97bc81aea9"
+      },
+      {
+        "sourceId": "s3-presigned-url-upload-object",
+        "anchor": "uploading-objects-with-presigned-urls",
+        "sha256": "6de7ecb176df1920eeb55036b08e4531ab80dbda32bd5b77e3355a353e3b0cac"
+      },
+      {
+        "sourceId": "s3-presigned-url-upload-object",
+        "anchor": "python",
+        "sha256": "076bf278d487a9647ffae6199b33e1294ee5e1e26564aae64de0a7730c2a92b7"
+      },
+      {
+        "sourceId": "s3-example-bucket-policies",
+        "anchor": "example-bucket-policies-HTTP-HTTPS-2",
+        "sha256": "4ec5dbc694a0a373a08d7513b0fdd664daa5f2d261ada1bf692b9153f440dbc0"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "auditing-presigned-url",
+        "sha256": "b766becb945f9bca4d90d97b5e78d66c826b684f7b560bee4d21521ee5b58211"
+      }
+    ]
+  },
+  {
+    "key": "cloudfront-signed-cookies-video-segments",
+    "topicSlug": "presigned-urls",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A company delivers HLS video courses, each made of many files, through CloudFront. Only subscribers may watch, and the existing file URLs in the player must not change. Which solution meets these requirements?",
+    "explanation": "Signed cookies are meant for granting access to many restricted files, such as all the files of an HLS video, without changing their URLs. Signed URLs, with either a canned or a custom policy, carry the signature in each URL, so every URL the player uses would change. S3 presigned URLs also change the URLs and send viewers to the bucket instead of CloudFront.",
+    "tags": [
+      "cloudfront",
+      "signed-cookies"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Have the application return a CloudFront signed URL with a canned policy for each file",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Have the application return an S3 presigned URL for each file after the user signs in",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Have the application return a CloudFront signed URL with a wildcard custom policy",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Have the application set CloudFront signed cookies after the subscriber signs in",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudfront-private-content-choosing-signed-urls-cookies",
+        "anchor": "decide-to-use-signed-urls-or-signed-cookies",
+        "sha256": "693d6b3aa5a8d48e40609ecc69e05dd299dfe82666fd4aaa8c299aa67d29cb43"
+      },
+      {
+        "sourceId": "cloudfront-private-content-signed-cookies",
+        "anchor": "private-content-how-signed-cookies-work",
+        "sha256": "057b81e640f03667c10c70ebc9e75ad9efc725fbe6d806e043d28551f56b1195"
+      }
+    ]
+  },
+  {
+    "key": "cloudfront-block-direct-s3-access-kms",
+    "topicSlug": "presigned-urls",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A CloudFront distribution requires signed URLs for files in an S3 bucket that allows public reads, so some users bypass it with S3 object URLs. All reads must now go through CloudFront, and the files must be encrypted with SSE-KMS. Which steps should a developer take? (Select TWO.)",
+    "explanation": "Origin access control lets CloudFront sign its requests to S3, and requests for SSE-KMS objects must be signed. The bucket policy allows the CloudFront service principal for that distribution, and public or other direct read permissions are removed. Because the objects use SSE-KMS, the KMS key policy must also let CloudFront use the key. Origin access identity is the legacy option and does not support SSE-KMS without extra work. A bucket configured as a website endpoint is a custom origin that cannot use OAC or OAI. Adding another key group changes who can sign CloudFront URLs, not who can read the bucket.",
+    "tags": [
+      "cloudfront",
+      "s3",
+      "origin-access-control",
+      "kms"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Use an origin access identity and allow only that identity to read in the bucket policy",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Use origin access control and allow only this distribution to read in the bucket policy",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Configure the bucket as a website endpoint and use that endpoint as the origin",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add a second trusted key group to every cache behavior that serves these files",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Add a statement to the KMS key policy that lets CloudFront use the key",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudfront-private-content-restricting-access-to-s3",
+        "anchor": "restrict-access-to-an-amazon-s3-origin",
+        "sha256": "5e56ffcf3cee7cc04a985155975840363ba8751816d57a28cb758c0c1201f442"
+      },
+      {
+        "sourceId": "cloudfront-private-content-restricting-access-to-s3",
+        "anchor": "oac-permission-to-access-s3",
+        "sha256": "63add6ca492141f287097f103793d712b2b47fe62c085ae11bbaabb29adfbb30"
+      },
+      {
+        "sourceId": "cloudfront-private-content-restricting-access-to-s3",
+        "anchor": "oac-permissions-sse-kms",
+        "sha256": "3012df7ae1d3aac6e92a75ba5ffdb1db7308e5dc068b83ade5b6455357f65087"
+      },
+      {
+        "sourceId": "s3-using-kms-encryption",
+        "anchor": "aws-signature-version-4-sse-kms",
+        "sha256": "c42812b621fcb25bb8ca1e66e7900b1e079c5e08d3361f77a2fc8da5b29c6072"
+      },
+      {
+        "sourceId": "cloudfront-private-content-trusted-signers",
+        "anchor": "private-content-adding-trusted-signers",
+        "sha256": "dc70f127e3c91cd42c0052cd8356ec2634fc7574fb1bd8833436db8edd113bcd"
+      }
+    ]
+  },
+  {
+    "key": "presigned-url-403-signer-permission",
+    "topicSlug": "presigned-urls",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "An API running with an IAM role creates a presigned GET URL for a partner that has no AWS account. The URL is generated without errors, but the partner's first request returns 403 AccessDenied. What is the most likely fix?",
+    "explanation": "A presigned URL acts with the permissions of the principal that signed it, and signing happens locally, so a missing permission shows only when the URL is used. The role needs s3:GetObject on the object, and no bucket policy may deny it. The partner needs no credentials, and an IAM user for the partner does not change what a URL signed by the role may do. Clock and Region problems show up as SignatureDoesNotMatch, and invalid signing credentials as ExpiredToken, not as this error.",
+    "tags": [
+      "s3",
+      "presigned-url",
+      "permissions"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Synchronize the clock of the API server and sign again for the bucket's Region",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Grant s3:GetObject on the requested object to the role used by the API",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Create an IAM user for the partner and grant it s3:GetObject on the object",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Refresh the temporary credentials of the role and then generate the URL again",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "who-presigned-url",
+        "sha256": "b31b7ca954b554a216a3de8b19f582a1b82621018332ea0b88ac19d0f311cd79"
+      },
+      {
+        "sourceId": "s3-using-presigned-url",
+        "anchor": "PresignedUrlFAQ",
+        "sha256": "62e08778eaee39be35157cc07dc78b0c5c1d60141c06832150c0ab699288c3dc"
+      }
+    ]
   }
 ]

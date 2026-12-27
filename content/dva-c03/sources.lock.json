@@ -2243,5 +2243,564 @@
       "access-denied-identity-based-policy-examples-implicit": "826b7c7445537fcbcf687489518eab6d498fad60a1ab82429dd4a640001705bb",
       "access-denied-identity-based-policy-examples-explicit": "0f2a9b2fb5a29d728bc9752be1c2dd8c31ab5dcca47d89a86ca26a4348442b84"
     }
+  },
+  "cloudfront-private-content": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.md",
+    "fetchedAt": "2026-12-27T07:53:08.034Z",
+    "etag": "\"mcrXHzhRnbgk6CrvIusboxGJlp8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:43 GMT",
+    "sections": {
+      "serve-private-content-with-signed-urls-and-signed-cookies": "584a407f897dc20f4bb5cfd41f22e1ebf77ad4d16ceb4d5f94dd76ddc8503659",
+      "private-content-task-list": "5e826d24982b2a9cfd42647826f1afe11f5049abcc3e0b9c931d0a528cce1717"
+    }
+  },
+  "cloudfront-private-content-choosing-signed-urls-cookies": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.md",
+    "fetchedAt": "2026-12-27T07:53:11.024Z",
+    "etag": "\"oEXXL7FMs18M6AW6WZPEe+ZpM18=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:56 GMT",
+    "sections": {
+      "decide-to-use-signed-urls-or-signed-cookies": "693d6b3aa5a8d48e40609ecc69e05dd299dfe82666fd4aaa8c299aa67d29cb43",
+      "private-content-using-signed-urls-and-cookies": "2e2979355d1fd28bbdbbf0dccc2f10cbf80611a8488f90dbc92153c0d551a7c3"
+    }
+  },
+  "cloudfront-private-content-creating-signed-url-canned-policy": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-canned-policy.md",
+    "fetchedAt": "2026-12-27T07:53:13.044Z",
+    "etag": "\"NPkmBOgv01h6OGb/sEJg3a8k1/s=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "create-a-signed-url-using-a-canned-policy": "d1c4533f3ff9f57807bbe494ef3ec13379c1046533f92819690fc236fa8dd945",
+      "private-content-canned-policy-creating-signature": "d65bc15f62d801b304365eff656e4c6a46eb2ec050aa0fca19d744a3cfaf3de6",
+      "private-content-canned-policy-creating-policy-statement": "fd5d81585613f62ac78cdbec582f82e2841556f6d085cfba98b8e822c4a8821b",
+      "private-content-canned-policy-statement-values": "65ed2def56ea69c0b772dde2a4c9bc89428b04cabec6c14f48969e869852deff",
+      "private-content-canned-policy-creating-policy-statement-example": "983c86911985772755fea95babfc8b08e4628049da116b17a405eee7cb17bc7c",
+      "private-content-canned-policy-signing-policy-statement": "2e75b78dc39206c26f348beb6dc9f1747f88ccf84048b2004f518382ba522dab"
+    }
+  },
+  "cloudfront-private-content-creating-signed-url-custom-policy": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-custom-policy.md",
+    "fetchedAt": "2026-12-27T07:53:14.037Z",
+    "etag": "\"8s6nnzuimBbZhA5+g+noZ33IQU4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:49 GMT",
+    "sections": {
+      "create-a-signed-url-using-a-custom-policy": "b68ec3e975d33457efe41bf63a597e7ec4f6d8424008d1a3f14f887339a95532",
+      "private-content-custom-policy-statement": "1cae354907f0a48f2fdca619ddd9a1eac2cd0e57f1ae517cc3ce669732f5d76e",
+      "private-content-custom-policy-statement-values": "ea8f4c9f4f7b54c1baf5ba940ffcc81998603a3f110937cc766cb012fddb48a1",
+      "private-content-custom-policy-statement-examples": "0dd081c0b2e74dee774589839df09d252d0872eaafa2c0dbaa925986421071db",
+      "private-content-custom-policy-statement-example-one-object": "bf14b60e4ab03f804887fd2cf7c36e5b66cd0979a2061fd638071d2eb5ca9603",
+      "private-content-custom-policy-statement-example-all-objects": "fd2a516b1443799e2620d6b275a32bf99b0db413963d632859427351e6a02878",
+      "private-content-custom-policy-statement-example-one-ip": "b2f8f16b639af54bf3bfda2a96bf45bf7a7add55e29da1d5b70de9f82ef66ad9",
+      "private-content-custom-policy-creating-signature": "b981533708f52550e6087a9170d49d4ff2e23098ab1840c3a10de4d6a4a15a95"
+    }
+  },
+  "cloudfront-private-content-overview": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.md",
+    "fetchedAt": "2026-12-27T07:53:09.060Z",
+    "etag": "\"LqomnLV6X5EsMkbSPNXbQJu8IdQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:37 GMT",
+    "sections": {
+      "restrict-access-to-files": "40672e99f9cf06728faa0fc4a402ce1554a23a436143d73e47ffd7842e1ff874",
+      "private-content-overview-edge-caches": "75a206dcbd94fa44fbcf9a41e1f52421137ca92abc6592f9d4a42a2bbe24bab0",
+      "private-content-overview-s3": "6ed6a77ef093f5a86ae4bcb248ed3c5b138987a93fda7e32455a8145fce01dff",
+      "forward-custom-headers-restrict-access": "f2f71d206bd53a0128cb512ca5df38d127864c5fb163b5f2675f09da044e7e93"
+    }
+  },
+  "cloudfront-private-content-restricting-access-to-s3": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.md",
+    "fetchedAt": "2026-12-27T07:53:18.057Z",
+    "etag": "\"5pWlW8vm+RLVKTXB6S1Ld6+KKiY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:37 GMT",
+    "sections": {
+      "restrict-access-to-an-amazon-s3-origin": "5e56ffcf3cee7cc04a985155975840363ba8751816d57a28cb758c0c1201f442",
+      "create-oac-overview-s3": "a927215830ae3bbb6cd73aecb193f33a1ab0d32983d95f1dcd0d3fceda32f95b",
+      "oac-prerequisites-s3": "a8fb1892a22d2d20b4f6d184785f92ca1edc9c3764ad027253f86cbfc524d4b6",
+      "oac-permission-to-access-s3": "63add6ca492141f287097f103793d712b2b47fe62c085ae11bbaabb29adfbb30",
+      "json": "39d340b446da1a56970e5bf3d265b2c1b0916d7ef0084627b1ff8a9ca160ff3d",
+      "json-2": "1b3c0fb7ceb1fa7d9960e56eca0b3ef27b45fe0026613d8a5d8a68bf1e8104aa",
+      "oac-permissions-sse-kms": "3012df7ae1d3aac6e92a75ba5ffdb1db7308e5dc068b83ade5b6455357f65087",
+      "create-oac-s3": "e6f9d551f70247b05eb04a466bf3339b34015ad82e26aaf33571df69ba24b6bf",
+      "console": "269b0b46b68afd06dcd52b55c770f2148e9954b75ebbcb12327e84c35cac4061",
+      "cloudformation": "fb9880c9e81b00381a8ea2c8430f8f4f22fabbd05f0f2a035853f4d34a743b0c",
+      "cli": "53c8dd19da088b1c2affb088c4be3c6a67835abd7127fca939be3e7072677138",
+      "api": "eef45f883e98b2b9a7eacac9b37ae098d9a9a5ffbd4a418a53b9e73d231f8fd9",
+      "delete-oac-distribution-s3": "1293c1e0cdf2416556630de5a4dee4ec51771fa96926a3b74244fd8a9c76e9d1",
+      "migrate-from-oai-to-oac": "7e2e334e826b7313d0f16ea588e14eef25ce3b70dc1907590ca21c98cbc6acc5",
+      "json-3": "e377dee0fe8954837364d09dc7454aa6d2298e41b22ca4783a7061f1402f622a",
+      "oac-advanced-settings-s3": "627669b5a8b1f15c2d9e18bcd7654f04872cfafe2ebc28a0a70f256d26373827",
+      "private-content-restricting-access-to-s3-oai": "2dea461f86229dcd085feec3bcdcd825bc14bac940b691167c45081559a91f5c",
+      "private-content-restricting-access-to-s3-overview": "4abcfdeefe727dc5c03daa04f7a88cfaa421821d84a6320fb47b0c2f6db9074d",
+      "private-content-granting-permissions-to-oai": "0969ef7bc63b65226f204c3bb4810563dbab831a0699dbe4d4f9f37e997cb321",
+      "private-content-updating-s3-bucket-policies": "19b63087a74627d61dbef20a795571ab8c377fd116c0c7cc502a9e3c3e5940fc",
+      "private-content-updating-s3-bucket-policies-principal": "3bbbef0aac87f139e9c999eff433ab95e92fee84677ab275a35b413096b12cc4",
+      "private-content-updating-s3-bucket-policies-permissions": "5a66a8fc224ba15bd7d96021d1cffb294e4e459c919d7b6818b516ffdc0e12bf",
+      "private-content-updating-s3-bucket-policies-examples": "8c6e25eb5b8f2af9493300eb7f86684de3ba1841d35965740845877d8bbbc36c",
+      "json-4": "db9ea8c7c1dfc65b4e53058e29a0d8fa990f0584932fbf7a4b7e351e4d22f750",
+      "json-5": "2512abea00c1ae22f98e47b81bc08d6999ffa51493ff302a9d21a46717b4370d",
+      "private-content-updating-s3-acls": "a89fecaff41840d33e85ad2ea992661b5bd818f0d5b7c54982f5fa07cba177aa",
+      "private-content-origin-access-identity-signature-version-4": "f56ab53571e9e3a5d15bdcd5b8a3066f7dbbf56e30892e66002a747313dd1c6a"
+    }
+  },
+  "cloudfront-private-content-setting-signed-cookie-canned-policy": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-setting-signed-cookie-canned-policy.md",
+    "fetchedAt": "2026-12-27T07:53:16.079Z",
+    "etag": "\"pcaa2pWBPQwVA34Q6OiiJD4/CR4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "set-signed-cookies-using-a-canned-policy": "f4525f34551992911cf6a46285fe891e7411f7571bc8a42a22ab9bc1fc340762",
+      "private-content-canned-policy-signature-cookies": "1a72dd1e93797ead81b4c05e740a54da41ee6ef77d568ebe10300f75475f63f5",
+      "private-content-canned-policy-statement-cookies": "6465104c538890d9fc817e91effd0651f9db1a02285faa4e40307471f1936c85",
+      "private-content-canned-policy-statement-cookies-values": "74f837ab0ef3cb2ce25b4673b1f8e8d0d8898f43c8f90d2a6be95fe4501b311e",
+      "private-content-canned-policy-cookies-sample-policy-statement": "770b447266767654db9ed4d05bb9af0d83c062a9c0dc44663f9e2ab7ac744918",
+      "private-content-canned-policy-cookies-signing-policy-statement": "83ae2042dcd052e7fec680fc16bc3ca9dd4f463e79d2689c2771ea4cef9bddd7"
+    }
+  },
+  "cloudfront-private-content-setting-signed-cookie-custom-policy": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-setting-signed-cookie-custom-policy.md",
+    "fetchedAt": "2026-12-27T07:53:17.061Z",
+    "etag": "\"BePauRnjSixgRKWtYvSE3dzqEis=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "set-signed-cookies-using-a-custom-policy": "6df259f7ebbf0bfd340a9070cb01298d401f632aeb6f704d8566aeaaf8730f4a",
+      "example-set-cookie-headers-custom-policy": "2c608730646564f784dd11c1e946bce6ff9ffc93e4e39c63b4f2720dcc7b560a",
+      "private-content-custom-policy-statement-cookies": "96c6964bf5ff2e65e779e43dcc5f0ee2b18084f187801be1b3aa3514bec60694",
+      "private-content-custom-policy-statement-cookies-values": "918236b2be89379c198ad16e5790cbeaf65d27b35f0414b776ea34fec941e138",
+      "private-content-custom-policy-statement-signed-cookies-examples": "4ed8c50f2ea1af7bcfdad4202304f6130823b3653de557ea6e4efa59ba15dfee",
+      "private-content-custom-policy-statement-signed-cookies-example-one-object": "727aace45d68936c5c3c98caeadd10eb1e29fc3daab0f9ee0740e70997b88f3b",
+      "private-content-custom-policy-statement-signed-cookies-example-all-objects": "cfc41f958182cbe3653e998dd2168c37bf19f50aa3eaaf779bac11f7d4680e15",
+      "private-content-custom-policy-statement-signed-cookies-example-one-ip": "0a20cb7e3b4c017bb5d779594490338eb206604dbb31d75f06acc79ca22e9c58",
+      "private-content-custom-policy-signature-cookies": "250f3be6425852b6c5a587753521e1f31165486a5491a2dc8f2dfe585b6e919e"
+    }
+  },
+  "cloudfront-private-content-signed-cookies": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.md",
+    "fetchedAt": "2026-12-27T07:53:15.037Z",
+    "etag": "\"JkSofAn1RbeYJ6EVerpvDwcJF80=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:58 GMT",
+    "sections": {
+      "use-signed-cookies": "df46f441b721faa7dc7bfe4aada5b70fab29ef2f0740af327dfeac4622d8dfa8",
+      "private-content-choosing-canned-custom-cookies": "42de35d13e0cc562446e00bdebb9e03289d24307f58557892c8472efbc006b65",
+      "private-content-how-signed-cookies-work": "057b81e640f03667c10c70ebc9e75ad9efc725fbe6d806e043d28551f56b1195",
+      "private-content-signed-cookie-misuse": "30d892ffaf737e2efd75c4f92bf84b2812d61e9daf166cbadcad3f88a0ddfb3a",
+      "private-content-check-expiration-cookie": "e34911681bac4c000eea12e35d74c43fcab9c78cb3ad4ac4e68c77ab46ad9ba2",
+      "private-content-overview-sample-code-cookies": "28a3e3125ba1c3700a06349ff480e354440aca33095213be9f1336d469bbcb73"
+    }
+  },
+  "cloudfront-private-content-signed-urls": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.md",
+    "fetchedAt": "2026-12-27T07:53:12.054Z",
+    "etag": "\"AKDrUKydTYp9CTce7n79UDskkH4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:24 GMT",
+    "sections": {
+      "use-signed-urls": "f51b8740525885c2fdb3fbf04586265ce9f9502c07251470af59948ef78a79be",
+      "private-content-choosing-canned-custom-policy": "731067fc1e8ca4044e5fccd7779b14091aa958c83f92bc3179e9071b8a053baf",
+      "private-content-how-signed-urls-work": "90c009778a1cc34cfce8fd194bbc5ece4aafea2d41d4ca52bd6e2d4dc7af6580",
+      "private-content-overview-choosing-duration": "7b0ac125e9db783c57302ab38acf931c8b57c9e2a1a3b3d021e7554d3781cebe",
+      "private-content-check-expiration": "cbcdfc220e28cbca5dc1a59997ff92d7cce30a43ccb7406b8747e16e038bc598",
+      "private-content-overview-sample-code": "1bb8c2cc292b3c5ae295fad38df3ca8f780e467eddda5ad674435a9a0d13e9e1"
+    }
+  },
+  "cloudfront-private-content-trusted-signers": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.md",
+    "fetchedAt": "2026-12-27T07:53:10.037Z",
+    "etag": "\"9m4tgb78t3UXVrIFQtlwnu6oDv8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:42 GMT",
+    "sections": {
+      "specify-signers-that-can-create-signed-urls-and-signed-cookies": "464ec2215eba2a16e595d05e7a9f6d30200536a1e7ef4c455d8493ba515fbbff",
+      "choosing-key-groups-or-AWS-accounts": "49ec63e7095d7012429dac6164b493a73dd6ba9cec9ea74c04424e98e5eacf33",
+      "private-content-creating-cloudfront-key-pairs": "d79bc8cf9b95de2e01d5426ded792893a935966df0436f2f11bae0d0d5134935",
+      "create-key-pair-and-key-group": "ed50da85a768422060ab5dfaad59484b41f86d4a0d526de140b4a7ff31677b57",
+      "create-key-pair-aws-account": "e344451d2244f848180b5bc12eb4ae534adfcbfe1ae907b180f3cbff3ec2fc7c",
+      "private-content-reformatting-private-key": "890ff3c31ef0a161ad8a10a30771f0b90aca952967b748ff5040a69567da8215",
+      "private-content-adding-trusted-signers": "dc70f127e3c91cd42c0052cd8356ec2634fc7574fb1bd8833436db8edd113bcd",
+      "console": "4f5a62c04dc598f10d0a9c1d5269a02fd29b813398593dce82bf342d0290cad1",
+      "api": "267ab02462b3d050788c1c35919c6f947f59ed8710b418a7d531e349dbcfa5f6",
+      "private-content-rotating-key-pairs": "4be77bececd96efe524eee4195eb45c0adabcff809de3c1ce43844c051b9ce62"
+    }
+  },
+  "iam-id-credentials-temp": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.md",
+    "fetchedAt": "2026-12-27T07:53:18.925Z",
+    "etag": "\"S+TRNearSedPQons9eXuCohy7pE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "temporary-security-credentials-in-iam": "56396892e03c9804b676c743c6c14217a51a4f160aa53e2c0a4152e95818f109",
+      "sts-regionalization": "08ddb49db5420c17a62910bb63e3ec56bb8e53805540ce46893f7e3642a68e1e",
+      "sts-introduction": "25c2cb4a066f796aeaca4fe5df699685f3e6d0e21c4111ab4479d797d372e8de",
+      "id-federation": "78552239fe77c30ae5a4ba672736dbcce19365b52037717236f73b36efabf2cf",
+      "role_cross-account": "369c8ab173754815507fba20b2fcb8e5ae28ebf1e1fd1571f86589b8c781453a",
+      "role_ec2": "298e5badde29e17fac15a72fb14c4012f148fbc8e50817c2db46ab1875879378",
+      "other-services": "db7527a5fb37aaeca86c4a5c685485f2f202c7b66398b53a80a7d704383e56fb",
+      "id_credentials_temp_sample-apps": "3222bf61b5968785d151745791460a1f6c2bad739b57418dbec6d6f9505b4c5f",
+      "sts-sample-apps-wif": "15c93b3afd5db18e21cc9dc75ce56c390103f4c1ce31dc43bb912c8811156729",
+      "id_credentials_temp_related-topics": "5b20805d966ca72798d53f1f9ecde054eb2f2b8434f333ee74af18cc1bbf9bca"
+    }
+  },
+  "iam-id-credentials-temp-request": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.md",
+    "fetchedAt": "2026-12-27T07:53:19.928Z",
+    "etag": "\"YP6g4MgyXnb9MCooXp2wzad3hFo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "request-temporary-security-credentials": "f3dc3c376854ea487d3668260ededebba07cbd1cda42d51945ab7665b9f83ab8",
+      "using_sts_regions": "e0bb6c1a82fd2e1c4562fb530d67126ea700b520faf30fe5fafe73b808498cb3",
+      "api_assumerole": "09dd34523f0f2f9a1c3155bdd7e6e559182b5536cd38016c2995773c30c31f33",
+      "json": "1364c0195203b873860d36bb1601ca614965f4f9d0e31dc2f066e821275fc7a8",
+      "api_assumerolewithwebidentity": "5392528110a685f9b2e3ae1cc9c8f15a0c08049c687b11d89b0815bb002f33db",
+      "api_assumerolewithsaml": "41d60b59404ed4948e832675b635efc51e530836d7bd0132d50c82498f5cc4d9",
+      "api_getfederationtoken": "9703fb9ba7625750c5bda0170dd218bf959f041358d37841d6918a7fb98515c4",
+      "api_getsessiontoken": "d2fd4aa64c1da6935c6fc24f20a02538f4332d45baaa2a61781a0c045ceac002",
+      "api_getscopedcredentials": "26c740605d0fd839f206bd8b1a2fc9647ab53d9f68b7c6d897d7efd1d06faa39"
+    }
+  },
+  "iam-reference-sigv-authentication-methods": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.md",
+    "fetchedAt": "2026-12-27T07:53:20.925Z",
+    "etag": "\"Tp+pZyKp4izyOMnfFJ8bugUvxyo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "authentication-methods": "e769e174b26708d96d5fc4f527627e5399b1c11aba50428174782fc8e0d2cebf",
+      "aws-signing-authentication-methods-http": "c60aeaec531fa58dcd8ccc31fd2e8470f181ab99e96adcfd308a42b3ab93218e",
+      "aws-signing-authentication-methods-query": "ac6b2f919a5ff03d0ce3def22516a4b1b48ef327acef7d59dfd7082c2af914bc"
+    }
+  },
+  "s3-about-object-ownership": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.md",
+    "fetchedAt": "2026-12-27T07:53:02.014Z",
+    "etag": "\"+C+uYU62+049v4AnN8HgQ3R/WPk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "controlling-ownership-of-objects-and-disabling-acls-for-your-bucket": "4de3fb76411fe04e437a202ec7202351d3e39a0eba3682bada15465c43bb1e7f",
+      "object-ownership-overview": "bf1a668163d81e50c2e0068067dda750fb24f2654dc2874a8cce4c597d4ab183",
+      "object-ownership-changes": "ac7384a86c0e27a46d53c17ec509e7bd50a500dc4d01e264aa207096d1f971fa",
+      "object-ownership-considerations": "a10d03a1c372a400e1fb35d7a37221b859d35160094293b9710137e2e563444d",
+      "object-ownership-permissions": "43f66226e322a4cf2b6f68c2f65bcea4d2d2dc52fc774f9142ff2f3f5619621b",
+      "requiring-bucket-owner-enforced": "a1719df6eefc2f162be15b14ccc330bec6741786fe80de4601c16dbcd2907cb9",
+      "object-ownership-replication": "8276dc4a200319b54d68679284a262541bc6113041b07caf72c32b6a49e6aeab",
+      "object-ownership-setting": "9c2cc2e221d6097b84233b30665db8e90a98b7ac91a7bacc1dcf62163e8d8e6a"
+    }
+  },
+  "s3-access-control-block-public-access": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.md",
+    "fetchedAt": "2026-12-27T07:53:01.010Z",
+    "etag": "\"ZhX5ESZsVrEgFdEOLT3c4GUxjN8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "blocking-public-access-to-your-amazon-s3-storage": "1f30e28bdacf2e136532e5556d1303ecdd510ef2cacb50a67be11a5990202978",
+      "access-control-block-public-access-options": "bf98857ddc84037474b20758b7d413b5dd65dd1028bb7da0e5497d1f409199cc",
+      "access-control-block-public-access-organization-level": "f91801e24551fd746ddb167c0099d4606efe58d2d285494052cb47009c7baa8b",
+      "access-control-block-public-access-examples-access-point": "33c6a9f1861b80d38d54cc5ca027da9f3951d241b4a2be7b164690bd8f467981",
+      "access-control-block-public-access-policy-status": "123ba6c64539aaba0b50b3f3cce5af03de9cd0eb5ad088e0c8712a1dc26f41ce",
+      "public-acls": "0f0bdf640dfd4338c9ddf9bef0ac50123c93ce4cf03f78c41857c433ae1e1312",
+      "public-bucket-policies": "e37f01ecc6ffe3425c3fb40e8b9ffb69078128bebfd2de28d0e1eb6a9a300128",
+      "access-control-block-public-access-policy-example": "aaf4dc85200b12960fb5c3b6c7d33b08c9d728783e2330f7b24ecba1cc461f03",
+      "access-control-block-public-access-policy-status-access-points": "24cab36b8e34fec3973e8ab932e398aeb762445f1fd8ae0c26feca6d4056bb09",
+      "access-analyzer-public-info": "2556795d2dba8ad4095aa8e70ec0258aad3ebc9bf122383cdce3ceb6d3d47a1c",
+      "access-control-block-public-access-permissions": "dd563d3fa1dfc3c12152a9040a9bcc22e94fb42c97faa24273e242ea8b93432b",
+      "configuring-block-public-access": "b1ad53e9fc7e47d0e3fdc08806e421f18301776efb77bfacf1b7d21793b35c80"
+    }
+  },
+  "s3-access-management": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.md",
+    "fetchedAt": "2026-12-27T07:52:57.007Z",
+    "etag": "\"nfqZ0XmzNx3rcDmWKyaD2a1FqXY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:47 GMT",
+    "sections": {
+      "access-control-in-amazon-s3": "b06c17f674f8856d284ba0d0a434db9f78c88e24bc8b9b196343fca3295e6924",
+      "access-management-resources": "b183002470fd485f86e87cc6100f3d66d9d2ea2fa98c21195d4d33ccdcd01368",
+      "access-management-owners": "4a82cea7c3b148375a48a0995faf389eae851a39c00fcabc584b333bafe55a93",
+      "access-management-owners-rules": "15350ce3374aa31a576b94289f1f6ae1a30c56e36faa4486ed31779df7fe099a",
+      "access-management-tools": "564153cfbfb7ada0b5d8823219eec9eea57a34141beaa48ff43735d219ebb700",
+      "access-mgmt-bucket-policy": "b535b6418d385e579726a35789f31a0dee4bf8262d9509df40ea7dbeaa62d8fe",
+      "json": "dfe89a0682cc4bdd757e0ee4d581e69cca3ef7085f22b61601be6eeb4d06e886",
+      "access-mgmt-id-policy": "f73f5e4f450d12c5c92e65b589e0acbddf5f2e740f3ce4582de917a02bbdb8e4",
+      "json-2": "948c795ed2d0df5a87f73fb61748b17dac55c0308ab58aaf263737571d1a456d",
+      "access-mgmt-s3ag": "3cfa7483780e0e3b94a234c0a70886cfcd053dfeb51efa4e07d4a40f82934721",
+      "access-mgmt-ap": "caa39d4ea349e867abadb816712f8d22591da2240abc3e6c39b511560b65cec2",
+      "access-mgmt-acl": "f4b025611862b90217d9f94c8d57e4d8c1b304b23afe4784a3d66384600f107f",
+      "access-mgmt-obj-ownership": "1d887b5f61d6ec7f29d00509358a67653a7cee3c87ea7d24a84fa4c802fe4b53",
+      "access-management-actions": "512c30b9839feabbfd7827005157b7758b587f2e59f0966843dc4dd5cb33a83e",
+      "access-management-usecases": "f295586febe64a3bed4acd47e20bb53a7a7c246d41aea754a65c08101f22979c",
+      "access-mgmt-use-case-1": "fb30f609dc1d05176044f61b90e7ca4e27fc2f809af8bf974ad670aa83710f49",
+      "access-mgmt-use-case-2": "8efdd51b94585c9bfdafe43fd6326eb64fdebb71789095ffa96cd3df4d33d2da",
+      "access-mgmt-use-case-3": "2efc9db07c64eae0ad2f64a8a6c9436a502a553129676738e64395b02b66e331",
+      "access-mgmt-use-case-4": "49c20bd8682207b8d4f19f7c3bdd248670b9900b84e318fb710624a93ce76f8d",
+      "access-mgmt-use-case-5": "fd0f95f9e8d0e9d65343e987b80e027c0899e2f8f3c52d73744e3b67222c9d87",
+      "access-mgmt-use-case-6": "8e2c3960eee3fc3851837de12fa3a70cc6c63921380b6a65a96de0af519f89c6",
+      "access-mgmt-use-case-7": "b79c821a1f620f3aa16bd78985dd84ef2e9af56094b1b9c4a4fe44c1bf437615",
+      "access-mgmt-use-case-8": "ff0d162a1aa92700602277720258b604e0846e4dc0e0ef8914e4af033c852ab7",
+      "access-mgmt-use-case-9": "0f72febf0da9355ee17e85903eaefa59e01bd1abdf90fd77286e8de1b5998f8a",
+      "access-mgmt-use-case-10": "977da41d43e2c71f662a9c9f68c1af74ca3de74aed8d723cdd6bf60d09ae926f",
+      "access-mgmt-use-case-11": "602830f7a941c6e3d904941bbd1b1d3341388b2b0a15e5968586762a7f4913c7",
+      "access-mgmt-use-case-12": "9c81f440ab37b3f94ea7de6695c4a1b181cea86c7bc726352534c623aa8cc612",
+      "access-management-troubleshooting": "e057f7935f779bbefda209c85571e5615bf76a923ff4fe4de4e5b9bf56f78d51"
+    }
+  },
+  "s3-access-policy-language-overview": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.md",
+    "fetchedAt": "2026-12-27T07:52:58.020Z",
+    "etag": "\"DZ1/t3iai+UqkHqjUYhUlIPrk5U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "policies-and-permissions-in-amazon-s3": "4e951ce0fd62a621eceb4fddd8c2c13ef122299eeccb8676344a7670993c1fd2",
+      "json": "a2ff609abc72bd38bc1757fc63229797b4a80958b1d9bd1aa5ce4c43c54d4df6",
+      "permission-delegation": "c031672229165c70b7ae0f1f777dfd4cd5797b81f8365e49f735a26fdbae7b97",
+      "about-resource-owner": "1640a54599191c8cd05cf2cf85147561a85b55850ad2c0c6970261504ffdaa1c",
+      "about-resource-owner-requests": "c08c0d2d5bab8f26a837c096b9e22ac90541eece5418fffb98005a767c4028e0"
+    }
+  },
+  "s3-bucket-policies": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.md",
+    "fetchedAt": "2026-12-27T07:52:59.054Z",
+    "etag": "\"nDh7VuyUlf1xL3m5WoAoLX60kn8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:33 GMT",
+    "sections": {
+      "bucket-policies-for-amazon-s3": "1d2d44c736273feefc0db7445fca02de370244f362ef0305e9002904fb02ac25"
+    }
+  },
+  "s3-checking-object-integrity-upload": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.md",
+    "fetchedAt": "2026-12-27T07:53:05.027Z",
+    "etag": "\"1GnbICxshFVsVu+qAQISp9c+N5c=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:56 GMT",
+    "sections": {
+      "checking-object-integrity-for-data-uploads-in-amazon-s3": "e99013719a8420235644b4a44d5818b75df4db811f61f4e4a6eaf2ce5bea58b2",
+      "using-additional-checksums": "44935b1e2513cc69f2daf91064fa7634ed7099e6e99903b7bfa1118472fad86e",
+      "ChecksumTypes-Uploads": "8823b758115fe6873e7511dd4511ee578e90d62a09d6d3bc0b55599d8d5b04d9",
+      "SinglePartUploads-Checksums": "0835a57fe1444f8d03a452633a4b804829434704d9cca8d1ccffc9713227593b",
+      "MultipartUploads-Checksums": "cd3fc52792de972dbe4c90801297ec6e6d3d75bef408cbd8ac5b0f4519119e34",
+      "Full-object-checksums": "b4e709f7d45b70e4a407aabb92a481e3c2632c8bdcc5c3b34a87b228ab1c963d",
+      "Part-level-checksums": "1a83c8477ade463b7536533cd799c7412a7898e90532c7c7eab46f85fdfb7e35",
+      "ChecksumMethods": "549a0ec3979e196c49a8320725f9096b0d40bf488965845f9d6b02c888cd17b6",
+      "CheckObjectIntegrityConsole": "18e98fec714f6fd0fdf2f49c8772f6038f7672454f4ad34ab1f2df5a4568cbe7",
+      "CheckObjectIntegritySDK": "07f1c1e61cf228d9d555efad2aebe43341ffa3408dca81fc7ff379f9429faa7c",
+      "java": "00bfc23a5fea91e6b63a4fdead8a7fa5c3c42c9e38ddf2006c31e1e6dff5262d",
+      "CheckObjectIntegrityREST": "9e1b9010a799bdca81a033c51a5ecc7ccdda4ce52bb0ed5654284dfae6852666",
+      "CheckObjectIntegrityCLI": "6eb261f44bff477168a49f375a9038460a02bbf385adbd3c9061db77b66aa646",
+      "checking-object-integrity-md5": "b6bb4b865ab91b62edaeb5ebadf3dae50bd81f823d3940abe443879b69ae9594",
+      "checking-object-integrity-etag-and-md5": "2dda0920c61f8b3922397107f17f1d2494eb92aa4a2fe99e0eb15238c6349ffe",
+      "trailing-checksums": "79c2a68f1e45ca3182f5c41f59010ae8d06f0c2d82fce5c5087b8af9779f3cf9",
+      "trailing-checksums-headers": "3f1d4234d6045fd494179bbbf45e2d0f6ef52f84b4fa6ec039b6cbd54de17cfe",
+      "trailing-checksums-chunks": "76af7060d369e0b624d0274a199a541d9861746c1d1da951eda25bf196e62470",
+      "trailing-checksums-object-body-chunks": "47475dac6c578bb8ecc4b3a9ecdff1a58f88ba80a43f2f9b03bb9dff53d59937",
+      "trailing-checksums-object-body-chunks-size": "9636f94eba1765b1a4a9ce17db149adb304d812bac23e39051d4de76f50aca8f",
+      "trailing-checksums-object-body-chunks-format": "a7cf6b4bb8d68f9e0e575337a6db6caa2dae14f27c74e59dd892b2de74bfc59f",
+      "trailing-checksums-completion-chunks": "e7d862ffc1fcdcc1a57b897e0f0a34b2942caeb9eb38cb61ba67f3828efb2c8c",
+      "trailing-checksums-trailer-chunks": "3b93bf6fd6f6bdb05f4b21efbda83229cc32297f0cc3880b9c90249f4788b4c1",
+      "trailing-checksums-trailer-chunk-format": "93d8bab30607fde2a745e6e8a0e36c7982c302ff3e7517c24602312917e0086d",
+      "example-chunked-uploads-trailing": "6ea69ff1ae313d94ea179ac656af4f39643882ff36cc68632efd1fac332aa173"
+    }
+  },
+  "s3-cors": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.md",
+    "fetchedAt": "2026-12-27T07:53:03.080Z",
+    "etag": "\"/qdvHBWvoOroISAze0odSZBaaPY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:00 GMT",
+    "sections": {
+      "using-cross-origin-resource-sharing-cors": "12d374e13c7b03671392bc195573b252c13bdd037a6b36144ce966995d924646",
+      "example-scenarios-cors": "ffeb9d83a24b22f71dca38b0efd666469fc3e919f186a6584d7da7ae0db0551d",
+      "cors-eval-criteria": "4d62a55284dd106e00b4fd2e372c38b015113652e21f4fb7d6ef7b97bc81aea9",
+      "cors-olap-cors": "8d55cfb38f3adfdc2f72c00271cbe26c09098beeb7b8078d487a2c71ea4daffd"
+    }
+  },
+  "s3-download-objects": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.md",
+    "fetchedAt": "2026-12-27T07:52:56.014Z",
+    "etag": "\"2xK5TTMIh2INPcbEdfs+hXvhPKE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "downloading-objects": "73f8e00bc9710304b00d3b9bb171b7527ef219428fb30e842ed55ee28f27ee1b",
+      "download-an-object": "d9bec30a3db27d127a87c602e453a766b141095ca9c33c73cd70f790843a31ab",
+      "download-objects-console": "c7294d3ee9d2e39d9d28ce6be614f5c4fc309bcf5b3afd3607760d30a2a26a63",
+      "download-object-cli": "60217f842ebc171a63085ff19420c923e31642dd5b527020b6595c782f1f9434",
+      "download-object-sdk": "b230d393bcd48558d4eee8df5f50e9b6492ba834353f60526473a2764bc349d3",
+      "download-object-rest": "d4165ef15f85f10a276ff98e8e74db496735d415ce4fcc801fd493827bc65602",
+      "download-multiple-objects": "00607c8ddd9efe2eed2932c4b45751b0d97ba448a69bd1605d8ab3c67e6b1bfb",
+      "download-objects-cloudshell": "ceee9a6e93b9b4c59a97f2697e065e85747fc07d034229abdad31c2326596a9e",
+      "download-objects-cli": "01bacc1110de264a9fe735526c6dd21b8520ea9d77c2bd02d43d6d2df8cff2c6",
+      "download-objects-sdks": "07d6497005055120908038ed5d6239979dfa63b74bfed258c158e62f3d9eabb6",
+      "download-object-and-mpu-parts": "df51d18b6522734a8848b6b6413b53d929905f09624f8e5860d8d53c53c31874",
+      "download-objects-parts": "b5686787b805686b4d56d2a7a7ada9c8b77624a1a6479bc8e353de0e13800c84",
+      "download-objects-part-cli": "970c48ba000679db29f77fab8f10cbecd89d1e5a36811a15897b929f2371be48",
+      "download-objects-part-rest": "6f3756553ad18e793c0b13ce7707b27892d6b21cca60c9ba799db09f3f0218ab",
+      "download-mpu-parts": "acd7f77e0544cd0c3dc16daac55e9d633721670da57668f1564e12d2eb5b8ea7",
+      "download-mpu-parts-cli": "41408e92eec42cbea77c1cf469201ab227ce2f390340a62c15f8499c09f3b3cd",
+      "download-mpu-parts-rest": "2c5c1f0413bf929821d700c76e969d9f00d0c8079caf44c106dd63d7576f0c93",
+      "download-objects-from-another-account": "c6266f55e45cd943a4efa00e8cbca4275a3648cc334184b895df4acba621339f",
+      "download-objects-presigned": "0e7efa3d1ae62ca74a009c1f34b0b32b26bc271b36c02c64b585eeda68490ff0",
+      "download-archived-objects": "54b4fd00fba2b1adb1a3b12b21c253dbad22b5959508b15b505e26edf95bbc8e",
+      "download-objects-based-on-metadata": "8dc1b3b687e70b396fc83347e5853954288e73f07f2220001629f5dd96782044",
+      "download-objects-troubleshooting": "101eaaad51674c1f06ea2b2ac1a32e800a89603bdb03452d5c347d13c0696396"
+    }
+  },
+  "s3-example-bucket-policies": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md",
+    "fetchedAt": "2026-12-27T07:53:00.024Z",
+    "etag": "\"7VuEadk63MNLd0lHmVr2jc+BGGE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:40 GMT",
+    "sections": {
+      "examples-of-amazon-s3-bucket-policies": "275f80aedf5b9c9f491922babdea7adaefcf98b45d032f9e48f0336de1c48af2",
+      "example-bucket-policies-anonymous-user": "991f7db84e9b4628963956327e3a9575b5d13c271e5755a5b0b51d6cb3b55a0c",
+      "example-bucket-policies-encryption": "68e83dbaac610491a9fe96d4b56d709c30d15c9efa2833df92390b32bb9feb1c",
+      "example-bucket-policies-encryption-1": "ffdf674915917f5a4d641238566b7edb4ed2ea2eedf5f0b54d4d874267e482aa",
+      "json": "7b9a6a58da6907e7bc02d15a458d0c79efef5abe3c8cc98490028e633b5ab498",
+      "example-bucket-policies-encryption-2": "9689fbc92e1f12df83b33fe4e07a06534e12b932c3ddefa8e9fbca823380270b",
+      "json-2": "84e3d07e7d374a6e1800118a61ebfaf2d220f5f9b1fb0b480c3ca92d657be2e6",
+      "example-bucket-policies-public-access": "10761de517ac7a2111e406fbe0eb494e78fc581f3c6c928bbb52cdc75ea0fcc4",
+      "example-bucket-policies-acl-1": "165cc63f4ebfdf9b4f47e25e9e70882c25ff31449ff42118e86f3bcc0a8d0b5e",
+      "json-3": "3e921b589fcf49c24fef76ea13eb013d749dcb5943801546a242a1eb90b6f5d4",
+      "example-bucket-policies-acl-2": "9b4c7f0db4598ff2d1f2b230f088bc11b9c12b537abff1a246a9e979a1f3d324",
+      "json-4": "d88e36c064fb90f2b298b4c9c5aeef153d20288a8405ae8a4266355166929a3f",
+      "example-bucket-policies-object-tags": "3c86cc528a9e86e02cb0b04e66c868e687b2f5ae957bd67c8353d2251435c053",
+      "example-bucket-policies-tagging-1": "ab794e949ae0fd822b99d733d6c11da6d554e3b59c72988677716eb0d1e1144f",
+      "json-5": "c3fca4583726aa757ac345070655e78a1dd3272baccb2b84b86e7c81b7cedfc2",
+      "example-bucket-policies-tagging-2": "a1214b4d567c1fb0b71cf8afd5b9a14a86307ccdacfecd5c2adbf9c6956fe39e",
+      "json-6": "599ef00bf0fdb22ff5b5e0716e43e1c37cfc66aad765b3c1eea51e8601c2313d",
+      "example-bucket-policies-tagging-3": "5c272c2867e455819e94e5cb1afd76eef2a677c0dbc435a2a209241a3b84f371",
+      "json-7": "046d9fe04eaab9e5671375bb80a558367ece5bb0c611ec1b6df6e020733c1c51",
+      "example-bucket-policies-tagging-4": "c9cccf21d3ffd34a6f309c35714c3e97eca751a1cd108dc0466876c3b1eda3d2",
+      "json-8": "5a8c49232ed99cbebe4ed7bb94442b31cf072979d1122b2b43124cc734c1bcb1",
+      "example-bucket-policies-global-condition-keys": "791aade8fc63dc5fd901faa08858a6f2198610025cf7a45f02dd9b2b0573a4f2",
+      "example-bucket-policies-global-condition-keys-1": "cd1d554a53f1897616cba819c30cf49278f09ce586b08f66ed5389feff83d1e6",
+      "json-9": "569c7fe14185d986283b88731e9d80048bbb65e9bec7afff09cb4cd62c57aed8",
+      "example-bucket-policies-global-condition-keys-2": "4b179e568b4b2befaa84ec75fd1fc6bfab620d41a86407be83a4160833f1545b",
+      "json-10": "69f8bdce56d0daad1bf003724b7a8b758da1974430b7279fdbf9ea0fe512f903",
+      "example-bucket-policies-deny-outside-org": "c2c5f58ab529f72294e97e439b7eef1cde9441e414bf63470d85c26e7add7f9d",
+      "example-bucket-policies-HTTP-HTTPS": "b16859f6d463d68db17c37e50b284fec54f7a1a6e05f5513909361ba72188fa9",
+      "example-bucket-policies-use-case-HTTP-HTTPS-1": "17caa1d2eb4851be75f59f762a9c976a78ba2c6ea0c23b49d5e7f45b163d0c62",
+      "json-11": "a3596609f294610c2b25d9180076d5a4a7c3aa4bea7d5ae7108a6a75883815ce",
+      "example-bucket-policies-HTTP-HTTPS-2": "4ec5dbc694a0a373a08d7513b0fdd664daa5f2d261ada1bf692b9153f440dbc0",
+      "example-bucket-policies-folders": "188644e4777caf094e3ce8a98e4f3f55a488ef1c608a0428442f2a89872774cb",
+      "example-bucket-policies-folders-1": "7614d9e29454c626e923944a6a1b19ffbb4fb745861efc985d60d01d80550f24",
+      "json-12": "025efc7977ad2f34a95ebecdb4338398bc2db0fc347768cfc24e89e593318e38",
+      "example-bucket-policies-access-logs": "fdeb7a821e0ef7cb94c99a71aa6ce43874c184954fee6bcfddd9e6693e1df558",
+      "example-bucket-policies-access-logs-1": "08b31674980b837378a05a2f602989ebbc41713eb082af4422b4a805c5853af7",
+      "json-13": "bfbde72908cfcb11ff98259837c56b52f5be11215b8150ef250c471eee812d74",
+      "json-14": "da8bfc72b694b3b0681c6baf76f286ca64bf2039648d3af80cf7046e6b6c05e1",
+      "example-bucket-policies-cloudfront": "b0fc245d72c5d221d71fcc1eebf89360b0dd50b10b4ec571374ff35f0bd48417",
+      "example-bucket-policies-cloudfront-1": "51c762a80d66493dc816a753cbd75e57463f06bee4810091575635d2fa5d1da2",
+      "json-15": "9970ed09aa01683d5fcfe79bd7d0fddc9bf050cb3f558b7fe9c873d9be59e3d4",
+      "example-bucket-policies-lens": "779b803900c4e2365ec5f01ed79d7a260e9ea20b4a881257645cc2648c5c0bec",
+      "example-bucket-policies-lens-1": "9fa72d7ac25329494b24903ccebe1b188be9a89a3ef2716af8293d3e0fe57adb",
+      "json-16": "c0c5eff3570fef6781be99fdef891bd2df5fc741eb1b2dbd4106e5a53dbc2f3f",
+      "example-bucket-policies-s3-inventory": "7ad12550c0c9eab20ae76f02f07ee67ea94c46a71319ce9a3a20709a6d0f69ab",
+      "example-bucket-policies-s3-inventory-1": "6d8273bdf7075fa11c007d68418e692ecd6f33a3e65fb971892ad9b6fee3a393",
+      "json-17": "68858139d00f99d8b548bc0536cbcddc56038868e2b5624372df96cc842cd3c1",
+      "example-bucket-policies-s3-inventory-2": "498f7d4619f18a3c4ea185a70b3283b084da6ac237bee2727d01dba7b3c6db3b",
+      "json-18": "d46f72308a217a2421b0badef8627d9ae356545c83c1f686dd1d52005ed88ebe",
+      "example-bucket-policies-s3-inventory-3": "d2ebf12a0e5031e9016485f491068563d13c2ef03dd0ccdcfb54f2a860eaa933",
+      "example-bucket-policies-MFA": "c3bfe037a05beb9c21594e51244f8ea86349f222f88f341c1503bbfdd86b2006",
+      "json-19": "849ab396931602811c16dca44540190de12922e1db4e138022f35c0a7f5db404",
+      "json-20": "18f999448f4b8cc9b635b9f08697f62f0b72f226683120f2ef3b7e92e05c6a18",
+      "json-21": "8ee7e38b4701e8f4aba769b29d7b523f3314ffaa18d4d9e5699d1957428d0b90",
+      "using-with-s3-actions-related-to-bucket-subresources": "e72fbea583c97935e877daa0670f14a54319cf71416323b01ff86016aeae27fa",
+      "json-22": "3cc5a93ed5f0e3c73ca5f4bd1843ccbb9c49bb77fa43b7dc28ad9944d1dab2f7"
+    }
+  },
+  "s3-manage-cors-using": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.md",
+    "fetchedAt": "2026-12-27T07:53:04.057Z",
+    "etag": "\"Bd07ejTinDEZO59QDV202VpYLHA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:47 GMT",
+    "sections": {
+      "elements-of-a-cors-configuration": "1e05f2200a1fd98a17150bff62bf7ad97503b9cb39bdfb6f43da7730ba026933",
+      "cors-allowed-methods": "81c6d35d5ff774117cc6d8534dbb3e1d0fc72a3d01baf71a873d05e3c48b66ba",
+      "cors-allowed-origin": "eed4b14617a010358d59b8573c28b999f6daa4f4c57a6cd3be4b6fda671c9191",
+      "cors-allowed-headers": "7b4d0dff1be65b6d7acfb7a68484f544596016fce93307841ba01a978702b820",
+      "cors-expose-headers": "e477f5bd81ece1b726b2330a78057081784f9970eee1aec9ee1fa0f66140bc96",
+      "cors-max-age": "c40eff2077920d321bfa40e2fe83ca9a70296dbbaec8880412d3e70c1af4be5f",
+      "cors-example-1": "9f0f6a9a1b99c9b700e937cd0b057f474209e7dcabdfe95807f33308d7eea6ef",
+      "json": "3375497c7f408a86c8f0ccf1ba727caeb4a23206c11a93cf00755fd6b488ee3a",
+      "xml": "6d48ec3ed0a45b731bdf82f0e05d899f0cfc3f15b093cd9a11c704a7401953f5",
+      "json-2": "0652811c418a5647b9a24ac6a4299f58f9a84578f7a1753653a064b5b21fbb3e",
+      "xml-2": "8ad086dcbaada2980db5655a14619237da5c1d8fd1e488cf49f75d6e3b600656"
+    }
+  },
+  "s3-presigned-url-upload-object": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.md",
+    "fetchedAt": "2026-12-27T07:52:54.022Z",
+    "etag": "\"jRIrXIJihPtEUZhaS/R7eh3ZD0M=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "uploading-objects-with-presigned-urls": "6de7ecb176df1920eeb55036b08e4531ab80dbda32bd5b77e3355a353e3b0cac",
+      "upload-object-presignedurl-vsexplorer": "35f470d25fdefbd9f62c41ec134c04d3d3a7520a2990247a76040e0d1b29e39b",
+      "presigned-urls-upload-sdk": "2795201562350033ffa029db18b771d7ea2f046823ae990d57c3eb90473e77b8",
+      "python": "076bf278d487a9647ffae6199b33e1294ee5e1e26564aae64de0a7730c2a92b7"
+    }
+  },
+  "s3-security-best-practices": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.md",
+    "fetchedAt": "2026-12-27T07:53:07.029Z",
+    "etag": "\"EE3+ShzovCqGeXmGAtPSJwWUepQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:33 GMT",
+    "sections": {
+      "security-best-practices-for-amazon-s3": "44e90360767f73c289dba2cdee5d12390f70f7233f3ae2f258a58de4e0232787",
+      "security-best-practices-prevent": "6315e767db8cb6e3d79933781f6fdeff2d401a8abdedc44ec719df8b884fd1cc",
+      "security-best-practices-detect": "54bf1a1d732cec8b837ba35ddcf4e4a15a3c5ffb982a447ef035265b927807e4",
+      "monitoring-data-security": "efa449a235809d31fc1d6a4bcb3e6f1b9e7691390c3a2192ff88047e8797ce4c"
+    }
+  },
+  "s3-share-object-presigned-url": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.md",
+    "fetchedAt": "2026-12-27T07:52:53.012Z",
+    "etag": "\"tOtiSUFZKBQHprt4J6ICXe/efr8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:41 GMT",
+    "sections": {
+      "sharing-objects-with-presigned-urls": "90bac21d86d7219c2806bf7f04b98a1831d224f6d45faacbffc0575b3c3fe6f8",
+      "generating-presigned-url": "1cbca6d8b2819b15b21ee692a31722b0f0aefd9ed5f620e8f3c40e6e17ad4a04",
+      "ShareObjectPresignedCLI": "2c23f552e189cf2418c8b3fe7ab831c2b4ce53acd542964e79d49a90619839d8",
+      "ShareObjectPreSignedURLSDK": "0834c868f6cdc846a267e0dc57f49ab6a0756db7ece84ebf8b527ee9d8e17d7a",
+      "python": "e9acac65abd86867d4c60da7f535e53ac08920bf108ffe65cb71d7104d6135b5",
+      "ShareObjectPreSignedURLVSExplorer": "1f62070f449522d04442cba71beb0886215719843dcf7c394734fe1bc46a524f",
+      "ShareObjectPreSignedURLVSCode": "b53d35e20594d1a8722dd2803c1b45f36c920e4feedee33465abb55fab01f636"
+    }
+  },
+  "s3-upload-objects": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.md",
+    "fetchedAt": "2026-12-27T07:52:55.013Z",
+    "etag": "\"AHyzn7IOLEIh39isd8yKksjANBs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:32 GMT",
+    "sections": {
+      "uploading-objects": "f355b728e5bd6d89f4ec41163417da8770351b34c9dd64a400ca3c4268ce3ec2",
+      "upload-objects-procedure": "ccc6e6610c0d29e106f32ef6667a55c8e7589657faeebf8719757f48c9a9b51d",
+      "upload-objects-by-drag-and-drop": "3ddc0a3bad084be99156f57cf4259a3e2806e2de60201826e96c5c4209625139",
+      "UploadObjSingleOpCLI": "c43305be923c435d8b05be8939cbf6a6c9829021241eabd633c2edd8ca7f9253",
+      "UploadObjSingleOpREST": "45a248a1b20f3e74fa7cb4a0da514daa4581d5ee5909de4991692444d955b77a",
+      "UploadInSingleOp": "b39eab63b97f5e58ccbc80af04ab6c1459de2bb31c5379e03af8acae0aa222e7",
+      "upload-objects-with-same-key-name": "4adef125792eae386239bdbab9e4ac78e4fa49a32a5cf6a886c81f8e0efe6dbc"
+    }
+  },
+  "s3-using-kms-encryption": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md",
+    "fetchedAt": "2026-12-27T07:53:06.043Z",
+    "etag": "\"Q+E/I5bGy0MTty2ElXuKZ89KvxI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:29 GMT",
+    "sections": {
+      "using-server-side-encryption-with-aws-kms-keys-sse-kms": "2c44e05db33adea7bb53ed36890239a6b62af89722506cd254f91d52e7021771",
+      "aws-managed-customer-managed-keys": "71e333180aa0831ea8930650c20415db2eef7c36eb66e0eed3d460e61ad68499",
+      "sse-kms-cross-account-operations": "b2e45a969fdc833ff679e99bc23242d4472a5cc0778374be66e0ef5963009bb5",
+      "sse-kms-encryption-workflow": "c9683198784fbb2c90c31c1538b667aeb04d73d7c6e59c39b291aa75b81b73a1",
+      "sse-kms-encryption-audit": "41c2cf0a46ace6a54de04ae31809b261201609f1aa1fe86bc04f7311e571478d",
+      "sse-kms-bucket-keys": "93ca518b3652e556ff567fb2a217bf1297a2a75de12c505b741dc89871a9218d",
+      "require-sse-kms": "b2a5d0ef63b3c90bb019143fd772217f7aa63dd39c7ef725f17f08742c8fa67d",
+      "json": "6c712a852b2fd8591d34b7bbe292dec4d1c793c493f7b73f341066bc8a0d32ed",
+      "encryption-context": "be16d177481660b0e68f937b89d64508f8c2dd9217a507ccb6b8c23b4faa827e",
+      "aws-signature-version-4-sse-kms": "c42812b621fcb25bb8ca1e66e7900b1e079c5e08d3361f77a2fc8da5b29c6072"
+    }
+  },
+  "s3-using-presigned-url": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.md",
+    "fetchedAt": "2026-12-27T07:52:51.996Z",
+    "etag": "\"wOSrmo+5Qk67VG1w+HCj66/jvMI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:51 GMT",
+    "sections": {
+      "download-and-upload-objects-with-presigned-urls": "5b8627d3e51940331a204b0efb400846957a58b75419f3a2d871ccf05b644e63",
+      "who-presigned-url": "b31b7ca954b554a216a3de8b19f582a1b82621018332ea0b88ac19d0f311cd79",
+      "PresignedUrl-Expiration": "8d8f5c451834d0bc4f352172c47d5f17284596e42981f22cecba45b4afe3f381",
+      "PresignedUrlUploadObject-LimitCapabilities": "8ef557d20624a20addad304d424cc2416d59077ef1ea5e3ac414b8113d261dac",
+      "json": "cee38418fd8bfdaa3abc70b8968014c3a8e64e948429258dad39ec4a714aebe9",
+      "auditing-presigned-url": "b766becb945f9bca4d90d97b5e78d66c826b684f7b560bee4d21521ee5b58211",
+      "PresignedUrlFAQ": "62e08778eaee39be35157cc07dc78b0c5c1d60141c06832150c0ab699288c3dc"
+    }
   }
 }

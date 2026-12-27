@@ -190,6 +190,37 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
             }
           ]
+        },
+        {
+          "slug": "presigned-urls",
+          "title": "Presigned URLs",
+          "description": "Time-limited access to private content with S3 presigned URLs and CloudFront signed URLs and cookies, and the access controls around them.",
+          "lessons": [
+            {
+              "slug": "s3-presigned-urls",
+              "title": "S3 presigned URLs",
+              "summary": "What a presigned URL is, whose permissions it uses, how to generate one safely and when to choose it.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+            },
+            {
+              "slug": "presigned-url-expiry-and-limits",
+              "title": "Expiry, credentials and limits",
+              "summary": "Why links die early, capping signature age, network restrictions, auditing and common errors.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+            },
+            {
+              "slug": "s3-presigned-uploads-and-access-control",
+              "title": "Presigned uploads and bucket access control",
+              "summary": "PUT URLs, overwrites, integrity, CORS, Block Public Access, Object Ownership and bucket policy rules.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html"
+            },
+            {
+              "slug": "cloudfront-signed-urls-and-cookies",
+              "title": "CloudFront signed URLs and cookies",
+              "summary": "Key groups, canned and custom policies, URLs versus cookies, origin access control and key rotation.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+            }
+          ]
         }
       ]
     },

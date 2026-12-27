@@ -713,5 +713,155 @@
     "id": "iam-troubleshoot-access-denied",
     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.md",
     "title": "Access denied error messages"
+  },
+  {
+    "id": "s3-using-presigned-url",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.md",
+    "title": "Using presigned URLs to download and upload objects"
+  },
+  {
+    "id": "s3-share-object-presigned-url",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.md",
+    "title": "Sharing objects with presigned URLs"
+  },
+  {
+    "id": "s3-presigned-url-upload-object",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.md",
+    "title": "Uploading objects with presigned URLs"
+  },
+  {
+    "id": "s3-upload-objects",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.md",
+    "title": "Uploading objects"
+  },
+  {
+    "id": "s3-download-objects",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.md",
+    "title": "Downloading objects"
+  },
+  {
+    "id": "s3-access-management",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.md",
+    "title": "Access control"
+  },
+  {
+    "id": "s3-access-policy-language-overview",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.md",
+    "title": "Policies and permissions"
+  },
+  {
+    "id": "s3-bucket-policies",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.md",
+    "title": "Bucket policies"
+  },
+  {
+    "id": "s3-example-bucket-policies",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.md",
+    "title": "Bucket policy examples"
+  },
+  {
+    "id": "s3-access-control-block-public-access",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.md",
+    "title": "Blocking public access"
+  },
+  {
+    "id": "s3-about-object-ownership",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.md",
+    "title": "Controlling object ownership"
+  },
+  {
+    "id": "s3-cors",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cors.md",
+    "title": "Using CORS"
+  },
+  {
+    "id": "s3-manage-cors-using",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.md",
+    "title": "Elements of a CORS configuration"
+  },
+  {
+    "id": "s3-checking-object-integrity-upload",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.md",
+    "title": "Checking object integrity for data uploads in Amazon S3"
+  },
+  {
+    "id": "s3-using-kms-encryption",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md",
+    "title": "KMS keys stored in AWS KMS (SSE-KMS)"
+  },
+  {
+    "id": "s3-security-best-practices",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.md",
+    "title": "Security best practices"
+  },
+  {
+    "id": "cloudfront-private-content",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.md",
+    "title": "Restrict content with signed URLs and signed cookies"
+  },
+  {
+    "id": "cloudfront-private-content-overview",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.md",
+    "title": "Restrict access to files"
+  },
+  {
+    "id": "cloudfront-private-content-trusted-signers",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.md",
+    "title": "Specify trusted signers"
+  },
+  {
+    "id": "cloudfront-private-content-choosing-signed-urls-cookies",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.md",
+    "title": "Decide to use signed URLs or signed cookies"
+  },
+  {
+    "id": "cloudfront-private-content-signed-urls",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.md",
+    "title": "Use signed URLs"
+  },
+  {
+    "id": "cloudfront-private-content-creating-signed-url-canned-policy",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-canned-policy.md",
+    "title": "Create a signed URL using a canned policy"
+  },
+  {
+    "id": "cloudfront-private-content-creating-signed-url-custom-policy",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-creating-signed-url-custom-policy.md",
+    "title": "Create a signed URL using a custom policy"
+  },
+  {
+    "id": "cloudfront-private-content-signed-cookies",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.md",
+    "title": "Use signed cookies"
+  },
+  {
+    "id": "cloudfront-private-content-setting-signed-cookie-canned-policy",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-setting-signed-cookie-canned-policy.md",
+    "title": "Set signed cookies using a canned policy"
+  },
+  {
+    "id": "cloudfront-private-content-setting-signed-cookie-custom-policy",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-setting-signed-cookie-custom-policy.md",
+    "title": "Set signed cookies using a custom policy"
+  },
+  {
+    "id": "cloudfront-private-content-restricting-access-to-s3",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.md",
+    "title": "Restrict access to an Amazon S3 origin"
+  },
+  {
+    "id": "iam-id-credentials-temp",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.md",
+    "title": "Temporary security credentials"
+  },
+  {
+    "id": "iam-id-credentials-temp-request",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.md",
+    "title": "Request temporary security credentials"
+  },
+  {
+    "id": "iam-reference-sigv-authentication-methods",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-authentication-methods.md",
+    "title": "Authentication methods"
   }
 ]
