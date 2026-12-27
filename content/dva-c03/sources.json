@@ -1183,5 +1183,145 @@
     "id": "s3-common-bucket-patterns",
     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/common-bucket-patterns.md",
     "title": "Common bucket patterns"
+  },
+  {
+    "id": "bedrock-model-access",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.md",
+    "title": "Request access to models"
+  },
+  {
+    "id": "bedrock-security-iam-service-with-iam",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_service-with-iam.md",
+    "title": "How Amazon Bedrock works with IAM"
+  },
+  {
+    "id": "bedrock-security-iam-identity-policy-examples",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.md",
+    "title": "Identity-based policy examples for Amazon Bedrock"
+  },
+  {
+    "id": "bedrock-security-iam-awsmanpol",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam-awsmanpol.md",
+    "title": "AWS managed policies for Amazon Bedrock"
+  },
+  {
+    "id": "bedrock-security-iam-service-roles",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam-sr.md",
+    "title": "Service roles for Amazon Bedrock"
+  },
+  {
+    "id": "bedrock-api-keys",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.md",
+    "title": "Amazon Bedrock API keys"
+  },
+  {
+    "id": "bedrock-cross-service-confused-deputy-prevention",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-service-confused-deputy-prevention.md",
+    "title": "Cross-service confused deputy prevention"
+  },
+  {
+    "id": "bedrock-data-protection",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.md",
+    "title": "Data protection in Amazon Bedrock"
+  },
+  {
+    "id": "bedrock-data-encryption",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.md",
+    "title": "Data encryption in Amazon Bedrock"
+  },
+  {
+    "id": "bedrock-data-retention",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.md",
+    "title": "Data retention"
+  },
+  {
+    "id": "bedrock-abuse-detection",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.md",
+    "title": "Amazon Bedrock abuse detection"
+  },
+  {
+    "id": "bedrock-vpc-interface-endpoints",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.md",
+    "title": "Use AWS PrivateLink to create a private connection"
+  },
+  {
+    "id": "bedrock-prompt-injection",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.md",
+    "title": "Prompt injection security"
+  },
+  {
+    "id": "bedrock-guardrails",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.md",
+    "title": "Amazon Bedrock Guardrails"
+  },
+  {
+    "id": "bedrock-guardrails-how",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.md",
+    "title": "How Amazon Bedrock Guardrails works"
+  },
+  {
+    "id": "bedrock-guardrails-components",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.md",
+    "title": "Create your guardrail"
+  },
+  {
+    "id": "bedrock-guardrails-content-filters",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.md",
+    "title": "Content filters (text)"
+  },
+  {
+    "id": "bedrock-guardrails-prompt-attack",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.md",
+    "title": "Prompt attacks"
+  },
+  {
+    "id": "bedrock-guardrails-denied-topics",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.md",
+    "title": "Add denied topics"
+  },
+  {
+    "id": "bedrock-guardrails-sensitive-filters",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.md",
+    "title": "Add sensitive information filters"
+  },
+  {
+    "id": "bedrock-guardrails-tagging",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tagging.md",
+    "title": "Apply tags to user input"
+  },
+  {
+    "id": "bedrock-guardrails-use-converse-api",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.md",
+    "title": "Include a guardrail with Converse API"
+  },
+  {
+    "id": "bedrock-guardrails-use-independent-api",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.md",
+    "title": "Use the ApplyGuardrail API in your application"
+  },
+  {
+    "id": "bedrock-guardrails-permissions",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions.md",
+    "title": "Set up permissions to use Guardrails"
+  },
+  {
+    "id": "bedrock-guardrails-permissions-id",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.md",
+    "title": "Enforce specific guardrails during inference"
+  },
+  {
+    "id": "bedrock-model-invocation-logging",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.md",
+    "title": "Monitor model invocation using CloudWatch Logs and Amazon S3"
+  },
+  {
+    "id": "bedrock-logging-using-cloudtrail",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.md",
+    "title": "Monitor Amazon Bedrock API calls using CloudTrail"
+  },
+  {
+    "id": "bedrock-agents-userconfirmation",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.md",
+    "title": "Get user confirmation before invoking action"
   }
 ]

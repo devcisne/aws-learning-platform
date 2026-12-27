@@ -27,7 +27,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Presigned URLs | `presigned-urls` | 2.1 | done |
 | Encryption and certificates | `encryption-and-certificates` | 2.2 | |
 | Secrets and sensitive data | `secrets-and-sensitive-data` | 2.2 | done |
-| Securing AI services | `securing-ai-services` | 2.3 | |
+| Securing AI services | `securing-ai-services` | 2.3 | done |
 
 ## Testing and Deployment (22%)
 

@@ -295,6 +295,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
             }
           ]
+        },
+        {
+          "slug": "securing-ai-services",
+          "title": "Securing AI services",
+          "description": "Controlling access to Amazon Bedrock, keeping prompts and data private, filtering inputs and outputs, limiting agent actions and protecting logs.",
+          "lessons": [
+            {
+              "slug": "bedrock-iam-and-model-access",
+              "title": "IAM and model access for Bedrock",
+              "summary": "Invoke actions and ARNs, managed policies, model subscriptions and blocking, API keys and service roles.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_service-with-iam.html"
+            },
+            {
+              "slug": "bedrock-data-privacy-and-private-access",
+              "title": "Data privacy and private access",
+              "summary": "Who can see prompts, encryption, data retention modes, VPC endpoints and requiring their use.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+            },
+            {
+              "slug": "bedrock-guardrail-filters",
+              "title": "Guardrails and their filters",
+              "summary": "Content filters, denied topics, word and PII filters, grounding checks, versions and charges.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+            },
+            {
+              "slug": "bedrock-applying-guardrails-and-prompt-injection",
+              "title": "Applying guardrails and stopping prompt injection",
+              "summary": "Inference and ApplyGuardrail, tagging user input, prompt attacks, agent actions and mandatory guardrails.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html"
+            },
+            {
+              "slug": "bedrock-logging-and-sensitive-data",
+              "title": "Logging and sensitive data",
+              "summary": "CloudTrail events, model invocation logging, where raw PII survives and how to protect logs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+            }
+          ]
         }
       ]
     },

@@ -1408,5 +1408,383 @@
         "sha256": "cc0fb8e8181486ba9fce202f3fc22891c4a9f794d9ea11efd44a6f3c6f3e9594"
       }
     ]
+  },
+  {
+    "key": "bedrock-block-specific-model",
+    "topicSlug": "securing-ai-services",
+    "taskStatement": "2.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Developers work in the member accounts of a company's AWS Organizations organization, and some of those accounts are already subscribed to a certain third-party model in Amazon Bedrock. No developer may use that model through the bedrock-runtime endpoint. Which control meets this requirement?",
+    "explanation": "Denying the invoke actions on the model's ARN applies whether or not the account is subscribed, so it works before first use and afterwards. Denying aws-marketplace:Subscribe does not block a model: a subscription made by another identity makes the model available without that permission. Deleting the agreement does not block it either, because the next invocation by an identity allowed to subscribe subscribes the account again. A data retention mode makes unavailable only the models that require a higher mode, not a model chosen by name.",
+    "tags": [
+      "bedrock",
+      "iam",
+      "model-access"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Attach a policy that denies aws-marketplace:Subscribe for the product ID of the model",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Delete the foundation model agreement for the model in each of the company's accounts",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Apply a service control policy that denies Bedrock actions on the ARN of the model",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Set the account data retention mode to none in each Region that the developers use",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-model-access",
+        "anchor": "model-access-prevent-usage",
+        "sha256": "75f0196d093a9631baa6b0cdac37d8373137332a560647d7ca7ba1d9533203e4"
+      },
+      {
+        "sourceId": "bedrock-model-access",
+        "anchor": "model-access-prevent-subscription",
+        "sha256": "6e87d43ef7dbde87447cc326085376c8b5e1674204959b41320a2c9962a1901b"
+      },
+      {
+        "sourceId": "bedrock-model-access",
+        "anchor": "model-access-permissions",
+        "sha256": "0ff65c825952cb1ee2628dde2750a7d14b3b680b3d4347c56ff77952fd949941"
+      },
+      {
+        "sourceId": "bedrock-model-access",
+        "anchor": "model-access-sdk-step5",
+        "sha256": "ca1abe25115f16c56058cdc37a3eb237534d7759d7e9c68f42ea69e0ecdbb020"
+      },
+      {
+        "sourceId": "bedrock-data-retention",
+        "anchor": "data-retention-mode-ordering",
+        "sha256": "912db99305e5a52d89418d111b14e0fe7f937e0f38dc2685a4a584d0fa00fa69"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-private-inference-vpc-only",
+    "topicSlug": "securing-ai-services",
+    "taskStatement": "2.3",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A Lambda function in private subnets with no NAT gateway must call the Amazon Bedrock Converse API without any code changes. Inference requests that are made with the function's role but do not come through the VPC endpoint must be denied. Which actions meet these requirements? (Select TWO.)",
+    "explanation": "Converse is a runtime API, so the VPC needs an interface endpoint for bedrock-runtime, and private DNS lets the SDK keep using the normal Regional hostname. aws:SourceVpce is present only for requests made through a VPC endpoint, so an IAM deny with StringNotEquals refuses requests that come any other way. The bedrock endpoint serves control plane APIs, not inference. An endpoint policy limits what can be done through the endpoint and has no effect on requests that do not use it. aws:SourceIp is not present for requests made through a VPC endpoint, so a condition on it cannot describe traffic from the VPC.",
+    "tags": [
+      "bedrock",
+      "vpc-endpoints",
+      "iam"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Create an interface endpoint for the bedrock service and enable private DNS for it",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create an interface endpoint for bedrock-runtime and enable private DNS for it",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Attach an endpoint policy that allows inference only for the function's role",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Deny inference in the role's policy unless aws:SourceVpce matches the endpoint",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Deny inference in the role's policy unless aws:SourceIp is in the VPC CIDR range",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-vpc-interface-endpoints",
+        "anchor": "vpc-endpoint-considerations",
+        "sha256": "cd7f186a3ce35806ee111703fab80e87ad9cfbf2289aad1685adb75a1b1c514e"
+      },
+      {
+        "sourceId": "bedrock-vpc-interface-endpoints",
+        "anchor": "vpc-connect",
+        "sha256": "2ed8b5415abb6d6c04b70827bc048dd4d3cd5de368fbc90f6c153876b1b773fe"
+      },
+      {
+        "sourceId": "bedrock-vpc-interface-endpoints",
+        "anchor": "vpc-endpoint-policy",
+        "sha256": "a08b4eec40b7c79ed6f5564280c93ee8cc3b404f4e922ab69a22e9372dd833ab"
+      },
+      {
+        "sourceId": "iam-global-condition-keys",
+        "anchor": "condition-keys-sourcevpce",
+        "sha256": "a64269d25ba792b71b9327092e92015951e44478d4a71bc1e9511489e79a0a03"
+      },
+      {
+        "sourceId": "bedrock-model-access",
+        "anchor": "request-access-to-models",
+        "sha256": "4dd9f1af175b28dcab062df03ffe5ba67c64c83944187e999d01fef0db810a68"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-require-guardrail-on-inference",
+    "topicSlug": "securing-ai-services",
+    "taskStatement": "2.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Developers call Amazon Bedrock models from their own applications with a shared IAM role. A security team must ensure that any InvokeModel or Converse request that does not specify the company's guardrail fails. What should the team do?",
+    "explanation": "The bedrock:GuardrailIdentifier condition key lets an explicit deny refuse inference requests that do not include the required guardrail; Converse is authorized by the InvokeModel action. Denying bedrock:ApplyGuardrail on other guardrails limits which guardrail can be applied, but a request that names none applies none, so it still succeeds. A condition on aws:SourceVpce refuses requests by the path they take, whatever guardrail they name. Publishing a version and putting it in configuration still depends on every application passing it.",
+    "tags": [
+      "bedrock",
+      "guardrails",
+      "iam"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "Deny bedrock:ApplyGuardrail in the role's policy on every guardrail except this one",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Deny the invoke actions in the role's policy unless aws:SourceVpce is an approved one",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Publish a guardrail version and distribute its ID through each application's settings",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Deny the invoke actions in the role's policy unless bedrock:GuardrailIdentifier matches",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-guardrails-permissions-id",
+        "anchor": "enforce-the-use-of-specific-guardrails-in-model-inference-requests",
+        "sha256": "bec93c9d615b7ac4ea1c2c0ea1e5e772f605371b601e1c5067a8cca11a669175"
+      },
+      {
+        "sourceId": "bedrock-guardrails-permissions-id",
+        "anchor": "json",
+        "sha256": "0547a9d721b22e0115eacf99f1b63b3320ab1e58af0874a637a710e2f1ad8cce"
+      },
+      {
+        "sourceId": "bedrock-security-iam-identity-policy-examples",
+        "anchor": "security_iam_id-based-policy-examples-deny-inference",
+        "sha256": "19c7dbf826348a6850877871f37f96d7674ececd4f0111c274f08ee60a39784c"
+      },
+      {
+        "sourceId": "bedrock-guardrails-permissions",
+        "anchor": "guardrails-permissions-invoke",
+        "sha256": "072989a21e0da24b6861e2c459705a6430f35cd6cfb255b01b8f222fb120ba99"
+      },
+      {
+        "sourceId": "iam-global-condition-keys",
+        "anchor": "condition-keys-sourcevpce",
+        "sha256": "a64269d25ba792b71b9327092e92015951e44478d4a71bc1e9511489e79a0a03"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-prompt-attack-user-input-tags",
+    "topicSlug": "securing-ai-services",
+    "taskStatement": "2.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "An application sends a system prompt, trusted reference text and a user's question to a model with InvokeModel. It must block attempts in the question to override the instructions, without the filter judging the system prompt. Which actions should a developer take? (Select TWO.)",
+    "explanation": "Prompt attacks are detected by the prompt attack category of the content filters, and with InvokeModel the user input must be marked with guardrail input tags or prompt attacks are not filtered. A new random tag suffix on each request stops a user from closing the tag and adding text outside it. A fixed suffix can be learned, which allows exactly that. guardContent blocks belong to the Converse API, not InvokeModel. A denied topic describes a subject that is off limits for the application and is not the prompt attack filter.",
+    "tags": [
+      "bedrock",
+      "guardrails",
+      "prompt-injection"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Configure a guardrail content filter for the prompt attack category",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Wrap the question in guardrail input tags that use one fixed suffix",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Wrap the question in guardrail input tags with a new random suffix",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Place the question in a guardContent block within the request body",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Configure a guardrail denied topic that describes prompt injection",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-guardrails-prompt-attack",
+        "anchor": "guardrails-content-filter-prompt-attack-tagging-inputs",
+        "sha256": "0a7dcbe1cebcc796cdecc7b8ecd9258ef8126007c3923959820c2dea19ff13d3"
+      },
+      {
+        "sourceId": "bedrock-guardrails-tagging",
+        "anchor": "apply-tags-to-user-input-to-filter-content",
+        "sha256": "a605c4809391ac2e3ffeb94cd280770fce57b062aeeeb32fd10026bc865110e7"
+      },
+      {
+        "sourceId": "bedrock-guardrails-use-converse-api",
+        "anchor": "guardrails-use-converse-api-call-message",
+        "sha256": "e7ad3435652ef81bc7b97b98332f4413bbd699bc33987254f038ca962a36dbfc"
+      },
+      {
+        "sourceId": "bedrock-guardrails-denied-topics",
+        "anchor": "block-denied-topics-to-help-remove-harmful-content",
+        "sha256": "9274923f9a568b07b56ec31a8fa0d5135ccf2c5977065c205201147584d67a2c"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-agent-refund-user-confirmation",
+    "topicSlug": "securing-ai-services",
+    "taskStatement": "2.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An Amazon Bedrock agent reads support documents and can issue refunds through an action group. A document might contain injected instructions, so the end user must be able to see and reject each refund before it runs. Which solution meets this requirement?",
+    "explanation": "With user confirmation enabled on the action, the agent returns the pending call to the application, which sends back CONFIRM or DENY, and a denied action is not run. A guardrail's prompt attack filter does not evaluate tool results and gives the user no decision to make. Checking each refund against the order in the Lambda function is useful validation, but a refund that passes the check runs without the user seeing it. An instruction in the agent's prompt relies on the model obeying it, which injected text tries to override.",
+    "tags": [
+      "bedrock",
+      "agents",
+      "prompt-injection"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Associate a guardrail with the agent and set its prompt attack filter to high strength",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Enable user confirmation for the refund action and return the user's decision to the agent",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Have the action group's Lambda function check each refund against the order before issuing",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add an instruction to the agent that it must ask the user before it issues any refund",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-agents-userconfirmation",
+        "anchor": "get-user-confirmation-before-invoking-action-group-function",
+        "sha256": "67ae84ced4261d1be062e3bb1f62186d7977492c566c1dcf6d52e91a0bb45aed"
+      },
+      {
+        "sourceId": "bedrock-agents-userconfirmation",
+        "anchor": "user-confirmation-works",
+        "sha256": "882677fd14c0e0924ba04ee12499b12cc52b6a397d5561654ddab24a2f28b796"
+      },
+      {
+        "sourceId": "bedrock-guardrails-prompt-attack",
+        "anchor": "guardrails-content-filter-prompt-attack-tagging-inputs",
+        "sha256": "0a7dcbe1cebcc796cdecc7b8ecd9258ef8126007c3923959820c2dea19ff13d3"
+      },
+      {
+        "sourceId": "bedrock-prompt-injection",
+        "anchor": "prompt-injection-security",
+        "sha256": "eeb10b5e4c0b8349f119379b8c932e78e6ee9f65722df399f72da7d9e2deb821"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-guardrail-pii-in-logs",
+    "topicSlug": "securing-ai-services",
+    "taskStatement": "2.3",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "An application calls Converse with a guardrail that masks PII and with tracing enabled, and it writes each full response to CloudWatch Logs. Model invocation logging also delivers to CloudWatch Logs. Both sets of logs must be kept without exposing raw PII to readers. Which actions are required? (Select TWO.)",
+    "explanation": "The guardrail trace returns the original values in its match field, so logging the whole response writes PII into the application's logs; leave the trace out of what is logged. The input field of invocation logs always holds the unmodified request whatever the guardrail does, and the documentation points to CloudWatch Logs data protection to mask it. Masking applies to what goes to and from the model, not to the logged input, so changing the input action does not help. The data retention mode controls what Amazon Bedrock retains, not the logs in your account. Encrypting the log groups with a KMS key protects the stored data but is not a masking control for the values in the log events.",
+    "tags": [
+      "bedrock",
+      "logging",
+      "pii"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Remove the guardrail trace from each response before the application logs it",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Change the guardrail to apply its mask action to input as well as to output",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Set the Amazon Bedrock data retention mode to none for the account and Region",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Encrypt both of the log groups with a customer managed key that is in AWS KMS",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Apply a CloudWatch Logs data protection policy to the invocation log group",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-guardrails-sensitive-filters",
+        "anchor": "remove-pii-from-conversations-by-using-sensitive-information-filters",
+        "sha256": "6810d46aa1330fbdb1d1eb3018041247f8ca3332750f8ddd61ab44f0c243e07a"
+      },
+      {
+        "sourceId": "bedrock-guardrails-use-converse-api",
+        "anchor": "guardrails-use-converse-api-response-anonymized",
+        "sha256": "b86d55803b5ddb71f9193f232e0642ab1dea5693c4cad0ed5a2eb694239d4ecc"
+      },
+      {
+        "sourceId": "bedrock-data-retention",
+        "anchor": "data-retention-overview",
+        "sha256": "934ffbcf579e3f6203f58b89afda8c5dc10e06c1580fdb7a3b1711d79758a47e"
+      },
+      {
+        "sourceId": "bedrock-model-invocation-logging",
+        "anchor": "setup-cloudwatch-logs-destination",
+        "sha256": "137abcb51a9680b88d6f3ee0b2da1d7a0b32bf731ac40f74cdfd71c8010a2c94"
+      }
+    ]
   }
 ]
