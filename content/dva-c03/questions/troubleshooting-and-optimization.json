@@ -1,0 +1,285 @@
+[
+  {
+    "key": "logs-lambda-levels-keep-report-records",
+    "topicSlug": "logs",
+    "taskStatement": "4.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A Python Lambda function logs with the standard logging library and sets no level in code. The team wants only ERROR and FATAL application logs, but still needs the report record of every successful invocation. Which logging configuration should the developer use?",
+    "explanation": "Lambda filters by level only when the log format is JSON. An application level of `ERROR` sends `ERROR` and `FATAL`. The report record of a successful invocation is assigned the system level `INFO`, so the system level must be `INFO` (the default) or `DEBUG`. A system level of `WARN` would drop those records and keep only reports of unsuccessful invocations. With the Text format, level filtering does not apply. An application level of `INFO` would also send informational messages, and pairing it with `WARN` loses the successful report records.",
+    "tags": [
+      "cloudwatch-logs",
+      "lambda",
+      "log-levels"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Log format JSON, application log level `ERROR`, system log level `WARN`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Log format JSON, application log level `ERROR`, system log level `INFO`",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Log format Text, application log level `ERROR`, system log level `INFO`",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Log format JSON, application log level `INFO`, system log level `WARN`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-log-level-filtering",
+        "anchor": "log-level-filtering",
+        "sha256": "9fcd0b29ba25aa5160a0d3a9ee84479973d1ef5baf21e8cb26156f155c396640"
+      },
+      {
+        "sourceId": "lambda-log-level-filtering",
+        "anchor": "monitoring-cloudwatchlogs-log-level-mapping",
+        "sha256": "23afb42cd08f81e76a4b9882d7a0ad7fe6fe08098ada76bb8106aa002a44e056"
+      },
+      {
+        "sourceId": "lambda-log-formats",
+        "anchor": "monitoring-cloudwatchlogs-logformat-supported",
+        "sha256": "1091f5669eb3443e25bdbe65d44525d3be94672d0dde472a0dd4afe6674f9b1a"
+      }
+    ]
+  },
+  {
+    "key": "logs-insights-parse-plain-text-latency",
+    "topicSlug": "logs",
+    "taskStatement": "4.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application writes plain text events such as `checkout provider=acme took 84 ms` to a Standard class log group. A developer needs the average duration per provider for last week's events, without changing the application. Which Logs Insights query should the developer run?",
+    "explanation": "These are custom plain text events, so Logs Insights generates only its `@` fields. `provider` and a duration field have to be created with `parse`, here with one `*` for each value, before `stats` can group and average them. Running `stats` alone refers to fields that do not exist. `filter ... like` only selects matching events and creates no fields. Putting `parse` after `stats` fails because after an aggregation only the fields that `stats` produced are available, so there is no message left to parse.",
+    "tags": [
+      "cloudwatch-logs",
+      "logs-insights"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "`stats avg(ms) by provider`",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "`filter @message like /provider=.* took .* ms/ | stats avg(ms) by provider`",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "`parse @message \"provider=* took * ms\" as provider, ms | stats avg(ms) by provider`",
+        "isCorrect": true
+      },
+      {
+        "id": "h",
+        "content": "`stats avg(ms) by provider | parse @message \"provider=* took * ms\" as provider, ms`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-logs-insights-parse",
+        "anchor": "CWL_QuerySyntax-parse-glob",
+        "sha256": "bb82b941e6878a7c0b20d2c608aea3328863b9bad6177aba9ee407bf83ba1224"
+      },
+      {
+        "sourceId": "cloudwatch-logs-insights-discoverable-fields",
+        "anchor": "supported-logs-and-discovered-fields",
+        "sha256": "7f982fe09fdd7625e41c3db4a5002ea61221fc1ee78671b9896bdbcc855d2f7a"
+      },
+      {
+        "sourceId": "cloudwatch-logs-insights-filter",
+        "anchor": "filter",
+        "sha256": "36f78148ea9edaeb93a1c24ff50ee716e61d1db169f76f9343e28e5e63d4c5c6"
+      },
+      {
+        "sourceId": "cloudwatch-logs-insights-stats",
+        "anchor": "CWL_QuerySyntax-stats-multi",
+        "sha256": "fd0ba6758be5906a2ac53b42aaced970bd56f267e56722ac97916f73769d11dd"
+      }
+    ]
+  },
+  {
+    "key": "logs-metric-filter-json-level-default",
+    "topicSlug": "logs",
+    "taskStatement": "4.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A service writes JSON log events with a level field, and some INFO events mention the word ERROR in their message. A metric filter must count only error events and report zero for minutes in which events arrive but none are errors. Which settings should the developer use? (Select TWO.)",
+    "explanation": "A JSON pattern such as `{ $.level = \"ERROR\" }` tests the level property only, and a value of 1 counts each match. A default value of 0 is reported for periods in which events are ingested but none match. The term pattern `ERROR` also matches `INFO` events that mention the word. A filter with dimensions cannot have a default value, and request IDs are high-cardinality values that should not be dimensions. Matching every level and publishing `$.level` does not count errors: it selects all events and uses a text field as the value.",
+    "tags": [
+      "cloudwatch-logs",
+      "metric-filters",
+      "structured-logging"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Use the filter pattern `{ $.level = \"ERROR\" }` with a metric value of 1",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Use the filter pattern `ERROR` with a metric value of 1",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Set a default value of 0 and define no dimensions on the metric",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Set a default value of 0 and add a `requestId` dimension to the metric",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Use the filter pattern `{ $.level = * }` with a metric value of `$.level`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-logs-filter-pattern-syntax",
+        "anchor": "writing-filter-patterns-that-match-strings",
+        "sha256": "5aa315f1d588afba9d5c0222c2f4dceef016b9e7637afcbabd19f01d17ea1da0"
+      },
+      {
+        "sourceId": "cloudwatch-logs-filter-pattern-syntax",
+        "anchor": "example-match-a-single-term",
+        "sha256": "42c2f3052e88a3c36f49cbd4c6d366cbc56f187861046af0506e416cf70eb1e1"
+      },
+      {
+        "sourceId": "cloudwatch-logs-metric-filter-pattern-syntax",
+        "anchor": "changing-default-increment-value",
+        "sha256": "85796d63af54f538c0712a9f628242e89fbd99d73ec9bd5b35f3a211b63495bf"
+      },
+      {
+        "sourceId": "cloudwatch-logs-metric-filter-pattern-syntax",
+        "anchor": "logs-metric-filters-dimensions",
+        "sha256": "a92345e673643dc23b4f80867b8f5591995c70caf83e324fcfafa5018d1b5820"
+      }
+    ]
+  },
+  {
+    "key": "logs-essentials-class-needs-subscription",
+    "topicSlug": "logs",
+    "taskStatement": "4.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A company created a Lambda function's custom log group in the Essentials class to reduce cost. It now needs each new error event sent to a second Lambda function in near real time. What should a developer do?",
+    "explanation": "Subscriptions are supported only for Standard class log groups, and a group's class cannot be changed after creation, so the logs have to go to a new Standard group. An account-level policy does not lift the class requirement. A metric filter, even on a Standard group, publishes numbers to a CloudWatch metric; it does not invoke a function with the matching events.",
+    "tags": [
+      "cloudwatch-logs",
+      "log-classes",
+      "subscriptions"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Change the existing log group to the Standard class and then add a subscription filter to it",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Keep the existing log group and add an account-level subscription policy that selects it",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Send the function's logs to a new Standard class log group and add a metric filter that invokes the function",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Send the function's logs to a new Standard class log group and add a subscription filter there",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-logs-log-classes",
+        "anchor": "log-classes",
+        "sha256": "5b2216eff5034a951fd1cfae87da04bc68787b951f2b8deb6760f5d957eee870"
+      },
+      {
+        "sourceId": "cloudwatch-logs-subscriptions",
+        "anchor": "real-time-processing-of-log-data-with-subscriptions",
+        "sha256": "ba82ab054c9209b9e0132941fa57767682e24822aed781448be41214d82f0be2"
+      },
+      {
+        "sourceId": "cloudwatch-logs-metric-filters",
+        "anchor": "creating-metrics-from-log-events-using-filters",
+        "sha256": "706ddf9230b051f22dd035d6a57e3af4ac9aeae211ab8e6e0a6d7683c3c141d1"
+      },
+      {
+        "sourceId": "lambda-log-groups",
+        "anchor": "configuring-cloudwatch-log-groups",
+        "sha256": "7f695f003a1ac4ef4bc5d03061e5c64a8c5aed49647f0388fc01a6b6935357ef"
+      }
+    ]
+  },
+  {
+    "key": "logs-account-retention-with-longer-audit",
+    "topicSlug": "logs",
+    "taskStatement": "4.2",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "All existing and future log groups in an account must expire events after 90 days, except groups whose names start with `/audit`, which must keep events for 3653 days. Which actions meet these requirements? (Select TWO.)",
+    "explanation": "A `RETROACTIVE` policy without a prefix covers existing and future groups. A second policy on the `/audit` prefix overlaps it, and when several account-level policies apply, the longest period wins. `NEW_ONLY` skips groups that already exist. A log group's own retention setting is overridden by a matching account-level policy, even when it is longer, so audit events would be removed after 90 days. Deletion protection blocks deletion operations on the group; it is not a retention period and does not exempt the group from the policy.",
+    "tags": [
+      "cloudwatch-logs",
+      "retention"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Create an account retention policy of 90 days with no prefix, in `NEW_ONLY` mode",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create an account retention policy of 90 days with no prefix, in `RETROACTIVE` mode",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Set the retention setting of every existing and future `/audit` log group to 3653 days",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Create an account retention policy of 3653 days for the `/audit` prefix, in `RETROACTIVE` mode",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Turn on deletion protection for every existing and future `/audit` log group",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-logs-log-groups-and-streams",
+        "anchor": "account-level-retention-policies",
+        "sha256": "371accd2282c4e30bb231a5b916c888f3bf042b97fbe7350e291573ba348c17d"
+      },
+      {
+        "sourceId": "cloudwatch-logs-concepts",
+        "anchor": "amazon-cloudwatch-logs-concepts",
+        "sha256": "f486d66caf089e9247cda23c4e73e2f14c5e0c8bc6e6640914db17ef1ed62bbb"
+      }
+    ]
+  }
+]

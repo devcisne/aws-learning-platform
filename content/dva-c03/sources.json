@@ -2353,5 +2353,165 @@
     "id": "ecs-deployment-type-linear",
     "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-linear.md",
     "title": "Linear deployments"
+  },
+  {
+    "id": "cloudwatch-logs-concepts",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.md",
+    "title": "Concepts"
+  },
+  {
+    "id": "cloudwatch-logs-log-groups-and-streams",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.md",
+    "title": "Working with log groups and log streams"
+  },
+  {
+    "id": "cloudwatch-logs-log-classes",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.md",
+    "title": "Log classes"
+  },
+  {
+    "id": "cloudwatch-logs-encrypt-log-data-kms",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.md",
+    "title": "Encrypt log data using AWS KMS"
+  },
+  {
+    "id": "cloudwatch-logs-live-tail",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_LiveTail.md",
+    "title": "Troubleshoot with CloudWatch Logs Live Tail"
+  },
+  {
+    "id": "cloudwatch-logs-insights",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.md",
+    "title": "Analyzing log data with CloudWatch Logs Insights"
+  },
+  {
+    "id": "cloudwatch-logs-insights-query-syntax",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.md",
+    "title": "CloudWatch Logs Insights language query syntax"
+  },
+  {
+    "id": "cloudwatch-logs-insights-discoverable-fields",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.md",
+    "title": "Supported logs and discovered fields"
+  },
+  {
+    "id": "cloudwatch-logs-insights-filter",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Filter.md",
+    "title": "filter"
+  },
+  {
+    "id": "cloudwatch-logs-insights-parse",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Parse.md",
+    "title": "parse"
+  },
+  {
+    "id": "cloudwatch-logs-insights-stats",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.md",
+    "title": "stats"
+  },
+  {
+    "id": "cloudwatch-logs-insights-sample-queries",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.md",
+    "title": "Sample queries"
+  },
+  {
+    "id": "cloudwatch-logs-metric-filters",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.md",
+    "title": "Metric filters"
+  },
+  {
+    "id": "cloudwatch-logs-filter-pattern-syntax",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.md",
+    "title": "Filter pattern syntax"
+  },
+  {
+    "id": "cloudwatch-logs-metric-filter-pattern-syntax",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.md",
+    "title": "Filter pattern syntax for metric filters"
+  },
+  {
+    "id": "cloudwatch-logs-create-metric-filter",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CreateMetricFilterProcedure.md",
+    "title": "Create a metric filter for a log group"
+  },
+  {
+    "id": "cloudwatch-logs-metric-filter-dimensions-example",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/ExtractBytesExample.md",
+    "title": "Example: Extract fields from an Apache log and assign dimensions"
+  },
+  {
+    "id": "cloudwatch-logs-subscriptions",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.md",
+    "title": "Subscription filters"
+  },
+  {
+    "id": "cloudwatch-logs-subscription-concepts",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/subscription-concepts.md",
+    "title": "Concepts"
+  },
+  {
+    "id": "cloudwatch-logs-subscription-filters",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.md",
+    "title": "Log group-level subscription filters"
+  },
+  {
+    "id": "cloudwatch-logs-subscription-filters-account-level",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters-AccountLevel.md",
+    "title": "Account-level subscription filters"
+  },
+  {
+    "id": "cloudwatch-logs-subscription-recursion-prevention",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions-recursion-prevention.md",
+    "title": "Log recursion prevention"
+  },
+  {
+    "id": "cloudwatch-logs-cross-account-subscriptions",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions.md",
+    "title": "Cross-account cross-Region subscriptions"
+  },
+  {
+    "id": "cloudwatch-logs-export-to-s3",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3ExportTasksConsole.md",
+    "title": "Export log data to Amazon S3 using the console"
+  },
+  {
+    "id": "lambda-monitoring-cloudwatchlogs",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.md",
+    "title": "Log with CloudWatch Logs"
+  },
+  {
+    "id": "lambda-log-groups",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-loggroups.md",
+    "title": "Configure CloudWatch function logs"
+  },
+  {
+    "id": "lambda-log-formats",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.md",
+    "title": "Log formats"
+  },
+  {
+    "id": "lambda-log-level-filtering",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.md",
+    "title": "Log-level filtering"
+  },
+  {
+    "id": "lambda-python-logging",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md",
+    "title": "Logging"
+  },
+  {
+    "id": "lambda-nodejs-logging",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.md",
+    "title": "Logging"
+  },
+  {
+    "id": "apigateway-set-up-access-logging",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.md",
+    "title": "Access logging"
+  },
+  {
+    "id": "apigateway-rest-api-execution-logging",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.md",
+    "title": "Execution logging"
   }
 ]

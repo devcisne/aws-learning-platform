@@ -585,7 +585,45 @@
     {
       "slug": "troubleshooting-and-optimization",
       "description": "Root cause analysis, observability, and performance tuning.",
-      "topics": []
+      "topics": [
+        {
+          "slug": "logs",
+          "title": "Logs",
+          "description": "Organizing and retaining CloudWatch Logs, logging in a structured way, querying with Logs Insights, and turning log events into metrics and live feeds.",
+          "lessons": [
+            {
+              "slug": "logs-groups-retention-and-classes",
+              "title": "Log groups, retention and classes",
+              "summary": "Streams and groups, where Lambda writes, retention settings and account policies, and the Standard and Essentials classes.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+            },
+            {
+              "slug": "logs-structured-logging",
+              "title": "Structured logging",
+              "summary": "JSON logs, Lambda log format and level filtering, request and correlation IDs, and Powertools.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.html"
+            },
+            {
+              "slug": "logs-insights-queries",
+              "title": "Querying with Logs Insights",
+              "summary": "Discovered fields, filter, parse and stats, what a query costs, and Live Tail.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+            },
+            {
+              "slug": "logs-metric-filters",
+              "title": "Metric filters",
+              "summary": "Filter patterns, metric values, default values and dimensions, and what a filter cannot do.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html"
+            },
+            {
+              "slug": "logs-subscriptions",
+              "title": "Subscriptions",
+              "summary": "Streaming log events to Lambda, Kinesis or Firehose, permissions, failures, duplicates and recursion.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

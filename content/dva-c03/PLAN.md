@@ -45,7 +45,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 
 | Topic | Slug | Tasks | Status |
 |---|---|---|---|
-| Logs | `logs` | 4.1, 4.2 | |
+| Logs | `logs` | 4.1, 4.2 | done |
 | Metrics, alarms and health checks | `metrics-and-health` | 4.2, 4.3 | |
 | Tracing | `tracing` | 4.1, 4.2 | |
 | Finding root causes | `root-causes` | 4.1 | |

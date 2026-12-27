@@ -7558,5 +7558,478 @@
       "automating-updates-to-serverless-apps-first-time-step2": "7f9cee70818cc7bc54efb80f2961cb4c1d7c601a9654fbfb5068e8d6a9515c50",
       "automating-updates-to-serverless-apps-learn": "18cadd3cf1e3caf2aec10da684220660c32c43cfcffc3453cc5535e5757b07c5"
     }
+  },
+  "apigateway-rest-api-execution-logging": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.md",
+    "fetchedAt": "2026-12-27T17:29:13.332Z",
+    "etag": "\"qe/bC1ExZ7sYPMjcjMJHLAGRASA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:28 GMT",
+    "sections": {
+      "execution-logging-for-rest-apis": "813696662df6e69b6cd3af01586980af6c0320e9911fc993a014374bc08f3333",
+      "rest-api-execution-logging-standard": "48b52064cbdffb7c98dff9c952c256aa61cc516295942c74fadbd6cb5f7eb5e3",
+      "rest-api-execution-logging-permissions": "9ad2123dc0be3bd4a949abe263026f47e244bacb5b44763690ca56fdb61ae1cb",
+      "rest-api-execution-logging-console": "5f752194d90a1d6638144cbc4667fb6d267d4e5fdbc85933a64c1d196f1bc1f1",
+      "rest-api-execution-logging-cfn": "2dbbb41d400df27b7aab913c390396f03ed3f44aefffbff4cd13a3d73045257e",
+      "rest-api-execution-logging-delivery": "d13ba97fe65ae41f904c0f2341d6e7c49fa44dc54f291d7455dcd158615a9991"
+    }
+  },
+  "apigateway-set-up-access-logging": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-access-logging.md",
+    "fetchedAt": "2026-12-27T17:29:12.164Z",
+    "etag": "\"g3A+dc08lXpWzISWucagh256OMw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:38 GMT",
+    "sections": {
+      "access-logging-for-rest-apis": "526de9f3fe9811d91438c3c5eb87200d949957dea6c0e5f25320499f90f6f1d0",
+      "apigateway-cloudwatch-log-formats": "386b5df2062730f1b2ea20f049e8362ae88ce22e1c9e20d8e8052546b2686db3",
+      "set-up-access-logging-using-console": "d9d0b90b14a4064e9bab05faf7aacf7c46d58cc5d4ebecd8aac8d670e0d28654",
+      "set-up-access-logging-using-cloudformation": "74b6a026951bb99ebfdb79b5e49ddfdce649062e38c1b7147f3bf06b7ef2a1ae"
+    }
+  },
+  "cloudwatch-logs-concepts": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogsConcepts.md",
+    "fetchedAt": "2026-12-27T17:28:42.097Z",
+    "etag": "\"lRx1Xo3ZHRTWTE5RZgvkX78K44k=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:13 GMT",
+    "sections": {
+      "amazon-cloudwatch-logs-concepts": "f486d66caf089e9247cda23c4e73e2f14c5e0c8bc6e6640914db17ef1ed62bbb"
+    }
+  },
+  "cloudwatch-logs-create-metric-filter": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CreateMetricFilterProcedure.md",
+    "fetchedAt": "2026-12-27T17:28:57.120Z",
+    "etag": "\"qXOi2f/QdKmNDuEP4m8HEsIYFDI=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:07 GMT",
+    "sections": {
+      "create-a-metric-filter-for-a-log-group": "a8abef32611170124f38a2635b8f7f9f74047636b609fbf4f2db7e8e03aa9edb"
+    }
+  },
+  "cloudwatch-logs-cross-account-subscriptions": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions.md",
+    "fetchedAt": "2026-12-27T17:29:04.137Z",
+    "etag": "\"s9NVa3i5smo8Ilhypk1zHDQfHTQ=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:10 GMT",
+    "sections": {
+      "cross-account-cross-region-subscriptions": "d6ed86873e7dfa31baa6263f80b16df7086cc941a67c9aea4d10e05ce11d70aa"
+    }
+  },
+  "cloudwatch-logs-encrypt-log-data-kms": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.md",
+    "fetchedAt": "2026-12-27T17:28:45.091Z",
+    "etag": "\"NDrtVmznD6pVJp8A7Y2OKywgBl8=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:13 GMT",
+    "sections": {
+      "encrypt-log-data-in-cloudwatch-logs-using-aws-key-management-service": "d1257aa46be4d79436dec8f00c704b87783fc5f3c7d2cf7e482039688ee3a886",
+      "encryption-limits": "9118fdedb5c2b9fd6ca67fa2c262267106605ee5522c2d38bcae28c0c3577e99",
+      "create-cmk": "b92b38f59b0d50ebc1de4ed9d18d04ddaf81d61d87f748d4876e239383fe435b",
+      "cmk-permissions-lg": "502f98c14c7a4dfe7b81ce0c62d523bab74757299ad2aab5480e0a10c38a8e60",
+      "json": "988dd2de925cee289dbf656e9f1d11d6d3b5289dd99beca425181785dbc71592",
+      "json-2": "26bee82aaa0d4e3a64bdab295645d744a8b666337ca889173ba16c669d81ae17",
+      "cmk-permissions-caller": "015fc4fc74e2c52f1a4031079d5ca1a8b790d7c26b17af4ad3a810bf67ae1926",
+      "cmk-permissions-association": "cfed84d40adff048fc472b4682b787a823330f93797d8b5fcd0e808f64dea95b",
+      "cmk-permissions-readwrite": "1ea39eee644380fc07749ce8f8c042c8015780b131c01caaa93c9a683507b719",
+      "json-3": "7488beb19d306ccc6e9c29153fc968578617347341e26d5fbe553ff2a8b80eae",
+      "associate-cmk": "7e09e00665cf2b878b20655c1fab24b2dc6a990cefb63aa7160cb7579e95553c",
+      "disassociate-cmk": "ed4dca7a1bc45f84f36caacb0c8fb292954927870b5b5e652fc9c179831d45d2",
+      "encrypt-log-data-kms-policy": "be7b2ff88f86b554d2ca472195365ecfd876aa2733f7ffb4793cd56bbf86e842",
+      "json-4": "3b48c1901e644efca482f82d5fee03dbdf54671ae1b8c142f394bf81f4703ad5",
+      "json-5": "5f17588bce55b97e4f68bd46ef5ec11d29ea0972c7deb15de13bfdb057a15df0"
+    }
+  },
+  "cloudwatch-logs-export-to-s3": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3ExportTasksConsole.md",
+    "fetchedAt": "2026-12-27T17:29:05.143Z",
+    "etag": "\"eFncaSVmPJ83fjcOe+SvVsHSdjw=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:12 GMT",
+    "sections": {
+      "export-log-data-to-amazon-s3-using-the-console": "0ceddb091addf9164cf4254aaccfc16d68fae9f4775809697536920d51c50c1a",
+      "ExportSingleAccount": "3f1b3c6927e0c5cb9ca58d1712c5feafdec544dc75dde5c716df24c8d1d6eb0c",
+      "CreateS3BucketConsole": "8f13c13e71eaeb2f31ab60728ce8a64e2bcb673512ea15073104bdcb4c523810",
+      "CreateIAMUser-With-S3-Access": "744ecbcc0fd00c5e904adb96877ee4a843f8d8e7e949dfaec01ceee640c9719f",
+      "S3PermissionsConsole": "e3d3f8b4108ea01707eb161aa0592f7184a3e91d933fb0ac5b60d8b19d22040a",
+      "json": "b46a8385d45324fe5201381a014e3825abe8e4da0bcad4e477d4940f1ecba4db",
+      "S3-Export-KMSEncrypted": "271e73865a463a74991556003f36f913cf1c3c2ceb54cd35ec0161dd53f63ebd",
+      "json-2": "04d1bca1906b32dbebe37aad62b790f0138dc5b0d7dfbf68ae552ad7d2420f62",
+      "CreateExportTaskConsole": "1eceb1884c8ff9e1beaff3aebe3673dabbb00ad3b9d9c9f0aa592de082fbcc5a",
+      "ExportCrossAccount": "75b8255b68f9dc50bc03c5a33c22d85e21c919e4b982314d8f4b7ea2e6c0b318",
+      "CreateS3BucketConsole-crossaccount": "c4e42e51553f71a1ac1a90d07a5c46bea951f2f2ba44d67feccae82150f57431",
+      "CreateIAMUser-With-S3-Access-crossaccount": "08b3f813bdb99a9838f042e8bd29744ec7053214508a3a23d3743b32269a4cff",
+      "json-3": "77c3563b1169ff9010399599e81a6a898fb08c77ce8da318d9c96ea9d5f7d872",
+      "json-4": "90ba78ba9fb6d5f3983c4fd9d92de17e17d4290c4ea79ba9e3015dbf1cc6be50",
+      "json-5": "e6255d280e570aad4cb22197b980fa3ce783f9efae170c3de864b5135682b9fe",
+      "S3PermissionsConsole-crossaccount": "4aa70dd77f8c418b2989b255f1a32da1e7b5631edf3a9c0d4e01c5a773d3d5b5",
+      "json-6": "a92150dd31e4e2b01661dd129fb353f7c4711af374a5d4684ed2557ddddbaa3e",
+      "S3-Export-KMSEncrypted-crossaccount": "b39c46198c084bb3bdda81a5a782f066d89b65445d7dbf214cbfe03f879cb55b",
+      "json-7": "99c6a1d03fc48049c7c8ea7a9db3db7816b391c9e70ae24f3582d2b1244eae1f",
+      "CreateExportTaskConsole-crossaccount": "394fd1b0c5c4ab86c20bc2e48748335feb25018926926e7d389c1dc916f72517"
+    }
+  },
+  "cloudwatch-logs-filter-pattern-syntax": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.md",
+    "fetchedAt": "2026-12-27T17:28:55.116Z",
+    "etag": "\"oUTtB8cqtIvVI5B3hV04BtnFo94=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:07 GMT",
+    "sections": {
+      "filter-pattern-syntax-for-metric-filters-subscription-filters-filter-log-events-and-live-tail": "18dd2c23b173a5ed4a7cf4f3f2e2950a529c36572be9bd0b21e65f14f1bacc36",
+      "regex-expressions": "187c23251541c94a252feb1245856118eea3a6df6e14c182c6162db30e3744fb",
+      "regex-expressions-collapsible": "1b09f9293e81cb7dd9bfe1864b2439e98d59a0d3bd28391a4bd46e670cb12d30",
+      "matching-terms-regex": "bb53a66d92100b566359a8eff2240b985547e8a273722467b6d3cb0fad2a9461",
+      "matching-terms-regex-collapsible": "bf8e1394a6e5ce74e1c15880afe78edfc995f207ae50bb2d8bc8d1c1d137139a",
+      "matching-terms-unstructured-log-events": "2b8379dc61c712407cf5015a2e25b466cbb2a54faefcc8c0b08bb29d779f0a63",
+      "matching-terms-unstructured-log-events-collapsible": "c1f77c81c9f8272c44df778610c03eea08056604880c224a750485efa12c7d50",
+      "example-match-a-single-term": "42c2f3052e88a3c36f49cbd4c6d366cbc56f187861046af0506e416cf70eb1e1",
+      "example-match-multiple-terms": "1608ec4f173bbe8befcc0d84e2a7e4e2bfceb2ad7cc4baa0b6f1f009f9f3ed92",
+      "example-match-optional-terms": "8992dfeeb2adc81c0cf886ee3df799b3e86c834096842f888ff6b05a5f49a00f",
+      "example-match-exact-phrases": "e510ce97e122fb7deffc71d9084307e46a6678e1f0dd28f86cbb626894146949",
+      "example-include-and-exclude-terms": "32549441ed98e2a7c192294fc666480d43c5a93dc3af3afdf8e1fa9666c449f3",
+      "example-match-everything": "4ba8e2da6f28dc29bc8ca37ce2301e5306864f4e6def085942bc1473747dfd1b",
+      "matching-terms-json-log-events": "c90c5a1c081258902517c902f7dc3e4a4d3bc915eae2ed62f56403a948ca2986",
+      "matching-terms-json-log-events-collapsible": "91f636389daa411a8cd96ef4e3c765f0f77b0a26ec0641cb29f6d60d6767930d",
+      "writing-filter-patterns-that-match-strings": "5aa315f1d588afba9d5c0222c2f4dceef016b9e7637afcbabd19f01d17ea1da0",
+      "writing-filter-patterns-that-match-numeric-values": "60a2fe1bb55f7d2cbec35dc37028947fc5185c075d833331b54dafbac53b3b49",
+      "match-items-metric-filters-collapsible": "1ec71794356e2033987cab6848e4e6e7049e90bc238c33646e254d5d322cad19",
+      "example-filter-pattern-that-matches-string-values": "a754b0f98264173b5b769bf5322c9b874ed2c8ba0b0a7ca781e16559e1edc1c3",
+      "example-filter-pattern-that-matches-string-values-ip-address": "7ca5566335f5f54674cb31f7df106b5e3e6ca4a59d95a6f90428b121846de764",
+      "example-filter-pattern-that-matches-a-specific-array-element-with-a-string-value": "233c64f10202fb584d0bf5e8b9619ebf753d795b1da4b07f6fe442dd4d9d0b9a",
+      "example-filter-pattern-that-matches-a-string-using-regex": "a5c4f8fc78c553ec5657379259fda573ce297016e58d21934c4dae73a284fcb4",
+      "example-filter-pattern-that-uses-a-wildcard-to-match-values-of-any-element-in-the-array-using-regex": "263ef1256e046c8126833bc27dedc4f631d39fa97bf65261569662c73387c296",
+      "example-filter-pattern-that-uses-a-wildcard-to-match-values-of-any-element-with-a-specific-prefix-and-subnet-using-regex-ip-address": "2dc2f76dfae4dd0994ef6574c8c0699efb866dab777488ee817b8f6070677d78",
+      "example-filter-pattern-that-matches-a-json-property-with-a-period-in-the-key": "c6eef89aaadbf97bc9b14fd61b6c7381e30ece4baf21dd3b468a7ea545dbbac2",
+      "example-filter-pattern-that-matches-json-logs-using-is": "fb8c0025f3c8e5821a819060f9bd74167ffde987e99b8b4ea6b0760e4863860a",
+      "example-filter-pattern-that-matches-json-logs-using-not-exists": "366d0167886417039351d8e3855df2319156947814fe214d99e22616e9236c42",
+      "compound-conditions-collapsible": "66d6f3f40403ee425399088d14f98bd6c77855725e77c7a94c06092d4ebd8312",
+      "example-expression-that-matches-using-and": "fc1e8c3146d168e20a6457581cec745a2a73dff08a45a06368e90b712b4589bc",
+      "example-expression-that-matches-using-or": "d7ed2abf55c459a6f26ed4343e23b69876a02d8109f6f77c90cc67e7c82e1749",
+      "example-expression-that-doesn-t-match-using-and": "3c5c8b0a26e284ff7d90fe95ada3ff12509fde384492e148ebd10725805efa20",
+      "example-expression-that-doesn-t-match-using-or": "fab35e305e7e2bdf02ce37c8dbca1943f6b192560d0f91aad7c92de503279f70",
+      "matching-term-space-delimited-log-events": "c5e54354476bd92d8c64ceff2133979b8892c743bd475d53452281cd8fb59ab3",
+      "matching-term-space-delimited-log-eventscollapsible": "5100c27b694562a1cc0df2e39bea5854098d40852cb751f37830161a0fb1c194",
+      "example-space-delimited-log-event": "7f9374f4c94b03fb2a274473e463c82afc3af1c87c69f873a4c81cd1d42ec24c",
+      "writing-filter-patterns-that-match-terms-in-a-space-delimited-log-event": "8f53252a4f086e82aa828595af9f4c7f62d1fe39f404523df70632394b650d7f",
+      "pattern-matching-space-delimited-collapsible": "b8494546f36e8c9db3e1a681403bc253b984b90f4f2a3c0b9eff24d299a3c4ff",
+      "example-match-terms-in-order": "050c6cd557e7de9e9f7d998684d48538a2d12da1ce45c055b620930b03a02422",
+      "example-match-terms-with-and-and-or": "ba8ac7ad2e10cef325af6a32609316119eb548a361b4377a69df39dcb816bd98",
+      "example-exclude-terms-from-matches": "ae9f5f0b2f9eadf4ae5a4f55ead06698de4543219607d62edfc829f95c1a3322",
+      "example-match-the-top-level-item-in-a-resource-uri": "c2478f017ad01e289060f26a8d7a7e93e9d8596e12e7659645fae84a223457b9",
+      "example-match-the-child-level-item-in-a-resource-uri": "0bc800b63334712597041e45b2235e15695624b3a1593fbf1878efabaeb5ec52"
+    }
+  },
+  "cloudwatch-logs-insights": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.md",
+    "fetchedAt": "2026-12-27T17:28:47.106Z",
+    "etag": "\"XkXsDPByZ7ncjMgakduQQxXBGoA=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:13 GMT",
+    "sections": {
+      "analyzing-log-data-with-cloudwatch-logs-insights": "0e8ff7351b63ce2af3e75768ab364eb76f8f4b9a2c4bb46f319cb24f1b25a2fc"
+    }
+  },
+  "cloudwatch-logs-insights-discoverable-fields": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.md",
+    "fetchedAt": "2026-12-27T17:28:49.100Z",
+    "etag": "\"gvTOCde93gJMRwG874f0dEqLDAU=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:12 GMT",
+    "sections": {
+      "supported-logs-and-discovered-fields": "7f982fe09fdd7625e41c3db4a5002ea61221fc1ee78671b9896bdbcc855d2f7a",
+      "CWL_AnalyzeLogData-discoverable-JSON-logs": "8071d6fbf739d61c2fdb278332ad0b291b6440064be6b405221bec1baf12aebf"
+    }
+  },
+  "cloudwatch-logs-insights-filter": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Filter.md",
+    "fetchedAt": "2026-12-27T17:28:50.105Z",
+    "etag": "\"cVIe8rjrc8Hw8gp/TzL2ILxekmo=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:10 GMT",
+    "sections": {
+      "filter": "36f78148ea9edaeb93a1c24ff50ee716e61d1db169f76f9343e28e5e63d4c5c6",
+      "CWL_QuerySyntax-index": "4cf56558b21abae822a450394c5d2a191c387251612f03d03301666712d5b0cb",
+      "CWL_QuerySyntax-regex": "ac7312d52f6531b0e1016d88098fcbd21e5a27c41747c6d0356e6a3298351096"
+    }
+  },
+  "cloudwatch-logs-insights-parse": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Parse.md",
+    "fetchedAt": "2026-12-27T17:28:51.103Z",
+    "etag": "\"EPocskTP1etHFPyY2fi0XgttoUY=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:09 GMT",
+    "sections": {
+      "parse": "42b9c0950d61e5040e87296bfee2e475ac2c2bde72abcc06a941c5bfa33aa81a",
+      "CWL_QuerySyntax-parse-glob": "bb82b941e6878a7c0b20d2c608aea3328863b9bad6177aba9ee407bf83ba1224",
+      "CWL_QuerySyntax-parse-regex": "1b347bb181428432dd221fd3be3e63825de01f651ae10f9a50f3165208b431db",
+      "CWL_QuerySyntax-parse-logfmt": "833c1c91739903f82a6aaa54600cbe882b0e54fe9c173c1a9025ef328b863c2d",
+      "CWL_QuerySyntax-parse-csv": "35adc1e4c7ec5d7bee28b0150288a6659b0af6921666989158b6cade6a6ef4cb",
+      "CWL_QuerySyntax-parse-json-field": "93e76c72a8dfab114c37f4053907848541a76354989f77ccc9c497af73d174cb"
+    }
+  },
+  "cloudwatch-logs-insights-query-syntax": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.md",
+    "fetchedAt": "2026-12-27T17:28:48.102Z",
+    "etag": "\"2OTzxYCFX9NW6nEGDPO+ksXOkmI=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:11 GMT",
+    "sections": {
+      "cloudwatch-logs-insights-language-query-syntax": "c1152a208fb62c2c357cf38e8e53b1db32fb5645a917dc884879fe3e029bcc82"
+    }
+  },
+  "cloudwatch-logs-insights-sample-queries": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.md",
+    "fetchedAt": "2026-12-27T17:28:53.102Z",
+    "etag": "\"hMs9iDyYxXoYG4zN9gueSRwCoAQ=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:11 GMT",
+    "sections": {
+      "sample-queries": "07d6788bd5cc52aa73956de49a9a58b3ac36cde0beda5ded4dd94efb2fa84214",
+      "CWL_QuerySyntax-examples-general": "118d6e50178abab07a69f001b350a86356864cfc2d56ae50151cc2820392c81d",
+      "CWL_QuerySyntax-examples-Lambda": "90c0fa0fd8a7f803a314429773d2c94d7446ac76046da7c47c6301a33c59d360",
+      "CWL_QuerySyntax-examples-VPC": "081370e5be2bf84a23ab8f7e99d088e7b4491039dd02427c31d5310f2bd5ab63",
+      "CWL_QuerySyntax-examples-Route53": "0d1ec2a98343bac62d9938be49f09384ca0a3d388a89307af57aed7da23cfa8e",
+      "CWL_QuerySyntax-examples-CloudTrail": "52b8fa6d49a895827449af044ae50eb5a24005e1639955191efbb37260c26f99",
+      "CWL_QuerySyntax-examples-APIGateway": "5279672b3e6e1c7c0260ef54b75fe5cf7ab65ca97003c30076174c97eb546366",
+      "CWL_QuerySyntax-examples-NATGateway": "8a3546e1690e8a42499322ab0679dc19c63d020d4e888f7a4f98055eb374e7b5",
+      "CWL_QuerySyntax-examples-Apache": "2e362fb01debca1ea16188f73a703767c560eab120f9667994d33c352928925d",
+      "CWL_QuerySyntax-examples-EventBridge": "68663667eff93cc9cd77b411e26638e6e04f4913fe48582fd82b0a81e147f774",
+      "CWL_QuerySyntax-examples-ResourceTags": "22c20c352aeb753bb92aa45c302ef7978702b2273743b3f3770639d144dcc06d",
+      "CWL_QuerySyntax-examples-parse": "20b7a49e0fd7077b0a6a8ae92ff36ecf4baa0c953162db5aa954d0e3787fe435"
+    }
+  },
+  "cloudwatch-logs-insights-stats": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.md",
+    "fetchedAt": "2026-12-27T17:28:52.109Z",
+    "etag": "\"qt4oVFt8k0S8KX5AY3z0TnBWCvU=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:11 GMT",
+    "sections": {
+      "stats": "4a64491ef673d62f70c1ba30e002d6e892677757a1201fa6cf43c51db47ef8c9",
+      "CWL_Insights-Visualizing-TimeSeries": "a7591e495dde0c09da726a4ef8d8534a798163ff54f0dda8f8cf9a977c0faafb",
+      "CWL_Insights-Visualizing-ByFields": "1ae2bbca323dbc11127d9c9c250f9ef9357eb8cc91546bdf52bcd99f701f14f6",
+      "CWL_QuerySyntax-stats-multi": "fd0ba6758be5906a2ac53b42aaced970bd56f267e56722ac97916f73769d11dd",
+      "CWL_QuerySyntax-stats-functions": "2eace6cd18b390fa365cb1dedc9c1202fd0a9753aedf6c9f2171d788a65ebc86"
+    }
+  },
+  "cloudwatch-logs-live-tail": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_LiveTail.md",
+    "fetchedAt": "2026-12-27T17:28:46.100Z",
+    "etag": "\"tvJlQh0HEYHfi5FBf4QlHtO2ceQ=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:08 GMT",
+    "sections": {
+      "troubleshoot-with-cloudwatch-logs-live-tail": "11a8cce203ae85fb9efb93caf33c2118487ef6e7a0e5f86c7dd3c53cfdfdd8cc",
+      "CloudWatchLogs_LiveTail_session_CLI": "89e62cf7a7a07b071774e95a226618b8f710fa62e80638bea1690a5518b023f8",
+      "CloudWatchLogs_LiveTail_session_CLI_printonly": "6d394c21e485d12d3a9e50b8cea72dc79d93f2b2855e9702ae3a18c76d31e792",
+      "CloudWatchLogs_LiveTail_session_CLI_interactive": "545a1d51c99e6c4923961b63deec33d1e41f93cd7d6ab987d34af0190ede889f",
+      "CloudWatchLogs_LiveTail_session": "9fae4b931792215696b3fbd4e319fff9c525c1a8d06351c6909bb3656b65c701"
+    }
+  },
+  "cloudwatch-logs-log-classes": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.md",
+    "fetchedAt": "2026-12-27T17:28:44.103Z",
+    "etag": "\"Rb+Vy2xLuLkufJbUVCTYDS9wxTs=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:08 GMT",
+    "sections": {
+      "log-classes": "5b2216eff5034a951fd1cfae87da04bc68787b951f2b8deb6760f5d957eee870",
+      "Log_Class_Features": "78475efca41d7a89fb0bd4f5934a5bed6172a9ceaef898e31d586a3767e152fd"
+    }
+  },
+  "cloudwatch-logs-log-groups-and-streams": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.md",
+    "fetchedAt": "2026-12-27T17:28:43.094Z",
+    "etag": "\"FlB/VhnPtc2XS4V1AVIcsSKf/uE=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:07 GMT",
+    "sections": {
+      "working-with-log-groups-and-log-streams": "e9fbfe1c089341cf6797c63c3d6b5b2e7346276868e045fed1b76465c48cb2a2",
+      "Create-Log-Group": "7a12b90215ee6f1ea845152489efee0b27bfd94c41266a051514c2ea7331d90a",
+      "SendingLogData": "fbe07d924a9913d4f7ba4467df9c1a7008ca07f84c7abcd3169591639484666d",
+      "ViewingLogData": "760ad68eb7354e6e436414c6df2f6dfa6bc0179b78c53db367d264ecfd1fe504",
+      "SttingLogRetention": "4cc514dc2d081a04d861de79b58f29c0f50bd2c91915cd31b2ca98c2fef1fd8c",
+      "account-level-retention-policies": "371accd2282c4e30bb231a5b916c888f3bf042b97fbe7350e291573ba348c17d",
+      "account-level-retention-policies-permissions": "65d56468fa2cc24e935641d59a57fec62e6f577eb5c620e67af867785049b576",
+      "account-level-retention-policies-cli": "5865259f53d03ca8baa30cc75ffab14c7d78f03df94ef825ca0cc5e821012794",
+      "protecting-log-groups-from-deletion-overview": "cd025d9abcda77a27a2ea02befad216b5a864b2407f07efd1f5e400a6d608b9a",
+      "log-group-tagging": "c59b1d954499d46aa87c2753ae076707fc6bfe428a4c26cf59cde247bcab4a47",
+      "tagging-basics": "fcb0d5c14cfdecc6bd4ad15eefe70b749dd9507061ade5283386619620629900",
+      "tagging-billing": "e8dcec6e52eaf2499291440a90c60a3ee2f8a97c22466946234482acab087c13",
+      "tagging-restrictions": "a7fc3aa91db330f341b7c7c8dadf9f9beb13c41576c2ccae39d4d1f012682598",
+      "log-group-tagging-cli": "e5fb14aa5cbea41008787a48f1bed298e8feef631df5b5f13fdae13ea400bb6b",
+      "log-group-tagging-api": "231b24648075c5d1918e17500190b3e78052ff812ff3e892f35c50921a5263e2"
+    }
+  },
+  "cloudwatch-logs-metric-filter-dimensions-example": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/ExtractBytesExample.md",
+    "fetchedAt": "2026-12-27T17:28:58.110Z",
+    "etag": "\"cnKua81JzZUGn6MB3MghO5VY7Tc=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:12 GMT",
+    "sections": {
+      "example-extract-fields-from-an-apache-log-and-assign-dimensions": "fb979674803fd5a8fae175f79017ef89af26b0f12debf9b66a0479d28e775c4c"
+    }
+  },
+  "cloudwatch-logs-metric-filter-pattern-syntax": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.md",
+    "fetchedAt": "2026-12-27T17:28:56.117Z",
+    "etag": "\"wZZ+E4KQPYjmUG7XRBBUwboP2H4=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:06 GMT",
+    "sections": {
+      "filter-pattern-syntax-for-metric-filters": "d3ddc9a0455c8064759608f6319572a7ef961f55ea169c5785bbbc77a0849496",
+      "changing-default-increment-value": "85796d63af54f538c0712a9f628242e89fbd99d73ec9bd5b35f3a211b63495bf",
+      "logs-metric-filters-dimensions": "a92345e673643dc23b4f80867b8f5591995c70caf83e324fcfafa5018d1b5820",
+      "logs-metric-filters-JSON": "7b2358807f95a90fdf3fbf652f7103c63f6ae048d9cd9e34a752ecf0d4502f1a",
+      "example-json-log-event": "862361abbbe248b88d4f3d38d2669d54a1b87bd512fdf184f54173ccdc062ecc",
+      "example-metric-filter": "7817fc7048fbe9af242edeba361d826ad7882d84b769ee9168cc302ff4ffd99e",
+      "logs-metric-filters-dimensions-space-delimited": "b1df834b43062dffea4ecf30d3f3801c4317dcbeade16f86e879b6718830b295",
+      "example-space-delimited-log-event": "59e3fefed14ac1be5158d2789c512207712d8bfe622298f3922f3a8f4b754cd5",
+      "example-metric-filter-2": "fb73df6d0cd95456ef6b4be7452758f8c38aeb31b6b5aaaa7d334f9a1c871f46",
+      "example-match-terms-with-and-and-or": "6d8f12d59e8304647b135b0a60d0d8683c8717dc5c5dba0ca5b392f32572b756",
+      "publishing-values-found-in-logs": "be4bc10e310c16bc2225854a27dd567a91267474313223353005df1232f24728"
+    }
+  },
+  "cloudwatch-logs-metric-filters": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.md",
+    "fetchedAt": "2026-12-27T17:28:54.095Z",
+    "etag": "\"pkmgTLDdCEYOZN0QalG61L5beqc=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:11 GMT",
+    "sections": {
+      "creating-metrics-from-log-events-using-filters": "706ddf9230b051f22dd035d6a57e3af4ac9aeae211ab8e6e0a6d7683c3c141d1",
+      "search-filter-concepts": "671cb7838760df36170fef7fc7f9f5d31ecf4397a91bf89f5aa9c43ed6d48a5c"
+    }
+  },
+  "cloudwatch-logs-subscription-concepts": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/subscription-concepts.md",
+    "fetchedAt": "2026-12-27T17:29:00.122Z",
+    "etag": "\"fT33jYdDZ5V7Vst7aDUarkdAGYk=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:12 GMT",
+    "sections": {
+      "concepts": "00e6821e4bb12a024bb80db943fad34a68e0b03781c764b2aa34bf1a13403913"
+    }
+  },
+  "cloudwatch-logs-subscription-filters": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.md",
+    "fetchedAt": "2026-12-27T17:29:01.128Z",
+    "etag": "\"1aWnCIlpRpzFBRB2At06JPXa2tw=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:12 GMT",
+    "sections": {
+      "log-group-level-subscription-filters": "6d86fb0a5290003821680595d2a04d2aef917b7553d5b4877da0e12918f8f334",
+      "DestinationKinesisExample": "dbafc82cd648665bc5889d2b4fb6e7d8dc552c73eb4d8a148c7db45779d17503",
+      "LambdaFunctionExample": "62db21c5c48f379b44f707e166da08fb08a5b2f0d1258363d65d7633098f9695",
+      "FirehoseExample": "2966a31cb69cc022d5e77c16afdecd380b88f7c142a271edf6ffd4a60a688e34",
+      "OpenSearchExample": "0d7c681c5a8e3274e936eb7a87efd49d74cc8f088ca38a0df1661cb1232b3a06",
+      "OTLPDestinationExample": "936eecf736b767d556b6a5f4383a4416aaae0645e58af999efdd98b7783c6808"
+    }
+  },
+  "cloudwatch-logs-subscription-filters-account-level": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters-AccountLevel.md",
+    "fetchedAt": "2026-12-27T17:29:02.117Z",
+    "etag": "\"fb9KhOjJjE+R/5BsARMwgAoPwmo=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:13 GMT",
+    "sections": {
+      "account-level-subscription-filters": "6c6407cf63e0a38258c8dca0d99c396a47446a7978b5782d509fe9cf0c2be361",
+      "DestinationKinesisExample-AccountLevel": "7a3622f682fca29f1be167478732271da70c66b28c1ec3ad987fe9d92a4ebff2",
+      "LambdaFunctionExample-AccountLevel": "2bf9032ee6340965ca78bd98b5321edbc6d21b745fcbb1f1d3acbeb2924fe6f5",
+      "FirehoseExample-AccountLevel": "a1356a54bcd636655ff2cf63ada46497dcfd15e1bc88629ff0f68b75497e5e8f",
+      "OTLPDestinationExample-AccountLevel": "04933a0689a1d5b9cf975c0e79198f20172f748dd6dfaa1bd4d25dda776e50bf"
+    }
+  },
+  "cloudwatch-logs-subscription-recursion-prevention": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions-recursion-prevention.md",
+    "fetchedAt": "2026-12-27T17:29:03.131Z",
+    "etag": "\"LN6g15FiTBNmstFhPKrKy5WouZk=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:08 GMT",
+    "sections": {
+      "log-recursion-prevention": "f5cbb3de49e055789496dffba8943ddcf2c5481b3f3dce11a89aaec52b31975c"
+    }
+  },
+  "cloudwatch-logs-subscriptions": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.md",
+    "fetchedAt": "2026-12-27T17:28:59.122Z",
+    "etag": "\"M3cTn3rMewBmCHDQ43FO0K6wPIA=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:08 GMT",
+    "sections": {
+      "real-time-processing-of-log-data-with-subscriptions": "ba82ab054c9209b9e0132941fa57767682e24822aed781448be41214d82f0be2"
+    }
+  },
+  "lambda-log-formats": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.md",
+    "fetchedAt": "2026-12-27T17:29:08.134Z",
+    "etag": "\"1d/jfBbdmq26SegXZNznCHcbGkc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "configuring-json-and-plain-text-log-formats": "98e872955cbde42f09ae071d6f0cecf59b93efa880ae59c9b09097517084d7f5",
+      "monitoring-cloudwatchlogs-logformat-supported": "1091f5669eb3443e25bdbe65d44525d3be94672d0dde472a0dd4afe6674f9b1a",
+      "monitoring-cloudwatchlogs-format-default": "b8d1a93f77f790024db8897adfa9e9409288de3ed42ece9ddd98822d651e6f1e",
+      "monitoring-cloudwatchlogs-JSON-system": "379cc9d77419958047c85ac1fb078fb531de0258ddaa208145e238120efc1aba",
+      "monitoring-cloudwatchlogs-JSON-application": "31e86bdd2d7dcd66de0aaaf6a9384d0bb84afd0ddc8a3d9042c26cbdcf44442d",
+      "monitoring-cloudwatchlogs-set-format": "0cd105be678e068cfd162ccacf30b505f999a12df1017c5d083e3dcc4069d951"
+    }
+  },
+  "lambda-log-groups": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-loggroups.md",
+    "fetchedAt": "2026-12-27T17:29:07.132Z",
+    "etag": "\"hOH1jwmZJQYHWGMMrjTfKBAcXjw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:44 GMT",
+    "sections": {
+      "configuring-cloudwatch-log-groups": "7f695f003a1ac4ef4bc5d03061e5c64a8c5aed49647f0388fc01a6b6935357ef",
+      "monitoring-cloudwatchlogs-configure-permissions": "79802c8b10e91bc714b4e4a0298b1a11a6f577496cab0cf8898b1aa6e19063e4",
+      "monitoring-cloudwatchlogs-lmi": "536b3de0bcf990bc7c96a86b5123e9219f9809c3cc47ca67c76fdeaa12844207",
+      "monitoring-cloudwatchlogs-lmi-networking": "fbc2af718cf493c81a8e31d06921ccd3fe4cd1f4a073d5772e29959366008afc",
+      "monitoring-cloudwatchlogs-lmi-concurrent": "d3598dd4ad8c9a11529b4f3fdeb65f6845a9568664bf0629fe6bbb3380df34f6"
+    }
+  },
+  "lambda-log-level-filtering": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.md",
+    "fetchedAt": "2026-12-27T17:29:09.136Z",
+    "etag": "\"2CaT1NCpqlkQfPyUO+QZ5EbbSR8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "log-level-filtering": "9fcd0b29ba25aa5160a0d3a9ee84479973d1ef5baf21e8cb26156f155c396640",
+      "monitoring-cloudwatchlogs-log-level-setting": "0e817b166f78392295a9d844abfa64477c2a494ef076445060e78a950d9ad7af",
+      "monitoring-cloudwatchlogs-log-level-mapping": "23afb42cd08f81e76a4b9882d7a0ad7fe6fe08098ada76bb8106aa002a44e056",
+      "monitoring-cloudwatchlogs-log-level-custom": "c62c1ef99465ecf8801ef2ee8df6b53200f012c59737749f6858f4d16aba0752"
+    }
+  },
+  "lambda-monitoring-cloudwatchlogs": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.md",
+    "fetchedAt": "2026-12-27T17:29:06.133Z",
+    "etag": "\"nf1BYDJlWx/Ea47pt9zLTi15i5I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "sending-lambda-event-function-logs-to-cloudwatch-logs": "f280c04f0de5b8e2be26d19329a9ae027ce1a782e2de2ade72a5bb2a6be128bb",
+      "monitoring-cloudwatchlogs-prereqs": "51df3fa46d81f47d8e393652712cdb4150a489ffa5c32e089a3fe7c0c08d7e52",
+      "monitoring-cloudwatchlogs-pricing": "1dfd142e0c77645250490c8a3ea02b6c60bcb0f5100f2b461ffe4673307261ff"
+    }
+  },
+  "lambda-nodejs-logging": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-logging.md",
+    "fetchedAt": "2026-12-27T17:29:11.158Z",
+    "etag": "\"qrlUZd9DguS58vVD2yMvvvOz2U0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "log-and-monitor-node-js-lambda-event-functions": "f1efacee6dc00559f74367a657365abfd5c1a5ad2726fdfba0624aac5024ecd4",
+      "node-logging-output": "00fe5e0f34ef51403756f23eec8cbd39f716ed05774d8ddb74f017aa51b92aea",
+      "node-js-logging-advanced": "0d7c0bb9cfccc8fcb4998bbf7bb8368fc21e30fe5249043af7e6fd8f9b336f7f",
+      "nodejs-logging-advanced-JSON": "f94c4e4c7a6b6216181ad2bcc181077f79ea966a1d91de500ea0b4d0725decbd",
+      "nodejs-logging-examples": "4a2b9df2d86ed21ef36666ef2bde443e4574435323967cb3987557dd14981fe7",
+      "nodejs-logging-advanced-emf": "3b5a32f52869494c557a5dd1fb72cda4cdba0ecc6d07bc298f1be91226fd6d99",
+      "nodejs-logging-advanced-level": "205e3b3cdd618f58cca27c2142c057e966005e945b8412b3452374897c9221a4",
+      "nodejs-logging-console": "293c847bf6b205b2cd0fc1539228d12bb0ef1f4012d4b60a888261bfdfffa524",
+      "nodejs-logging-cwconsole": "f05e9159f63e5a6fb5d425bbc8504a34c8ced812bd6a908c8ed58421ffa9db03",
+      "nodejs-logging-cli": "43cb81bbeb5420bcb27219052eb519287253d803a7bc1eb8c536b904786ae252",
+      "nodejs-logging-delete": "a846896e1982338f4bc50d7e0f228451174866812f3debc6aa16bd84cafa7746"
+    }
+  },
+  "lambda-python-logging": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-logging.md",
+    "fetchedAt": "2026-12-27T17:29:10.141Z",
+    "etag": "\"mEH2fipfvJsoMfTzdQ/NYMgeV8Q=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:18 GMT",
+    "sections": {
+      "log-and-monitor-python-lambda-event-functions": "17ead025c13c828a6af84c73b7317a55e71718f5b1cb93b689e8ffb22e0c4399",
+      "python-logging-output": "3ab29a21cabe10c5678922a32d35c719032d254b38679b508f07036ba9b49dd7",
+      "python-logging-lib": "86eb2bd36bd14a4bf07e8c6ec6eaadb2b21e780e125931aaaf77ead8b08ce245",
+      "python-logging-advanced": "9950a521d17911c8d3e21ad277e8d03787f915bad5202642bbb8fff56e079c77",
+      "python-logging-JSON": "bad69433abf1345ef6509e089c9aabaa7fea442745c63c1f8bc6173a13ef8638",
+      "python-logging-standard": "2d28c33fdc1722564db7e391e185f43450649d529faeda63e93c4d19c0b84f08",
+      "python-logging-extra": "7cbdc6d564459dcab7e7135e5b9a6587849552f1f05504c647612ee1f9aaf537",
+      "python-logging-exception": "a85ba94419ff9321b1162a48d4870c6153e084f8fad08db7c7a16781b11115a6",
+      "python-logging-thirdparty": "77f666866c2ea70f4c9c9076361edf6d344feb7331778620c3372a66ebc78538",
+      "python-logging-levels": "49c07469719f2f447f3971a31c3ddb8cf4dedccd284cc83a5d1e992fa6858a0b",
+      "python-logging-console": "806b4296760cccb3c65f01cd4f9332aae7e4d1270b3634d41c728aad9f97c32b",
+      "python-logging-cwconsole": "6fd4b73eea3a12e394888f3cf6bff24f3810b0dd6a4f79dda5f75664fdddfb69",
+      "python-logging-cli": "be8c8577667addaec118e46c838e9a657c0367cbc5b3e6eceb4c8b8547bb162e",
+      "python-logging-delete": "a846896e1982338f4bc50d7e0f228451174866812f3debc6aa16bd84cafa7746",
+      "python-tools-libraries": "b18f21837d465949e70a9865d40bb2caf305f937fb653332b477ab1ad6ebcab7",
+      "python-logging-sam": "123fa21015563314336e689d70f9dc075aa3105a58404aa2d798690ce22b84a0",
+      "python-log-retention": "4fe1a669ea4432c2ff52f16f290a8ae3dfc5717d39f665715d774e093702b0f2",
+      "python-logging-powertools-cdk": "e6d4a7d9b94e05bc3469cd78a257fc493f9f0c7dccd3cb1865dab16efd223105"
+    }
   }
 }
