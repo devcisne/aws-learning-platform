@@ -659,6 +659,37 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
             }
           ]
+        },
+        {
+          "slug": "tracing",
+          "title": "Tracing",
+          "description": "Following requests with AWS X-Ray and OpenTelemetry: traces and the trace map, instrumentation and search, the daemon, sampling and service integrations.",
+          "lessons": [
+            {
+              "slug": "xray-traces-and-trace-map",
+              "title": "Traces, segments and the trace map",
+              "summary": "Segments, subsegments and inferred segments, the tracing header, errors versus faults, and reading the map.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+            },
+            {
+              "slug": "xray-instrumentation-and-search",
+              "title": "Instrumenting code and finding traces",
+              "summary": "SDK client tracing, custom subsegments, annotations versus metadata, filter expressions and groups.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-instrumenting-your-app.html"
+            },
+            {
+              "slug": "xray-daemon-and-opentelemetry",
+              "title": "The daemon and OpenTelemetry",
+              "summary": "The X-Ray daemon on each platform and its permissions, sending data directly, and ADOT.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.html"
+            },
+            {
+              "slug": "xray-sampling-and-service-integrations",
+              "title": "Sampling and service integrations",
+              "summary": "Sampling rules and who decides, Lambda and API Gateway active tracing, and linked traces through SQS.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"
+            }
+          ]
         }
       ]
     }

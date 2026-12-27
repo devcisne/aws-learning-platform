@@ -8450,5 +8450,474 @@
       "claimed-account-concurrency": "5f7ebd16701c67518189d5b31efb5756570a9f1d721d663064be3203f70309ac",
       "claimed-account-concurrency-example": "c3bd79160edab575d9b63119f138fd86dde1702c2149719a43db1461e4f2bfba"
     }
+  },
+  "apigateway-xray-setup": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enabling-xray.md",
+    "fetchedAt": "2026-12-27T17:45:06.031Z",
+    "etag": "\"qiTkxWrvjABQoDiQx8FlM/EKzWI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:05 GMT",
+    "sections": {
+      "set-up-aws-x-ray-with-api-gateway-rest-apis": "d5d69fd907199a834061cefed875440ff8685c0f55eded658650ab12ddaf4754",
+      "apigateway-tracing-modes": "dc0614530a24f5cdb2654f3d4eed0beca40067a3fd0079778bbc176e9f5a4ef8",
+      "set-up-xray-tracing-permissions": "a1e041a5c19fd4aa6c43d248474a593b6d8b91329bfd8fcdc85008d1fa575ce0",
+      "apigateway-xray-console-setup": "4b91d9ec6e0d6f21705ff625ec3f9eed43f6fcddb502bb264f2de9b90b7a3de8",
+      "apigateway-xray-cli-setup": "145bca943b735ebde3147a57b8de6750edea8408574268389123deb49704a9bb"
+    }
+  },
+  "cloudwatch-otlp-endpoints": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.md",
+    "fetchedAt": "2026-12-27T17:45:07.034Z",
+    "etag": "\"1s9kSeYjCRQo/TS/foPOzA2Pbvg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:14 GMT",
+    "sections": {
+      "otlp-endpoints": "00c35449e6f88f646cc61222f07f128b95345307bed63094ed701dc6fa544b22",
+      "CloudWatch-LogsEndpoint": "f02486b4b03a1d78c75bd7a63ee962361d4e99340e0bc6dbc811316244a0d0c7",
+      "CloudWatch-MetricsEndpoint": "ca996ae25c8572647c42ba0d2a78e5b57cbf859c3bafcb108dc7c1ea4e8f4cf6",
+      "CloudWatch-ProfilesEndpoint": "4478e4aa3de2310da0aa091ccd9fe574c25bfab8cc412f202e9fb3673ca85a07",
+      "CloudWatch-TracesEndpoint": "363f8353c28cdbe0b1b76eabf20a57d5d2c31a340ddd36105a311c529145b2e3",
+      "CloudWatch-RUMEndpoint": "a679d9ba06612f91aa5778a0762e45e318459043dad910e3a5e0fdfd1b80bc58",
+      "CloudWatch-LimitsandRestrictions": "0006644b893ade14d4c6cd442bf2fa388380b8736971a3d50f9bb8d8280a3f95"
+    }
+  },
+  "lambda-python-tracing": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-tracing.md",
+    "fetchedAt": "2026-12-27T17:45:05.032Z",
+    "etag": "\"faZAlGzT3s5xDtFylwAIm4SZ420=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "instrumenting-python-code-in-aws-lambda": "ca57f4e178831a36c2862ff2b4ed380dac9f1bc7793496f9aea7518af3afea21",
+      "python-tracing-sam": "ec3da68b063f203b3e1e2360d61e181576eea90fa550eb6eaa6bc8780915f727",
+      "python-logging-cdk": "bd02256d584eb31a03e0d1395e846676ad60127a4bcf9e4131594ba1b8d6857b",
+      "python-adot": "0891ca5b8a8fdc7e1706315b9a200438b30fbd8e1cf517a99de1e94336f3054d",
+      "python-xray-sdk": "af435ddc78163d59515dfb46445d9f71d05a8adea4ee581fac4ce8565c09e8f7",
+      "python-tracing-console": "7817e4ffc30d01caf90e32aaee14a6e2ff0134134761b1db29008ac40dd9034c",
+      "python-tracing-api": "a7cb1b925e90092bb3532fae75008affde17e1eaa10c39a935801d70439b3f4b",
+      "python-tracing-cloudformation": "e0b1b72673052739fe9e1c9065584c12e0d1221b993e5b6fd1384e6746f1ebfc",
+      "python-tracing-interpretation": "df1b66783fbbab814227e8ad32a1fd9a404e7b213bc79fef884b97cb2c62ac94",
+      "python-tracing-layers": "cb3a6fa95e6d779861c31109bc5481886590b713e6f1e9340e6414ff9d4dc47d"
+    }
+  },
+  "lambda-xray": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.md",
+    "fetchedAt": "2026-12-27T17:45:04.017Z",
+    "etag": "\"NnwaDIi0aeO3QiIY2yXqrVbJ6JY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:30 GMT",
+    "sections": {
+      "visualize-lambda-event-function-invocations-using-aws-x-ray": "577e1ed367440404fc922aeeae374e34c8b0c8c19d3dbaeafd933a36c186af83",
+      "services-xray-traces": "514bc2f61cf8aab56102746cf28040733921d8dec28bc5cc09c56879fa3a7b3e",
+      "services-xray-default": "097a2f7741cd8b9b0e10ad74286cd2d42f8266be79ec016873d1f3e9cbdd68bb",
+      "services-xray-permissions": "3c58c7b26aee5979811dcbd903d99de9d726579af98899f78af7e612a86ed77e",
+      "services-xray-api": "52b9e7baad8ba54dcea1233691ff48e2d73801688a45aee1d6e9cba9b0837212",
+      "services-xray-cloudformation": "cde9785ce6b5669cf4a27da7857c4ce36ad3518d8230f34288f41ab060e40e28"
+    }
+  },
+  "xray-apigateway": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-apigateway.md",
+    "fetchedAt": "2026-12-27T17:44:52.014Z",
+    "etag": "\"a5zjkYX8sTyWN4MeSz2Wrt50wOs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "amazon-api-gateway-active-tracing-support-for-aws-x-ray": "6a5e3203012107a24ac772d6d38d4a9141c20da9d317efb84c7ec0ea09b8a800"
+    }
+  },
+  "xray-concepts": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.md",
+    "fetchedAt": "2026-12-27T17:44:36.996Z",
+    "etag": "\"CotYy2VryFrdYgs3T1h1yVtkGuI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:46 GMT",
+    "sections": {
+      "aws-x-ray-concepts": "0cd332d2e0c904289d321a9a1016bf345999130225c37a483b5a3373a452959c",
+      "xray-concepts-segments": "bd83c2cb506000591417b844d944e27d98f56cbe9f851dfa3dfec78c6f594f2b",
+      "xray-concepts-subsegments": "2be5bde28cc0331e45904b8ff2824de2c917e17f9823ec86818bbee4fc2dade2",
+      "xray-concepts-servicegraph": "81a1a58db9da21191370c96e5f88d1573593ac0198e9dfc50710d97d4b947a05",
+      "xray-concepts-traces": "f98fa874ae1ccd3294eabc054029c1f7afb5f1e34f8dd8cee44f0d3e2cfdff7a",
+      "xray-concepts-sampling": "8472476a8a641e5eaac7fe2963f4d5c9107aed1e0d232183e69beac0e29375c2",
+      "xray-concepts-tracingheader": "09d19e439e3fabdea472296354e3269014dadc9d02d4d71e611eb3c4bf6be4dd",
+      "xray-concepts-filterexpressions": "2e3cd3fecd446f6ad9cb97302aec83d9a78cd115fd36f39c341f20982b2818f3",
+      "xray-concepts-groups": "bfd90b18942cc3636dfb4a75432945bcec20230fccce9ba7a2728677a4bd8235",
+      "xray-concepts-annotations": "2d5e8127d583e926cf9ca9e5d24161a33d9c8ffd58285e262517e84ff3b69b87",
+      "xray-concepts-errors": "940db1bce5326fbec1f13cec04c3c0fa0476363dd25d8d17d6e98c4c2387ff79"
+    }
+  },
+  "xray-daemon": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.md",
+    "fetchedAt": "2026-12-27T17:44:45.999Z",
+    "etag": "\"a9tL0XM9OVTLHB6F/FW0CbnMD4Y=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "aws-x-ray-daemon": "5cb2a5d17263d54393942d0f8b04bd6a78f1f1383767ee3393460d8183bf8213",
+      "xray-daemon-downloading": "873436260bdd5e9dbb55913d3c7efec706428bf03bede257a7ed4122bab421dd",
+      "amazon-s3": "0294606843a6804c102cf80d6f5617eae5d7326d58baccaff5585a76e92d9070",
+      "amazon-ecr": "9473fe07c66decf6bb477168e84ec7c71ed4e2ac9a477335060f274c974a82f5",
+      "docker-hub": "59834d707b20be4a7828f54bfb0f7c16baace2ae54766dc9943d14e5443ec712",
+      "xray-daemon-signature": "2468b0458b0266b007746d595835c47ef98f587ae0ed6d89bf42c3182e0f5682",
+      "xray-daemon-running": "2612431121cd643b4e1b97918df01fecad757c4aec086432d066ec8a49931e08",
+      "xray-daemon-permissions": "325ffda35c34e8ff193b1067e87ac822c9f26dec03ed87fa612afda2ab36c892",
+      "xray-daemon-logging": "1e87db9c64fdcaa7e6c6fa0b7ea0d5412de52a42f95bcacc51764c18c0760ded"
+    }
+  },
+  "xray-daemon-beanstalk": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-beanstalk.md",
+    "fetchedAt": "2026-12-27T17:44:50.006Z",
+    "etag": "\"uGR71qTL9fo/2CmPRlYM1AE1jjo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:55 GMT",
+    "sections": {
+      "running-the-x-ray-daemon-on-aws-elastic-beanstalk": "467e55e5b71ce1fe9f87a25a5b0e6e434e3b4063871d15dd5e8bedf2ecacead1",
+      "xray-daemon-beanstalk-option": "b66321caf381be423c319dc2c57db8c09f4de79990b38f4d34c7ca1815fb12ed",
+      "xray-daemon-beanstalk-manual": "1460924dbf0320b6a1e9ef995aa8bdb21117a3f16e8644319019253de41f2220"
+    }
+  },
+  "xray-daemon-configuration": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-configuration.md",
+    "fetchedAt": "2026-12-27T17:44:47.007Z",
+    "etag": "\"DBtm1+zN5jdasIAp1o1jSCg+JTE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:49 GMT",
+    "sections": {
+      "configuring-the-aws-x-ray-daemon": "57cb184f0400f986dc4a51fb81a3dcd430aabb13351dea252fe0e6daa3a0c1e1",
+      "xray-daemon-configuration-variables": "e18ae2a32953fc30c426d828ab1a6accf7f94703991ac4dafc0d288812545682",
+      "xray-daemon-configuration-commandline": "53b0c8ed2477c019d86e66011fe01d2ff7147289c72954cc7ebef4f8e896852c",
+      "xray-daemon-configuration-configfile": "6606966fa09874872d3b08e12716604a36c3d23ceb210a56cd196f519602bc30"
+    }
+  },
+  "xray-daemon-ec2": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ec2.md",
+    "fetchedAt": "2026-12-27T17:44:47.996Z",
+    "etag": "\"ugyIW9gpmJFM5GhW78iVdrwLHJg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:47 GMT",
+    "sections": {
+      "running-the-x-ray-daemon-on-amazon-ec2": "9557fa88fc2836880f28c170504fc47b54158ac9f1356e8f140bd173ef7a0b24"
+    }
+  },
+  "xray-daemon-ecs": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.md",
+    "fetchedAt": "2026-12-27T17:44:49.009Z",
+    "etag": "\"CbzqZEL9PwgpEwysbdnY4EbbalM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "running-the-x-ray-daemon-on-amazon-ecs": "6a18ca8656c305d8b09552773c067695cd5cf581ac00c7809138895a39a59f89",
+      "xray-daemon-ecs-image": "6f90bc927e7968a173a537fcb27a00aa6c380bd957ea391a34fa14c1e30b6939",
+      "xray-daemon-ecs-build": "16a13eb392eaa2c3335e375735ef29b54de93b0c09f7b43a233b5b7e2b6d65f1",
+      "xray-daemon-ecs-cmdline": "1d6d29545310fbd63cf0deae6db2ab5fd80de4a74dbb57edcdd64d91dc7f9f53"
+    }
+  },
+  "xray-event-driven-tracing": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-tracelinking.md",
+    "fetchedAt": "2026-12-27T17:44:53.019Z",
+    "etag": "\"+mHJa4I8+oTka7cntHneKdyBC1g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:56 GMT",
+    "sections": {
+      "tracing-event-driven-applications": "421621e18bf5208134fee93c2fce7bb680d20a8230dbead9d8e7fd0bc2e5619d",
+      "xray-tracelinking-servicemap": "a6283d8c6aa5befe579d0b98d172335a93444bef150162281d9594791bef86b2",
+      "xray-tracelinking-tracedetails": "86452fcc73b689d34b53e2b9494d1367b857334b13e48edbdd47e17df4ffbade",
+      "xray-tracelinking-filterbatch": "fcf84c2885b662a5d93631ca9c02849df282dcc81581491390ba991f04b62c78"
+    }
+  },
+  "xray-filter-expressions": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.md",
+    "fetchedAt": "2026-12-27T17:44:43.010Z",
+    "etag": "\"Mo+Uq/Hzucj2OEwf+qa5PVtcmlE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:41 GMT",
+    "sections": {
+      "using-filter-expressions": "45534f727ba407e95aabfe2da40a4ded060ae09f06de20441403bf7c3f950d49",
+      "xray-console-filters-details": "0e5aa41d7d7d240cf336eddd1c3595dfd2b0459890a6b0cf27385effcf144f29",
+      "groups": "6c2c1defe3cf10f449388cda41c43b3bbbe702388fe7144aae24798cfca1f788",
+      "console-filters-syntax": "ca0f5e60cc269d23494c91c26b640cb09911841081e91084c2708d6a4f082880",
+      "console-filters-boolean": "cdf7c76ad5cbb676935ff1fa6c321b7ea985649a71b0aede42b8febc0b8dcc41",
+      "console-filters-number": "93b46b65be776d868e58f08a33bb0c20ff469756ec99b8371dfe32a88923ad09",
+      "console-filters-string": "d05e32ba4ffed5f710243652a4064c889cb30bfb07cd0a92721a0e99a7f50703",
+      "console-filters-complex": "9dd3804db5554a675e30bdfe41c4b6a7b3f7a9f2cfbd8c296d7f0d2bf704e02d",
+      "console-filters-functions": "954899aa4c0bc1353e6b0b324e0f0867491d6e7559123c0ea5b85df5efd3d26f"
+    }
+  },
+  "xray-groups": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-groups.md",
+    "fetchedAt": "2026-12-27T17:44:44.004Z",
+    "etag": "\"4aq1vk5OQrpm1WJ5HxFlwQkBhec=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:46 GMT",
+    "sections": {
+      "configuring-groups": "c934854b6da64b87ac41fb28d75987fdb1a79d10d31cc56b6aa45de23dbab90c",
+      "xray-console-group-create-console": "7a132250329a15381becf51b1a7c004898c626f4b6711ba61625781b935daac4",
+      "cloudwatch-console": "8c283e31803ea9a420cec0507623543c30ea6ae4408ba11461e3768d41ce9d91",
+      "x-ray-console": "8f0efc6e0eb715633d0b976d8b79816cbeeb56e8ea05b08966801fcf69bfc85b",
+      "xray-console-group-apply": "97c2eb7ab988611d66d026c550e6a70d383de3851c4acabd0ac9ec60470cf745",
+      "cloudwatch-console-2": "d812b8708302ce04cc4ee41ebdd3da3f41471b2fa619fcf186739fa12fdb3d98",
+      "x-ray-console-2": "4fc87fb0bbd2335c3f6bd3367f267480e046c5bd11551dc0c76be1b5c77c0386",
+      "xray-console-group-edit": "cbe84dba02c8634f2ce528941c10a86ef8739cda63c5d284171ae0628dc22dd5",
+      "cloudwatch-console-3": "781ab2c20a3e11a71446b1b81d2e8be5d5db23037bc866c5b842b9586238c646",
+      "x-ray-console-3": "16977f52f17e23cb0d5626633f877747e60796dc73764dab35c4694a61733d66",
+      "xray-console-group-clone": "de91b9ba6e7c2440659282afc292f8335cf65f3a196300ef4f3dc9897105f882",
+      "cloudwatch-console-4": "d44494531796ab46bed7efa8ed3c6aec067c8d1f8a6f1cabc7cfe2d7f89a17b3",
+      "x-ray-console-4": "c8f2f9969e9cc097e7a35c1665474da219ee014a401d5299988fb634f035eeeb",
+      "xray-console-group-delete": "37d1fe659c04f4d195f40d2904548efd4ae9c11ce68e4762efd098789fb40666",
+      "cloudwatch-console-5": "a01e4d053dd8aa5a62c8287eb254513b8dab6ade9692532d8180c31ba04df0ea",
+      "x-ray-console-5": "862f610b50413e2004b88d5b3f88ffed027fbbe22a2f1b472a540cb16a319239",
+      "xray-console-group-cloudwatch": "da365bd2fc3a2e1f04e1cc8d8a9359a9a9f429642945e0fd6f508c29e09a7769",
+      "cloudwatch-console-6": "806a8dd5cab29fa998ac0531a7b01eb74b5282590f1efa2d2e06a5c8a1000f21",
+      "x-ray-console-6": "0fb6c033aba6cbb528176c93b0134b2c983a57f58b1f30054d6cf917c3732bc1"
+    }
+  },
+  "xray-instrumenting": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-instrumenting-your-app.md",
+    "fetchedAt": "2026-12-27T17:44:38.000Z",
+    "etag": "\"JS0Kd84xe2kPSo7MFpxJZmVUXXI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "instrumenting-your-application-for-aws-x-ray": "5f12dd12cf2fdf5633544d482595bd0d043e4412ff30e121891421ad205301a7",
+      "xray-instrumenting-opentel": "2052378b62e8529ed9b284b348c4fbe34bc8f4dfc10751b09384326ab22e18db",
+      "xray-instrumenting-xray-sdk": "4278d3ba8245ebdd77203a18f22e43c3aebc8d6091dde30349191566025b9178",
+      "xray-instrumenting-choosing": "19eb8cec9f09faa466a8bfda35b3be5e5a4ead574f0ee3966c70fcd39f79ebc8"
+    }
+  },
+  "xray-lambda": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-lambda.md",
+    "fetchedAt": "2026-12-27T17:44:51.003Z",
+    "etag": "\"rq+dBGStxiQ3wm4xIcD5Q4QptZA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:36 GMT",
+    "sections": {
+      "aws-lambda-and-aws-x-ray": "d6969afebc1d47867e0fbb0b2d8e9f0546e60495358caf309411cd0e27cd6e18"
+    }
+  },
+  "xray-nodejs-annotations-metadata": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-segment.md",
+    "fetchedAt": "2026-12-27T17:44:57.010Z",
+    "etag": "\"rlw719V2Y1LjH8H2k5ScVpK+zYg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:44 GMT",
+    "sections": {
+      "add-annotations-and-metadata-to-segments-with-the-x-ray-sdk-for-node-js": "f4192deafdb7058f6c84872da3c74d4de40b4c37024b070c63ca7c0512a64757",
+      "xray-sdk-nodejs-segment-annotations": "5872c768594ef8bbc4462d1d42d98458b8ad557994648c4c77d08d5e12b84a93",
+      "xray-sdk-nodejs-segment-metadata": "55c16f5ac2dbca75722ae39ac57c92a245cea4db37da55b1b6365391a3ab4613",
+      "xray-sdk-nodejs-segment-userid": "37153116da00ffebfe044287a4ba0e75ecd96e2d3d2f593eb041aa58be3754e2"
+    }
+  },
+  "xray-nodejs-aws-sdk-clients": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-awssdkclients.md",
+    "fetchedAt": "2026-12-27T17:44:55.007Z",
+    "etag": "\"FWghMXX3bPX+SAu4mxacJECzpvA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:36 GMT",
+    "sections": {
+      "tracing-aws-sdk-calls-with-the-x-ray-sdk-for-node-js": "6fb1698e0dfaf3a6e86fe46cfe53c16d8fe2c9197cee2223c79bf0fcd10191e1",
+      "aws-sdk-for-javascript-v2": "ad2cf19fec51fa3514c3a83bd47899b5f13b19168a5f6a7ace14d0b167e5516c",
+      "aws-sdk-for-javascript-v3": "1af9e8a19dc5493cd32910e079b066ac56aeb32b2b803153b0931a78262c3a72"
+    }
+  },
+  "xray-nodejs-configuration": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-configuration.md",
+    "fetchedAt": "2026-12-27T17:44:54.017Z",
+    "etag": "\"Z7SbEq6t7D08k8GL7aKfNoO2wxw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:45 GMT",
+    "sections": {
+      "configuring-the-x-ray-sdk-for-node-js": "82f6b136f4e1f6546965a749a3c29e77826c2eaddbeca29226b3804fe38d013c",
+      "xray-sdk-nodejs-configuration-plugins": "fdebc6c2958973402db6ad56ef15c4582765bf18349273b4b96834cf674047ad",
+      "xray-sdk-nodejs-configuration-sampling": "ad94764fa35fb6b2e2683dbc5024a40feb28601faa475c2559ef1fa77b1499b1",
+      "xray-sdk-nodejs-configuration-logging": "beaf2f7f116358d2c8e3a56530a052c9bf0baa64f6fa6b5329ccd65075c5047c",
+      "xray-sdk-nodejs-configuration-daemon": "e3405a95fcd1535e8d13041b79406596f4010adec12fb980e1d04776bb7b71e7",
+      "xray-sdk-nodejs-configuration-envvars": "d93253e9219d450560f6697bdea32f91cf9669d044a18eef850a522fbcbc7bd6"
+    }
+  },
+  "xray-nodejs-subsegments": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-subsegments.md",
+    "fetchedAt": "2026-12-27T17:44:56.003Z",
+    "etag": "\"N3vbiWddvQSVdt3R36uDM4x6hpY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "generating-custom-subsegments-with-the-x-ray-sdk-for-node-js": "18e7b8f997a4921b0b9e637621c444f4a220daa320f552e65d8c0e2b8977983b",
+      "xray-sdk-nodejs-subsegments-express": "2256f5f87409c0f9eea0eb420acc2b8fc67d5522761e1cf5997ad86db2fa4e43",
+      "xray-sdk-nodejs-subsegments-lambda": "e4c3f48ae3a97f051b86f49ec62909ec001b020a9c1fde00dbcba3813e4fe512"
+    }
+  },
+  "xray-opentelemetry-adot": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.md",
+    "fetchedAt": "2026-12-27T17:45:00.201Z",
+    "etag": "\"WhQ5bEoRFW1C0M7tjZKnCEu4w5E=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "aws-distro-for-opentelemetry-and-aws-x-ray": "dc861b24d8dcb7342d4dd2461a52a40482257d9c746774adbc22848c5fcc9809",
+      "xray-services-adot-intro": "c0478cd3e492977435fba2d98ef3d9cff2b5de962579c7c2817458a49d414f69"
+    }
+  },
+  "xray-opentelemetry-migration": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.md",
+    "fetchedAt": "2026-12-27T17:45:02.033Z",
+    "etag": "\"Ob7tcuAiZs5k9LZK0j/0gLiNUhU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "migrating-from-x-ray-instrumentation-to-opentelemetry-instrumentation": "ce0b558ddd82ceb0c7905e2bed54305c1959b094d732b5f874f3208c2b233d06",
+      "migration-to-opentelemetry": "c59f023df38b57facfb730d9edb8c8315fb8cd65c3171c5a801d6c6278522c92",
+      "opentelemetry-support": "33b85ce7e4cb29e90f211ee8511cf91993b584814c675913bd7ece964dd22a9a",
+      "opentelemetry-with-cloudwatch": "676ff2502208915b7bac0900561a0fbe36be75cb9dcdf0267f79f4a6c2dfefd6",
+      "opentelemetry-concepts": "de8fd48647851d2baf861b4ff608f9ab30fa77c574ae9339a648db9f0c971a1f",
+      "feature-comparison": "3e9eb62b65d1020c30a821cc2b05628e6749ed56dd89b88df0152d98c3c6f275",
+      "tracing-setup-configuration": "ab3349cf06d06674bc0e5505a6d40ca7e03cf347933b295aa20fde9558d5b38f",
+      "trace-data": "be50c653d42e1c64c76cbcb4e2bf523114df0fc620477f99f52356c2d59ad5f4",
+      "span-attributes": "fddb87a98bbfc546f649791f3733c7d0f2e547725061f47734b81dfc824bf083",
+      "resource-detection": "02f2195b7cd014bea23e2295c0557cde748f96458a3795d558139cb9aeb8cc62",
+      "sampling": "6b174f6b36a54e4f74bf8722461f77b23c8096948685ff752c043373d446cf8a",
+      "trace-context-management": "fa8568d5544f53e4634db996b28380c401eef782728e42597775926af52c1fcb",
+      "context-propagation": "4dd9a3ac216581cf78db38b675c62d9f6ccff077c7120acf1aa4d2e95086dc94",
+      "library-instrumentations": "3d064d29e8d656f27fa7c2a0876573b766b912b4968fdf8450ba773798f0d521",
+      "exporting-traces": "697950f80a4d910d389ae7e39205a7802adff4797394a5f29fd031c4420ba655",
+      "xray-export": "e3a8aa14bd80bf15180f3c1170b928a0f75903524f0cda922e1d2653a54b5900",
+      "opentelemetry-export": "4133e631c12b0e46c1080f1df849c3b5af54df3f830ba60b6f66a5d77427bc96",
+      "receiving-processing-exporting": "0b2cb19075b87364db7e5d4e7d26a7be91de2620b103a68d2eec5331af0a2a96",
+      "xray-processing": "7f1dbbe07818051278371dcb9540bf9f80e01df63abcef711aeb7e0b458f0562",
+      "opentelemetry-processing": "f60de197a21e8834014fa840528b93a0b3512ae2ba37135fc5096b6463fc2d48",
+      "span-processing": "c607fe2b644953720ecba3238069a8b9ee9f5bb95f328987c76d9543310ad2dd",
+      "baggage": "51bc3ca25cfca3179a83fe5818271b22853da9fde6b5ee82118ec58b03c017b0",
+      "migration-overview": "25d0bc455f966caf8784d024a9e5f4a856b94ad36c3b72d332755751e87ec6ce",
+      "new-applications": "ddf7b70b68c72a3d921d1afe8ea596fdb72012d1726fcdbb8ec9fd9035e46b10",
+      "tracing-setup-migration": "77abf47089a0d8b8b33887f61b3e7a588262e09be43eae58cd3e574d11d0318b",
+      "library-instrumentation-migration": "c3232171ca71bd283e9258b7011b6c45e5be2bb1013913053d6e855088d63ede",
+      "lambda-instrumentation-migration": "8ce7dd3edcad0eddee61562e11414d96881deea27257ba8899057e5012f91f45",
+      "manually-creating-trace-data": "0137aa0003838227cb41ed43f853909e98d65e05b13fae1561fad2910884e72f",
+      "xray-Daemon-migration": "52111478bca8f15bd3a23f204983b1be7e33b992051a49c836932cfe958a1821",
+      "ec2-onprem-migration": "aec39834fc71a64ae34e7a08ef9aff7328363b2ec1e7e947756f3c7b20eb5cf4",
+      "xray-daemon-setup": "dad9d11360981e400e90552f433e4d793e78995914ba10070ce8de9475db0b53",
+      "install-daemon": "4bcae5af7a26889690a9da3b37d546b8422586295a8aa808d20f452fd8c22738",
+      "configure-daemon": "83b53a6ce9cd81cd3a849e27f1b805cbc225cc88f83fb2314c19e6147273a31b",
+      "run-daemon": "a831daa32cdb613d916d9e08681c1066d126f84fc9f4ae57d4ff7b306fd033a7",
+      "uninstall-daemon": "1ba07ed470bd3d1de3189578c38263a6a4c08a37ab301a45992c0319c3fff5b1",
+      "setup-cloudwatch-agent": "8bd78389c1dbaa5aa550eb8efb03be416b8850841c010ba8c4edb4fa5498acaa",
+      "cloudwatch-installation": "9177b782b316cdff8c03691eaca6991a4e23698adb7117b040d0fe4f0a889758",
+      "cloudwatch-configuration": "8bb2bf138e4b06cdd0d3764db072678b22cd82567c30d0434f448eec0f6c4d18",
+      "cloudwatch-start": "34933c4a135692c4a1ad2066414c84d499f8c909a3e7095685eeb7b9c7c8ea2a",
+      "setup-otel-collector": "767021c1ecfd6d7388d2db083d2883b75fd9eb4dfeb15847b931fee3756fb522",
+      "otel-installation": "a0d141634e2b3cfa167c49a3d65cf41ef5b235778e4a9cb379dbfe3728f7c4c9",
+      "otel-configuration": "c88e03912a847033ce7e73dd5479b4baa048cb2f9428ac712fb51a50204e1a17",
+      "otel-start": "3ccb3e94082806be261d2da9b1f74804b51d0ffc39a08970ab18720e658ad634",
+      "ecs-migration": "a03bf8b2bb5b86e4c4c8475c4e3d52563d477cd02d17aab5675d7cc7cf34e1e9",
+      "ecs-cloudwatch": "9e98a6a732ced543019eb97b884100f4b682bf80e20bc1681404dcb99350725c",
+      "ecs-otel": "1eebc1ed51ebd53252126376bfd900717b4011ced79756cc72d7215288ae8739",
+      "beanstalk-migration": "2f666b5e38abb7b4080aa881669d2ffa1d5c604ab7ad455bdd0b57885e084f2b",
+      "beanstalk-cloudwatch": "08c0cee2a0bc8dfff3fde90924122980be6549e1b168375043d854be98b5651f"
+    }
+  },
+  "xray-otlp-endpoint": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry.md",
+    "fetchedAt": "2026-12-27T17:45:01.204Z",
+    "etag": "\"HpRjUVvKhuXu1OKjkpieWW3L1lM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "opentelemetry-protocol-otlp-endpoint": "618f2933db9c51591f56c8cb8bff07f54c1ee58cf50bce30d9f7b7cca6b000e2"
+    }
+  },
+  "xray-overview": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.md",
+    "fetchedAt": "2026-12-27T17:44:35.996Z",
+    "etag": "\"HRD9LM0BfGWM8kIS64YN41wUXWo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:48 GMT",
+    "sections": {
+      "what-is-aws-x-ray": "13416b7adf73438ef45a6f2732d67fa6d31da6fd7ea3cb5090608a21a37ca935"
+    }
+  },
+  "xray-python-annotations-metadata": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-python-segment.md",
+    "fetchedAt": "2026-12-27T17:44:58.009Z",
+    "etag": "\"Ge+bY9EC8dGIJJYFOK4eHKFU0OI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "add-annotations-and-metadata-to-segments-with-the-x-ray-sdk-for-python": "ac8689cc7b2484592e74ca2aa9df18a20afa25e164f665578dae54148509a07f",
+      "xray-sdk-python-segment-annotations": "cf2316823ff2e4b6a3e0179a57623f42574d447549330505013250a3ea58f03f",
+      "xray-sdk-python-segment-metadata": "674424c1c595833f81e956f5db113629b72f74d5dd8bc64f4a8cbf9adc1978fd",
+      "xray-sdk-python-segment-userid": "4b3207141ec671b4ef871e9db806379131cb32d05ce59d7a62b15160911c20a2"
+    }
+  },
+  "xray-python-patching": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-python-patching.md",
+    "fetchedAt": "2026-12-27T17:44:59.022Z",
+    "etag": "\"pbQ8M+lYx5Qpmb+bs68SXY9EFWo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "patching-libraries-to-instrument-downstream-calls": "baf0e70f67b88e62192059cd20a5db5fcdfb141276096589430a4423539a4420",
+      "xray-sdk-python-patching-async": "062c050975df5c6c79ffe299ee02deb8242df2cbefd844d37144926e8b82c103"
+    }
+  },
+  "xray-sampling": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.md",
+    "fetchedAt": "2026-12-27T17:44:45.007Z",
+    "etag": "\"Y65AIwz97FGGaTLXgsEyUDeMQrg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:47 GMT",
+    "sections": {
+      "configuring-sampling-rules": "d65ac67c47f0f196b636cdd875ba7e411692ad192a73c65df4553194edb946da",
+      "xray-console-config": "9ec83c39ae70e6f84c0fc5ea46671e7bccf77f40849ea535d750bd2f3706f857",
+      "xray-console-custom": "34fd9e89fdc942091865079e3f6dc7e056acdad632e327f20275ea032fb0aa9f",
+      "xray-console-sampling-options": "7d7547551c08edf97819cf0c99cd46d072553d5c0ffe08d9910beeaf7d7de24c",
+      "xray-console-sampling-examples": "f34752c4834b05fcdc19a204f4f039947a891e35f1362207d8697f76f05200aa",
+      "xray-console-sampling-service": "e91bf48c35c0ee7dc3516c514012066fcd9a07c01f436d1b263ae8d8f485f048",
+      "xray-console-sampling-results": "74aeb52bb1b0feb0f51ba1344c313605d9d731b2838babed42dcc5dc6809c434",
+      "xray-console-sampling-nextsteps": "f99e1bd760c908e17ce1357bcf148df14c18995f333b22353074a509f9f3a98e"
+    }
+  },
+  "xray-sdk-daemon-timeline": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.md",
+    "fetchedAt": "2026-12-27T17:45:03.032Z",
+    "etag": "\"mTT4PMj7T9s4oiM26/d1qmk/z88=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:38 GMT",
+    "sections": {
+      "x-ray-sdk-and-daemon-support-timeline": "913ce40aa307029e1a624c44ab499e5e1fadd106cac00d155bf96a3839565ef5"
+    }
+  },
+  "xray-segment-documents": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-api-segmentdocuments.md",
+    "fetchedAt": "2026-12-27T17:44:39.192Z",
+    "etag": "\"OgU3ALIc9ndlyC8MkvA7L1PIBjQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:55 GMT",
+    "sections": {
+      "aws-x-ray-segment-documents": "6e9a47807bb6acd77afa5cfb7e411ce9e7da497d227b6eb650d6ab17cb1709bd",
+      "api-segmentdocuments-fields": "c394a4d3e96393d692277492e3fc70e4e399b139389f89402dbafebb64643de8",
+      "api-segmentdocuments-subsegments": "a54bc1d53c24afaefb8a291168cd7df88ab4f2a25ddd13bb5beb7782f0018956",
+      "api-segmentdocuments-http": "71380918edd750ed239a6a28386c20c8ca3ed439590290c0bdb17d5b16df335a",
+      "api-segmentdocuments-annotations": "92f401d730560b363a88b80e81d5b897c7609aae90a673e3501b3c4711786faa",
+      "api-segmentdocuments-metadata": "f94765cf9b30e17ad268c0258335e6079b8b01eb120ce93377178e1ce6be9977",
+      "api-segmentdocuments-aws": "acdd813521d51d715fae1d58d7f6b0abccc9cd6db33fb31c8f1f265d93ba8510",
+      "api-segmentdocuments-errors": "2d63db77eefe0c64b88cf3ac83f85544088b31ccc447d28acce6049bb9fd1fe1",
+      "api-segmentdocuments-sql": "8da621cab397f29e5690453c25c3f937134dafcba38885f2ed9cdbf17c026f8c"
+    }
+  },
+  "xray-sending-data": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-api-sendingdata.md",
+    "fetchedAt": "2026-12-27T17:44:40.005Z",
+    "etag": "\"nUnUBuU+SM9fae7Vd8glFUo4qa8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:55 GMT",
+    "sections": {
+      "sending-trace-data-to-aws-x-ray": "e1068de53fbfdd767b1cd171f1cfbbd46a14d7ea95ab3b131bad68c994b59fc5",
+      "xray-api-traceids": "ead0f81da144de6bb19276ca9a76bd60edbd232b37e28d7e64c7215f9bf50707",
+      "xray-api-segments": "6ba4668e4ac232dad2e381c5e388c57d1d40927530e53d0ebc297e11b1cdc46e",
+      "xray-api-daemon": "a4e40c7b28c66d62a9da68ab14d97784829cb37a10ac634f1985740e153c4227"
+    }
+  },
+  "xray-trace-map": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.md",
+    "fetchedAt": "2026-12-27T17:44:40.997Z",
+    "etag": "\"MTBCKuFU6idiBay2tHMaFnnJ9r8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:49 GMT",
+    "sections": {
+      "using-the-x-ray-trace-map": "a6ef46eba10cf50434306636e93214770668aead54da9375e6f53ea6b3113840",
+      "xray-console-servicemap-view": "e6cd622ca21b7dec2a8e8b2efbcf2cd532017164665651262880a08d347e813e",
+      "cloudwatch-console": "b22e1d8ca116efb2264b4c09d014a04774c2b1a3dc4e7c39d451c49b81205870",
+      "x-ray-console": "86499c5456afa2ee4121752691d8de61b7f4554e066a9a0bf656b28736110560",
+      "xray-console-servicemap-groups": "c2879a941acf760aba4045196a11caf4008cb9b5ba681b9d1a428218bd0f96db",
+      "cloudwatch-console-2": "3d3f8ba9aa8a28a243869dbb3566e273dd7f61b74cf9f9a56fd65baea2739586",
+      "x-ray-console-2": "e5ff5c8c52d23140a7c5d2fc9e95e5c78d7a2115896cfde611b43125f3b08a02",
+      "xray-console-servicemap-options": "772584fbb86ff62615f5d7439bdd318f002e1a2881775ebd05f826e923902990",
+      "cloudwatch-console-3": "389f6547d47dbc112fb6f72552dcd71cb8f5b39d165c3a0bda814d4a1f7d183c",
+      "x-ray-console-3": "4a7b9583b98f2315d99da736704a2e1f6655d558a81cc69546dfa50d607f5cba"
+    }
+  },
+  "xray-traces": {
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.md",
+    "fetchedAt": "2026-12-27T17:44:42.185Z",
+    "etag": "\"f1S828LNsVzc3yvrljDn8drGJDc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "viewing-traces-and-trace-details": "acc62199575309766f0c4ae6edd01a88c874b611680f66a5e5bc35e7ac590b8c",
+      "xray-console-traces-view": "6e26249a20126286e291fcb1e192d3665ac16b8b56056b0d25f16ebc74b99cfa",
+      "cloudwatch-console": "7a11917a5297a4928016e60deffdad2a70991d12982f43a339c9f5b91323a3b3",
+      "x-ray-console": "edd0f40c9373cdbb433f56541d1a7e5aabc3bd43777d9ae36e8a6a0201824f4d",
+      "xray-console-traces-timeline": "6546d0a897eacb6430c2d2d7954b1e9ba9b193fad528cec0eddf8e876244c9ac",
+      "cloudwatch-console-2": "c43a385b10f238fcd0266672107b232bc23816e27644cd425a50d3240e1feaf9",
+      "x-ray-console-2": "1edb53dbe06acc3c4488c335b275e0c11403e9360c67a709cd710a04438c5605",
+      "xray-console-segments": "e8ef17733e1c554f826a3f266fb8265360ddc379cd743d3100f1fdd87cf4562b",
+      "xray-console-subsegments": "ecbdb5e8dc0211b03a4339462e6c740af871cf11fc56353d193ad1b9b651272f"
+    }
   }
 }

@@ -2648,5 +2648,165 @@
     "id": "cloudtrail-alarms-for-events",
     "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.md",
     "title": "Creating CloudWatch alarms for CloudTrail events: examples"
+  },
+  {
+    "id": "xray-overview",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.md",
+    "title": "What is AWS X-Ray?"
+  },
+  {
+    "id": "xray-concepts",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.md",
+    "title": "Concepts"
+  },
+  {
+    "id": "xray-instrumenting",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-instrumenting-your-app.md",
+    "title": "Instrumenting your application"
+  },
+  {
+    "id": "xray-segment-documents",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-api-segmentdocuments.md",
+    "title": "Segment documents"
+  },
+  {
+    "id": "xray-sending-data",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-api-sendingdata.md",
+    "title": "Sending data"
+  },
+  {
+    "id": "xray-trace-map",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.md",
+    "title": "Trace map"
+  },
+  {
+    "id": "xray-traces",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-traces.md",
+    "title": "Traces"
+  },
+  {
+    "id": "xray-filter-expressions",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.md",
+    "title": "Filter expressions"
+  },
+  {
+    "id": "xray-groups",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-groups.md",
+    "title": "Groups"
+  },
+  {
+    "id": "xray-sampling",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.md",
+    "title": "Sampling"
+  },
+  {
+    "id": "xray-daemon",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon.md",
+    "title": "X-Ray daemon"
+  },
+  {
+    "id": "xray-daemon-configuration",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-configuration.md",
+    "title": "Configuration"
+  },
+  {
+    "id": "xray-daemon-ec2",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ec2.md",
+    "title": "On Amazon EC2"
+  },
+  {
+    "id": "xray-daemon-ecs",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-ecs.md",
+    "title": "On Amazon ECS"
+  },
+  {
+    "id": "xray-daemon-beanstalk",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-daemon-beanstalk.md",
+    "title": "On Elastic Beanstalk"
+  },
+  {
+    "id": "xray-lambda",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-lambda.md",
+    "title": "Lambda"
+  },
+  {
+    "id": "xray-apigateway",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-apigateway.md",
+    "title": "API Gateway"
+  },
+  {
+    "id": "xray-event-driven-tracing",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-tracelinking.md",
+    "title": "Tracing event-driven applications"
+  },
+  {
+    "id": "xray-nodejs-configuration",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-configuration.md",
+    "title": "Configuration"
+  },
+  {
+    "id": "xray-nodejs-aws-sdk-clients",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-awssdkclients.md",
+    "title": "AWS SDK clients"
+  },
+  {
+    "id": "xray-nodejs-subsegments",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-subsegments.md",
+    "title": "Custom subsegments"
+  },
+  {
+    "id": "xray-nodejs-annotations-metadata",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-nodejs-segment.md",
+    "title": "Annotations and metadata"
+  },
+  {
+    "id": "xray-python-annotations-metadata",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-python-segment.md",
+    "title": "Annotations and metadata"
+  },
+  {
+    "id": "xray-python-patching",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-python-patching.md",
+    "title": "Patching libraries"
+  },
+  {
+    "id": "xray-opentelemetry-adot",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-adot.md",
+    "title": "AWS Distro for OpenTelemetry"
+  },
+  {
+    "id": "xray-otlp-endpoint",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-opentelemetry.md",
+    "title": "OpenTelemetry Protocol (OTLP) Endpoint"
+  },
+  {
+    "id": "xray-opentelemetry-migration",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.md",
+    "title": "Migrating from X-Ray instrumentation to OpenTelemetry instrumentation"
+  },
+  {
+    "id": "xray-sdk-daemon-timeline",
+    "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.md",
+    "title": "X-Ray SDK and Daemon Support timeline"
+  },
+  {
+    "id": "lambda-xray",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.md",
+    "title": "AWS X-Ray"
+  },
+  {
+    "id": "lambda-python-tracing",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-tracing.md",
+    "title": "Tracing"
+  },
+  {
+    "id": "apigateway-xray-setup",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enabling-xray.md",
+    "title": "Set up AWS X-Ray"
+  },
+  {
+    "id": "cloudwatch-otlp-endpoints",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.md",
+    "title": "OTLP Endpoints"
   }
 ]

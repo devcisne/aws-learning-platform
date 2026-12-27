@@ -558,5 +558,282 @@
         "sha256": "1495a450fef1af432a11f61c8940363eb6005fbd27b051e4dabf5497bc728f15"
       }
     ]
+  },
+  {
+    "key": "tracing-lambda-searchable-order-data",
+    "topicSlug": "tracing",
+    "taskStatement": "4.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A developer traces a Lambda function with the X-Ray SDK. Support staff must find traces by order ID and read the full order object inside a matching trace. What should the function do? (Select TWO.)",
+    "explanation": "Annotations are indexed for filter expressions, so the order ID must be an annotation. Metadata accepts values of any type, including objects, but is not indexed, which suits a payload that is only read after the trace is found. Lambda creates the function's segment and the code cannot modify it, so both are recorded on a subsegment. Annotation values are strings, numbers or Booleans, not objects. Metadata cannot be searched, so it does not work for the order ID. An annotation on the function's own segment is not possible.",
+    "tags": [
+      "x-ray",
+      "lambda",
+      "annotations",
+      "tracing"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Record the order ID as metadata on a subsegment that the function creates",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Record the order ID as an annotation on a subsegment that the function creates",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Record the order object as an annotation on a subsegment that the function creates",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Record the order object as metadata on a subsegment that the function creates",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Record the order ID as an annotation on the segment that Lambda creates for the function",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "xray-nodejs-annotations-metadata",
+        "anchor": "xray-sdk-nodejs-segment-annotations",
+        "sha256": "5872c768594ef8bbc4462d1d42d98458b8ad557994648c4c77d08d5e12b84a93"
+      },
+      {
+        "sourceId": "xray-nodejs-annotations-metadata",
+        "anchor": "xray-sdk-nodejs-segment-metadata",
+        "sha256": "55c16f5ac2dbca75722ae39ac57c92a245cea4db37da55b1b6365391a3ab4613"
+      },
+      {
+        "sourceId": "xray-lambda",
+        "anchor": "aws-lambda-and-aws-x-ray",
+        "sha256": "d6969afebc1d47867e0fbb0b2d8e9f0546e60495358caf309411cd0e27cd6e18"
+      }
+    ]
+  },
+  {
+    "key": "tracing-filter-handled-downstream-fault",
+    "topicSlug": "tracing",
+    "taskStatement": "4.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A front-end service catches server errors from a downstream service named `inventory` and returns a fallback page with status 200. Which X-Ray filter expression finds the traces in which `inventory` failed with a 5xx error?",
+    "explanation": "Simple keywords such as `fault` or `http.status` look at the trace level, so a downstream failure that the application handles and does not return to the user is not found. The `service()` keyword applies a filter to the segments of a named node, and `fault` is the keyword for 5xx responses. `error` matches 4xx responses, so `service(\"inventory\") { error }` looks for a different class of failure.",
+    "tags": [
+      "x-ray",
+      "filter-expressions",
+      "troubleshooting"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "`fault = true AND http.url CONTAINS \"inventory\"`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "`service(\"inventory\") { error }`",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "`service(\"inventory\") { fault }`",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "`http.status = 500 AND http.url CONTAINS \"inventory\"`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "xray-filter-expressions",
+        "anchor": "console-filters-syntax",
+        "sha256": "ca0f5e60cc269d23494c91c26b640cb09911841081e91084c2708d6a4f082880"
+      },
+      {
+        "sourceId": "xray-filter-expressions",
+        "anchor": "console-filters-complex",
+        "sha256": "9dd3804db5554a675e30bdfe41c4b6a7b3f7a9f2cfbd8c296d7f0d2bf704e02d"
+      },
+      {
+        "sourceId": "xray-filter-expressions",
+        "anchor": "console-filters-boolean",
+        "sha256": "cdf7c76ad5cbb676935ff1fa6c321b7ea985649a71b0aede42b8febc0b8dcc41"
+      }
+    ]
+  },
+  {
+    "key": "tracing-ecs-bridge-daemon-sidecar",
+    "topicSlug": "tracing",
+    "taskStatement": "4.1",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A Node.js application using the X-Ray SDK shares an Amazon ECS task, in bridge network mode, with a daemon container that listens on `0.0.0.0:2000`. The task definition sets a task execution role and, per container, an image, CPU, memory and, for the daemon, a UDP 2000 port mapping; the instance profile has only what ECS needs. No traces arrive. Which changes are needed? (Select TWO.)",
+    "explanation": "Two things are missing. The daemon uploads trace data with AWS credentials, and on Amazon ECS that permission goes on the task role, which this task does not have. In bridge mode the application also has to be told where the daemon is, by linking the containers and setting `AWS_XRAY_DAEMON_ADDRESS`; otherwise the SDK sends to `127.0.0.1:2000` in its own container. The task execution role is used by ECS itself, not by the code in the containers. A TCP mapping serves the SDK's sampling calls, while segments already travel over UDP, so adding it fixes neither problem. `AWS_XRAY_TRACING_NAME` sets the service name on segments, not the daemon's address.",
+    "tags": [
+      "x-ray",
+      "ecs",
+      "daemon",
+      "iam"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add the `AWSXRayDaemonWriteAccess` managed policy to the task execution role",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add a task role to the task definition with the `AWSXRayDaemonWriteAccess` policy",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Add a TCP port 2000 mapping to the daemon container next to the UDP mapping",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Set `AWS_XRAY_TRACING_NAME` on the application to the daemon container's name",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Link the application to the daemon and set `AWS_XRAY_DAEMON_ADDRESS` on it",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "xray-daemon-ecs",
+        "anchor": "xray-daemon-ecs-build",
+        "sha256": "16a13eb392eaa2c3335e375735ef29b54de93b0c09f7b43a233b5b7e2b6d65f1"
+      },
+      {
+        "sourceId": "xray-nodejs-configuration",
+        "anchor": "xray-sdk-nodejs-configuration-envvars",
+        "sha256": "d93253e9219d450560f6697bdea32f91cf9669d044a18eef850a522fbcbc7bd6"
+      },
+      {
+        "sourceId": "ecs-task-iam-roles",
+        "anchor": "amazon-ecs-task-iam-role",
+        "sha256": "14a6ab436c30248f933b0d8e8c1fd1745e3c2e0cf783f073369ea9651cf519b0"
+      },
+      {
+        "sourceId": "ecs-task-execution-iam-role",
+        "anchor": "amazon-ecs-task-execution-iam-role",
+        "sha256": "848ac2befa89caaa90795a0c21210c252065d46fec8adbbd4e654b20fc0faf89"
+      }
+    ]
+  },
+  {
+    "key": "tracing-sampling-rule-on-entry-service",
+    "topicSlug": "tracing",
+    "taskStatement": "4.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "Service A receives all user requests and calls service B for every `/checkout` request. A developer added a 100 percent X-Ray sampling rule for service B, but only a few checkout requests are traced. What should the developer do to trace all of them without redeploying?",
+    "explanation": "X-Ray sampling is parent-based: the first service that handles a request makes the decision, and downstream services honor it whatever their own rules say. The rule therefore has to apply at service A, matching the checkout path, and rules configured in the X-Ray service take effect without a redeployment. A different priority or a sampling boost on service B's rule is never consulted once a decision exists. A local rules file has the same problem and needs a deployment. An annotation and a group only select among traces that were already recorded.",
+    "tags": [
+      "x-ray",
+      "sampling",
+      "tracing"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Give the rule for service B a lower priority number than every other sampling rule",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Load a 100 percent rule for service B from a local JSON file that its SDK reads",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Annotate checkout requests in service A and create an X-Ray group for that annotation",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Create a 100 percent sampling rule that matches the `/checkout` path on service A",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "xray-sampling",
+        "anchor": "xray-console-custom",
+        "sha256": "34fd9e89fdc942091865079e3f6dc7e056acdad632e327f20275ea032fb0aa9f"
+      },
+      {
+        "sourceId": "xray-concepts",
+        "anchor": "xray-concepts-groups",
+        "sha256": "bfd90b18942cc3636dfb4a75432945bcec20230fccce9ba7a2728677a4bd8235"
+      }
+    ]
+  },
+  {
+    "key": "tracing-opentelemetry-attributes-not-indexed",
+    "topicSlug": "tracing",
+    "taskStatement": "4.2",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A team replaced the X-Ray SDK with OpenTelemetry and now sets `orderId` as a span attribute. Traces arrive in X-Ray, but support staff can no longer find a trace by filtering on the order ID. What should the team do?",
+    "explanation": "By default OpenTelemetry span attributes become metadata in X-Ray, and metadata is not indexed. Adding the key to the `aws.xray.annotations` attribute list converts it to an annotation that filter expressions can use. Renaming the attribute does not add it to that list, so it stays metadata. A group is a saved filter expression; it selects traces by what is already indexed and does not index anything itself. Resource attributes describe what produces the telemetry, such as an instance or a cluster, not an individual request.",
+    "tags": [
+      "x-ray",
+      "opentelemetry",
+      "annotations"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add `orderId` to the `aws.xray.annotations` attribute list on the spans",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Rename the span attribute from `orderId` to `annotation.orderId`",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Create an X-Ray group with the filter expression `annotation[orderId]`",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Record the order ID as a resource attribute instead of a span attribute",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "xray-opentelemetry-migration",
+        "anchor": "span-attributes",
+        "sha256": "fddb87a98bbfc546f649791f3733c7d0f2e547725061f47734b81dfc824bf083"
+      },
+      {
+        "sourceId": "xray-opentelemetry-migration",
+        "anchor": "resource-detection",
+        "sha256": "02f2195b7cd014bea23e2295c0557cde748f96458a3795d558139cb9aeb8cc62"
+      },
+      {
+        "sourceId": "xray-concepts",
+        "anchor": "xray-concepts-groups",
+        "sha256": "bfd90b18942cc3636dfb4a75432945bcec20230fccce9ba7a2728677a4bd8235"
+      }
+    ]
   }
 ]
