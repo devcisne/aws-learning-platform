@@ -4188,5 +4188,526 @@
       "json": "06a620f1c7751f2448b728ae4267f91b455f3f0675cc97557660f46720ab90b7",
       "vpc-connect": "2ed8b5415abb6d6c04b70827bc048dd4d3cd5de368fbc90f6c153876b1b773fe"
     }
+  },
+  "codeartifact-concepts": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/codeartifact-concepts.md",
+    "fetchedAt": "2026-12-27T08:12:03.228Z",
+    "etag": "\"vKMYf1PsL6Qwv0KQ0trm37YrwnU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:31 GMT",
+    "sections": {
+      "aws-codeartifact-concepts": "ac6d1568a7bd871bad5fcbb909139a1cf393337ea1c5deee603a796ec6d574e3",
+      "welcome-concepts-asset": "f46d341b0d107ba143752fc38141be7e4f1487e4f7504214a38c89e810d581bf",
+      "welcome-concepts-domain": "7f845b65563cfd213e8bc8c5ba955dbba0897a9fc2412c21564f1bd015ade6d8",
+      "welcome-concepts-repository": "e346c660e3718d8ef1ae9b0f4921fd5cb2fe542e1ee0db21a03cbe5df6cb2722",
+      "welcome-concepts-package": "323db6589bd41afb3e266a7393897908b85495ad37ec23bb9bc135a656ea2a6c",
+      "welcome-concepts-package-group": "c2dc4b10d06cebcca0be366142e63066ac9f9eef8867a3e63032d1567adbdccf",
+      "welcome-concepts-package-namespace": "25a2ccc789ff3b94ad628038e853b32c6c540162b636415650d20b6028499105",
+      "welcome-concepts-package-version": "f064dd788a31673dc8a917df2e52d9dedca7be7f26fde85f5c20def83ec0695d",
+      "welcome-concepts-package-version-revision": "4380600bd604d26bb0b3d4389928cad1d782886eb322c85b198d67b89370f5b6",
+      "welcome-concepts-upstream": "c9859b2975d8bc2f029e3e84a782754b54d46e63009e9d094c6c5fa837145429"
+    }
+  },
+  "codeartifact-domain-overview": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/domain-overview.md",
+    "fetchedAt": "2026-12-27T08:12:12.305Z",
+    "etag": "\"tpgifTZ+UAcGVjhnfaZJTHY99eE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:28 GMT",
+    "sections": {
+      "domain-overview": "b6197b6521ef4eb1ccf74e8bdcab73442b135af430a68e948d943258c509a4e7",
+      "domain-overview-cross-account": "f78f47a4af1827751106bfbbc2904688b641063ae01ba9055ac87b5663dbf7b4",
+      "domain-overview-supported-kms-keys": "cd73b393d367587107628ba438e66b40a953488a6c95b5e3c9362de393a61458"
+    }
+  },
+  "codeartifact-external-connection": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/external-connection.md",
+    "fetchedAt": "2026-12-27T08:12:05.299Z",
+    "etag": "\"Z6AW5V1AcMVDflXZXvg4wi9WDwQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:31 GMT",
+    "sections": {
+      "connect-a-codeartifact-repository-to-a-public-repository": "bdc79dbc7f508ca68c103eac885434c3b03cdcfff6604c2798fb2a3c3c3bc864",
+      "adding-an-external-connection-console": "59cd7e8bcd52a3ff57c885ad3eb917bf7000003eec20b784a6eb2ce62df355e2",
+      "adding-an-external-connection": "b85ecfc8096ec5f56cd312b459337d60f1c3c60b66bef387ce554e854b867b3f",
+      "supported-public-repositories": "7f76bbcaf7486e9b88d99b2ba0e43739423aee8754965a15cc4b00e9a93c61e8",
+      "removing-an-external-connection": "663870a9041ec4f1e004daa4c46cc79054060dc26d4321f65b0286a93608ea31"
+    }
+  },
+  "codeartifact-npm-auth": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/npm-auth.md",
+    "fetchedAt": "2026-12-27T08:12:07.300Z",
+    "etag": "\"84PpS1M8CAMvus+ZURsK2oNrTsU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:52 GMT",
+    "sections": {
+      "configure-and-use-npm-with-codeartifact": "7f77c8d9ae9d1bb99a03768df068be0e9c5608def0440d824d1f031c787f61bc",
+      "configure-npm-login-command": "ea909dff4666d16c90e626beba2e3422f2cca7698dcf59a750ac5def099fac38",
+      "configuring-npm-without-using-the-login-command": "34ae8f971a6c78352df1f7432ff69bf484ec849cd6c8ba92344ddf7a4d711a84",
+      "running-npm-commands": "7ea39aabd6f0ff9ee2e2658521a3029262ae50435a276474651258db8eaf6453",
+      "verifying-npm-authentication-and-authorization": "89e25c3b3520e1088943747aaa1f3cea365b003d4eef2d6462d9a9c526d16561",
+      "revert-default-npm-registry": "bbf75c698329579fca6cfc774e0839c34a31e05936bfc2995754dd13971b346b",
+      "troubleshooting-slow-npm-install": "afd5f822d3a71850f20ed40668bc94cc7c79fc9fd26e95e4829551162bd5cb88"
+    }
+  },
+  "codeartifact-package-origin-controls": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.md",
+    "fetchedAt": "2026-12-27T08:12:11.303Z",
+    "etag": "\"COwbdu3PJXOZO+1aEIbiiTPhPO0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:53 GMT",
+    "sections": {
+      "editing-package-origin-controls": "1c4dd9c82c292561ca2c85fbdbdff84ecee2bb1a8bd99d728ec9bd463cc5a8d2",
+      "package-origin-control-scenarios": "7294603f8c20e61daf1dcdbc7fac4a3fa9a6ba4ba3fb0226229cc690c560a481",
+      "package-origin-control-settings": "87e81a4b90189d9e86d1dcc0c34bf240dbcea80500db0517d08cf7c79b06255b",
+      "default-package-origin-control-settings": "a45632218d2fa0c084d9415b9aadf0e7be070dd041fb4d721ebf8708cf3ae051",
+      "package-origin-controls-interaction-package-groups": "79b4e8c8e478c222c3a6274881af0ca80bd6f4f2ac10f5f24bd358e801a4684b",
+      "edit-package-origin-controls": "68e0a86b452d08992a9a8ba402683c03bbfd75b42b72a8ec10f1beca80da51e4",
+      "package-publishing-upstreams": "c25362e387af1bb44cc86365d4859c7bb57b154d5882eb0f459e4857fe54172b"
+    }
+  },
+  "codeartifact-python-configure-pip": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/python-configure-pip.md",
+    "fetchedAt": "2026-12-27T08:12:08.294Z",
+    "etag": "\"RtS7nkQXyHCs+5UYo9ncOTIZNR0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:31 GMT",
+    "sections": {
+      "configure-and-use-pip-with-codeartifact": "2e08f90c99f4245187dc5d9e88254582de55d57704e4dad5592f003fcff6f2d1",
+      "python-configure-pip-login": "eb6ad52ddc180af44c6d0fced014522918b73c0ad9eb8e4703addbb8bc730788",
+      "python-configure-without-pip": "dbce16d8499cd8f07f7cf138f5b5c6cf2be026b9727a8ec129da0c6c00511649",
+      "python-run-pip": "023dda7abe94af73f86b167036663da4c44bc852b5354a9d1ebee6d2f886cbb5"
+    }
+  },
+  "codeartifact-repos-upstream": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.md",
+    "fetchedAt": "2026-12-27T08:12:04.288Z",
+    "etag": "\"OUgazwDy9zH3nxWnQp3P6ODtReg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:32 GMT",
+    "sections": {
+      "working-with-upstream-repositories-in-codeartifact": "3242e7ff129cd8a9144089b2bad0279d4f46e6fabf0e8bb8281bac3659128110",
+      "repos-external-connections": "c588fd4274ddb19cf1eb064b519966e0d04997fc4827d2c5730bc3a626045c0a"
+    }
+  },
+  "codeartifact-tokens-authentication": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.md",
+    "fetchedAt": "2026-12-27T08:12:06.294Z",
+    "etag": "\"vRnQwLQkUYQovUk6AAS6thzY9cs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:29 GMT",
+    "sections": {
+      "aws-codeartifact-authentication-and-tokens": "d079e281d5b8d871be0f6b9cfeb934ad27fc65cd3793318b31aba9f6dd564927",
+      "auth-token-login": "9eb949a142db0bca1a0933579e8d73cd1e6cc903f7468024eb231d9874b82437",
+      "get-auth-token-permissions": "b8bc935aead482a1195a229aa1df2fb18fac44e6898e09e660b3b4738725fa94",
+      "get-auth-token-api": "64503fd8a9d6607e71e09ad5d1b1cee4ea3357488753d178d3a5dabebd6fa343",
+      "env-var": "afe9f6038b564cc3afda421c326c82b23ca63dd1c527ce2a41feb4aa1510e446",
+      "revoke-access": "6123f78513d5a9d208fa2ff38027d894b4e2c9cc98a05ca4ef2f23e75f083d64"
+    }
+  },
+  "codeartifact-using-npm-packages-in-codebuild": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/using-npm-packages-in-codebuild.md",
+    "fetchedAt": "2026-12-27T08:12:10.297Z",
+    "etag": "\"Xbhailks8gw6vnEb9b/1tfCDrbs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:29 GMT",
+    "sections": {
+      "using-npm-packages-in-codebuild": "f841b7dc6f7ebfe3c30615caf8d1b9ea049521cf5320e897b47e86e1f4f50381",
+      "npm-packages-in-codebuild-iam": "28673563df1826ce2dc6053b9e998e4058a05a1f396147d6690384d057a5a635",
+      "json": "49877348ca7c6c60dab5343ab4e78a3df0b314c79cbe739c160c885d8fc0bf7a",
+      "npm-packages-in-codebuild-login": "a058ddcdd7dfd3d2fe44d92bc9515ca80ade2d23b1f2fe037ea16cd71fa3010e",
+      "npm-packages-in-codebuild-login-linux": "263f131b6562af3a6f1592cf8fa2743b7fc31add44e75635ce9533be8a1f8e39",
+      "npm-packages-in-codebuild-login-windows": "c15be0739a06737ec30556f9aa923a69a60a31a326031a2be530581dbfff4234"
+    }
+  },
+  "codeartifact-using-python-packages-in-codebuild": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/using-python-packages-in-codebuild.md",
+    "fetchedAt": "2026-12-27T08:12:09.479Z",
+    "etag": "\"haU6VJnvs3gSWiIAHtbsnOtXMVs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:27 GMT",
+    "sections": {
+      "using-python-packages-in-codebuild": "828a130580e1664353174175acea3bb7d4f22f8a51885533c38c4f54e7f06461",
+      "python-packages-in-codebuild-iam": "39f0ccd726cee9e527c3e258cac6b1b94ee1fa0f81047a34a9de5e1eb42414ca",
+      "json": "49877348ca7c6c60dab5343ab4e78a3df0b314c79cbe739c160c885d8fc0bf7a",
+      "python-packages-in-codebuild-login": "f5f36cc336bbbfbff6b982c46968c6f7ffc026d75bf908ee34bc0a26cda5f721",
+      "python-packages-in-codebuild-login-linux": "ba6db8ff7da6049eee9c3a6b40e914e60adbbef764cf64b69803cfa74eb284d2",
+      "python-packages-in-codebuild-login-windows": "31ad8945d8b1224ebde39265b499d2cd8b774f85fd05dc9cb0f40b152a50e643"
+    }
+  },
+  "codeartifact-welcome": {
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.md",
+    "fetchedAt": "2026-12-27T08:12:02.421Z",
+    "etag": "\"+/qmwuJ+qAhUQlXsDFAoyT/NBzU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:53 GMT",
+    "sections": {
+      "what-is-aws-codeartifact": "82c2cefc16ec687775d3f7eca6496ef3b89f02829dd87f30370e3ca0a8b0a26e",
+      "codeartifact-how-does-it-work": "f5804c939ea230ce2c98b6823d81265f8348b67e0f93f249efcbf17c79aa4b6a",
+      "how-do-i-get-started": "6ae4ce6a4799edc95e35c7c3f0e1b925c1f553ac51818c536c053075e13d038b"
+    }
+  },
+  "lambda-adding-layers": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/adding-layers.md",
+    "fetchedAt": "2026-12-27T08:11:54.275Z",
+    "etag": "\"bW0CC7WB4qzWIxbGPyIvB6TbUww=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "adding-layers-to-event-functions": "97c254272bbdeb799cde158b0ad53b59f86a9e8a5279386dd5e55d14413e97e4",
+      "adding-layers-add": "c2359a9a5866406df15749c887b95e351328b80e21d758f9373778b10928ebff",
+      "finding-layer-information": "09209e3efe1f76d5d14323cfd07b2eb813dd7a006549476215b00f519469e3eb"
+    }
+  },
+  "lambda-configuration-function-zip": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.md",
+    "fetchedAt": "2026-12-27T08:11:43.287Z",
+    "etag": "\"JNW0OGhGOyVOaCg5E7IGVdH7GuI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "deploying-lambda-event-functions-as-zip-file-archives": "108c04bcf7d1dbc1af4d808b010ea799e610aa905a0250042c8f4fe0d1a6576b",
+      "configuration-function-create": "db532ca271344a8ac55b1d599ada06a6e80305d2c08d8b343d07e0f2b74e39bf",
+      "node-js": "2b6dca43a89ab36f3d3f9a2bdb2defef5b8e8a743636cc771a9ca87475c333b2",
+      "python": "2bdf18ac7e0905cd22e8b5c03fddca5e0bb5c529d0f51f12826b2f4fb2fbc432",
+      "ruby": "53de28d1471032264a5a9a1cfc1662e89c3e6529897fd477d998dad233d666eb",
+      "java": "edbf0cbe3310ea9d85d52089d2b3dca17ee08ddc7435fcc1b0c5b3caf1c308da",
+      "go": "3cbfc3201222ea7d877018e4f5f71d3f6616d2dab27bcd58574a268bbaa33bae",
+      "c": "f47d7348ca2e429bea5b5b6492895231ecc2684209cd7bed0716e87002bcfc32",
+      "powershell": "f601b2715030bd7f1b602a69e952f7a5be6140fb09a62daa46cd2d91de7864ae",
+      "configuration-functions-console-update": "bf2c7680649ce015a2f583e9313c89561fabd33378b1e7e214798ce61b2d3ce4",
+      "configuration-function-update": "1e338e64e4cba553a6a80b4e3de40746ffedfc2925ad30280fb2f79c45c998b9",
+      "configuration-function-runtime": "149cb0b3c8beab28830470f50206dff1cf3cf8aeb9179889c181ffca83abf953",
+      "configuration-function-arch": "2625ecb768b0d286e29ad3d45117cf6f15e650431293aeb5ac3bd686ff56f588",
+      "configuration-function-api": "14a6ef79cec6856b0756ae7575b85760e57cf6f66e70a4e348b47e86b0d393b3",
+      "configuration-function-download": "86d4b09dedb5311c99cf6d70e626dcc0dfad11f687098ee3a63b959888e13045",
+      "configuration-function-cloudformation": "027039994310c98fea360aa8307fc63dfa76c6417623ec3b21ed1522a23037d0"
+    }
+  },
+  "lambda-creating-deleting-layers": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/creating-deleting-layers.md",
+    "fetchedAt": "2026-12-27T08:11:53.282Z",
+    "etag": "\"rbI+sqUuOWSKx2sei+vGBvWa3KA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "publishing-and-deleting-layer-versions-in-lambda": "17469f38d55cd8b530bb0ba21c47f8148c732275f2ecbb0004b9b7287d4fdbb2",
+      "layers-create": "6bb5e5a4cbb3b3ba07baf09143912c48a525134bc7fd13b57ea62ddb64342b65",
+      "layers-delete": "9eb1df878c875b3cd51c2295938c17e7e23bc4d77d789c86ebbb6e882e85d410",
+      "layers-delete-storage": "280b37e028b43caf837f068bd4bc32bf2740e3dddc32c9f20148ddb8b47e4920"
+    }
+  },
+  "lambda-images-create": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.md",
+    "fetchedAt": "2026-12-27T08:11:44.209Z",
+    "etag": "\"BSOkRaNu4YdNaWdnTTd1vI63qXw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "create-a-lambda-event-function-using-a-container-image": "50326585b97a62b9c849d665689891a37ea70a4540babc308f69d4c533b417c4",
+      "images-reqs": "d09434650cdd042f6b73d515f9a4133f65d5063a3db4aed667c5cf9b2be3cfb2",
+      "runtimes-images-lp": "555824b51036adf5e07112d4d0a33978d0d633923046ee1a507f00f56a278153",
+      "runtimes-images-provided": "efd5a02cee2cce2e53c44a305b945c42282bac3a2d977a94254ea6f58183e97d",
+      "images-types": "75d18145060ec8a2a30792997c5c4ba8caa517183aae7f7c0bc0e1d3a36d29cf",
+      "images-ric": "011363e2142d8a76c07bac9750fd8cc59322e0993c20b53ee7c59065e2b69d1f",
+      "gettingstarted-images-permissions": "f436e3eb43f593437fb11c301d2c9a91d5bb970a33bdf7bd182d4f0998464cd4",
+      "json": "c252fb49396e05a4f999ae4246a543d67fd66f648e8bd897e2ce103a6c849058",
+      "configuration-images-permissions": "ded6c2feab884b0c5f350ae035ef80b295137c77d66c30be3b9d2ef578999855",
+      "configuration-images-xaccount-permissions": "3f6c6fd296b851a75ecd994a9a74b8a0c93ac20b158d037c5b88fd8771c10fc5",
+      "json-2": "4338ffd31685b14ed51c35da4390cea5bf68e73afce89e1c2ff6f22b9f077d28",
+      "images-lifecycle": "3c53755a24c2cd8f9046ec3f90e5539acea6852f2a260d8633820c7a59a12fcd"
+    }
+  },
+  "lambda-java-package": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/java-package.md",
+    "fetchedAt": "2026-12-27T08:11:47.271Z",
+    "etag": "\"NcCVHl9w82VA/lLIgy0GHH7twII=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:23 GMT",
+    "sections": {
+      "deploy-java-lambda-event-functions-with-zip-or-jar-file-archives": "c0b74f352c8669ecb415dbfe18cf426682fbee8f37feff2ec25b60850555f289",
+      "java-package-prereqs": "2f0d4f67da999d523dcb941e82489ecc40627488594f5c4f7d01fb8df3dedeb2",
+      "java-package-libraries": "c5bc9f50aa5deb551dd6a181656955d3d3fab41b1acf933fd649cf27745ace49",
+      "gradle": "5a22a7a8c5cf1cbcfbfd35ad157d94255325ea3872049d0f9401a2ba08d1e55c",
+      "maven": "b281faed9c26aad689b653234342a324373ec42661ea2b0d3243ce556941cf59",
+      "java-package-gradle": "c297dce8d423bae5b4c73d3587e75329351fa7b0710f551959b01048afc2e40b",
+      "java-package-layers": "be7b4e0a1c9938b13587f19e5c4ef58175f74f07abdd4ad75d808bd77f34fa63",
+      "java-package-maven": "cdda34615a29aeb013b54781b25c3d8ba523fa0b49e027a17eb4695813be87ae",
+      "java-package-console": "bf479adbab499f0dcded20f9301d0bf9111f84a6d5c49e70ce3949d4c44fe229",
+      "java-package-cli": "487a14336bf177f2eaffee06221d375488d5df9ebe5cc399f660dfbac593b500",
+      "java-package-cloudformation": "60e7d02d6243b7be0d7d54cee0f338eb3b3fb67b10654f1d83f0c91ccd5e077c"
+    }
+  },
+  "lambda-layers-permissions": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/layers-permissions.md",
+    "fetchedAt": "2026-12-27T08:11:55.279Z",
+    "etag": "\"Wxw2D/eRxk4L3FvstEJ2KWuVPTw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:26 GMT",
+    "sections": {
+      "controlling-access-to-lambda-layers": "ff897ddd0340314b7caddb68d6fbd0deeda4a5e77a71f177e1eaeda246acacb4",
+      "layers-permissions-how": "070b85905cf2d24078d18886a98c87177fd62bdd61cb39becd0f39882bb3214e",
+      "layers-permissions-publisher": "dcfef29e87907182c8d064d87d96979eb4a2b1885cfc0b9415a0ab3ae0ee4ea3",
+      "layers-permissions-sharing": "b66b52a22c44d6d8f55f6f1356be8d3317466fffb23a6430fced655df140d47f",
+      "layers-permissions-share-account": "90178310c1947acf2629b10c6158e4f09d7f3466e8b9c0ced979446f37121b88",
+      "layers-permissions-share-org": "36bc40a7bb04a8a50aa8d9621b7fab47b082247d47d4705615a047b424400b55",
+      "layers-permissions-share-public": "29988ffe3196d9126d2af3c1d6d455464d7fd858a99033f44683c841c9c22d93",
+      "layers-permissions-revoke": "1e16a5b879932dbfa41020befa3bdd1a374e4b8d0e1ad18806a1af22320f157c",
+      "layers-permissions-consumer": "109ea227ba9d0901b7f28fc564582983ab175f58fa4ea0efae3e9004e9fe7c3d",
+      "layers-permissions-tags": "60d1050a8dc34dc54a59ebd79a69784ac1d1928dba7ef1fdbf2274cf5e5c5406",
+      "layers-permissions-tags-publisher": "d31f6daf6240d2bdf4d56cc057d4b86f4e7c5f95c4e8c459680abd3122ef919f",
+      "layers-permissions-tags-consumer": "76e9f942a59e775c2dcf59214aada545ba43c47d587404d33f89f82d62957d7d",
+      "layers-permissions-restrict": "2b6c47ab2fed1112b56d83879e724eee52a4ae18d375a89a9848f5323e32a5f6",
+      "layers-permissions-restrict-use": "3dffbe4191b92b82c227fa0b9bf39bf415a1d7a05f6dfb2d21bd37e56f07232e",
+      "layers-permissions-deny-share": "40e7b52a39ca15a6a61d6e6e9f1f80ec5b8f19a6ad8d4d9ecc8db80f6c7068c0",
+      "layers-permissions-require-tags": "8fd8da69214ee855256c43c1685b036f4dbe5a81cc1894ec10817049dc8091d4",
+      "layers-permissions-reference": "3e8bf29b1de8a80e4bca47e265a9803a4b2da7d6d2f9f5fd42034e8cc7e161d3",
+      "layers-permissions-actions": "ce9038d21741956f0dc78628ac55daf5d721b3b8f2d68b27d18d1e05806b9a51",
+      "layers-permissions-arns": "5fec67af87ef205a416cc942286e7906157b203e57a3b7fd8ad30880a1320d17"
+    }
+  },
+  "lambda-layers-sam": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/layers-sam.md",
+    "fetchedAt": "2026-12-27T08:11:56.272Z",
+    "etag": "\"2o7R58IfemEvYw4gUtbpqRDI5XU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "using-aws-sam-with-layers": "3fa3aaedf1a293a508034c54b0f4852297f1abce37281c63fb57ed9e6486f849"
+    }
+  },
+  "lambda-nodejs-image": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.md",
+    "fetchedAt": "2026-12-27T08:11:48.279Z",
+    "etag": "\"KVfplJllgOzeu0Y8q8N7B7aMM+E=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:22 GMT",
+    "sections": {
+      "deploy-node-js-lambda-event-functions-with-container-images": "a5ec3bf8b25af0bf8f47d3cb41c24101f3b518267912f60543f2e988518c2845",
+      "nodejs-image-base": "73125d60f6e41b676f271fc5037ac6f6352f70852b1513023571cd5e39af5f93",
+      "nodejs-image-instructions": "18147ce3c93bc03c612c6fa0a592f0b31b2bf7614715628e96e558508bfc45c3",
+      "nodejs-image-prerequisites": "d3c52427a61a80f97ba386a6a697616e8fa2be51b551d932efd08968da903ae0",
+      "nodejs-image-create": "4b7eaabfd83eccecfa61e7237425b00b5df1cc5ea64f823336fca329e5c715e5",
+      "nodejs-image-test": "430cd9586134bc52f6cf9eb30ca5e919a35839cec602de422df73fed86d4208b",
+      "linux-macos": "dfaf7ae46cac38c12fdac80301ae8223f9257acbc847fad7cc61c8ad67c74c53",
+      "powershell": "3855b84f02228c58049665e3c40cbec9f80c67a9b5467543a488acb44047a2f3",
+      "nodejs-image-deploy": "2e892ada5b07a89bfccdf77c6ffbe366555d08b9ad958fe06c732f5fd4e57bdb",
+      "nodejs-image-clients": "5e095f7fd0bc7e42d7c77032a8b138159c51e313537f07bac8e8e928f0bec8d2",
+      "nodejs-alt-prerequisites": "d3c52427a61a80f97ba386a6a697616e8fa2be51b551d932efd08968da903ae0",
+      "nodejs-alt-create": "6f2c6556a8101881fa0033d5f85af8d89b4299a8ca35ef299aa3a95442ea7b3e",
+      "nodejs-alt-test": "8e8c7ac0c8ca2f435ecdba9063404fcb43f99022b1d88fad0481db25d4653fac",
+      "linux-macos-2": "935b15d2d11ec810cd6f7d272fe7cf88ccbaee68a0c7c64791f401e788568767",
+      "powershell-2": "6b47aff374752cbea924cc9d2c8b22519a8acbd96b5ee5b93cf3a4a74c92fdb4",
+      "linux-macos-3": "fc0b9be1e45786d4da17409b243a798c9544782c4737650c66af71098431562e",
+      "powershell-3": "3911310e370a9e11c66f80dac200bebcfe16652cd03744ba960fe432bdf6a08a",
+      "linux-macos-4": "dfaf7ae46cac38c12fdac80301ae8223f9257acbc847fad7cc61c8ad67c74c53",
+      "powershell-4": "3855b84f02228c58049665e3c40cbec9f80c67a9b5467543a488acb44047a2f3",
+      "nodejs-alt-deploy": "2e892ada5b07a89bfccdf77c6ffbe366555d08b9ad958fe06c732f5fd4e57bdb"
+    }
+  },
+  "lambda-nodejs-layers": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-layers.md",
+    "fetchedAt": "2026-12-27T08:11:50.267Z",
+    "etag": "\"ni1zLULCIOjIQ7z+9LUbUU6lec4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "working-with-layers-for-node-js-lambda-event-functions": "5bc911c78b8de8d93ff04883fa460e8317a0e38a8cbe97186a4211de6698dab2",
+      "nodejs-layers-package": "acd504410c3d83bd280a9336fb8dfe7c3dbc2824395a30595795f620e49e6a72",
+      "nodejs-layers-third-party-dependencies": "8b1f78ef80fcf50b7fa2d2479f6f093f337ae2277f5af0e237d70d5555c0c0d8",
+      "linux-macos": "03ecd77a92513df7d72789c26da7204f299674450ca1ab2ca491027afad32ae2",
+      "powershell": "9eb3dd5bd7d3184dac2e0b1033740aebcafb7e5c61c14ed6b0f5f9e9c48bbb39",
+      "custom-nodejs-modules": "853693cd28cbf0435957b74e24801857bdfc8b108a940a299edab1f235a260ec",
+      "linux-macos-2": "03ecd77a92513df7d72789c26da7204f299674450ca1ab2ca491027afad32ae2",
+      "powershell-2": "37f36f2dd48a182508ecbdcaeddb64a112e3a3f383578a698bbc514461d81f8c",
+      "publishing-layer": "ab56c86d439861d3406beced8de6a8baa5e6ab7a3d15bfca224d89111bbebc27",
+      "aws-cli": "80cbd6b1aa7608bc60df0f68267e941180ee33d9b136d7c58113d39f92813283",
+      "console": "d472a64eb27ea0055de3341c3d222072449990d02f28f7a72b01015bd5878cad",
+      "nodejs-layer-adding": "04c5c63fa4ac6cd5fc3d8cc5d918a17661b2b18a22e03506f9eb5331603f2fd0",
+      "aws-cli-2": "59792d9a0b38ef73fad0853496b31fd42b112764d4a3d657828f6060eb35afc1",
+      "console-2": "1ccaa0f9bac099419db1b9936a9c41ec70a166bfb2461fa76441b2fc39c17be1",
+      "nodejs-layer-sample-app": "d1d54e146c53c249d08b16f5dede9f3b27698c95a6043ff4117c2e3703d39bd7"
+    }
+  },
+  "lambda-nodejs-package": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.md",
+    "fetchedAt": "2026-12-27T08:11:45.269Z",
+    "etag": "\"Q5odh3aDyHMlRypevEIhAZEOoA4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "deploy-node-js-lambda-event-functions-with-zip-file-archives": "ed6ebb2ec4720ea44694a2f8f85432e69ffa3e6dfd40d9146538e29d9e3ed0b3",
+      "nodejs-package-dependencies": "0439ca35534a0378c323819b9b0c0702d6d54c18d487aefff217c368f01aabc9",
+      "nodejs-package-create-no-dependencies": "964059e13802aed2b9b7853b50b09ebca59d085c232fe137c8aafe4cf779aeb8",
+      "nodejs-package-create-dependencies": "6c1a1557d719f2720e6920d1c6ef2a3cf47f2b944dcbcf3806a58507f1a85f69",
+      "nodejs-package-dependencies-layers": "1c9c9a5d04fa373ec4d3a3cd97a60c9b97c515df1c9934446cc3a765b1579d12",
+      "nodejs-package-searchpath": "97b3a869647bd9825c05d3d598cb5db55c77120c796bc41d6fa861bd251ebd92",
+      "nodejs-package-create-update": "a36179373e3792223589e28ee5a39ce7cd2aed88f00602b585b102772725bfc0",
+      "nodejs-package-create-console": "da19cbf05f6738f49187d4e926a1c92063f042a90f6b156a3f3fe9848e3e3484",
+      "nodejs-package-console-edit": "fc6a814d10ebbc7dbdb81fe0b9db8ef627364143fb6064eb08c28e5f2a611541",
+      "nodejs-package-create-cli": "eaaf432d0b65b4ce7d7d56bcf4808829a4aa0ef12675b3e1385c4747b633baec",
+      "nodejs-package-create-api": "dc7cdb5e9cb99c0533f60ef7b017f4595ad3f5105023ab609b7e634c66254212",
+      "nodejs-package-create-sam": "a9f382e8f5f625cd36daef1c25dec47dae4d8d69c77acd1d0c048e047116dcea",
+      "nodejs-package-create-cfn": "028ecacc9f4433ba782995ffb3c241c91f1e7afcdeab25cfedac7362203fb193"
+    }
+  },
+  "lambda-packaging-layers": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.md",
+    "fetchedAt": "2026-12-27T08:11:52.277Z",
+    "etag": "\"Xd4Zmf9MNXWdLOQ0sPxgZ5L4nm8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "packaging-your-layer-content": "4d080a104da7e6624b9f1d16bb02bf83a0a664ecdbbb1956fac0b5d2a2e50fb1",
+      "packaging-layers-paths": "bd2ae55b4c03afa5696cf2a8ee0e899a820811036deed1f76d32b628bcc06519",
+      "node-js": "754d2993e8178a489d8dd6ac574e9620ec85244e225da085b65d87763ce5dc19",
+      "python": "403afd15488fc8aaa91d502c8baa44727d3151889f54fdd323e671086e899846",
+      "ruby": "2cdbc2f51ec575ca16a350d8bbc2592efeec4089e56cbb3d566748c0aa805a7d",
+      "java": "631c82507fdf50646582abcd81f7a0322ddff591896cf18e79f2e830e12148cc",
+      "all": "3a51abcb5fb378e8f103b3fe48a0f1e39ea76bdc223b691da76cdee0f9ce55ff"
+    }
+  },
+  "lambda-python-image": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-image.md",
+    "fetchedAt": "2026-12-27T08:11:49.285Z",
+    "etag": "\"2Wd3xnY8clCd3i4AsQCARB3rKbA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "deploy-python-lambda-event-functions-with-container-images": "c3a199a623f84e56abd385f6672b79db6b7559bcb84109eaab2b9db489697e1c",
+      "python-image-base": "7cbe47302510a959f305869df48e75d1daf683a53d1aa974dc36cced2498a77c",
+      "python-image-searchpath": "216a5c96e42dbd0e73821b0119e294c1f3dbb15afd2778d22b212e8b4c13e0c5",
+      "python-image-instructions": "ed23d8ec3a152e86816f18d4217132b215474e6deb545c583b5fcdb847a357f9",
+      "python-image-prerequisites": "1fe00eb06b1df0581d9e13b11b762997bc37498c6d69f140e8276d6031675444",
+      "python-image-create": "d0536ac253464dbefcb75c7d311f0e84d9b0e99c73b5b4b78c16aa4110ebe063",
+      "python-image-test": "430cd9586134bc52f6cf9eb30ca5e919a35839cec602de422df73fed86d4208b",
+      "linux-macos": "dfaf7ae46cac38c12fdac80301ae8223f9257acbc847fad7cc61c8ad67c74c53",
+      "powershell": "3855b84f02228c58049665e3c40cbec9f80c67a9b5467543a488acb44047a2f3",
+      "python-image-deploy": "2e892ada5b07a89bfccdf77c6ffbe366555d08b9ad958fe06c732f5fd4e57bdb",
+      "python-image-clients": "016b04e7b04e893379ab5da8cc8cbca4848783f6f93f4098fadf259932203356",
+      "python-alt-prerequisites": "1fe00eb06b1df0581d9e13b11b762997bc37498c6d69f140e8276d6031675444",
+      "python-alt-create": "3de9347cf55063f4e00978afb3608e697c3e323e0a2d296c79bd5c95441bd507",
+      "python-alt-test": "8e8c7ac0c8ca2f435ecdba9063404fcb43f99022b1d88fad0481db25d4653fac",
+      "linux-macos-2": "935b15d2d11ec810cd6f7d272fe7cf88ccbaee68a0c7c64791f401e788568767",
+      "powershell-2": "914b8c3af21500b6262bfedfe1731768e50db6ae49dcb273bd1ed652633e0702",
+      "linux-macos-3": "ed3348958354f55cb357229dd809484a0fa09e70f972b441b779641a9ca9cc22",
+      "powershell-3": "1d7e94c3c49e8057a17ebcdc4cae3a9362b9b5081204a5a8ec1146fb7a7d335f",
+      "linux-macos-4": "dfaf7ae46cac38c12fdac80301ae8223f9257acbc847fad7cc61c8ad67c74c53",
+      "powershell-4": "3855b84f02228c58049665e3c40cbec9f80c67a9b5467543a488acb44047a2f3",
+      "python-alt-deploy": "089f58a22848bfb0d5120d485c32b99fcaf651c62b32408fc551daa95566dd7e"
+    }
+  },
+  "lambda-python-layers": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-layers.md",
+    "fetchedAt": "2026-12-27T08:11:51.274Z",
+    "etag": "\"319wThkCh1tgnTly8aet67QrFdU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "working-with-layers-for-python-lambda-event-functions": "7d373bf8f35d31564d61fd71be4c2d033625035dc3be76272eeeb66406fa6d3a",
+      "python-layers-package": "524358237ed328c6c585d4b00ec71718a6331491b229cea8eabe9f2820b70ed6",
+      "python-layers-third-party-dependencies": "acf571c1029bc267078f1d6a31062cf4452ea0d50f6eea0b6424c5188bd88ac0",
+      "pip-install": "8e01a918c57572fc35ea31e1a84403314e50e4c061c8c39c51840194fd551733",
+      "requirements-txt": "39e2d0cea6fd497439e36b3509b8ac5fe8e7186f7e273291b6e6b2b23a4d5b6b",
+      "linux-macos": "2f570a3362a52eb6c972d5174b6d75d07c7a5d201a06ec2f8757c33694bd8822",
+      "powershell": "09ba2d579f8df2c67384acda92e0dfc6f964cb732baa2ffc20f5c1129cf42d2a",
+      "custom-python-modules": "b6387345caf60c0c0b5fa427ea1ec115df3c8467a18164c57bf24e702b467538",
+      "linux-macos-2": "2f570a3362a52eb6c972d5174b6d75d07c7a5d201a06ec2f8757c33694bd8822",
+      "powershell-2": "c8bc038f262b57d91292ef24eed0b0886c6a5bbe0f47681d6d1a97239351825f",
+      "publishing-layer": "ab56c86d439861d3406beced8de6a8baa5e6ab7a3d15bfca224d89111bbebc27",
+      "aws-cli": "3e9e7c532b2ec155911003d0f91e11eca8c8e0b2efd9f991867493f174058373",
+      "console": "b36947acd57825ab080f0e656edddd29c6b2f3ae2ed4db203b9be2035eceb969",
+      "python-layer-adding": "04c5c63fa4ac6cd5fc3d8cc5d918a17661b2b18a22e03506f9eb5331603f2fd0",
+      "aws-cli-2": "59792d9a0b38ef73fad0853496b31fd42b112764d4a3d657828f6060eb35afc1",
+      "console-2": "1ccaa0f9bac099419db1b9936a9c41ec70a166bfb2461fa76441b2fc39c17be1",
+      "python-layer-sample-app": "c1dc289357cba25cec88d817e99da15e75324c1cdd9eb9e92703628c536987cc"
+    }
+  },
+  "lambda-python-package": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-package.md",
+    "fetchedAt": "2026-12-27T08:11:46.280Z",
+    "etag": "\"39R/1oH+bOqJ7jseguDpsU7sg04=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "working-with-zip-file-archives-for-python-lambda-event-functions": "72ba29c676da6709c1d9906a1b6f4bf6764c85d40278002e0a0f8b95188a98a1",
+      "python-package-dependencies": "d154218b8149f68a5d72fe5e4d21f8039f767713555e3cfe07996b18eea0156b",
+      "python-package-create-no-dependencies": "c6eab743c0c0dd99b4e7666b28387d68b27532140c017cd42fcf4fd2ee047e01",
+      "python-package-create-dependencies": "024466935a4dfcf83a56ea0456f82b82dfbe38868c5b5530d811e9d6542cd608",
+      "python-package-searchpath": "13cec496b8bf4c63943c8384f4542584c567504a8954229a2a6c077b2717fd5a",
+      "python-package-pycache": "376dbac57409ea8afc30abf8ac9c4c22538baf78c35bb7fdb7ef6379a01bffd6",
+      "python-package-native-libraries": "814844b5e02c7b04bec413a4dc68c8e6a02ed1f2e794141da5db6a0ccee215e6",
+      "python-package-wheels": "93d9396deef4961733fbecfa2886aaac8094f0d5a2250abd3f0a9c3b11afb622",
+      "python-package-source-dist": "babbd3c6b8304db682e4677baa5f778c70fa495c9ad1641922e6214f4ce26115",
+      "python-package-create-update": "802fcc3691c89c8ed6a7faa6a1f1f901d91732519286e8874ad66899b6d48e19",
+      "python-package-create-console": "da19cbf05f6738f49187d4e926a1c92063f042a90f6b156a3f3fe9848e3e3484",
+      "python-package-console-edit": "fc6a814d10ebbc7dbdb81fe0b9db8ef627364143fb6064eb08c28e5f2a611541",
+      "python-package-create-cli": "7324d5a1fc918071f489751326b5c790540d81deac3a9873559dfb17e46b9796",
+      "python-package-create-api": "dc7cdb5e9cb99c0533f60ef7b017f4595ad3f5105023ab609b7e634c66254212",
+      "python-package-create-sam": "a9f382e8f5f625cd36daef1c25dec47dae4d8d69c77acd1d0c048e047116dcea",
+      "python-package-create-cfn": "93f891f091bf33ab1406e716fe19a800c0fe60a44a2569ade8e11bf2ff147ae5"
+    }
+  },
+  "serverless-application-model-building-layers": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/building-layers.md",
+    "fetchedAt": "2026-12-27T08:11:59.301Z",
+    "etag": "\"4p5N7Nk2LxH0GEYWX3Mm/u4eexs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:58 GMT",
+    "sections": {
+      "building-lambda-layers-in-aws-sam": "f6536db4510393a1d613cc21b0967d116e4a37c5416aa488480c860ebe1a51c7",
+      "w2aac18c23c19c38b7": "3d3699219c376bfe91f77d87a0213902a297a5f93832d41d46661a39b35d9bf5",
+      "building-applications-examples": "0d19ab46319785768005536313f02bd3b9b779aaed82eeac5bf7a7f796ad3ef1",
+      "building-applications-examples-python": "da8e1e16b350c96eea3409532d21de73d7c9d1bfc7f90e46c6a642bdaf42ff12",
+      "building-applications-examples-makefile": "072cdce4e9eb814cbfe7256614ea7650590bbffa282cae63520a20d56e1d0f8c",
+      "building-applications-examples-commands": "f70c71d0afcbfe1f1adb09d1aa207c6826975d1cc4707b7d8b4430373c377668"
+    }
+  },
+  "serverless-application-model-deploy-upload-local-files": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploy-upload-local-files.md",
+    "fetchedAt": "2026-12-27T08:12:01.299Z",
+    "etag": "\"+XdiHSVQ33dj8vR3NN8OLOtKRRs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "how-aws-sam-uploads-local-files-at-deployment": "c5512d53d5805f7fda16c8cfd56b40e1be20366308c24f9588b0d1cadff9a8a3",
+      "deploy-upload-local-files-demo": "bb42422488c46e44c2eeaa3a8b23b37a2e291f56a5525800926f8ee1cbe94e7c",
+      "deploy-upload-local-files-use": "4731a2d87c55198f97479791b5a9b3a9844a5b728c18284e46906bab9674ce6e",
+      "deploy-upload-local-files-use-types": "828cc28303323d3aeb89331c015ca887bffc8981fc78220d7716f00338858235",
+      "deploy-upload-local-files-use-resources": "bf50fa6cadd3112b291d00f73296a4a31c6b61c16c790f2ef7d7fd83c63aacf3",
+      "deploy-upload-local-files-use-macros": "5cf3058f6365863b9ccd706b325a7e10e8a4704d47fc5df3fd94c6598e8322f2",
+      "deploy-upload-local-files-learn": "682fc81b63b21671e7abde12a6fe77b341f65e66faf5f8affb58f313331171d2"
+    }
+  },
+  "serverless-application-model-serverless-sam-cli-layers": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-layers.md",
+    "fetchedAt": "2026-12-27T08:12:00.287Z",
+    "etag": "\"4FZrusiYwW/ne+OO6dykykGlszA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:02 GMT",
+    "sections": {
+      "increase-efficiency-using-lambda-layers-with-aws-sam": "12d5a777f2336780351e741acb2b6942c29eb467434df138b82ab39557ee4918",
+      "including-layers": "3a77c90671fd46f8e134ed76cb087baf7e3844da970be49873d03cb989868b63",
+      "local-testing-with-layers": "5878b35f7452ee47575d59545a36776543e9f744898de4c8f49a029e548acc8b"
+    }
+  },
+  "serverless-application-model-serverless-sam-cli-using-build": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-build.md",
+    "fetchedAt": "2026-12-27T08:11:58.287Z",
+    "etag": "\"DyfOGrB52XwzpMRki7jDAyj1Iw0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "default-build-with-aws-sam": "c62f1ca42a497146bb9eb65fd75d3c58552177369f9735e8c82698c8a7164791",
+      "build-zip-archive": "37ce90b8e3c5e289d21a0c7b9f86fa354eb278f302c6ff74693807b4de35d966",
+      "build-container-image": "8f59e709fb6b9ae9daad708030456808f2d35116a525e634e71a74ad827aed23",
+      "serverless-sam-cli-using-container-environment-file": "adcf6bfb8cb129467b79a20ff5d4c970b4b8f42f15e7a7d50b117cb59dbbbab4",
+      "serverless-sam-cli-using-container-environment-file-format": "5508afbcb584b83cbb7c1676d45804f573cdc8f4aa3e808225678f0b9ee11466",
+      "serverless-sam-cli-using-container-environment-file-precedence": "14c585500aa44af7d662247fe3012c9e6f37be4387fdc64b17a206a832fbb06f",
+      "serverless-sam-cli-using-build-in-source": "2fa4634728aca662dd17adddb29e7d50ee5c8326a0e40c8d31f8a6863e64c345",
+      "building-applications-examples": "0d19ab46319785768005536313f02bd3b9b779aaed82eeac5bf7a7f796ad3ef1",
+      "examples-zip-archives": "ff406ca47bc2b6c42c69b99eb0ba75682acdcdc6ed17f00ff042be068b3eac7f",
+      "examples-container-image-1": "21a861f6e59e4f99cf9dc82a24c62d55ae7b893943412845f0e05d8a30f16779",
+      "examples-npm-ci": "ed9c364dc97975753cc2ff778336f05a078d33048545b34f9423b382dac73f43",
+      "building-applications-python-parent-packages": "d2a2a202dad8a73d249d74d815678f026c4887828690aecb51e77489a265588e",
+      "building-applications-skip": "e16ada90ed67a88447bcf3272d187f0f97ed97dc40dfd4a7012e5e3d1047aafe",
+      "building-applications-skip-some": "f968299858b269e0828a5258d00ffa1b6dcc2de5f499e226da4ffe393799e224"
+    }
+  },
+  "serverless-application-model-using-sam-cli-build": {
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-build.md",
+    "fetchedAt": "2026-12-27T08:11:57.290Z",
+    "etag": "\"PIkj7aRAIfkZ2z9m8sSzGH1Z5DM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:26 GMT",
+    "sections": {
+      "introduction-to-building-with-aws-sam": "56d10fa6c055e937c3c79ea57958dc3f24c1023cb3ea85b05677d1c65bbcc438",
+      "using-sam-cli-build-apps": "8047d4086e916fb1af96fc5382c329e1315243b0aceb747b3f9d3f179740b6ec",
+      "using-sam-cli-build-test-deploy": "c327a0235bab5620697f21d14374434d0df34c9a0a0ca0037b3773c38cd42ca3",
+      "using-sam-cli-build-best": "44b9aa54680c6b0fa4254f907379c839126d61ce520e7c7dc6f0dfc3860b7bfb",
+      "using-sam-cli-build-options": "162a50eaf2292724aa190ab0649bd66ef5f1e2e766072a37ef1049a42d8947d6",
+      "using-sam-cli-build-options-resource": "e656109a86ee2fba11bacab91b22e792d15b55d4a5cf2fc8820a672b09c07f27",
+      "using-sam-cli-build-options-container": "07ca53c086302519b1e0ae6c30ba313697d50154641b31a3b3d803cdc7f64454",
+      "using-sam-cli-build-options-buildkit": "09fc0a4ebd4fdf34445f2119f1705f188bd63b358fb0e14b999aba638973ec97",
+      "using-sam-cli-build-options-env": "0dfe44181daf40ed9f531bba846f19da1e64d459e63af5e579e3d506d5500cf0",
+      "using-sam-cli-build-options-speed": "b0acebb0c5cfafd64abf47eb7da009a1c1e5ad0d585b70f3685dc0b9d259dc61",
+      "using-sam-cli-build-options-source": "8ca0e70b3ebb1ddda8062afeb8189534d6d69e1b1ee914d4a3657a963adb5075",
+      "using-sam-cli-build-troubleshooting": "0e266b52aedc508c139e18a6d8b6a45ed1f8bd84b51ae0be0343cbf3314fd706",
+      "using-sam-cli-build-examples": "0d19ab46319785768005536313f02bd3b9b779aaed82eeac5bf7a7f796ad3ef1",
+      "using-sam-cli-build-examples-tutorial1": "b671ef9a8fde592250c6b9bb1f16150e1f98b183f052c80b280e0cf1e4d60e6a",
+      "using-sam-cli-build-examples-image": "8f3514f0dc1103770df6e0ddad812010e728cdfb116f4923451cd295f05c6ffe",
+      "using-sam-cli-build-examples-compiled": "eda515092984efcf82b8cc3393c1ca478f0a63619acc7ea8b4e130bb61bdafb1",
+      "using-sam-cli-build-learn": "bc23a2cd809035fc3c9b8dad5e08f9c8f09be4d4ebb462773954d1fabce548b6"
+    }
   }
 }

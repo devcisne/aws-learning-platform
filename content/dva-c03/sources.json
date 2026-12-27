@@ -1323,5 +1323,155 @@
     "id": "bedrock-agents-userconfirmation",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.md",
     "title": "Get user confirmation before invoking action"
+  },
+  {
+    "id": "lambda-configuration-function-zip",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.md",
+    "title": ".zip file archives"
+  },
+  {
+    "id": "lambda-images-create",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.md",
+    "title": "Container images"
+  },
+  {
+    "id": "lambda-nodejs-package",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.md",
+    "title": "Deploy .zip file archives"
+  },
+  {
+    "id": "lambda-python-package",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-package.md",
+    "title": "Deploy .zip file archives"
+  },
+  {
+    "id": "lambda-java-package",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/java-package.md",
+    "title": "Deploy .zip file archives"
+  },
+  {
+    "id": "lambda-nodejs-image",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.md",
+    "title": "Deploy container images"
+  },
+  {
+    "id": "lambda-python-image",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-image.md",
+    "title": "Deploy container images"
+  },
+  {
+    "id": "lambda-nodejs-layers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-layers.md",
+    "title": "Layers"
+  },
+  {
+    "id": "lambda-python-layers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-layers.md",
+    "title": "Layers"
+  },
+  {
+    "id": "lambda-packaging-layers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.md",
+    "title": "Packaging layers"
+  },
+  {
+    "id": "lambda-creating-deleting-layers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/creating-deleting-layers.md",
+    "title": "Publishing and deleting layer versions"
+  },
+  {
+    "id": "lambda-adding-layers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/adding-layers.md",
+    "title": "Adding layers"
+  },
+  {
+    "id": "lambda-layers-permissions",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/layers-permissions.md",
+    "title": "Permissions and access control"
+  },
+  {
+    "id": "lambda-layers-sam",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/layers-sam.md",
+    "title": "Layers with AWS SAM"
+  },
+  {
+    "id": "serverless-application-model-using-sam-cli-build",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-build.md",
+    "title": "Intro to sam build"
+  },
+  {
+    "id": "serverless-application-model-serverless-sam-cli-using-build",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-using-build.md",
+    "title": "Default build"
+  },
+  {
+    "id": "serverless-application-model-building-layers",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/building-layers.md",
+    "title": "Lambda layers"
+  },
+  {
+    "id": "serverless-application-model-serverless-sam-cli-layers",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-layers.md",
+    "title": "Increase efficiency with layers"
+  },
+  {
+    "id": "serverless-application-model-deploy-upload-local-files",
+    "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploy-upload-local-files.md",
+    "title": "How AWS SAM uploads local files"
+  },
+  {
+    "id": "codeartifact-welcome",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.md",
+    "title": "What is AWS CodeArtifact?"
+  },
+  {
+    "id": "codeartifact-concepts",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/codeartifact-concepts.md",
+    "title": "Concepts"
+  },
+  {
+    "id": "codeartifact-repos-upstream",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/repos-upstream.md",
+    "title": "Working with upstream repositories"
+  },
+  {
+    "id": "codeartifact-external-connection",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/external-connection.md",
+    "title": "Connect a CodeArtifact repository to a public repository"
+  },
+  {
+    "id": "codeartifact-tokens-authentication",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.md",
+    "title": "Authentication and tokens"
+  },
+  {
+    "id": "codeartifact-npm-auth",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/npm-auth.md",
+    "title": "Configure and use npm"
+  },
+  {
+    "id": "codeartifact-python-configure-pip",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/python-configure-pip.md",
+    "title": "Configure and use pip with CodeArtifact"
+  },
+  {
+    "id": "codeartifact-using-python-packages-in-codebuild",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/using-python-packages-in-codebuild.md",
+    "title": "Using Python packages in CodeBuild"
+  },
+  {
+    "id": "codeartifact-using-npm-packages-in-codebuild",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/using-npm-packages-in-codebuild.md",
+    "title": "Using npm packages in CodeBuild"
+  },
+  {
+    "id": "codeartifact-package-origin-controls",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/package-origin-controls.md",
+    "title": "Editing package origin controls"
+  },
+  {
+    "id": "codeartifact-domain-overview",
+    "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/domain-overview.md",
+    "title": "Domain overview"
   }
 ]

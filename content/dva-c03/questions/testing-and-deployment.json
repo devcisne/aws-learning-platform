@@ -1,0 +1,272 @@
+[
+  {
+    "key": "lambda-packaging-native-dependency-build",
+    "topicSlug": "lambda-packaging",
+    "taskStatement": "3.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A developer uses AWS SAM on a macOS laptop to deploy a Python function as a .zip archive. A dependency with C extensions works locally, but the deployed function fails to import it. What should the developer do?",
+    "explanation": "Libraries with compiled C or C++ parts must be built for the operating system and architecture of the Lambda execution environment. `sam build --use-container` compiles the function in a container that behaves like a Lambda environment, so natively compiled dependencies are in the right format when deployed. `--use-buildkit` applies to container image builds and has no effect on .zip functions. Changing the function to `arm64` does not turn binaries built for macOS into Linux ones. Pinning controls which version is installed, not the platform it is built for.",
+    "tags": [
+      "lambda",
+      "packaging",
+      "sam",
+      "dependencies"
+    ],
+    "options": [
+      {
+        "id": "b",
+        "content": "Run `sam build` with the `--use-buildkit` option before deploying the function again",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Run `sam build` with the `--use-container` option before deploying the function again",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Set the function's architecture to `arm64` so that it matches the developer's laptop",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Pin the dependency's version in `requirements.txt` and then run `sam build` again",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "serverless-application-model-serverless-sam-cli-using-build",
+        "anchor": "build-zip-archive",
+        "sha256": "37ce90b8e3c5e289d21a0c7b9f86fa354eb278f302c6ff74693807b4de35d966"
+      },
+      {
+        "sourceId": "serverless-application-model-using-sam-cli-build",
+        "anchor": "using-sam-cli-build-options-buildkit",
+        "sha256": "09fc0a4ebd4fdf34445f2119f1705f188bd63b358fb0e14b999aba638973ec97"
+      },
+      {
+        "sourceId": "lambda-python-package",
+        "anchor": "python-package-native-libraries",
+        "sha256": "814844b5e02c7b04bec413a4dc68c8e6a02ed1f2e794141da5db6a0ccee215e6"
+      }
+    ]
+  },
+  {
+    "key": "lambda-packaging-cross-account-layer",
+    "topicSlug": "lambda-packaging",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A platform team in account A publishes a Lambda layer version. A deployment role in account B must add it to functions in account B, and the request is currently denied. Which steps are required? (Select TWO.)",
+    "explanation": "Adding a layer version requires `lambda:GetLayerVersion`, checked for the principal that creates or updates the function. Across accounts both sides must allow it: the resource-based policy of the layer version, and an identity-based policy of the caller in the consuming account. Tag-based policies control principals in your own account or organization and do not share layer versions with other accounts. The function's execution role is not the principal making the configuration change. Service control policies only limit permissions and never grant them.",
+    "tags": [
+      "lambda",
+      "layers",
+      "permissions",
+      "cross-account"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "In account A, add account B to the layer version's resource-based policy for `lambda:GetLayerVersion`",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "In account A, tag the layer and grant account B access with a tag-based identity policy",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "In account B, allow `lambda:GetLayerVersion` on the layer version in each function's execution role",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "In account B, allow `lambda:GetLayerVersion` on the layer version in the deployment role's policy",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "In account B, attach a service control policy that allows account A's layers by `lambda:Layer`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-layers-permissions",
+        "anchor": "layers-permissions-how",
+        "sha256": "070b85905cf2d24078d18886a98c87177fd62bdd61cb39becd0f39882bb3214e"
+      },
+      {
+        "sourceId": "lambda-layers-permissions",
+        "anchor": "layers-permissions-consumer",
+        "sha256": "109ea227ba9d0901b7f28fc564582983ab175f58fa4ea0efae3e9004e9fe7c3d"
+      },
+      {
+        "sourceId": "lambda-layers-permissions",
+        "anchor": "layers-permissions-sharing",
+        "sha256": "b66b52a22c44d6d8f55f6f1356be8d3317466fffb23a6430fced655df140d47f"
+      },
+      {
+        "sourceId": "lambda-layers-permissions",
+        "anchor": "layers-permissions-restrict",
+        "sha256": "2b6c47ab2fed1112b56d83879e724eee52a4ae18d375a89a9848f5323e32a5f6"
+      }
+    ]
+  },
+  {
+    "key": "lambda-packaging-image-same-tag",
+    "topicSlug": "lambda-packaging",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A pipeline pushes each new build of a container image function to Amazon ECR under the tag `prod`. The push succeeds, but the function keeps running the previous code. What should the pipeline do after the push?",
+    "explanation": "Lambda resolves the image tag to a specific digest when the function code is set, and does not follow the tag when it is later moved. To deploy the new image the pipeline has to call `update-function-code` with the image URI, even though the tag is unchanged. Publishing a version only copies the unpublished function as it is, which still refers to the old digest. Changing an environment variable does not deploy a new image. A mutable repository lets the tag move, but Lambda does not follow a moved tag.",
+    "tags": [
+      "lambda",
+      "container-images",
+      "ecr",
+      "deployment"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Publish a new function version so that Lambda reads the image behind the `prod` tag",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Change an environment variable so that new execution environments pull the image",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Set the repository's tag mutability to mutable so that Lambda follows the moved tag",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Update the function code with the image URI so that Lambda resolves the tag again",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-python-image",
+        "anchor": "python-image-deploy",
+        "sha256": "2e892ada5b07a89bfccdf77c6ffbe366555d08b9ad958fe06c732f5fd4e57bdb"
+      },
+      {
+        "sourceId": "lambda-configuration-versions",
+        "anchor": "manage-lambda-event-function-versions",
+        "sha256": "7dc3a8a17679d8676be78e2f3b68fbd633c24c6d34f02da08f7e49f3ab7b4814"
+      }
+    ]
+  },
+  {
+    "key": "lambda-packaging-codeartifact-login-denied",
+    "topicSlug": "lambda-packaging",
+    "taskStatement": "3.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A CodeBuild project runs `aws codeartifact login` before installing packages. Its role allows `codeartifact:GetAuthorizationToken`, `codeartifact:GetRepositoryEndpoint` and `codeartifact:ReadFromRepository`, but the login is denied. What should a developer change?",
+    "explanation": "`login` fetches a token with GetAuthorizationToken, which requires both `codeartifact:GetAuthorizationToken` and `sts:GetServiceBearerToken`. The IAM user or role must allow the second one; granting it in a CodeArtifact domain resource policy has no effect. `sts:AssumeRole`, `sts:GetSessionToken` and `codeartifact:DescribeRepository` are not among the permissions that this call requires.",
+    "tags": [
+      "codeartifact",
+      "codebuild",
+      "permissions",
+      "dependencies"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Allow `sts:AssumeRole` in the CodeBuild role's identity-based policy",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Allow `sts:GetServiceBearerToken` in the CodeBuild role's identity-based policy",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Allow `codeartifact:DescribeRepository` in the CodeBuild role's identity-based policy",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Allow `sts:GetSessionToken` in the CodeBuild role's identity-based policy",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codeartifact-tokens-authentication",
+        "anchor": "get-auth-token-permissions",
+        "sha256": "b8bc935aead482a1195a229aa1df2fb18fac44e6898e09e660b3b4738725fa94"
+      },
+      {
+        "sourceId": "codeartifact-tokens-authentication",
+        "anchor": "auth-token-login",
+        "sha256": "9eb949a142db0bca1a0933579e8d73cd1e6cc903f7468024eb231d9874b82437"
+      }
+    ]
+  },
+  {
+    "key": "lambda-packaging-oversized-dependencies",
+    "topicSlug": "lambda-packaging",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A Lambda function deployed as a .zip archive needs new libraries that bring its unzipped size to 2 GB. All dependencies must be part of the deployed artifact. Which steps should a developer take? (Select TWO.)",
+    "explanation": "A .zip package and its layers are limited to 250 MB unzipped, while a container image can be up to 10 GB uncompressed. The developer builds a compatible image, pushes it to Amazon ECR in the function's Region, and creates a new function with the image package type, because the package type of an existing function cannot be changed. Layers count toward the same 250 MB. Uploading through S3 allows a larger zipped file to be delivered but does not raise the unzipped limit. Ephemeral storage sizes the `/tmp` directory and does not change the package limit.",
+    "tags": [
+      "lambda",
+      "packaging",
+      "container-images",
+      "quotas"
+    ],
+    "options": [
+      {
+        "id": "g",
+        "content": "Publish the new libraries as five layers and attach all of them to a new .zip function",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Build a container image with the code and libraries and push it to ECR in the same Region",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Upload the .zip archive to an S3 bucket and create a new .zip function from that object",
+        "isCorrect": false
+      },
+      {
+        "id": "h",
+        "content": "Increase the function's ephemeral storage to 4 GB and then deploy the larger .zip archive",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Create a new function with the image package type that refers to the image in ECR",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-quotas",
+        "anchor": "function-configuration-deployment-and-execution",
+        "sha256": "f5cb030e22960cb50183cf52ddf9a6e036afc732f6007f780b5b32ba4e02511b"
+      },
+      {
+        "sourceId": "lambda-images-create",
+        "anchor": "create-a-lambda-event-function-using-a-container-image",
+        "sha256": "50326585b97a62b9c849d665689891a37ea70a4540babc308f69d4c533b417c4"
+      }
+    ]
+  }
+]

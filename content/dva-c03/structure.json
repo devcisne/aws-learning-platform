@@ -338,7 +338,45 @@
     {
       "slug": "testing-and-deployment",
       "description": "Preparing, testing, and shipping applications with AWS CI/CD services.",
-      "topics": []
+      "topics": [
+        {
+          "slug": "lambda-packaging",
+          "title": "Lambda packaging",
+          "description": "Zip and container image packages, layers, building with AWS SAM, size limits and private package repositories.",
+          "lessons": [
+            {
+              "slug": "lambda-zip-packages",
+              "title": "Zip packages and dependencies",
+              "summary": "Archive layout, bundling and pinning dependencies, native libraries, upload paths and size limits.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html"
+            },
+            {
+              "slug": "lambda-layers-in-practice",
+              "title": "Building and sharing layers",
+              "summary": "Folder layout, versions and attaching, what deletion does, cross-account sharing and when not to use layers.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+            },
+            {
+              "slug": "lambda-container-images",
+              "title": "Container image functions",
+              "summary": "Base images and requirements, pushing to ECR, tags and digests, pull permissions and function states.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
+            },
+            {
+              "slug": "lambda-building-with-sam",
+              "title": "Building packages with AWS SAM",
+              "summary": "What sam build produces, container builds, building layers and images, and how deployment uploads them.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-build.html"
+            },
+            {
+              "slug": "lambda-private-package-repositories",
+              "title": "Private package repositories",
+              "summary": "CodeArtifact domains and upstreams, tokens and permissions, use in builds and dependency substitution.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "troubleshooting-and-optimization",
