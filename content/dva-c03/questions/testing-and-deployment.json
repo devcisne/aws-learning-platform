@@ -268,5 +268,309 @@
         "sha256": "50326585b97a62b9c849d665689891a37ea70a4540babc308f69d4c533b417c4"
       }
     ]
+  },
+  {
+    "key": "containers-fargate-secret-and-s3-permissions",
+    "topicSlug": "containers",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A developer deploys an Amazon ECS service on AWS Fargate. The application code reads objects from Amazon S3, and the task definition injects a database password from AWS Secrets Manager through the secrets parameter. Which changes grant the required access with least privilege? (Select TWO.)",
+    "explanation": "The task execution role is what the Fargate agent uses to make calls for the task, including retrieving a Secrets Manager secret that the task definition references, so secretsmanager:GetSecretValue belongs there. The task role supplies permissions to the application code in the containers, so s3:GetObject belongs there. Giving the secret permission to the task role does not help the agent, which does not use that role. Giving S3 access to the execution role does not help the code, because the execution role's credentials are not accessible to the containers. A role's trust policy names who can assume the role, here the ECS tasks service; the actions the role may perform go in its permissions policy.",
+    "tags": [
+      "ecs",
+      "fargate",
+      "iam",
+      "task-definition"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Allow secretsmanager:GetSecretValue on the secret in the task role.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Allow s3:GetObject on the objects in the task role.",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Allow s3:GetObject on the objects in the task execution role.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Allow secretsmanager:GetSecretValue on the secret in the task execution role.",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Add the S3 and Secrets Manager actions to the trust policy of the task role.",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ecs-task-execution-iam-role",
+        "anchor": "amazon-ecs-task-execution-iam-role",
+        "sha256": "848ac2befa89caaa90795a0c21210c252065d46fec8adbbd4e654b20fc0faf89"
+      },
+      {
+        "sourceId": "ecs-task-execution-iam-role",
+        "anchor": "task-execution-secrets",
+        "sha256": "0b6b2233cd5e6d999bdd15c7d479d766e2951eab09f7b05a93a7118e61ada53f"
+      },
+      {
+        "sourceId": "ecs-task-iam-roles",
+        "anchor": "amazon-ecs-task-iam-role",
+        "sha256": "14a6ab436c30248f933b0d8e8c1fd1745e3c2e0cf783f073369ea9651cf519b0"
+      },
+      {
+        "sourceId": "ecs-task-iam-roles",
+        "anchor": "create_task_iam_policy_and_role",
+        "sha256": "933f8bf427d3ce27b0b0a676b4f0dd41c4ceacd162c44db8aef53b0afe37a693"
+      }
+    ]
+  },
+  {
+    "key": "containers-ecr-cross-account-pull",
+    "topicSlug": "containers",
+    "taskStatement": "3.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Amazon ECS tasks on AWS Fargate in account B must pull an image from a private Amazon ECR repository in account A. The task execution role in account B already has the AmazonECSTaskExecutionRolePolicy managed policy, but the pull is denied. What should the developer change?",
+    "explanation": "By default only the account that owns a repository can access it, and a cross-account request needs both an identity-based policy on the requester and a resource-based policy on the resource that allow it. The managed policy covers the identity side, so account A needs a repository policy that allows the principal that pulls for a Fargate task, which is the task execution role. The task role serves the application code and is not used to pull the image. Widening the identity-based permissions in account B does not change what account A's repository allows. VPC endpoints give tasks a private network path to ECR, but the pull here is refused for lack of permission, not for lack of a route.",
+    "tags": [
+      "ecr",
+      "ecs",
+      "cross-account",
+      "repository-policy"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a repository policy in account A that allows the task role in account B to pull.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add an inline policy in account B that allows all ECR actions to the execution role.",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a repository policy in account A that allows the execution role in account B to pull.",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Add VPC endpoints for Amazon ECR and Amazon S3 to the task subnets in account B.",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ecr-repository-policies",
+        "anchor": "private-repository-policies-in-amazon-ecr",
+        "sha256": "dd1b8f0e729953afa3b0d57e1d13698d045daab1631c9c13e904585d56f66238"
+      },
+      {
+        "sourceId": "iam-policy-evaluation-cross-account",
+        "anchor": "policy-eval-cross-account",
+        "sha256": "30f35a70dbed42f3519eb1e990ee5668de4da4d47a70e4316f0f3fdc7eb0137c"
+      },
+      {
+        "sourceId": "ecs-task-execution-iam-role",
+        "anchor": "amazon-ecs-task-execution-iam-role",
+        "sha256": "848ac2befa89caaa90795a0c21210c252065d46fec8adbbd4e654b20fc0faf89"
+      },
+      {
+        "sourceId": "ecs-task-iam-roles",
+        "anchor": "amazon-ecs-task-iam-role",
+        "sha256": "14a6ab436c30248f933b0d8e8c1fd1745e3c2e0cf783f073369ea9651cf519b0"
+      },
+      {
+        "sourceId": "ecs-fargate-task-networking",
+        "anchor": "amazon-ecs-task-networking-options-for-fargate",
+        "sha256": "ba536fb9d14108c75f12ea851223d67c230f0283d53dc2364786d0c737e15afb"
+      }
+    ]
+  },
+  {
+    "key": "containers-ecs-rollback-on-error-rate",
+    "topicSlug": "containers",
+    "taskStatement": "3.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An Amazon ECS service uses rolling updates behind an Application Load Balancer. Some releases pass all health checks but then return many application errors, and the company wants such deployments to return to the previous revision automatically. What should the developer configure?",
+    "explanation": "CloudWatch deployment alarms stop a rolling deployment based on application metrics and can roll it back to the previous service revision. The deployment circuit breaker reacts to tasks that do not reach the RUNNING state or that fail health checks, and these tasks start and pass their checks, so enabling it or lowering its failure threshold does not help. A rule on SERVICE_DEPLOYMENT_FAILED events runs only when ECS has marked a deployment as failed, which nothing here causes.",
+    "tags": [
+      "ecs",
+      "deployment",
+      "rollback",
+      "cloudwatch"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Enable the deployment circuit breaker with rollback on the service.",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add CloudWatch deployment alarms with rollback to the service.",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Lower the failure threshold of the circuit breaker and keep rollback on.",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Redeploy the old revision from a rule on SERVICE_DEPLOYMENT_FAILED events.",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ecs-deployment-type-ecs",
+        "anchor": "deploy-amazon-ecs-services-by-replacing-tasks",
+        "sha256": "d1d51cbf06478c8919c48530ef4b9ff280bea5efdd6c87e0f649372b2e62349b"
+      },
+      {
+        "sourceId": "ecs-deployment-circuit-breaker",
+        "anchor": "how-the-amazon-ecs-deployment-circuit-breaker-detects-failures",
+        "sha256": "d62c8a53d294e317f9689e50de5e9584f4f17abf11cff2705b8f92fa9c2ee8cb"
+      },
+      {
+        "sourceId": "ecs-deployment-circuit-breaker",
+        "anchor": "failure-threshold",
+        "sha256": "4b36d13347f9865aaef577a638d773d1d174751fcd547d8458c4dac52d5053f4"
+      }
+    ]
+  },
+  {
+    "key": "containers-ecs-rotated-secret-running-tasks",
+    "topicSlug": "containers",
+    "taskStatement": "3.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An Amazon ECS service injects a database password from AWS Secrets Manager into its containers as an environment variable. After the password is rotated, the running tasks fail to connect to the database. What is the LEAST effort way to give the service the new password?",
+    "explanation": "An injected secret is read when the container starts and is not updated in a running container, so new tasks are needed; forcing a new deployment makes the service launch them with no other change. Changing the code to fetch the secret with the SDK would also work, but it means writing, building and releasing new code. The AWSCURRENT staging label is already what is retrieved when no version is given, and naming it does not refresh a running container. Pushing an image under the same tag does not replace running tasks, which keep the image they started with.",
+    "tags": [
+      "ecs",
+      "secrets-manager",
+      "configuration"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add the AWSCURRENT version stage to the secret ARN in the task definition.",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Change the application to fetch the secret with the SDK and release it.",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Push the current container image to Amazon ECR again under the same tag.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Update the ECS service and select the option to force a new deployment.",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "ecs-secrets-envvar-secrets-manager",
+        "anchor": "pass-secrets-manager-secrets-through-amazon-ecs-environment-variables",
+        "sha256": "6b644d9db503b4e429386f3e96a52b3a7ee140ee5569db6acbf4dc13afcd8f5b"
+      },
+      {
+        "sourceId": "ecs-secrets-envvar-secrets-manager",
+        "anchor": "secrets-envvar-secrets-manager-update-container-definition",
+        "sha256": "5fa725981a47362defbab94f5d483ade4382577a9bf2d3b51c322ed157336f0c"
+      },
+      {
+        "sourceId": "ecs-deployment-type-ecs",
+        "anchor": "deployment-container-image-stability",
+        "sha256": "ce28ffd43849335cff68ce65527d0366bdc957b2c6ea3888a32804c7287a9c31"
+      },
+      {
+        "sourceId": "ecs-task-iam-roles",
+        "anchor": "amazon-ecs-task-iam-role",
+        "sha256": "14a6ab436c30248f933b0d8e8c1fd1745e3c2e0cf783f073369ea9651cf519b0"
+      }
+    ]
+  },
+  {
+    "key": "containers-eks-fargate-pod-permissions",
+    "topicSlug": "containers",
+    "taskStatement": "3.3",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A company is moving an application on Amazon EKS from managed node groups to AWS Fargate, and a Fargate profile already matches its Pods. The Pods read an Amazon DynamoDB table by using the node IAM role, and on Fargate they need credentials limited to them. Which steps are required? (Select TWO.)",
+    "explanation": "Fargate Pods that need IAM credentials use IAM roles for service accounts. That takes an IAM OIDC provider for the cluster, created once, and an IAM role assigned to a Kubernetes service account that the Pods are configured to use. EKS Pod Identity, with its association and its pods.eks.amazonaws.com trust principal, is not available for Pods on Fargate. Permissions on a managed node group's node role belong to the EC2 nodes, do not give a Fargate Pod credentials, and are not limited to particular Pods.",
+    "tags": [
+      "eks",
+      "fargate",
+      "irsa",
+      "iam"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "Create an IAM OIDC identity provider for the EKS cluster.",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Create an EKS Pod Identity association for the application's service account.",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Keep the table permissions on the node IAM role of the managed node group.",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Assign an IAM role to a service account and configure the Pods to use it.",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Trust the pods.eks.amazonaws.com principal in the application role's policy.",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "eks-fargate",
+        "anchor": "fargate-considerations",
+        "sha256": "1e5f7b03fc778f53e992097a0f6d9454d8a862297d9edd537076ff99de5eba8f"
+      },
+      {
+        "sourceId": "eks-pod-identities",
+        "anchor": "pod-id-benefits",
+        "sha256": "0658cb125e44cd1b6ea0b25d4a3d7b37ef4274e69c77b8db255383cf32eb6ef4"
+      },
+      {
+        "sourceId": "eks-pod-identities",
+        "anchor": "pod-id-restrictions",
+        "sha256": "107dc4a0b9a1c47fcd24d1d2a86dff4df9eb8e7942de07af7a783f4fbda12517"
+      },
+      {
+        "sourceId": "eks-iam-roles-for-service-accounts",
+        "anchor": "iam-roles-for-service-accounts",
+        "sha256": "bb0f2a3f428c7c4151b4149e115a94994fdd6ad3961083e7393a5ac9ec0f470b"
+      }
+    ]
   }
 ]

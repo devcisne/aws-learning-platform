@@ -375,6 +375,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html"
             }
           ]
+        },
+        {
+          "slug": "containers",
+          "title": "Containers",
+          "description": "Building and storing images in ECR, ECS task definitions and roles, Fargate and services, deployment strategies, and EKS basics.",
+          "lessons": [
+            {
+              "slug": "containers-images-and-ecr",
+              "title": "Container images and Amazon ECR",
+              "summary": "Dockerfiles, pushing images, tag immutability, lifecycle and repository policies, and scanning.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+            },
+            {
+              "slug": "containers-task-definitions-and-roles",
+              "title": "Task definitions and roles",
+              "summary": "Tasks and services, sizing, container settings, secrets, logs, and the execution role versus the task role.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html"
+            },
+            {
+              "slug": "containers-fargate-and-services",
+              "title": "Fargate, networking and services",
+              "summary": "What Fargate manages, awsvpc networking, load balancing, task replacement and service auto scaling.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+            },
+            {
+              "slug": "containers-ecs-deployments",
+              "title": "Deploying ECS services",
+              "summary": "Rolling updates, image digests, the circuit breaker and alarms, blue/green and canary.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html"
+            },
+            {
+              "slug": "containers-eks-basics",
+              "title": "Amazon EKS basics",
+              "summary": "Pods and manifests, node options, EKS on Fargate, and IAM permissions for Pods.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+            }
+          ]
         }
       ]
     },

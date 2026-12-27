@@ -4709,5 +4709,513 @@
       "using-sam-cli-build-examples-compiled": "eda515092984efcf82b8cc3393c1ca478f0a63619acc7ea8b4e130bb61bdafb1",
       "using-sam-cli-build-learn": "bc23a2cd809035fc3c9b8dad5e08f9c8f09be4d4ebb462773954d1fabce548b6"
     }
+  },
+  "ecr-docker-push-ecr-image": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.md",
+    "fetchedAt": "2026-12-27T12:29:58.018Z",
+    "etag": "\"YEF5SojVQ3H2haYvY4PTqIsir1I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "pushing-a-docker-image-to-an-amazon-ecr-private-repository": "85dc5494f02650e30b191a5a1025623e405968dbd5f00becb8b6da2096b9daea"
+    }
+  },
+  "ecr-image-scanning": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.md",
+    "fetchedAt": "2026-12-27T12:30:03.204Z",
+    "etag": "\"SpeKoOLdrU1vz65yXBiWonYzz9s=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "scan-images-for-software-vulnerabilities-in-amazon-ecr": "37edb9fa7d5898c8956202862c8f5cba08aae1d3bae47b4acfc4f9342da7bf0e"
+    }
+  },
+  "ecr-image-tag-mutability": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.md",
+    "fetchedAt": "2026-12-27T12:29:59.016Z",
+    "etag": "\"GajAi3V0qSx7Orb3Sh4JZM+0N9E=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:44 GMT",
+    "sections": {
+      "preventing-image-tags-from-being-overwritten-in-amazon-ecr": "5ad5ba2b3a209c7d06112129092a2c09bc14248727e9e7502f5f33f8980b99b2",
+      "repository-edit": "5b448878dc5348b5eaead91cb3bf974f5d4f1160e8cebe54de0755094d8eaffb",
+      "image-tag-mutability-cli": "493403a16c3055b0946d22ca0e5b2c66422dc9876b67e6a2531a870730937c16"
+    }
+  },
+  "ecr-lifecycle-policies": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.md",
+    "fetchedAt": "2026-12-27T12:30:00.030Z",
+    "etag": "\"tSIEj+2ahv6uSn+WoTH0uoKJXAo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "automate-the-cleanup-of-images-by-using-lifecycle-policies-in-amazon-ecr": "22e809cc42da5be6296e7a356ed4877d6bbf302cf90936f6017e2df1e3ff542c",
+      "lifecycle-policy-howitworks": "75042994be9946c1e4b1b6f998af4613674414fd3351cc66b97c3bdee25b157c",
+      "lp_evaluation_rules": "fef18861106d32285d4daeb494896f4f8f753e403965ad88f217ee59889b64eb"
+    }
+  },
+  "ecr-lifecycle-policy-parameters": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/lifecycle_policy_parameters.md",
+    "fetchedAt": "2026-12-27T12:30:01.208Z",
+    "etag": "\"sOEtFLkq8VAbFBTblCvnSKOXcUQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "lifecycle-policy-properties-in-amazon-ecr": "33753c99303b83a07eadc6ca87c57a70ed4889dbd6e1f6f8223f6f279d28a6b7",
+      "lp_rule_priority": "833864d90f8653644de99354f07a395297df1532c6342776182212f91f031631",
+      "lp_description": "65b27c3e2ba57a6750cbc95dbee01438ca1a6078462b6aa88a772cc1aca3c13d",
+      "lp_tag_status": "c956541e4cf9eaf425b962b4a0a31d504c1933bee8794f48ee57dbd905082640",
+      "lp_tag_pattern_list": "c066e3567f6f5a51aa9ff8847a61159db24b59ce70a0d8ae7536762e210c5660",
+      "lp_tag_prefix_list": "a5280b1856b5972a3e5734f96e4827b1b9785ec083af0022c3bad09ac644164e",
+      "lp_storage_class": "d7d766166e38112c2cb7ac0aee6e36caba10a5625a0db9645387e6c6b6f181c6",
+      "lp_count_type": "d457968944bdfada0bac24e9335613ac7e22c03387edf6983a6e9749f1a016d4",
+      "lp_count_unit": "178463d8706be21f9973f083d3be716c20d126d32b0835498b125220b37b3a6a",
+      "lp_count_number": "5a707182ef055b4f7a6ba81680911081dbfc526e5eca096911422832c72cc853",
+      "lp_action": "df1b2600b89c5b3532e8f901dc89cfb5e730ff804bbea6f416d66d09a7d3e180"
+    }
+  },
+  "ecr-on-ecs": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_ECS.md",
+    "fetchedAt": "2026-12-27T12:30:04.025Z",
+    "etag": "\"DJ6hKnNua7RtE6hM2f2bEycFXk8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "using-amazon-ecr-images-with-amazon-ecs": "7128a1846114b6c2e184b01ba20ff307c493b6e1f253fcf202790068850ac2b4",
+      "ECR_on_ECS_iampermissions": "07fd8a3e6445df5e42848ad7532eaeef23ea255e50f3d2a1bcfec6db9a35f525",
+      "json": "9ffcaff87abae2291d5ed8eae61943be04f30b8278338cbb35325cd7b4e25bb1",
+      "ECR_on_ECS_taskdef": "e37a3f48d3a9c2d11c03f3c25549a1e414ea5605c8718f1cbd51a3664562de3f"
+    }
+  },
+  "ecr-registry-auth": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.md",
+    "fetchedAt": "2026-12-27T12:29:57.023Z",
+    "etag": "\"rg0tkWSlK4f29uLXvBdOfs8mQoc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "private-registry-authentication-in-amazon-ecr": "1c8dcf4fc75dfeb1d2d5121b25dcacec0255d45cba8b8316520de775b9b85ae9",
+      "registry-auth-global-token": "bde1526dfa35493cab98d4426b6f6763fe7de70e6311fe7d5a5ed75ed1835593",
+      "registry-auth-token": "72ab70473238e5d1d85367a23e7851987244e3e933da57c4c56aa78467ac4d78",
+      "registry_auth_http": "8d565288a18a063a52ae0c9dbb5e4e69b9996665f6975bf38c1715160b1fc3f8",
+      "regional-token": "a703400eb4d2051ae9d8a9960311cd0fb08743863d636fb78beb65b14fd2a938",
+      "global-token": "fb8bfcf046a26b4c707216ec8b3ebbe88b97016225b572b6895e49793d94983a",
+      "registry-auth-credential-helper-reg": "9008977458a47498d4d4da15d88090913988c6686f03b94da9cecbc125914a36"
+    }
+  },
+  "ecr-repository-policies": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.md",
+    "fetchedAt": "2026-12-27T12:30:02.022Z",
+    "etag": "\"0tRLtGTEB+jAxvrNPTdien+usW4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "private-repository-policies-in-amazon-ecr": "dd1b8f0e729953afa3b0d57e1d13698d045daab1631c9c13e904585d56f66238",
+      "repository-policy-vs-iam-policy": "fe4c02bbec13fae07455a325445353f26dc9eb2724c6a93900d5bf2a9e1c3454",
+      "json": "32ba830d410a7dab835fe0dac0a3087f0bf8547964235db5ffff8530a6eb1b58",
+      "json-2": "25ceb90df6d9fe589983e20f1f47ef5826d19690ffda6ea718dd9178d70af270"
+    }
+  },
+  "ecr-what-is-ecr": {
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.md",
+    "fetchedAt": "2026-12-27T12:29:56.150Z",
+    "etag": "\"OvNJSIlpw96lGQoixb3Vx8K96fs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "what-is-amazon-elastic-container-registry": "5419a6b2ef1f2116925eb5d3efeeee0299b00b8a31706cadd0f6616a3a9c41a0",
+      "ecr-features": "5a2c0789fd65ee64379c9cee084a657c799b92e600ada7d14f3345cadb7030cb",
+      "sign-up-for-aws": "4f67f5c4921d142e93aacd3c3496a36ad183a2c3b89e47b082d7751845cf9498",
+      "ecr-get-started": "c0630008df38e32d2158c08e6f1aa3593b3028ad5021e323e28171a14d9bd644",
+      "ecr-pricing": "5156ee1b465184e8988cb097c20481073b024693c731219304ca8194945d600c"
+    }
+  },
+  "ecs-aws-fargate": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.md",
+    "fetchedAt": "2026-12-27T12:30:13.164Z",
+    "etag": "\"L7lVQgXCFM2/G3zp78VA/SYNN+s=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:40 GMT",
+    "sections": {
+      "architect-for-aws-fargate-for-amazon-ecs": "a2ea17653802d6f9fd6c2289457bb34e8fcbbc1e41ebe77e55c7c310188d3779",
+      "fargate-walkthrough": "b8dafd490a29ed2619bf19d3df88afc1e89f5fdece05564759d301c1e6b19b4e",
+      "fargate-spot": "4649eaf7c3ad0bc8ddfb981c8eea01e52ddfeb43b405e78b2587779461899018",
+      "fargate-task-defintion": "c08fc1b3bf0952f77ccc6b804f17e1e5de682b634017a1092d734e882d6b2e0b",
+      "fargate-platform-versions": "143593645061553b610a66234c7d2dd8e48b919569379e797de42a62a38cddb0",
+      "fargate-tasks-services-load-balancing": "84017e66eabeb319acc92a82157e134989f47135dc25caf2cf8d82d61949b382",
+      "fargate-usage-metrics": "2fdef0f3d181003a0d3fcbf1902e45bcdf60f862f7e516081fc800c3d6b0238c"
+    }
+  },
+  "ecs-canary-deployment": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/canary-deployment.md",
+    "fetchedAt": "2026-12-27T12:30:22.061Z",
+    "etag": "\"zawLz0eIdoMjjac0JJNN8QWmIL4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "amazon-ecs-canary-deployments": "0ccfd9a711d32ce1299deb9dc012c085665213f25d25fb814239ec0b9307b5df",
+      "canary-deployment-resources": "dcbfdc793a210214cd420ab7b14bb1613f658b362c511eae5507ea676d4860e5",
+      "canary-deployment-considerations": "098cbd94dcd0e5675605f1e6c72b3a3e7aeab22252c5177d5be6553dd930f061",
+      "canary-how-it-works": "e7408f1b8de9781b0a3d0639bb8b1f335edeb6a53c0d293cdad9fdaa6e9f7d24",
+      "canary-deployment-lifecycle-stages": "f9446122dff39a43b2057b1b05867bc99b9f841597a82aeb4043267946629d17",
+      "canary-configuration-parameters": "d4f65fc41ee69ff669983ef50abb8c00147876eb9be9c34cb189c731ac878bb4",
+      "canary-traffic-management": "33036eb7e05872367144e7923d2b24f316ec6f447556d988ad3fd172b69949cf",
+      "canary-monitoring-validation": "c55fe703f5eb3ed0862103303e11c12e54a33812a52779ab9f34afb388fbb5dd",
+      "canary-best-practices": "5fe1b24acc1064c9fd6309f8435a9ba9321937feade397c9f82fc4a580928897",
+      "canary-traffic-percentage": "a83c2a150d7f07ca299e9cdf5edc0f065d5b3561a07a6581a0bda2fa05fda4dc",
+      "canary-evaluation-time": "ba3bc50caf0a6d053893b0d6cfa15d919ed6b0ea1b70ae4e1b11854d5e13676f",
+      "canary-monitoring-setup": "cda0f06b5b5fdf74e6de9b3a4b5c2f955d8581c8ee7902e456aae49f212530ea",
+      "canary-rollback-strategy": "2030970cb37e4aacea84c145d0133f64a4373daf7a3e27ac598c3a40a3933149",
+      "canary-testing-validation": "544dad8db8b9e3dfb94e2147f0c09c0d98567e60dc5a6defba3a99537aeaa072",
+      "canary-team-coordination": "7759643afe6ad144a6a1fd462e1f20f5f45c119c7897a4f349161c29c4889da4"
+    }
+  },
+  "ecs-create-container-image": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-container-image.md",
+    "fetchedAt": "2026-12-27T12:29:55.026Z",
+    "etag": "\"jIyr9k2YWVUAhL8ggyXkGLIY/rg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:52 GMT",
+    "sections": {
+      "creating-a-container-image-for-use-on-amazon-ecs": "bd846cfcba2dfaabc3c32a8016a78d520f911126ba49e7a9465be533361dfb29",
+      "create-container-image-prerequisites": "82973c2c38c2188726619d9487f670036888436e109e270afedd7df5b662bceb",
+      "create-container-image-install-docker": "48d24c61fb5b5f8a848b4c17b93fe5a70a3d47ff0d657063333718ccccbcc904",
+      "create-container-image-create-image": "de15de0beb9343b491468a04d383dab26d201f3868ff69ba2b22b12984317a18",
+      "create-container-image-push-ecr": "0d5a72889c36f90060eb5d9aa8518e5d16fad87b6d2af1bfdcc99c6762a87c9b",
+      "create-container-image-cleanup": "eb88d12a1f49526b1232a5f14a0df0488ffb629a92e07a698f40afc8116699cf",
+      "create-container-image-next-steps": "3102f8215af7e028eba4bd9e5a7cf5dbd60ffab3e8bfe4a34c73f87ab1d71893"
+    }
+  },
+  "ecs-deployment-circuit-breaker": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.md",
+    "fetchedAt": "2026-12-27T12:30:19.994Z",
+    "etag": "\"OtvMtAJMc3ZE2JBo+Dye7MHlY58=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:06 GMT",
+    "sections": {
+      "how-the-amazon-ecs-deployment-circuit-breaker-detects-failures": "d62c8a53d294e317f9689e50de5e9584f4f17abf11cff2705b8f92fa9c2ee8cb",
+      "failure-threshold": "4b36d13347f9865aaef577a638d773d1d174751fcd547d8458c4dac52d5053f4",
+      "failure-counting-mode": "5408a0a5c9fb4e24bc93630ee06402668dfc8d31583dec96e94a34790335cbdb",
+      "threshold-configuration": "27e1abb22227c33604d09bedfbdf05dc5b8e3b9ba7b3cab8c7de2bee37b67f62",
+      "bounded-percent-calculation": "493c16a2f7b7c7903726f762eb086d9ad09ba2c1724e6f806670fab3a0cd5a6f"
+    }
+  },
+  "ecs-deployment-type-blue-green": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.md",
+    "fetchedAt": "2026-12-27T12:30:21.054Z",
+    "etag": "\"3yI4kP2/C2DsHMgtpBG115qgUjM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:06 GMT",
+    "sections": {
+      "amazon-ecs-blue-green-deployments": "a4b79b20add3f1bc24e68567eec6bd903138af51199b6c2086fe275cf44e3021",
+      "blue-green-deployment-benefits": "9c1636e2888605ae622ec6b5d6618f24650c1846a2b2db49a6bcc71f85c12d94",
+      "blue-green-deployment-terms": "6691284ac32290b3abd7a98e480f5f93b11da5d4534d53236449b26fce473e47",
+      "blue-green-deployment-considerations": "73b461728cddc85c1c90db5614304fe2d44037d75561ab5ec843966480e46feb"
+    }
+  },
+  "ecs-deployment-type-ecs": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.md",
+    "fetchedAt": "2026-12-27T12:30:19.045Z",
+    "etag": "\"Xdi4UrCjLaFYpzkG8yVLgMg8Ahg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "deploy-amazon-ecs-services-by-replacing-tasks": "d1d51cbf06478c8919c48530ef4b9ff280bea5efdd6c87e0f649372b2e62349b",
+      "deployment-container-image-stability": "ce28ffd43849335cff68ce65527d0366bdc957b2c6ea3888a32804c7287a9c31"
+    }
+  },
+  "ecs-fargate-task-networking": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.md",
+    "fetchedAt": "2026-12-27T12:30:15.042Z",
+    "etag": "\"i12BzN8fjELQGkSQ6V8wOrduA6I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:45 GMT",
+    "sections": {
+      "amazon-ecs-task-networking-options-for-fargate": "ba536fb9d14108c75f12ea851223d67c230f0283d53dc2364786d0c737e15afb",
+      "fargate-task-networking-considerations": "80f8ca9cba9d6e82e110b22c05b963157d9bcc30dbed9226d25c750d2ee1a7d2",
+      "fargate-task-networking-vpc-dual-stack": "bde6b269b89467b44988a0433122007cd8f078d9e1ab2160be241ea9a733cf6d",
+      "fargate-task-networking-vpc-ipv6-only": "229fd0551f81280b923bc145e500cf1bbdc08cc328e69596d2452101a39a3994",
+      "fargate-task-networking-ipv6-only-regions": "3840e28ca0c88a45d094eac76380de22ea9200744dc7b4e881acc26f272c57e1"
+    }
+  },
+  "ecs-fargate-tasks-services": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.md",
+    "fetchedAt": "2026-12-27T12:30:14.221Z",
+    "etag": "\"53Fdr61LEVjL3XUXgdl+KkOkBFU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:55 GMT",
+    "sections": {
+      "amazon-ecs-task-definition-differences-for-fargate": "0f65ce28fcf45876ba590a640c8e7509f5b59f85968323659e32a38ce62b83a3",
+      "fargate-task-parameters": "a6264138d9d7d35f355f5a78f8e7197d7a108cde620d1327f7a55a74e3df9abc",
+      "fargate-task-os": "23c6db6e87f4ff20ac151d5a689832f770d3bfcabae6349b603cabe5fe44a4ce",
+      "fargate-tasks-size": "da174b454ef90acc8eeba0513c296cdd67e15c359f7812daaa73a17e45386003",
+      "fargate-tasks-services-networking": "e2c7705453ca8dd0dfcb8b805e7c2d51b7c30384539d82605514e64b5bdfa3ab",
+      "fargate-resource-limits": "f880b43bc5a7c2e29b5c54291c56e6906167b1a99235e4ec188fc0fac4c999da",
+      "fargate-tasks-logging": "72c03f5fd212f806a1ced4e2443d7bdf2ab3d615ea78d491bee3ebc3f4d17bfd",
+      "fargate-event-logging": "062a1e670d755aba5eb09df929dc59569f2b0e04593d3a4050c273b449d2d656",
+      "fargate-task-status": "1c3228f3c3f3dee9978ecac2646831e2478e404ff2821f6ff0678ae62a84aedf",
+      "fargate-app-logging": "4e2bd77d8521fc496238237a7dece5f41cccd34594571adde5d5c10fbbb836e0",
+      "fargate-tasks-storage": "1c6ac444c108b40aec3e01d8c30abece1ea58aa8e5446a46a2ff7d2e44cb79d5",
+      "fargate-tasks-soci-images": "d52001c2ea76a98e96dea2dfb0c86031e44319cdffd39f02d209fa96c0802b9a"
+    }
+  },
+  "ecs-secrets-envvar-secrets-manager": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.md",
+    "fetchedAt": "2026-12-27T12:30:08.978Z",
+    "etag": "\"z1CcN99wEF1VMqQYz5KUQS6pmZI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:50 GMT",
+    "sections": {
+      "pass-secrets-manager-secrets-through-amazon-ecs-environment-variables": "6b644d9db503b4e429386f3e96a52b3a7ee140ee5569db6acbf4dc13afcd8f5b",
+      "secrets-envvar-secrets-manager-create-secret": "fa266250bbe1be784354bd60f97ca2d9b36a8e369b15ed8ec7f7f1a1075b908f",
+      "secrets-envvar-secrets-manager-update-container-definition": "5fa725981a47362defbab94f5d483ade4382577a9bf2d3b51c322ed157336f0c",
+      "secrets-examples": "267594c768a974eac81574f803037fb741e8972e38a1ae20b5316ca45bac092f"
+    }
+  },
+  "ecs-secrets-envvar-ssm-paramstore": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.md",
+    "fetchedAt": "2026-12-27T12:30:10.046Z",
+    "etag": "\"zVgCNFx7mqLYZK7ZQIf3TE6SmYg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:55 GMT",
+    "sections": {
+      "pass-systems-manager-parameters-through-amazon-ecs-environment-variables": "dc0065cb7b907534cb009d0e43c478f04ca540642e82ce36a20c1213f766a37f",
+      "secrets-envvar-ssm-paramstore-create-parameter": "7a41e2631cfc8eb4d65528ae46dcc342bb52e00582c48f99c7037a81b9c4de59",
+      "secrets-ssm-paramstore-update-container-definition": "0de6e56ad912de966bec503cf159e9ee874430de3742dec1ccfdd42ff6673b87",
+      "secrets-ssm-paramstore-update-app": "38f620e489c53035e76a800baab265c867d20ee9fff45e773e9808b05988cf9f"
+    }
+  },
+  "ecs-service-auto-scaling": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.md",
+    "fetchedAt": "2026-12-27T12:30:17.995Z",
+    "etag": "\"TFXYGoirsg4C//8nO1zv2kwlkJo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "automatically-scale-your-amazon-ecs-service": "e51fe5be2b810607d5cdbe01dbef01b35502c35130df55e4aea027a218b8279e",
+      "auto-scaling-concepts": "84769095b30b4858448012b9294c6636e29c96dfcb7dfcf96d96718c6486f165",
+      "service-auto-scaling-deployments": "4c1c4a091c83fb94b3a9e28bcd73d008d1777735946b89b3eaaa3368b67f0f90"
+    }
+  },
+  "ecs-service-load-balancing": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-load-balancing.md",
+    "fetchedAt": "2026-12-27T12:30:16.984Z",
+    "etag": "\"siO8BRUppb7N1QU+vy69KvWmaOw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "use-load-balancing-to-distribute-amazon-ecs-service-traffic": "a6aeba75d99b759e0f822b0aa17ce6eab1d24df1b52410978be44a6631c52e7d"
+    }
+  },
+  "ecs-services": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.md",
+    "fetchedAt": "2026-12-27T12:30:16.054Z",
+    "etag": "\"k2+fIZwRFuGiKZViGOlTrlQRhP8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:06 GMT",
+    "sections": {
+      "amazon-ecs-services": "9cacaa1ee9ea863bcd5442a973f87ecee3a2e1ca67339f5b2105daf3e6792c46",
+      "service-conmpute-options": "79d2f92a1438eb046ad215deb5923473e78d819a3896bd3771b350f1fff15ae5",
+      "service-auto-scaling-options": "b00f5a4084226bc8a88da3b31ca20387f9370a31e385cccacf9a15ce7df06a72",
+      "service-load-balancing-options": "b635ab7c64203c2fa38137a9821792d32c9809855f743ba5060e883c1b506d66",
+      "service-connecting-options": "42f51c41f024334d571caf07563468a9be46fa7c4aea27f18a02eb50d6d6d9b2"
+    }
+  },
+  "ecs-task-definition-parameters": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.md",
+    "fetchedAt": "2026-12-27T12:30:06.081Z",
+    "etag": "\"CBXPMpG2vYNNAK0hdSIx3sCAWjM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "amazon-ecs-task-definition-parameters-for-fargate": "628e37af5a5ce115f125cdf5be31d11b8b5aaa1a677f277f03e2662a2659c8d0",
+      "family": "9f3963f8d7fb4a02353bc2196ff1d6cde8acb9a0a982a5705772618f923469be",
+      "requires_compatibilities": "4cca15f4f468041da641d5038db8e93daf4c18ecf29bd690ed10eb4ced5ca381",
+      "task_role_arn": "35d030969fcb5d0f0533c96eba40322370c0acf9f1c71764dadfe815d4ba2900",
+      "execution_role_arn": "97de019526d827f29b47c51b7915b7b3d7c36fd138040783c20a1264c895477d",
+      "network_mode": "a34c942a94771b1da1337385934d926a185ff0973c6f189d7144958a14c58982",
+      "runtime-platform": "a7129a2a6c50e986dface965378574f1ffd5029b6a255965ee851421eec9e82a",
+      "task_size": "cd402244b0ce32ecec588e670edc5c12bcbc899b904bdc1d0de0876c5c70c7fe",
+      "container_definitions": "261d9575f7879bef1999a2d4c5990fa50c50d4483b336df2f6ca25f2653c5103",
+      "standard_container_definition_params": "f6a2c9c168a7fd4140d3be91b2d9ebf30ae4619921f1ce7081e916b4de297195",
+      "container_definition_name": "91ecc3beb048c78532526034e01fa3ffb32fc66eddcbf103b9397cb1e1937419",
+      "container_definition_image": "9ad48bb6b723068d0d2bceb718ce7b7028fceb611b865ddc3ec7c40eb8b8f6d9",
+      "container_definition_memory": "e3a440ae182b0aaef2d628cce5028638a28aee54d04febbacb6d4271363053f8",
+      "container_definition_portmappings": "5ca5b821caa103d8cb1242e82b325e8be75a679f890b9cad5258572ee2844dc1",
+      "container_definition_repositoryCredentials": "985a5b41f5e725f10441f92504e75a1202ba8b614d61948d2d19cb450af440df",
+      "advanced_container_definition_params": "180fffd0abec3465a149c1aa17bb08c36e5f0ce2b8ae8e6db17b4913aaed83f2",
+      "container_definition_restart_policy": "c93a8f63293c144b212a4f8c8d47173883b7a95281907de20b465eaad9cfd2fb",
+      "container_definition_healthcheck": "2fe54080f48cc936b4f43341b6a1636a8c9edc0c45fc56c41b2a39b96afabca6",
+      "container_definition_environment": "28125c3be3ebe0ad3b930014e60a25f0cbc6ba9b95ff6a65d07fff284d19adc9",
+      "container_definition_network": "f011dc9b5ab03bc39e16ebd74825513def24d42a1399f47f20a452e07b899024",
+      "container_definition_storage": "69b840844810faad2b835d61ad786cd08711262e584037ec7d592646f3317ea6",
+      "container_definition_security": "63788611ab8ba74f7daeb65e42926d1ea703d51090d23494144aae13c7fed381",
+      "container_definition_limits": "c426198fba2849488330d9154da5edbaf1ff2abe58dfb59aeb161ec131d67357",
+      "container_definition_labels": "f5dae0d96849fc8415205ae8f1df8ff4669691f94a49d7d765ff2d5bf5fbc4fd",
+      "other_container_definition_params": "2c88f31f9ac06d53730ec2d9b9ab387706f13f3ac09b3f1b6e4dbede600e480c",
+      "container_definition_linuxparameters": "cdb727043803511e209ce9be452f4898f08c6233105ad750b2b7a0ad0186899a",
+      "container_definition_dependson": "b4a118b5bdb67a9cc6dc1f68e44196db5ce39c93dbd040e321573df0824eca3e",
+      "container_definition_timeout": "8ded40483d39b79f1af11f7855469d909f2c3b76d4a70a75aab3baf7433cc743",
+      "container_definition_systemcontrols": "9898d733fdd5dacf95dec9399a7ae9a3b60dba0058d6d2f452123c94fdf31217",
+      "container_definition_interactive": "64a8f7d19f670f35e04534244f182a4c27b19175d3ed34917e3b974ece1df0c4",
+      "container_definition_pseudoterminal": "15f4af24c6c45041a7337d84d3ea3ca90f60bcb5e358324d1ae1bd5ef998c091",
+      "elastic-Inference-accelerator": "d2623bf06a402f7a8fd7ac30357fc206d01a693a054b624385fbe2b1701f133c",
+      "proxyConfiguration": "351312a2a0cc724bb7d6f4eb751e2e394453e7c3adb30e75ce033755078e0e0e",
+      "volumes": "b1c8181f105a3d96a82f28236db0ddca67c7b3028d43ba2a9afd1ffdcf5398c7",
+      "tags": "97274f22ebcaa98750e6c70d525d54c11d03754dc32cdb60661cacf6e57e128a",
+      "other_task_definition_params": "99fb1e92b54b34ce705e528fcd42ff56d23bace11d88851c4858dd29943835e7",
+      "task_definition_ephemeralStorage": "91262ebb26268c41f4245b19aa99d29e0858cfc4e8d581528e8f2da531d22332",
+      "task_definition_ipcmode": "77dc6638cb0d5db6d634084da6a253eb864bf7d4e3db71b0fe85307ac09d560f",
+      "task_definition_pidmode": "857e7a4d849b1358cd1b95e50b3bcdf6b821ddaa68834d576290bf7a929abfed",
+      "task_definition_faultInjection": "175fb6a4621ade5cbad69f987897208198888a8bfae975af420c5c5b6bf8ad7d"
+    }
+  },
+  "ecs-task-definitions": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.md",
+    "fetchedAt": "2026-12-27T12:30:05.029Z",
+    "etag": "\"hpUTb0q2QJLY/gBQ83W6y3Tr5dU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:42 GMT",
+    "sections": {
+      "amazon-ecs-task-definitions": "f6575615247951807417e29da6361b0448c83cab13cf2aaee0d5919659d31c20"
+    }
+  },
+  "ecs-task-execution-iam-role": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.md",
+    "fetchedAt": "2026-12-27T12:30:06.971Z",
+    "etag": "\"oP7j7wie8yHvqJoHchktI2qakUU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "amazon-ecs-task-execution-iam-role": "848ac2befa89caaa90795a0c21210c252065d46fec8adbbd4e654b20fc0faf89",
+      "create-task-execution-role": "9a22a72072e053533106e88565406c9dd1ff3eb5fe7a7c8dbcc75c0c48288116",
+      "aws-management-console": "4b9f709500bceaf76e65e1fce19665224ffd58139957e99212b6e63eae6e8d6f",
+      "aws-cli": "3674046561dd193c911358127c65efd647ef20e989d71ac41a1ffcc14be06c4b",
+      "json": "5d1ce706c54b096423308f05cea33a613d6547754fb3dd64b29018d4631825bd",
+      "task-execution-private-auth": "b5a5a3de25f6513cafccecd0ef49ddbfb6979907be32ca35c8f974aabea38936",
+      "json-2": "2b12a41e626c09a5625cb0ace1336ba9a9d12e54d90f4340ac046a13463dd16d",
+      "task-execution-secrets": "0b6b2233cd5e6d999bdd15c7d479d766e2951eab09f7b05a93a7118e61ada53f",
+      "json-3": "8dc1c9f170d4006d0f7e22d9aac148782faea76be567941c02d940e11a3c200a",
+      "json-4": "6b9649ef94d2ec3574b68cddb8f9978b24aef84ef98ae7d364505624d60acfa8",
+      "task-execution-ecr-conditionkeys": "72add6ac89d25713563444594a6292f871d6a9b6439740b3261516877d8e2902",
+      "json-5": "52b11863c3278fe138c7610c82ce33a25199a8b102ee684cf588863010dd78d9",
+      "task-execution-ecr-permissions": "b3cc1bf74bfca8b84ab2217bf22ce489be09ff1991b0f6c682c58ce2af26e191",
+      "json-6": "03e1647ffd4c131382d408ed5d851d17ac69c98e5ec333eda5294f3af3e51c9f",
+      "s3-required": "3beadf11f783cad0d4925f469834fb31b972aeb5c4f019b68c2483487f8cb179",
+      "json-7": "f5830654c857780006d255ffa774985e3b621731b60700fb27832c0e9428dc10",
+      "s3-required-considerations": "6627454e74f111db92e043e139dc012af18321f9be211aa9b7a3801fa3d5c275"
+    }
+  },
+  "ecs-task-iam-roles": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.md",
+    "fetchedAt": "2026-12-27T12:30:07.964Z",
+    "etag": "\"iSiqAE5C7FL79doZVZaSP5MSODo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:55 GMT",
+    "sections": {
+      "amazon-ecs-task-iam-role": "14a6ab436c30248f933b0d8e8c1fd1745e3c2e0cf783f073369ea9651cf519b0",
+      "create_task_iam_policy_and_role": "933f8bf427d3ce27b0b0a676b4f0dd41c4ceacd162c44db8aef53b0afe37a693",
+      "json": "86c51240fcf777c57bcf6111e688bfcb846101e2e4c3c2d99ef2c4287eb66cd6",
+      "aws-management-console": "d02586a92d01f3c24bacf03d43bf52cc54960d15cd8adbfb0c68c83fc670d445",
+      "aws-cli": "fa42aa1e7ede03aeba5867e0034b4244d1ed94171254f5d9e37e69519154e24f",
+      "json-2": "56ee28d871ef7f06cb10a9ec45dcc62ba05d4eac067ad74c43af66e50819b3f6",
+      "aws-management-console-2": "bfc4b47b6d581568e08be40d5e6931d9629f86cdfe62512efd9b006587d0543d",
+      "aws-cli-2": "280ead51b9234da634a4069f1dd22310d6fe6f372cc411369b4515a3f2233e91",
+      "json-3": "44c29ed46c627f411319e2ef125911c8f97cfeadab5e149fa6ba5868c08fa1f9",
+      "ecr-required-iam-permissions": "ba068b0462c23d8476a5734b68b767c50a2140a6bd39923eeec3281109326c87",
+      "json-4": "9ffcaff87abae2291d5ed8eae61943be04f30b8278338cbb35325cd7b4e25bb1",
+      "ecs-exec-required-iam-permissions": "f6abf76332174c1c4e63d5c687b16e922e9a196c778463906e1b77a4fd29f8ed",
+      "json-5": "39a56d75263d6ab383c4a34bf78ef62755972706eb22534dceae8b7d81a5064d",
+      "task-iam-role-considerations": "cbe1a278b06404248fe7de6863b1657a848ebf74b8afa6529456bbce3d42c502",
+      "enable_task_iam_roles": "cdf27156d088ceacb6bbbae2390b0fb9062d867b251b9f431ee50ec039e5f2e7",
+      "windows_task_IAM_roles": "74e075edd8671cbf8153c02d6dfde4dc8977d987c8a4e8d4ed55caa205d0327a",
+      "windows_task_IAM_roles_bootstrap": "2005522deeb43fa9f27d90b97929c6e60a29159e0fc86864db961a42ddb7226f"
+    }
+  },
+  "ecs-use-environment-file": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/use-environment-file.md",
+    "fetchedAt": "2026-12-27T12:30:11.045Z",
+    "etag": "\"W3x0InpKmmE+z//r6AM/O2p++O4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "pass-environment-variables-to-an-amazon-ecs-container": "3881d24ad4dc71e3f02b932975da493fd0c8f41499119e8ae994c8441dd819ea",
+      "environment-file-example": "113b8f6eebda6669c3c87cba57b2d76129deca318710e6b7dee5b103bf30a76f"
+    }
+  },
+  "ecs-using-awslogs": {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.md",
+    "fetchedAt": "2026-12-27T12:30:12.043Z",
+    "etag": "\"ELDbeBoQxPLxCPKGYdDas7XR6cE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "send-amazon-ecs-logs-to-cloudwatch": "5e461e6fa1984bb90d71ee0fbd799a4d7a8ca7ecba5a6d558a62a09f15eaeea0",
+      "enable_awslogs": "2a98773569c3db3c95a112e68cd3b7587bcc0e8ccc5108df3d2e64812e217129",
+      "ec2-considerations": "4106366ef07f95c6bceffd67bc982656c3d596c40a2884ad80893cfb6fcb7c45"
+    }
+  },
+  "eks-architecture": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-architecture.md",
+    "fetchedAt": "2026-12-27T12:30:24.052Z",
+    "etag": "\"iGejEY6J+gF7JpnmWN/ZfJnSW28=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:12 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "amazon-eks-architecture": "1cc0fca93c8fc50a637a1ab877ee8ee98fb9649baad78158df755be8851634c4",
+      "control-plane": "025a51ea81e7c02d57fe395e08c9c4d6366f076862fe52c94658126f0c4b5a73",
+      "nodes": "b2a960b1a56a4d74df387fca4061695c712db9b60ee7cc436ff979b58cd8f93a",
+      "eks-capabilities": "fa04433e51b3e5a9f14d04aed434efdc0f1175bc1bbbba01507fa81ad8a02066"
+    }
+  },
+  "eks-fargate": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/fargate.md",
+    "fetchedAt": "2026-12-27T12:30:27.071Z",
+    "etag": "\"H5ktCjtcJ94bFQUKHtxyw4oRj24=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:30 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "simplify-compute-management-with-aws-fargate": "c9f82154888c6156351c8c69ea8c2e3e66828e5504b9f56758bece4be2873610",
+      "fargate-considerations": "1e5f7b03fc778f53e992097a0f6d9454d8a862297d9edd537076ff99de5eba8f",
+      "_fargate_comparison_table": "1648f4022d46c54e8fefc6cc301f5a26e46ddc729f9836ec357669bf350bf010"
+    }
+  },
+  "eks-iam-roles-for-service-accounts": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.md",
+    "fetchedAt": "2026-12-27T12:30:29.077Z",
+    "etag": "\"ZMZ+/Zo28nqAJJmRN9rB2/d+Z0k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:47 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "iam-roles-for-service-accounts": "bb0f2a3f428c7c4151b4149e115a94994fdd6ad3961083e7393a5ac9ec0f470b",
+      "irsa-oidc-background": "6939463abea93b8918694e69991e870134460434f7e860d6b1b9f4736e589ab3"
+    }
+  },
+  "eks-managed-node-groups": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.md",
+    "fetchedAt": "2026-12-27T12:30:26.067Z",
+    "etag": "\"hXQJto6LT9nIBnN886BunNuV5Zk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "simplify-node-lifecycle-with-managed-node-groups": "1bc207161763a3a8fd2f8ae223de4080871921f5ed88f73a74d2971482974cd7",
+      "managed-node-group-concepts": "bc0204c1dfbd8c651449d350c9badf3634e3e0ee3ccf2a0c2e159d7ca86c8da0",
+      "managed-node-group-capacity-types": "1d9f971966a583e8e5649aa5da33ca36e6b52d6a7ef86dc42067e71209d17fb2",
+      "managed-node-group-capacity-types-on-demand": "22958ed95c96a5b09ee4923ad760159c19b3669eec9fa1930a7210432bc42439",
+      "managed-node-group-capacity-types-spot": "6329aacd86c428ec3c1f03bf9554551ca806a4696a831eb7147e8cf0be0a03f1"
+    }
+  },
+  "eks-pod-identities": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.md",
+    "fetchedAt": "2026-12-27T12:30:28.001Z",
+    "etag": "\"+laaitqx2OuOxy5Y9TheGykHbPQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:59 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "learn-how-eks-pod-identity-grants-pods-access-to-aws-services": "925da9e232ec7c2f84852ce32efc2a28fef6002425c00ca0a571f2fe4db57c59",
+      "pod-id-benefits": "0658cb125e44cd1b6ea0b25d4a3d7b37ef4274e69c77b8db255383cf32eb6ef4",
+      "pod-id-setup-overview": "1db96ffc72205a5e993f3504a9a65cc6a4ce30da19f979464e8795ae6882d1cf",
+      "pod-id-limits": "e76740592d2bf4507ac5bc30626373767a0768ab7db6ed0157a4b6642d08b0ba",
+      "pod-id-considerations": "3c897f00f036e4689ff3cd8b0c92c32691337eec019365fef89b4b8193c684cf",
+      "pod-id-cluster-versions": "db78f97c5798469390aea99eec23a1c0a24a6b6df6b0f148510fde1051a40ac5",
+      "pod-id-restrictions": "107dc4a0b9a1c47fcd24d1d2a86dff4df9eb8e7942de07af7a783f4fbda12517"
+    }
+  },
+  "eks-what-is-eks": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.md",
+    "fetchedAt": "2026-12-27T12:30:22.997Z",
+    "etag": "\"e2L0bhpgFoNBLoDCTupkrcStW2g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:30 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "what-is-amazon-eks": "13470a25165af73c72947dc19fadc29808fcc6a257f53bb2f6aa4b24f5f7b8b3",
+      "_amazon_eks_simplified_kubernetes_management": "164f7c0e30dc727e223f2ca1fc64998eb0d2bdca1f7fa0141c61d4c244d71fb6",
+      "_building_and_scaling_with_kubernetes_amazon_eks_capabilities": "a5286ef04fa6288f77f39e4536001da6ab3b3b23217ed94273812fd912225a30",
+      "eks-features": "ab9be5adbba9e7bbe44bae1454466a349ce9a66d34da9794313f8a4618f81757",
+      "eks-related-services": "a9ea0e3a3cc654a9e5eed34409050089c269975d0767383379a4d9a46afac55f",
+      "eks-pricing": "c338bb6ea2a413769e76a91dddd1b3f60e8fb0015cfea12c418139b38e1a6a52"
+    }
+  },
+  "eks-workloads": {
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-workloads.md",
+    "fetchedAt": "2026-12-27T12:30:25.064Z",
+    "etag": "\"2B390RiN7q7chP4jarS/xrmfIZE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:43 GMT",
+    "sections": {
+      "_intro": "1c1744058b4344086eee84d35ae36118db3544f70c11ecbb167e58395f0466dc",
+      "learn-how-to-deploy-workloads-and-add-ons-to-amazon-eks": "84bef90ac3c33c3cde756b1522f16983034d3c6e50a6d0b16d941b7a744a73d1"
+    }
   }
 }

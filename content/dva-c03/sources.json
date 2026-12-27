@@ -1473,5 +1473,180 @@
     "id": "codeartifact-domain-overview",
     "url": "https://docs.aws.amazon.com/codeartifact/latest/ug/domain-overview.md",
     "title": "Domain overview"
+  },
+  {
+    "id": "ecs-create-container-image",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-container-image.md",
+    "title": "Creating a container image"
+  },
+  {
+    "id": "ecr-what-is-ecr",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.md",
+    "title": "What is Amazon ECR"
+  },
+  {
+    "id": "ecr-registry-auth",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.md",
+    "title": "Registry authentication"
+  },
+  {
+    "id": "ecr-docker-push-ecr-image",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.md",
+    "title": "Pushing a Docker image"
+  },
+  {
+    "id": "ecr-image-tag-mutability",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.md",
+    "title": "Preventing image tags from being overwritten"
+  },
+  {
+    "id": "ecr-lifecycle-policies",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.md",
+    "title": "Automate the cleanup of images"
+  },
+  {
+    "id": "ecr-lifecycle-policy-parameters",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/lifecycle_policy_parameters.md",
+    "title": "Lifecycle policy properties"
+  },
+  {
+    "id": "ecr-repository-policies",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.md",
+    "title": "Repository policies"
+  },
+  {
+    "id": "ecr-image-scanning",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.md",
+    "title": "Scan images for vulnerabilities"
+  },
+  {
+    "id": "ecr-on-ecs",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_ECS.md",
+    "title": "Using Amazon ECR images with Amazon ECS"
+  },
+  {
+    "id": "ecs-task-definitions",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.md",
+    "title": "Task definitions"
+  },
+  {
+    "id": "ecs-task-definition-parameters",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.md",
+    "title": "Task definition parameters for Fargate"
+  },
+  {
+    "id": "ecs-task-execution-iam-role",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.md",
+    "title": "Task execution IAM role"
+  },
+  {
+    "id": "ecs-task-iam-roles",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.md",
+    "title": "Task IAM role"
+  },
+  {
+    "id": "ecs-secrets-envvar-secrets-manager",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.md",
+    "title": "Pass Secrets Manager secrets through environment variables"
+  },
+  {
+    "id": "ecs-secrets-envvar-ssm-paramstore",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-ssm-paramstore.md",
+    "title": "Pass Systems Manager parameters through environment variables"
+  },
+  {
+    "id": "ecs-use-environment-file",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/use-environment-file.md",
+    "title": "Pass environment variables to a container"
+  },
+  {
+    "id": "ecs-using-awslogs",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.md",
+    "title": "Send logs to CloudWatch"
+  },
+  {
+    "id": "ecs-aws-fargate",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.md",
+    "title": "AWS Fargate"
+  },
+  {
+    "id": "ecs-fargate-tasks-services",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.md",
+    "title": "Task definition differences for Fargate"
+  },
+  {
+    "id": "ecs-fargate-task-networking",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.md",
+    "title": "Task networking for Fargate"
+  },
+  {
+    "id": "ecs-services",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.md",
+    "title": "Services"
+  },
+  {
+    "id": "ecs-service-load-balancing",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-load-balancing.md",
+    "title": "Use load balancing to distribute service traffic"
+  },
+  {
+    "id": "ecs-service-auto-scaling",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.md",
+    "title": "Service auto scaling"
+  },
+  {
+    "id": "ecs-deployment-type-ecs",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.md",
+    "title": "Rolling update deployments"
+  },
+  {
+    "id": "ecs-deployment-circuit-breaker",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.md",
+    "title": "How the deployment circuit breaker detects failures"
+  },
+  {
+    "id": "ecs-deployment-type-blue-green",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.md",
+    "title": "Blue/green deployments"
+  },
+  {
+    "id": "ecs-canary-deployment",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/canary-deployment.md",
+    "title": "Canary deployments"
+  },
+  {
+    "id": "eks-what-is-eks",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.md",
+    "title": "What is Amazon EKS?"
+  },
+  {
+    "id": "eks-architecture",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-architecture.md",
+    "title": "Architecture"
+  },
+  {
+    "id": "eks-workloads",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/eks-workloads.md",
+    "title": "Workloads"
+  },
+  {
+    "id": "eks-managed-node-groups",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.md",
+    "title": "Managed node groups"
+  },
+  {
+    "id": "eks-fargate",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/fargate.md",
+    "title": "AWS Fargate"
+  },
+  {
+    "id": "eks-pod-identities",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.md",
+    "title": "Pod Identity"
+  },
+  {
+    "id": "eks-iam-roles-for-service-accounts",
+    "url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.md",
+    "title": "Credentials with IRSA"
   }
 ]

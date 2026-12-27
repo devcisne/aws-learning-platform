@@ -34,7 +34,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Topic | Slug | Tasks | Status |
 |---|---|---|---|
 | Lambda packaging | `lambda-packaging` | 3.1, 3.3 | done |
-| Containers | `containers` | 3.1, 3.3 | |
+| Containers | `containers` | 3.1, 3.3 | done |
 | Configuration and environments | `configuration-and-environments` | 3.1, 3.2 | |
 | Testing | `testing` | 3.2 | |
 | Infrastructure as code | `infrastructure-as-code` | 3.3 | |
