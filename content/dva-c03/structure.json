@@ -295,6 +295,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
             }
           ]
+        },
+        {
+          "slug": "databases-and-caches",
+          "title": "Choosing databases and caches",
+          "description": "Picking a data store by access pattern, scaling and protecting RDS, RDS Proxy, caching strategies and ElastiCache.",
+          "lessons": [
+            {
+              "slug": "databases-choosing-a-data-store",
+              "title": "Choosing a data store",
+              "summary": "RDS, Aurora, DynamoDB, ElastiCache and OpenSearch Service, matched to access patterns.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.html"
+            },
+            {
+              "slug": "databases-rds-replicas-and-multi-az",
+              "title": "RDS read replicas and Multi-AZ",
+              "summary": "Read scaling versus availability, replica lag, standbys and Multi-AZ DB clusters.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+            },
+            {
+              "slug": "databases-rds-proxy",
+              "title": "RDS Proxy",
+              "summary": "Connection pooling and multiplexing, failover, IAM authentication, pinning and safe retries from Lambda.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+            },
+            {
+              "slug": "databases-caching-strategies",
+              "title": "Caching strategies",
+              "summary": "Lazy loading, write-through and TTL, how stale values arise, and code that survives a cache failure.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+            },
+            {
+              "slug": "databases-elasticache-engines-and-availability",
+              "title": "ElastiCache engines and availability",
+              "summary": "Serverless or node-based, Memcached or Valkey and Redis OSS, shards, replicas and failover.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.deployment.html"
+            }
+          ]
         }
       ]
     },
@@ -941,6 +978,37 @@
               "title": "Deployment failures",
               "summary": "Where each tool logs the reason, Lambda upload and startup errors, and CodeDeploy lifecycle failures.",
               "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html"
+            }
+          ]
+        },
+        {
+          "slug": "performance-and-concurrency",
+          "title": "Performance and concurrency",
+          "description": "Finding bottlenecks, tuning memory and profiling code, shortening cold starts, and handling concurrency and connections.",
+          "lessons": [
+            {
+              "slug": "performance-finding-bottlenecks",
+              "title": "Finding the bottleneck",
+              "summary": "Which signal answers which question, percentiles, Lambda metrics, the REPORT line, traces and DynamoDB latency.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html"
+            },
+            {
+              "slug": "performance-memory-and-profiling",
+              "title": "Memory, CPU and profiling",
+              "summary": "Sizing memory from measurements, Lambda Insights, arm64, and CPU, wall-clock and memory profiles.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+            },
+            {
+              "slug": "performance-cold-starts",
+              "title": "Measuring and reducing cold starts",
+              "summary": "Init Duration, cheaper initialization, sizing provisioned concurrency and tuning for SnapStart.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html"
+            },
+            {
+              "slug": "performance-concurrency-and-connections",
+              "title": "Concurrency and connections under load",
+              "summary": "Concurrency metrics, protecting downstream services, RDS Proxy, connection reuse and DynamoDB latency levers.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html"
             }
           ]
         },

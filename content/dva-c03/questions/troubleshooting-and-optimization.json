@@ -1386,5 +1386,300 @@
         "sha256": "4e36e83e99af8485dc99f45d65ac63374aa89ed24baf21bd72b01042c9987f99"
       }
     ]
+  },
+  {
+    "key": "perf-claimed-account-concurrency-alarm",
+    "topicSlug": "performance-and-concurrency",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "Several functions in one account use reserved or provisioned concurrency, and other functions are sometimes throttled while total execution counts look low. The team wants an alarm before the capacity left for on-demand invocations runs out. What should the developer alarm on?",
+    "explanation": "`ClaimedAccountConcurrency` is the unreserved executions in progress plus all the concurrency allocated as reserved or provisioned, whether or not it is in use, so it shows how much capacity on-demand invocations can no longer use. Comparing it with the account quota gives the utilization. `ConcurrentExecutions` counts only environments that are processing events, and `UnreservedConcurrentExecutions` counts only those using the shared pool, so both can look low while allocations hold the capacity. `ProvisionedConcurrencyUtilization` describes how much of one version's or alias's provisioned concurrency is busy, not what remains in the account.",
+    "tags": [
+      "lambda",
+      "concurrency",
+      "cloudwatch-metrics"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "The maximum of `ConcurrentExecutions` as a percentage of the account concurrency quota",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "The maximum of `UnreservedConcurrentExecutions` as a percentage of the account concurrency quota",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "The maximum of `ClaimedAccountConcurrency` as a percentage of the account concurrency quota",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "The maximum of `ProvisionedConcurrencyUtilization` for each alias that has provisioned concurrency",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-monitoring-concurrency",
+        "anchor": "claimed-account-concurrency",
+        "sha256": "5f7ebd16701c67518189d5b31efb5756570a9f1d721d663064be3203f70309ac"
+      },
+      {
+        "sourceId": "lambda-monitoring-concurrency",
+        "anchor": "claimed-account-concurrency-example",
+        "sha256": "c3bd79160edab575d9b63119f138fd86dde1702c2149719a43db1461e4f2bfba"
+      },
+      {
+        "sourceId": "lambda-metric-types",
+        "anchor": "concurrency-metrics",
+        "sha256": "01dc57f8f4015c6401e8efa63f623f35f8b8ff9a58b17d6c18ff658a5db35290"
+      }
+    ]
+  },
+  {
+    "key": "perf-count-cold-starts-from-report-lines",
+    "topicSlug": "performance-and-concurrency",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Users of an API report occasional slow responses, and a developer suspects cold starts in the on-demand Python Lambda function behind it. The developer needs to know how often the function initializes a new environment and how long that takes, without changing the code. What should the developer do?",
+    "explanation": "An on-demand invocation that had to initialize an environment reports `Init Duration` in its `REPORT` line, so a Logs Insights query can count the records that have `@initDuration` and aggregate its value. The `Duration` metric does not include cold start time, whatever statistic is used. A successful on-demand initialization writes no `INIT_REPORT` record; that record appears for failures, provisioned concurrency and SnapStart. `Max Memory Used` close to the memory size indicates memory pressure, not how often environments are created.",
+    "tags": [
+      "lambda",
+      "cold-start",
+      "logs-insights"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Graph the `Duration` metric with the p99.9 statistic and count the data points far above the median",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Query the function's `REPORT` log records with Logs Insights and aggregate the `@initDuration` field",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Query the function's `INIT_REPORT` log records with Logs Insights and aggregate the init duration",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Query the function's `REPORT` log records for those where `@maxMemoryUsed` approaches `@memorySize`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-python-logging",
+        "anchor": "python-logging-output",
+        "sha256": "3ab29a21cabe10c5678922a32d35c719032d254b38679b508f07036ba9b49dd7"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "runtimes-lifecycle-init-errors",
+        "sha256": "8664258fbb9d015c69507b391bf6ce80d8677e8ec4ccab8917de01d25734c722"
+      },
+      {
+        "sourceId": "lambda-snapstart-monitoring",
+        "anchor": "snapstart-cloudwatch",
+        "sha256": "e57765c68ae7b584b13573fd77e6c2ea6373332b90ce3f4f1b9462feb1f88aa5"
+      },
+      {
+        "sourceId": "lambda-metric-types",
+        "anchor": "performance-metrics",
+        "sha256": "318ca5355b060f1b38d0664aa5354ba062439d410861a96e44089c56d226b95d"
+      },
+      {
+        "sourceId": "cloudwatch-logs-insights-stats",
+        "anchor": "CWL_QuerySyntax-stats-functions",
+        "sha256": "2eace6cd18b390fa365cb1dedc9c1202fd0a9753aedf6c9f2171d788a65ebc86"
+      }
+    ]
+  },
+  {
+    "key": "perf-provisioned-concurrency-sizing-metrics",
+    "topicSlug": "performance-and-concurrency",
+    "taskStatement": "4.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A Lambda alias has provisioned concurrency configured. A developer must find out whether traffic exceeds that amount and whether much of it sits idle. Which metrics should the developer review for the alias? (Select TWO.)",
+    "explanation": "`ProvisionedConcurrencySpilloverInvocations` counts invocations that ran on standard concurrency because all provisioned environments were busy, so it shows traffic above the configured amount. `ProvisionedConcurrencyUtilization` is the share of the configured environments in use, so consistently low values show over-allocation. `Throttles` counts rejected requests, and spillover is served, not rejected, unless another limit is reached. `ProvisionedConcurrencyInvocations` counts the invocations that provisioned environments served, which by itself shows neither the excess traffic nor the idle share. `UnreservedConcurrentExecutions` describes use of the Region's shared pool, not of one alias's provisioned environments.",
+    "tags": [
+      "lambda",
+      "provisioned-concurrency",
+      "cloudwatch-metrics"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "`ProvisionedConcurrencySpilloverInvocations`, using the Sum statistic",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "`ProvisionedConcurrencyInvocations`, using the Sum statistic",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "`Throttles`, using the Sum statistic",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "`ProvisionedConcurrencyUtilization`, using the Maximum statistic",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "`UnreservedConcurrentExecutions`, using the Maximum statistic",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-monitoring-concurrency",
+        "anchor": "provisioned-concurrency-metrics",
+        "sha256": "2431e1a5335c4929f6635ba5705dcf467c6be921bd5a1c03a96061c7a4f8bd86"
+      },
+      {
+        "sourceId": "lambda-metric-types",
+        "anchor": "invocation-metrics",
+        "sha256": "afa423fa961fd45a63bf9b54207cbaabc33277a665c5880ec9d2b34b6fdbd2a4"
+      },
+      {
+        "sourceId": "lambda-metric-types",
+        "anchor": "concurrency-metrics",
+        "sha256": "01dc57f8f4015c6401e8efa63f623f35f8b8ff9a58b17d6c18ff658a5db35290"
+      }
+    ]
+  },
+  {
+    "key": "perf-snapstart-unique-id-and-credentials",
+    "topicSlug": "performance-and-concurrency",
+    "taskStatement": "4.3",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A Python function creates an identifier and temporary partner credentials during initialization. With SnapStart enabled, environments share an identifier and calls fail with expired credentials; each environment needs its own identifier for its lifetime. Which changes fix this? (Select TWO.)",
+    "explanation": "With SnapStart one snapshot is the starting state of many environments, and it is taken when the version is published. A unique value must therefore be generated after initialization, for example on the first invocation and then kept for the environment. Short-lived data such as temporary credentials should be refreshed in the handler before it is used. A before-snapshot hook runs before the snapshot is taken, so whatever it creates is captured and shared, and credentials fetched there age with the snapshot. An identifier created on every invocation and kept locally changes with each request, so it does not identify the environment.",
+    "tags": [
+      "lambda",
+      "snapstart",
+      "cold-start"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Create the identifier in a before-snapshot runtime hook and store it in a global variable",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create the identifier in the handler on first use and store it in a global variable",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Create the identifier in the handler on every invocation and store it in a local variable",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Fetch the credentials in a before-snapshot runtime hook and store them in a global variable",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Check the credentials in the handler and refresh them before use when they have expired",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-snapstart",
+        "anchor": "snapstart-compatibility",
+        "sha256": "00fe8274eae9e382f144be1384d0d36eb37cb281153f009b5aa4715859a320b6"
+      },
+      {
+        "sourceId": "lambda-execution-environment",
+        "anchor": "runtimes-lifecycle-ib",
+        "sha256": "fcd3e2e1c801a590e38b03ff1fbcbacab67ce9262ca9cf13199054de47c03184"
+      }
+    ]
+  },
+  {
+    "key": "perf-lambda-insights-system-metrics",
+    "topicSlug": "performance-and-concurrency",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "A team needs CloudWatch metrics for the CPU time and memory utilization of several Python Lambda functions to find performance bottlenecks. The team does not want to add instrumentation to the function code. What should a developer do?",
+    "explanation": "Lambda Insights is an extension delivered as a layer that collects system-level metrics, including CPU time and memory utilization, and publishes them to CloudWatch without code changes. X-Ray active tracing records how sampled requests travel and where time goes, not CPU time or memory use. Compute Optimizer recommends a memory size and does not publish these function metrics. Metric filters can turn values that appear in log events into metrics, but a `REPORT` record shows duration and memory, not CPU time.",
+    "tags": [
+      "lambda",
+      "lambda-insights",
+      "bottlenecks"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Turn on AWS X-Ray active tracing for each of the functions",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Opt in to AWS Compute Optimizer recommendations for the functions",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Create CloudWatch Logs metric filters on each function's `REPORT` records",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Enable CloudWatch Lambda Insights on each of the functions",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudwatch-lambda-insights",
+        "anchor": "lambda-insights",
+        "sha256": "76b68fa5a5a42c05cca8c701496d5941790e66661c32697579654d630cd6e62d"
+      },
+      {
+        "sourceId": "cloudwatch-lambda-insights-metrics",
+        "anchor": "lambda-functions",
+        "sha256": "bfe147307d2330665907346aae5e2cc4d02fdfa49212f8ccfe3d598067c31377"
+      },
+      {
+        "sourceId": "cloudwatch-logs-metric-filters",
+        "anchor": "creating-metrics-from-log-events-using-filters",
+        "sha256": "706ddf9230b051f22dd035d6a57e3af4ac9aeae211ab8e6e0a6d7683c3c141d1"
+      },
+      {
+        "sourceId": "lambda-best-practices",
+        "anchor": "function-configuration",
+        "sha256": "be8f42bea415a7ba0ed103ea9b0c3428885b2721ab1f07e8b8c416f92eed8937"
+      },
+      {
+        "sourceId": "lambda-configuration-memory",
+        "anchor": "configuration-memory-optimization-accept",
+        "sha256": "46719324f7e4dfbd4113a533b637c18c75c13a2af21f27aed72519095f4a5caf"
+      },
+      {
+        "sourceId": "lambda-xray",
+        "anchor": "services-xray-traces",
+        "sha256": "514bc2f61cf8aab56102746cf28040733921d8dec28bc5cc09c56879fa3a7b3e"
+      }
+    ]
   }
 ]

@@ -3883,5 +3883,170 @@
     "id": "sqs-high-throughput-fifo",
     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.md",
     "title": "High throughput for FIFO queues"
+  },
+  {
+    "id": "lambda-foundation-arch",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.md",
+    "title": "Instruction sets (ARM/x86)"
+  },
+  {
+    "id": "lambda-snapstart-best-practices",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart-best-practices.md",
+    "title": "SnapStart best practices"
+  },
+  {
+    "id": "lambda-snapstart-runtime-hooks",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart-runtime-hooks.md",
+    "title": "SnapStart runtime hooks"
+  },
+  {
+    "id": "lambda-snapstart-monitoring",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart-monitoring.md",
+    "title": "SnapStart monitoring"
+  },
+  {
+    "id": "lambda-nodejs-handler",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.md",
+    "title": "Node.js handler"
+  },
+  {
+    "id": "lambda-python-handler",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/python-handler.md",
+    "title": "Python handler"
+  },
+  {
+    "id": "lambda-services-rds",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-rds.md",
+    "title": "Using Lambda with Amazon RDS"
+  },
+  {
+    "id": "dynamodb-contributorinsights",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights.md",
+    "title": "Contributor Insights"
+  },
+  {
+    "id": "dynamodb-throttling-key-range-limit-exceeded-mitigation",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-key-range-limit-exceeded-mitigation.md",
+    "title": "Key range throughput exceeded (hot partitions)"
+  },
+  {
+    "id": "cloudwatch-lambda-insights",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.md",
+    "title": "Lambda Insights"
+  },
+  {
+    "id": "cloudwatch-lambda-insights-metrics",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights-metrics-lambda-functions.md",
+    "title": "Lambda Insights metrics for Lambda functions"
+  },
+  {
+    "id": "cloudwatch-profiles-overview",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Profiles-overview.md",
+    "title": "Profiles overview"
+  },
+  {
+    "id": "cloudwatch-profiles-publish-generate",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Profiles-publish-generate.md",
+    "title": "Profile your application"
+  },
+  {
+    "id": "rds-welcome",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.md",
+    "title": "What is Amazon RDS?"
+  },
+  {
+    "id": "rds-read-replicas",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.md",
+    "title": "Working with DB instance read replicas"
+  },
+  {
+    "id": "rds-multi-az",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.md",
+    "title": "Configuring and managing a Multi-AZ deployment"
+  },
+  {
+    "id": "rds-multi-az-db-instance",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.md",
+    "title": "Multi-AZ DB instance deployments"
+  },
+  {
+    "id": "rds-multi-az-db-cluster",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.md",
+    "title": "Multi-AZ DB cluster deployments"
+  },
+  {
+    "id": "rds-proxy",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.md",
+    "title": "Amazon RDS Proxy"
+  },
+  {
+    "id": "rds-proxy-planning",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.md",
+    "title": "Planning where to use RDS Proxy"
+  },
+  {
+    "id": "rds-proxy-how-it-works",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.md",
+    "title": "RDS Proxy concepts and terminology"
+  },
+  {
+    "id": "rds-proxy-connecting",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-connecting.md",
+    "title": "Connecting through RDS Proxy"
+  },
+  {
+    "id": "rds-proxy-pinning",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.md",
+    "title": "Avoid pinning RDS Proxy"
+  },
+  {
+    "id": "elasticache-what-is",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.md",
+    "title": "What is ElastiCache?"
+  },
+  {
+    "id": "elasticache-use-cases",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.md",
+    "title": "Use Cases"
+  },
+  {
+    "id": "elasticache-replication-cluster-modes",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.Redis-RedisCluster.md",
+    "title": "Replication: Valkey and Redis OSS Cluster Mode Disabled vs. Enabled"
+  },
+  {
+    "id": "elasticache-multi-az",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.md",
+    "title": "Minimizing downtime with Multi-AZ"
+  },
+  {
+    "id": "dynamodb-introduction",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.md",
+    "title": "What is Amazon DynamoDB?"
+  },
+  {
+    "id": "dynamodb-relational-or-nosql",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SQLtoNoSQL.WhyDynamoDB.md",
+    "title": "Relational or NoSQL?"
+  },
+  {
+    "id": "dynamodb-dax",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.md",
+    "title": "In-memory acceleration with DAX"
+  },
+  {
+    "id": "dynamodb-opensearch-ingestion",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/OpenSearchIngestionForDynamoDB.md",
+    "title": "Integrating with Amazon OpenSearch Service"
+  },
+  {
+    "id": "opensearch-service-what-is",
+    "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.md",
+    "title": "What is Amazon OpenSearch Service?"
+  },
+  {
+    "id": "lambda-rds-vs-dynamodb",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.md",
+    "title": "Amazon RDS vs DynamoDB"
   }
 ]

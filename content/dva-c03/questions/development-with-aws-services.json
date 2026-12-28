@@ -3206,5 +3206,240 @@
         "sha256": "6e48a236229b06ac5874118331b93af26df67ce263c0f76b357cf9ba42a26219"
       }
     ]
+  },
+  {
+    "key": "databases-lambda-too-many-connections",
+    "topicSlug": "databases-and-caches",
+    "taskStatement": "1.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Lambda functions insert and update orders in an Amazon RDS for MySQL DB instance. During traffic spikes the database returns \"too many connections\" errors. Which change resolves this with the least change to the application code?",
+    "explanation": "RDS Proxy pools and shares database connections, so many client connections use a smaller number of connections to the DB instance, and applications usually need only to use the proxy endpoint. A read replica is read-only, so it cannot take the inserts and updates, and the code would have to route queries to it. A Multi-AZ DB instance standby serves no traffic; it is for failover. A lazy-loading cache reduces repeated reads, needs new code, and does nothing for writes.",
+    "tags": [
+      "rds",
+      "rds-proxy",
+      "lambda",
+      "connections"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Create a read replica of the DB instance and connect the functions to the replica's endpoint",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create an Amazon RDS Proxy for the DB instance and connect the functions to the proxy endpoint",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Modify the DB instance to be a Multi-AZ deployment so a standby shares the connection load",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add an Amazon ElastiCache cluster and have the functions use lazy loading for order data",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "rds-proxy-planning",
+        "anchor": "planning-where-to-use-rds-proxy",
+        "sha256": "57b1d6c60d292b1e2da83f103d1772e3993a588e4856fde6961c1c51af8b4cb0"
+      },
+      {
+        "sourceId": "rds-proxy",
+        "anchor": "amazon-rds-proxy",
+        "sha256": "73c9b830cea932ed62fab98e5d1d4471f5bc656958f00635a090b24782c5535c"
+      },
+      {
+        "sourceId": "rds-read-replicas",
+        "anchor": "USER_ReadRepl.Overview.how-it-works",
+        "sha256": "4e6e9e5a96ba4fd3a501315b4becbc99f3eeb2466176f4314d06e0547c75efd5"
+      },
+      {
+        "sourceId": "rds-multi-az-db-instance",
+        "anchor": "multi-az-db-instance-deployments-for-amazon-rds",
+        "sha256": "33d0db9ac0ad6298b313db7e492495d7da505b729a1033266b1306abb135bd2d"
+      }
+    ]
+  },
+  {
+    "key": "databases-cache-fresh-prices-and-unread-items",
+    "topicSlug": "databases-and-caches",
+    "taskStatement": "1.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "An application caches product records in Amazon ElastiCache using lazy loading. The company now requires that a price change be written to the cache when it is saved, and that products nobody reads eventually leave the cache. Which actions meet these requirements? (Select TWO.)",
+    "explanation": "Write-through updates the cache whenever the application writes the database, so a saved price reaches the cache at once. Because write-through also caches data that may never be read, a TTL on each write lets unused entries expire. Deleting the entry on save does not write the new price to the cache, and does nothing about unread products. A TTL only on entries added after a miss leaves the entries written by saves with no expiry. Lazy loading alone loads from the database only on a miss, so a cached old price keeps being returned.",
+    "tags": [
+      "elasticache",
+      "caching",
+      "write-through",
+      "ttl"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "When a product is saved to the database, delete that product's entry from the cache",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "When a product is saved to the database, also write the new record into the cache",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Set a time to live only on the entries that are added to the cache after a cache miss",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set a time to live on every product entry that the application writes to the cache",
+        "isCorrect": true
+      },
+      {
+        "id": "h",
+        "content": "Keep the current lazy loading so that the next read of a product fetches its new price",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.LazyLoading.Evaluation",
+        "sha256": "b0c82e905999083c946ccf36b2340ecd1186b11195d22d546d09cdc8f1ef8597"
+      },
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.WriteThrough",
+        "sha256": "8652e9184e226ab188df1e3815e367adec4878c9973eacf1bc7edb7d52467feb"
+      },
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.WriteThrough.Evaluation",
+        "sha256": "8b380a9d685c25951d06c44e3a4f9b2ebcadf18da8b4a9a87d9f753eba445278"
+      },
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.WithTTL",
+        "sha256": "20d2228196ea2a21b5c7c4142f6a04dcdd171a8d675a21f3f8a68133c4b61b48"
+      }
+    ]
+  },
+  {
+    "key": "databases-adhoc-reports-slow-production",
+    "topicSlug": "databases-and-caches",
+    "taskStatement": "1.3",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "Analysts run different ad hoc SQL reports against the Amazon RDS for PostgreSQL DB instance that serves an online store, and the store slows down while they run. The reports can use data that is slightly out of date. What should a developer do?",
+    "explanation": "A read replica is a read-only copy kept up to date by asynchronous replication, and business reporting is one of its documented uses, so the report load moves off the primary. A Multi-AZ DB instance standby cannot serve read traffic. RDS Proxy manages connections but every query still runs on the writer. Caching suits data that is read often and repeatedly; reports that differ each time would rarely be found in the cache.",
+    "tags": [
+      "rds",
+      "read-replica",
+      "reporting"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Enable a Multi-AZ DB instance deployment and point the reports at the standby",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Create an RDS Proxy for the database and point the reports at the proxy",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Create a read replica of the database and point the reports at the replica",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Cache each report's result in ElastiCache and point the reports at the cache",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "rds-read-replicas",
+        "anchor": "USER_ReadRepl.Overview.use-cases",
+        "sha256": "9579f798cde5f83ceb6f941a5b7fd705298cb9002d50a19868fda87179be261c"
+      },
+      {
+        "sourceId": "rds-multi-az-db-instance",
+        "anchor": "multi-az-db-instance-deployments-for-amazon-rds",
+        "sha256": "33d0db9ac0ad6298b313db7e492495d7da505b729a1033266b1306abb135bd2d"
+      },
+      {
+        "sourceId": "rds-proxy",
+        "anchor": "rds-proxy.limitations",
+        "sha256": "a48504c24574896b75b933a223b9178246db6033bd8b1091251738159d62cef1"
+      },
+      {
+        "sourceId": "elasticache-use-cases",
+        "anchor": "elasticache-use-cases-data-store-what-to-cache",
+        "sha256": "442dafe24db0c86b50321a6a809fb6f3a79e64f21aa49f0cb43a75eff7576c61"
+      }
+    ]
+  },
+  {
+    "key": "databases-search-dynamodb-catalog",
+    "topicSlug": "databases-and-caches",
+    "taskStatement": "1.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A product catalog is stored in a DynamoDB table. Users must be able to search the text of product descriptions, covering both existing products and later changes, and the team must not write synchronization code. Which actions should the developer take? (Select TWO.)",
+    "explanation": "OpenSearch Service is a search engine, and an OpenSearch Ingestion pipeline with a DynamoDB source loads it without code: it takes an initial snapshot through export to Amazon S3, which requires point-in-time recovery, and then follows changes through DynamoDB Streams with new and old images. A global secondary index only provides another key to query by, not text search. DAX caches the results of the same DynamoDB operations and adds no search capability. A stream without point-in-time recovery cannot export the existing products for the initial snapshot; it covers only later changes.",
+    "tags": [
+      "dynamodb",
+      "opensearch",
+      "search",
+      "streams"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Turn on point-in-time recovery and a table stream that carries new and old images",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Create a global secondary index that uses the product description as its partition key",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a DAX cluster and serve the description searches from its cache of Scan results",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Create an OpenSearch Ingestion pipeline from the table to an OpenSearch Service domain",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Turn on a table stream with new and old images and leave point-in-time recovery off",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "dynamodb-opensearch-ingestion",
+        "anchor": "dynamodb-zero-etl-integration-with-amazon-opensearch-service",
+        "sha256": "9f2cf49e8f461a4a6768cddffe693417cd1475ead4154a63bd1aaccef595538a"
+      },
+      {
+        "sourceId": "dynamodb-opensearch-ingestion",
+        "anchor": "opensearch-for-dynamodb-how-it-works",
+        "sha256": "69977ef05502019db1ad5537b08f68c6fa0298454e77ec3f86e92cec145e2886"
+      }
+    ]
   }
 ]

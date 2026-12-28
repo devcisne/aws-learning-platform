@@ -14,7 +14,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Kinesis streaming | `streaming-data` | 1.1 | done |
 | DynamoDB | `dynamodb` | 1.3 | done |
 | S3 and data lifecycles | `s3-and-data-lifecycles` | 1.3 | done |
-| Choosing databases and caches | `databases-and-caches` | 1.3 | |
+| Choosing databases and caches | `databases-and-caches` | 1.3 | done |
 | AI services and tools | `ai-services-and-tools` | 1.1 | |
 
 ## Security (26%)
@@ -49,5 +49,5 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Metrics, alarms and health checks | `metrics-and-health` | 4.2, 4.3 | done |
 | Tracing | `tracing` | 4.1, 4.2 | done |
 | Finding root causes | `root-causes` | 4.1 | done |
-| Performance and concurrency | `performance-and-concurrency` | 4.3 | |
+| Performance and concurrency | `performance-and-concurrency` | 4.3 | done |
 | Caching and messaging | `caching-and-messaging` | 4.3 | done |
