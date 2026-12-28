@@ -10074,5 +10074,441 @@
       "credentialProviderChain": "10636175acda6be6c1c11cc21bef43934ae128db2ea1b82e3c40c974c4fc63c2",
       "sdk-chains": "27587d83be3ceb3fab89087c2fec92b928092268862eda3ac6e1452856229688"
     }
+  },
+  "acm-certificate-characteristics": {
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.md",
+    "fetchedAt": "2026-12-27T07:59:01.057Z",
+    "etag": "\"o9+zA3c45Ns8dK87Tttm7j0/zc4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:32 GMT",
+    "sections": {
+      "aws-certificate-manager-public-certificate-characteristics-and-limitations": "98312918630c786ce75f7ce40513f7d2c75c52f4bbe3b5ffa0978638fa1ba4ba"
+    }
+  },
+  "acm-dns-validation": {
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.md",
+    "fetchedAt": "2026-12-27T07:59:02.058Z",
+    "etag": "\"oLQ4PdhgruMRla4teYgjIA0YZc8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:17 GMT",
+    "sections": {
+      "aws-certificate-manager-dns-validation": "29d7c77d7e230e65d4d8cedc6ac3ddbc0b08e8e74feed3bc1625b21c03c0b5ba",
+      "cnames-overview": "f2fa1622f97183eb0072c99809fd0e6798a88002b1fefc50c745ece3a68396a5",
+      "setting-up-dns-validation": "49e8d7729b49d12187e35cf20e1febf487e6e12b8734eb9096ce208a9dbe2416"
+    }
+  },
+  "acm-import-certificate": {
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.md",
+    "fetchedAt": "2026-12-27T07:59:05.063Z",
+    "etag": "\"HLHSwa7eVLnQCfm6A5jFsdbz5vE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:19 GMT",
+    "sections": {
+      "import-certificates-into-aws-certificate-manager": "568f7a09b72b783a4c5b0f024b151eb3f04f387c442fc2751de63f69550c9f7c"
+    }
+  },
+  "acm-managed-renewal": {
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.md",
+    "fetchedAt": "2026-12-27T07:59:03.071Z",
+    "etag": "\"UKzYKCNaDEebRvdKCCoBJa8GHCQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "managed-certificate-renewal-in-aws-certificate-manager": "97e9840ea855232ff07ad75a84f19f3661aaefecfb181169bbdeebac564cfd11"
+    }
+  },
+  "acm-overview": {
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.md",
+    "fetchedAt": "2026-12-27T07:59:00.052Z",
+    "etag": "\"ouIImyMHF9yBPKaV+dP4QlfKAHs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "what-is-aws-certificate-manager": "45532b0facfd57634eea4bb4cb86d4072c9b46b6a9d9771a70eb4a3de385ea65",
+      "acm-regions": "4cba8f0cc6586b72ff9567f6e72603da0db987574dcfd3daf80174d2056b5e2c",
+      "acm-billing": "7833e00fc252942ee336f2ce5adbbeca20e9ec3181a95c7663a8a0790ceaf959"
+    }
+  },
+  "acm-services": {
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.md",
+    "fetchedAt": "2026-12-27T07:59:04.064Z",
+    "etag": "\"awelLNgrXZK/UVeCufDlXYmuYUI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "managed-automation-with-integrated-services": "569133fdc315cac8109c25796253f09c514b45c413b5202161459917b4eff6dd"
+    }
+  },
+  "kms-concepts": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.md",
+    "fetchedAt": "2026-12-27T07:58:31.013Z",
+    "etag": "\"OmC4ygghZWQXWvTm9tAOptWByhs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "aws-kms-keys": "7bd31d982829db08077ff4d00d2fb773d611e5a594cf7ce1180c6d0e6940af0d",
+      "customer-mgn-key": "c8e5757fdc90e2b78e9715d5cb33ce89f066ad5182c50ca5650ad81b256d3f79",
+      "aws-managed-key": "c631169096d09cde02ef47ebb30d3fc59829498a06d72820e5aec8955f5de0a9",
+      "aws-owned-key": "7653379faa1f7eaadb86dacc401e371ce6e4da671ebdc791badd73229d155c6a",
+      "key-hierarchy": "57d6b334a728c17448cc1e20933d115c2b7cc15fee14530c1dea4eaa5078fbee",
+      "key-id": "f6e4bbc0fa01b063867b7cddccff37aa96617daa83907ea4954218db2b6adffc"
+    }
+  },
+  "kms-condition-keys": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.md",
+    "fetchedAt": "2026-12-27T07:58:38.030Z",
+    "etag": "\"XcRL+//fq3lbPMAyApEDALGdUHk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "aws-kms-condition-keys": "b3c4b78aae62fb31895f1602fbe6db666a69a6628e737d800b05a5fb6d51bd40",
+      "conditions-kms-bypass-policy-lockout-safety-check": "f21924e99de5e0464f46de94a191e684c1b7dc1aad38798c88cb3a6cc8bb0721",
+      "conditions-kms-caller-account": "8544b6c62ad0746278f0b339c7b3c40b929f36978441320b7c5b0b92bb922a1f",
+      "conditions-kms-key-spec-replaced": "92d91c45909629989bfb04b0efd527d2ebcc83cb1b9f9b7405af5cf139c57587",
+      "conditions-kms-key-usage-replaced": "cf01f070a711596eade2baa309c62dbf1908d79ddc2e5918418554de4c6494d3",
+      "conditions-kms-data-key-spec": "c0d2eada22c4d0f51c92e9cfb65da2501e121fbb70a16b5e958105a7ccda5578",
+      "conditions-kms-encapsulation-algorithm": "143210545501ff63ef2ae973dccfbb20b1b64786bbac0d990c612fc4861f6b33",
+      "conditions-kms-encryption-algorithm": "b2450001e5474c9a503567a09c6feced637a08ff8f25543cde90ed17cdd1843e",
+      "conditions-kms-encryption-context": "fa938e37293f5f120dd8c1c2f650b6360ef068cbc22c93bb9a3d936e8a1d2d3e",
+      "conditions-kms-encryption-context-many": "0d395251aeb01c16b9dd465e55c7746bf096b2905c51957bd39bba0638c81f2e",
+      "conditions-kms-encryption-context-case": "69da02bfce44201b1371ccfc751b6a0c57782cafb5b32717b1345bda0fe21d16",
+      "conditions-kms-encryption-context-variables": "98173ac23a515a054d7c7237b7c69a295e3ff1e89d4ed3317c6d3be665a19e66",
+      "conditions-kms-encryption-context-keys": "003740fe0ac7c4fc5208db60650e378d25e474a62eda657e0fb0d5a11f1f017e",
+      "conditions-kms-expiration-model": "54219a14b257581d508398c29abe258243e437f0ff9762274e843ec9b8d46f41",
+      "conditions-kms-grant-constraint-type": "ae8171b5a20a59f3046fb5bc895b9664c6e8294c35f1766b75a7b8c1df9beceb",
+      "conditions-kms-grant-is-for-aws-resource": "e8f4b6f922121d34c92e701f37afe5d27c2e34399a0c83446814972dceefe0e3",
+      "conditions-kms-grant-operations": "775cfe76b706abf673e239a6eebc6c85fcc508f900590c340e23a9cfa514b179",
+      "conditions-kms-grantee-principal": "1135da85ad1c3c95c2181c27c6d5e61b29238d5e681f64d5532b117398277614",
+      "conditions-kms-key-agreement-algorithm": "58b17e93c6b2c9689b6bc6ee411458174c161326911c2b358a36d48bb416c084",
+      "conditions-kms-key-origin": "c5d623fe3d0c3d0b7a29295d46a8ecd38cef2bbffc84447654285f3f72d61409",
+      "json": "e36c591ca401ec6bdf0b6d321268c56b46e6cd5043982158edbdf30e30bbc6c1",
+      "conditions-kms-key-spec": "68934f461cb7b0c961834f7e494889d63c8c8ca366356a9a672a6a7433a9a4c8",
+      "conditions-kms-key-usage": "d62fa49462e1779309647a680ad669975ceef9c3425dd25a313c1390a917c8f6",
+      "conditions-kms-mac-algorithm": "9426576c8e9d0d98ac2bc53d0263a4c44a865c4358833de1da822dfd88c6e0da",
+      "json-2": "61b445d701592cfdc5230244096a805f88aa92e024b6dab6c44c072010b4cd78",
+      "conditions-kms-message-type": "67f0fbaf6b6708874ad8145c5341b205e629d9358974d4a3b744d60242b49433",
+      "conditions-kms-multiregion": "d9fa86130770384b6f7b124c478fb3065b2b74d2a94b467a98a7f6e055fb957a",
+      "conditions-kms-multiregion-key-type": "46da3b4da7b5544e604a49dc576e877d8aac49b002eb42cb0e878ab602ee465e",
+      "conditions-kms-policy-name": "d2e1d7d068c851f6eda30a61799c23e69c07a71e5819bbc6bedd196c17cf5654",
+      "conditions-kms-primary-region": "e7b85dc3042dc9a807cdb3d79162904ad47aa8dac57b47e476e2433d51f1750a",
+      "conditions-kms-reencrypt-on-same-key": "a11c8c9a22b9eb1f321e5ebba9867981a99447ac9cd45a6e7b5022909dba56f5",
+      "conditions-kms-request-alias": "57e21d4c02d6a8b99803b7fa6e70faac93bbedf308a2dbf7ef97946831d87b0e",
+      "conditions-kms-resource-aliases": "16d3650fb34371bfb5f6027cac2a1ca3a90488b664849e577c12ad2fa839d5ff",
+      "conditions-kms-replica-region": "d468f73ca6c19a1c3ac4a39b6631100fcb0ac7b3d69521fb8be7ce6a05ed88b7",
+      "conditions-kms-retiring-principal": "27c2557e898897efd6f748314d3c458c9b3935e01d3e469d114def5964af0145",
+      "conditions-kms-grant-constraint-source-arn": "d902397d30193fbbbba60e2454c838ba600f75681dfdd5a4e55b1ceffb85ab1f",
+      "conditions-kms-grantee-service-principal": "695fceb3ecb36dd5b72c69eaddaf5f3e8ebf0f7e9912c73c277cff115c1089b3",
+      "conditions-kms-retiring-service-principal": "ab74e50be96532fddad2c4bf9ad66b61ae71edb6061722f3ea9a3fbec8f1f7ed",
+      "conditions-kms-rotation-period-in-days": "0daa43f04188d1e416d337e2ab027ef33d56b4375b588a89b8be67a56f3e481b",
+      "conditions-kms-schedule-key-deletion-pending-window-in-days": "1d38500563735eb54b206b52e8a7a8f37f58ce320572756ff477756c548c086c",
+      "conditions-kms-signing-algorithm": "a8077a8ca3966ccb0d170af20e33c913ac610a1dda10dcb5abebd97fc8e4a06f",
+      "conditions-kms-trailing-days-without-key-usage": "29c14bc4324ebed66a25c275bcd60407f55bb1be9b2f323909104f1f0b4b8f7b",
+      "conditions-kms-valid-to": "9eb102fa1f97275adc1ed6400025650dfeee051b0d4cf3f71164cd2e3c6a6125",
+      "conditions-kms-via-service": "80e6e1e1175987ad3401eeec65332b202851774fd93755ea9a8546dfa311f2fd",
+      "viaService_table": "57639a8737b6a9726cdca21d46d4693ab89a59273adf15077b1170d38d5a2b2d",
+      "conditions-kms-wrapping-algorithm": "147d9e2838b856aa33dd46cd07ab273f34f1e4bf08218f74443d0b3c7af198b0",
+      "conditions-kms-wrapping-key-spec": "8f3e4cef9798a8ff16f4583e1a5d87a04ce804768e2f536d24bacb09780a6f33"
+    }
+  },
+  "kms-create-grant-overview": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/create-grant-overview.md",
+    "fetchedAt": "2026-12-27T07:58:40.207Z",
+    "etag": "\"osbxKJPMRrUZpZ+D4DbybhI7hUg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:54 GMT",
+    "sections": {
+      "creating-grants": "009bba63bc66c7fb219abc7f84fefcff0a7a7dfabab7e4079e2cd5dc152988cd",
+      "grant-create": "e3db85429c9c44776b98da2d728f478abf0379e8ce466e0f514ea20710c0416a",
+      "grant-constraints": "275d48b467a4bd8674709ff901f9226adb1add59f9135feb06f687150e960659",
+      "grant-constraints-ec": "4466343a9c9df813dd898cdd2a8be1ec12df9ccc26edafc082d19b9861a2085d",
+      "grant-constraints-source-arn": "d77e34b2ae7c834af904d3561c372812bae3abadea577daeffcf3e0238f37c92",
+      "grant-creategrant": "5fa01d69dce3e943d8a22522176bd83439c69703e6338ec1b3a8a4531aff36e6"
+    }
+  },
+  "kms-cryptography": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.md",
+    "fetchedAt": "2026-12-27T07:58:31.999Z",
+    "etag": "\"mHGR14EV2svSK1Q3XZbn1ngyYAg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "aws-kms-cryptography-essentials": "4be654d3b06be5bd342f00781fa36645f9483efe96b208ff70fee6969507e235",
+      "entropy-and-random-numbers": "29bd4b6a5ce4ed894e0eec7496735ae42ca3c2c887a3aaaad080e5fa7c814c9e",
+      "symmetric-key-0ps": "d379920d33cb36bb8229fb02e2d4d6fabf7f41d487bef6811413a7772834c364",
+      "asymmetric-key-ops": "91302921e6744cf25ea167f10efd4e4ff5195d8f6ccf55a8c661b2d6b71ee0cd",
+      "key-derivation-functions": "c466464e34c5d43d8da4f38dc93531b0b272f4334140686cc95854a1701e628c",
+      "digital-signatures": "b2fed9aa5f43bb1ce6a4de7c1a28f3f7f5ff8f97df7d10f28efb369c8d9c900d",
+      "enveloping": "91f8939fd04cbcc6cdf55396f28ddc94faaf74bb8f50f4579b41ee42c1c14a23",
+      "cryptographic-operations": "9789f5667ae21852834c1a4c2677f7768438f8c34f4e0d545f657ae70615e15b"
+    }
+  },
+  "kms-data-keys": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.md",
+    "fetchedAt": "2026-12-27T07:58:33.014Z",
+    "etag": "\"ajzQu8YXcoYb5OrTglMr5oBsuVg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:51 GMT",
+    "sections": {
+      "generate-data-keys": "933f1e229891d83b91e968f041c993def484155240936ef02381d2961de04014",
+      "data-keys-create": "0dfdc703db9b677d531d0863a619795b2b090d2b8f79198968b105e2d3da38c3",
+      "use-data-keys": "3d580e02b4152c9240a76e49f657bd6ef3cfe55c49b311b9924efe30198fe0ed",
+      "data-keys-encrypt": "19a56d813324ac91f9f555a456f814c613943662c8df41dc0b908a3464cb7dce",
+      "data-keys-decrypt": "930d6efe1b1e06b3ca3edb0e15edc3b681975ba3e86e9713ba05698ec3f93a42"
+    }
+  },
+  "kms-deleting-keys": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.md",
+    "fetchedAt": "2026-12-27T07:58:47.048Z",
+    "etag": "\"xougk46uVZAo5wR2K+Msay8HZHI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "delete-an-aws-kms-key": "1563d32e72043d05476b45233c3f742e644f525522f739b724250fca324b807a",
+      "deleting-keys-how-it-works": "3677ed743ed1ead6084ac1fc60c1b313ef7ea56d13b14ff1a07e04244f82c605",
+      "special-considerations-delete": "84a51b1e116e267e88e63c59a3a3786c1b0edeba6f67c80eff426a9689140df3"
+    }
+  },
+  "kms-encrypt-context": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.md",
+    "fetchedAt": "2026-12-27T07:58:34.015Z",
+    "etag": "\"NaBVLiyJgIE4Ubdg0NPSe+PDm24=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "encryption-context": "35ebe18b4dc444b09abcd111c49463a13e16ca411da05535ff87b2b209625a85",
+      "encryption-context-rules": "030cf68ab98e7ab5eb9d09c01c46797df1bcfca948fd29d36a46c4b97b222b1e",
+      "encryption-context-authorization": "79c176d9f90a0cfadb4042ca5691d533e38aa34e6027904c749af359d1c1b371",
+      "encryption-context-grants": "e74fa00aaf66632bc1fc16452c2dde88a82da1a5bddbb8ffef33c761a7594030",
+      "encryption-context-auditing": "17f0da7cb896609af448b2fc33927f780d3ca3fc37ac0bde0f69c0aa426f3c2b",
+      "encryption-context-storing": "8e9db2d197a204d2ba2d143be3896b9651c723a8707f7ffb9b7a9868ecf8e348"
+    }
+  },
+  "kms-grant-delete": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/grant-delete.md",
+    "fetchedAt": "2026-12-27T07:58:42.018Z",
+    "etag": "\"SBvrsqW97bG7OYF3cY5+t4MgclA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "retiring-and-revoking-grants": "6acb694185e31419e108cfa5ec7f7b879bfe88ac34cc90075bd218cbd0c693de"
+    }
+  },
+  "kms-grants": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/grants.md",
+    "fetchedAt": "2026-12-27T07:58:39.017Z",
+    "etag": "\"WYB+I9SHx9u9m85DPYnTn2zyNz8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "grants-in-aws-kms": "8733c5b3060367df6da61a5301c8e2a4e8f9626c328e3bfeb53d68142613d031",
+      "grant-concepts": "bb6b252f51498e1bf19254ecfbc24d73f9ad4cdf71a76de70cdcc2532186f338"
+    }
+  },
+  "kms-key-policies": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.md",
+    "fetchedAt": "2026-12-27T07:58:35.006Z",
+    "etag": "\"YzWDSFQh6heesJCt/PrgiRIinuA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "key-policies-in-aws-kms": "1c3333cb0d87fa8bbdfdec669cbc5aba8e26e526c2f9570ac004c1f9ed87e7ea"
+    }
+  },
+  "kms-key-policy-default": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.md",
+    "fetchedAt": "2026-12-27T07:58:36.015Z",
+    "etag": "\"xbLFF+WZ/k2c6GRYL1HhhZg8DtQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:32 GMT",
+    "sections": {
+      "default-key-policy": "85b78f041b6ef5dbc20d0123a472561ea021ad37c5eb07475eaf778e7b3bd4e6",
+      "key-policy-default-allow-root-enable-iam": "e294fcb4bc14d797d4329597a6b9f338c776c9e3f5943a76ca683ea587fc59b8",
+      "key-policy-default-allow-administrators": "9f23529bd4cea667e2a921d802837b781f153850cf6e9c0f7284a2fd98d1b2df",
+      "key-policy-default-allow-users": "99df114f530ae329c7831307cd7de05c6e246103cea68280053bbbb235243896",
+      "key-policy-users-crypto": "cd7c7f1114b54ad1cc1c42d158d20a802a4a7425709eb5eb2f04cf3603bfae7c",
+      "key-policy-service-integration": "4655dcf35828e35d702f329f141bdb2d6ddd986004ab8e45d3a424a9b9aca21b"
+    }
+  },
+  "kms-key-policy-external-accounts": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.md",
+    "fetchedAt": "2026-12-27T07:58:37.191Z",
+    "etag": "\"civ0RIy3Sz0ilPDJFeMJLPt1sGs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:51 GMT",
+    "sections": {
+      "allowing-users-in-other-accounts-to-use-a-kms-key": "0704db99dff450349f3f18b4dfbe432048b6b008704feedd121dd44857226522",
+      "cross-account-key-policy": "0199dabee407643c4a5367d43fd733f33b8876712c06267ec28166c398473962",
+      "cross-account-iam-policy": "93b5bb65c1ba9e643d4ab6e1cc40e5426d7c73e664378965cc479682b761e31b",
+      "cross-account-service": "adbdc489cd349008170ee054a3cd5950406102c9c2173437b30236cbb5dcaa4e",
+      "cross-account-use": "a4308ba08a431344a4999d45ec7847c7a1fbc324bd35c4d609fa2f3a6664d33b"
+    }
+  },
+  "kms-rotate-keys": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.md",
+    "fetchedAt": "2026-12-27T07:58:43.028Z",
+    "etag": "\"xB3BajSoY1CQPD/KLtT0z2JZn0k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "rotate-aws-kms-keys": "5f9dd2980ee03c0a042cafee3f20caaebca575a221ddc70139e0bc488ca2ce93",
+      "rotating-kms-keys": "b1e4414e17ffe40a8dfd76b903c9678132ef8c1d6da2ce4ab41f2cdb91e6fb27",
+      "rotate-keys-how-it-works": "e975ca632d1f0eab671ca50308a75692f1c88310082677f3ed8a28fc1da387e4"
+    }
+  },
+  "kms-rotate-keys-manually": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-manually.md",
+    "fetchedAt": "2026-12-27T07:58:46.033Z",
+    "etag": "\"PAi+YnTFLSywj01kxKzPbhLD+PQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "rotate-keys-manually": "a70b22062a7c294842746fabc9dcc4c2057f37de2c1d1d00840fd92c2f6cafaa"
+    }
+  },
+  "kms-rotating-keys-enable": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.md",
+    "fetchedAt": "2026-12-27T07:58:44.028Z",
+    "etag": "\"svp4/xfEPO/wVa+l6trcPd16my0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "enable-automatic-key-rotation": "63a53c872bff6a2f1a3eb7bcb58232a144174b0d06865a5e7f6dd9a2be42ec53",
+      "rotate-keys-console": "fb4ab33a81b1db931ff402bfa76f8063dd7229c2c54b140813c55f1b626dcc79",
+      "rotate-keys-api": "7c1fc9fa645ca35f5bb0ee82d51e896fd309233d973226ec64cdca759b0bd23c"
+    }
+  },
+  "kms-rotating-keys-on-demand": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.md",
+    "fetchedAt": "2026-12-27T07:58:45.031Z",
+    "etag": "\"vBJ2o8xQ6ILvhFba/YzzO9/i1O4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:29 GMT",
+    "sections": {
+      "perform-on-demand-key-rotation": "96fe2dfe14d566087123ba89e90dd6f4f1e0fe1f4430ea078a5f6a312eca2fc1",
+      "rotate-on-demand-console": "4917204923615b0d7ef27ecc710a573f07f648793658eda4ce5c9ee71011e374",
+      "rotate-on-demand-api": "ef915ea752cc1b09ce8611edb0b54825563d5822f5cdd1af63b39468a2626fdc"
+    }
+  },
+  "kms-throttling": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/throttling.md",
+    "fetchedAt": "2026-12-27T07:58:47.976Z",
+    "etag": "\"N8T+SbQv1In6mOwl54OunwrbfdM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "throttling-aws-kms-requests": "b64179d7e7304fbb798b36893ee49b75f53f3fe3d25cb60e5f099c6cee43826c"
+    }
+  },
+  "kms-using-grant-token": {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/using-grant-token.md",
+    "fetchedAt": "2026-12-27T07:58:41.020Z",
+    "etag": "\"2ifRYOT2/G1lexRhwK8FCgNtOU4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "using-a-grant-token": "a5fe984a326dee996398d145152ba3e8c1e3b5d48613caf00526423f61815827"
+    }
+  },
+  "s3-bucket-encryption": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.md",
+    "fetchedAt": "2026-12-27T07:58:51.039Z",
+    "etag": "\"msbVhYj9lj4QHJbHPddnaEN4egk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "setting-default-server-side-encryption-behavior-for-amazon-s3-buckets": "dfbcda86b28d4ead34a8da480aff2f71036e8ee691317bc407863eae3ba5255f",
+      "bucket-encryption-update-bucket-policy": "377268c84802af695e02b8fa96348df74ff35a3a075feb9c155cc0a653ed141f",
+      "bucket-encryption-replication": "5d3ffa24bf656c3fd3ff9a85ff983ed221e77069a16a59c9ccf34a538e11465d",
+      "bucket-key-default-encryption": "c3cf4111fe1d1520cec31cee9d763f15ad02da43fc0576287a89de3e3090eb7e"
+    }
+  },
+  "s3-bucket-key": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md",
+    "fetchedAt": "2026-12-27T07:58:55.043Z",
+    "etag": "\"53a2NmPbXpWTEseMqvD62ddxoss=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:07 GMT",
+    "sections": {
+      "reducing-the-cost-of-sse-kms-with-amazon-s3-bucket-keys": "f410cfbceb91e285a1ce6f5101c35119b932df01881e3ae35a31338070a233e3",
+      "bucket-key-overview": "f96d9b6ebc5dd0aead2631817bf31e1d88ab4e477bec0f92ce80e2e459c93594",
+      "configure-bucket-key": "dd60816d02c614ab5e4a6efda6fb54faa5d7d3dc51eb8f56fc9a25edc456d4cd",
+      "configure-bucket-key-console": "7c4b2bbf7657d0b97a281e583919ae1ae66dee3213d3b412cf8990b42e37ef07",
+      "configure-bucket-key-programmatic": "15ab604f76bf061969c66813ced913c081f1dd4703d0643f5a4cf1224e94369c",
+      "configure-bucket-key-cfn": "dd7ac55539e414282fd10b0b4531bdb8526ab4ea3f94507861c3103a7ea088a2",
+      "bucket-key-changes": "24bd2f96a6f3f8d5320a09bac404c20a4291eb84c1bf4ab981684e82375ee58c",
+      "bucket-key-policies": "40460884a03ab2274329bb5f01f2cb60e0c1a834b95e37e01c36f6eba0b7d2a4",
+      "bucket-key-cloudtrail": "661f804ed05147d87d34ea27ba2f2b23b5dd2833943f45afe3c756294ab7f5d9",
+      "bucket-key-replication": "fb39385e4b7d4c08637568851899d8c41bb20c84ea46a394889f404fae1ce9ad",
+      "using-bucket-key": "7bc4f983754693f8bd2134ccb5c573d20e3f17568597ea5de24fbd6c1e4bfef4"
+    }
+  },
+  "s3-client-side-encryption": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.md",
+    "fetchedAt": "2026-12-27T07:58:58.048Z",
+    "etag": "\"m/5W/KG+NlAaHeaCSNXDfEE702M=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:56 GMT",
+    "sections": {
+      "protecting-data-by-using-client-side-encryption": "ae40fdea809ce5bd108841e0f4d5476362c7db899552c840c2cbf823e5e84e14"
+    }
+  },
+  "s3-dsse-kms": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.md",
+    "fetchedAt": "2026-12-27T07:58:56.044Z",
+    "etag": "\"9uEtR0y7q5V0Y0W0fBdpbaIfyew=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:54 GMT",
+    "sections": {
+      "using-dual-layer-server-side-encryption-with-aws-kms-keys-dsse-kms": "1367d778dc972b0c977961c25ad66ee64deaf1b14711f771198d5aa471015807",
+      "json": "1d25178ad139df880bd3b9fe75f11cc4200c0c4779d47d20aa15efe56c237ea8"
+    }
+  },
+  "s3-encryption-in-transit": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.md",
+    "fetchedAt": "2026-12-27T07:58:59.233Z",
+    "etag": "\"EX+cNAViqsU/RfuZQaUJxJvw49A=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:32 GMT",
+    "sections": {
+      "protecting-data-in-transit-with-encryption": "0fc603ed10bfd9dd871bd44243a6cb00e9280f12945dcda4807ed64ed94a894e",
+      "UsingEncryptionInTransit.TLS-support": "d0af515d42ecd69718a0371b2663f4b3e3af749ace5e3832813d7a85c3433ca2",
+      "UsingEncryptionInTransit.monitoring": "576662b22f18bd3202dd69ba05d00d11d3c989fa9cd1a724193fb51dfe41a0e0",
+      "UsingEncryptionInTransit.enforcement": "60f0ee813383ed58c95cc401aca7aaadbcf7c6e1da8e4fcb8ec414637044dea7",
+      "UsingEncryptionInTransit.bucket-policy-example": "ce07d67d2dd414bd4b072e8bc964dd8fd97abe785fe0263eefc82fb74b84b94b"
+    }
+  },
+  "s3-server-side-encryption": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.md",
+    "fetchedAt": "2026-12-27T07:58:50.037Z",
+    "etag": "\"ihRyIrYevM/C/MTiNdMpEUadoLU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:41 GMT",
+    "sections": {
+      "protecting-data-with-server-side-encryption": "8cff85abe95842f8a4cc7e90b63ce3b8c59cf7407276a549a1245b0bb7cf2b12"
+    }
+  },
+  "s3-specifying-kms-encryption": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.md",
+    "fetchedAt": "2026-12-27T07:58:54.045Z",
+    "etag": "\"LqRs2JALMtsn/w+IZjJX3NX75nc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "specifying-server-side-encryption-with-aws-kms-sse-kms": "8234f4365007b0fc1c7e65e1daea340fb448e35464c439ef7a66df9a98ea186c",
+      "add-object-encryption-kms": "322ae15c1c03681d68fb73d912da70c12b037b7a0ebe3f8eb597a98118da7df6",
+      "KMSUsingRESTAPI": "4fdd8713cb2d80b24177c065e431e6e2e3edec863d723fa83c0473455708d2d1",
+      "sse-request-headers-kms": "7b6dcf4f5c332b8e64eb915a24ec30adc6dc0371a3fac408bd8a4aa67f9f6b2d",
+      "s3-kms-encryption-context": "0b6ed9cf30f997f716228630b6c5814025940ba22a1a0d32906e99752f07870e",
+      "s3-kms-key-id-api": "3d2fbb4c2cf18d711959e7399e9191a206a2a2fffaa9837582f04f6bb30db627",
+      "bucket-key-api": "c6db537487d8c9e248d024841088225ffe364aa5c7ebe808a6f7a28d1a1286cf",
+      "KMSUsingCLI": "47ae53483cfe792603a835bcaa9b834c847c3260ffb81e225d4902ee56a0926a",
+      "kms-using-sdks": "8500ca6091cdd40094e688d5e2f41a97c2d90bc7f33aa19ea537c4af0c2dfcc1",
+      "kms-copy-operation": "59bad477e4dc46d7c1d6b6094abbb3175cd88bbfecde06ee9741f4db96a572a8",
+      "kms-put-operation": "852df17e66f51d35741cb411356b48ae85524ba68ca6298a1074c96854c84ea5",
+      "java": "f310d987664e1d5d862b466d366c9ed4394282c2174a408f06bd048bde417dbd",
+      "net": "7da4404c66a4933e68bfd77d2f1b96f9e4a0f6ee22d4fad6f4ef064a7ce62a6d",
+      "kms-presigned-urls": "f8538acc0e8a2e77be78d76f4728fe44d88b1f5de7810ad3b9495e46dab26fdc",
+      "java-2": "f03f71b2e299c48535dd0cb9e689455f6ef649f20c4a6e154fd3df96138316f8",
+      "net-2": "3ab55c7e0f3380921afe12ece3f028306f6dddd2f0efd6c735492c7e7c94a47d"
+    }
+  },
+  "s3-sse-c": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.md",
+    "fetchedAt": "2026-12-27T07:58:57.059Z",
+    "etag": "\"5psMxK0tgu0yYNOxl27DJPaLbgc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:01 GMT",
+    "sections": {
+      "using-server-side-encryption-with-customer-provided-keys-sse-c": "c92ebc5de8ed74df291c57933025a6428d561f8368bf549be2dc444dad2b6f64",
+      "considerations-before-using-sse-c": "331f6326c8a2afa2e1f822082976b0df69cf18cf69704687e57410309100fe89"
+    }
+  },
+  "s3-sse-s3": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.md",
+    "fetchedAt": "2026-12-27T07:58:52.048Z",
+    "etag": "\"B3HFsTB5jj6Q5LRPTnHYw0agQEA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "using-server-side-encryption-with-amazon-s3-managed-keys-sse-s3": "95e841aac4a19be4e148265d88cd874e65be764d7426e8dd4a61e84d59d8b00d",
+      "json": "deb0e8bd4cbba1efd173c3f0930b7517351eb230c06508cfa9d8f70799710da6",
+      "APISupportforServer-SideEncryption": "48ec25216fe916808f44f5fbf7d7a238422108ed9bed5bd0e7d3efa0b5e24246"
+    }
+  },
+  "s3-using-encryption": {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.md",
+    "fetchedAt": "2026-12-27T07:58:49.038Z",
+    "etag": "\"C3Z1fgVvEEcEi6GClZi+t7ynPLg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:45 GMT",
+    "sections": {
+      "protecting-data-with-encryption": "f40475f1e71c1083c3ad1a5dccf9efc7d3a022300fdd3e9ceea40c889f12f9df"
+    }
   }
 }

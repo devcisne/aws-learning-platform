@@ -334,6 +334,43 @@
           ]
         },
         {
+          "slug": "encryption-and-certificates",
+          "title": "Encryption and certificates",
+          "description": "KMS keys and who may use them, envelope encryption, grants and rotation, encrypting S3 data, and TLS certificates with ACM.",
+          "lessons": [
+            {
+              "slug": "kms-keys-and-key-policies",
+              "title": "KMS keys and key policies",
+              "summary": "Customer managed, AWS managed and AWS owned keys, key policies, IAM and cross-account access.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+            },
+            {
+              "slug": "envelope-encryption-and-encryption-context",
+              "title": "Envelope encryption and encryption context",
+              "summary": "Data keys, encrypting locally, the encryption context as integrity check and condition, and throttling.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html"
+            },
+            {
+              "slug": "kms-grants-rotation-and-deletion",
+              "title": "Grants, rotation and deletion",
+              "summary": "Temporary permissions and grant tokens, automatic, on-demand and manual rotation, and scheduled deletion.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/grants.html"
+            },
+            {
+              "slug": "s3-encryption-options",
+              "title": "Encrypting data in Amazon S3",
+              "summary": "SSE-S3, SSE-KMS, DSSE-KMS, SSE-C and client-side encryption, Bucket Keys, and enforcing encryption.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+            },
+            {
+              "slug": "acm-certificates-and-tls",
+              "title": "Certificates and TLS with ACM",
+              "summary": "Where ACM certificates are used, Regions and wildcards, domain validation and renewal.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+            }
+          ]
+        },
+        {
           "slug": "secrets-and-sensitive-data",
           "title": "Secrets and sensitive data",
           "description": "Storing, reading and rotating secrets, keeping them out of code and logs, masking sensitive data, and keeping tenants apart.",

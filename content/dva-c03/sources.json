@@ -3198,5 +3198,175 @@
     "id": "sdkref-feature-credential-refresh",
     "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.md",
     "title": "Credential refresh behavior"
+  },
+  {
+    "id": "kms-concepts",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.md",
+    "title": "AWS KMS keys"
+  },
+  {
+    "id": "kms-cryptography",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.md",
+    "title": "AWS KMS cryptography essentials"
+  },
+  {
+    "id": "kms-data-keys",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.md",
+    "title": "Generate data keys"
+  },
+  {
+    "id": "kms-encrypt-context",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.md",
+    "title": "Encryption context"
+  },
+  {
+    "id": "kms-key-policies",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.md",
+    "title": "Key policies"
+  },
+  {
+    "id": "kms-key-policy-default",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.md",
+    "title": "Default key policy"
+  },
+  {
+    "id": "kms-key-policy-external-accounts",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.md",
+    "title": "Cross-account access"
+  },
+  {
+    "id": "kms-condition-keys",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.md",
+    "title": "AWS KMS condition keys"
+  },
+  {
+    "id": "kms-grants",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/grants.md",
+    "title": "Grants"
+  },
+  {
+    "id": "kms-create-grant-overview",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/create-grant-overview.md",
+    "title": "Creating grants"
+  },
+  {
+    "id": "kms-using-grant-token",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/using-grant-token.md",
+    "title": "Using a grant token"
+  },
+  {
+    "id": "kms-grant-delete",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/grant-delete.md",
+    "title": "Retiring and revoking grants"
+  },
+  {
+    "id": "kms-rotate-keys",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.md",
+    "title": "Rotate keys"
+  },
+  {
+    "id": "kms-rotating-keys-enable",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable.md",
+    "title": "Enable automatic key rotation"
+  },
+  {
+    "id": "kms-rotating-keys-on-demand",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.md",
+    "title": "Perform on-demand key rotation"
+  },
+  {
+    "id": "kms-rotate-keys-manually",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys-manually.md",
+    "title": "Rotate keys manually"
+  },
+  {
+    "id": "kms-deleting-keys",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.md",
+    "title": "Delete keys"
+  },
+  {
+    "id": "kms-throttling",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/throttling.md",
+    "title": "Throttling requests"
+  },
+  {
+    "id": "s3-using-encryption",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.md",
+    "title": "Data encryption"
+  },
+  {
+    "id": "s3-server-side-encryption",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.md",
+    "title": "Server-side encryption"
+  },
+  {
+    "id": "s3-bucket-encryption",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.md",
+    "title": "Setting default bucket encryption"
+  },
+  {
+    "id": "s3-sse-s3",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingServerSideEncryption.md",
+    "title": "Amazon S3 managed encryption keys (SSE-S3)"
+  },
+  {
+    "id": "s3-specifying-kms-encryption",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.md",
+    "title": "Specifying SSE-KMS"
+  },
+  {
+    "id": "s3-bucket-key",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md",
+    "title": "Using Amazon S3 Bucket Keys"
+  },
+  {
+    "id": "s3-dsse-kms",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingDSSEncryption.md",
+    "title": "Dual-layer server-side encryption (DSSE-KMS)"
+  },
+  {
+    "id": "s3-sse-c",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.md",
+    "title": "Customer-provided encryption keys (SSE-C)"
+  },
+  {
+    "id": "s3-client-side-encryption",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.md",
+    "title": "Using client-side encryption"
+  },
+  {
+    "id": "s3-encryption-in-transit",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.md",
+    "title": "Encryption for data in transit"
+  },
+  {
+    "id": "acm-overview",
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.md",
+    "title": "What is AWS Certificate Manager?"
+  },
+  {
+    "id": "acm-certificate-characteristics",
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.md",
+    "title": "Characteristics and limitations"
+  },
+  {
+    "id": "acm-dns-validation",
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.md",
+    "title": "DNS validation"
+  },
+  {
+    "id": "acm-managed-renewal",
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.md",
+    "title": "Managed certificate renewal"
+  },
+  {
+    "id": "acm-services",
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-services.md",
+    "title": "Managed automation with integrated services"
+  },
+  {
+    "id": "acm-import-certificate",
+    "url": "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.md",
+    "title": "Imported certificates"
   }
 ]

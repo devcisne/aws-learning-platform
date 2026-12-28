@@ -2122,5 +2122,367 @@
         "sha256": "d2fd4aa64c1da6935c6fc24f20a02538f4332d45baaa2a61781a0c045ceac002"
       }
     ]
+  },
+  {
+    "key": "kms-data-key-without-plaintext",
+    "topicSlug": "encryption-and-certificates",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "A provisioning service prepares an encryption key for each new customer, and a separate processing service uses the key later. Company policy states that the provisioning service must never receive plaintext key material. Which operation should the provisioning service call?",
+    "explanation": "GenerateDataKeyWithoutPlaintext returns only the copy of the data key that is encrypted under the KMS key; the processing service calls Decrypt on it when it needs the key. GenerateDataKey also returns a plaintext copy, so the service receives key material even if it discards it. Calling Encrypt on a locally generated key means the service creates and holds the plaintext key itself. Denying kms:Decrypt does not help with GenerateDataKey, because the plaintext key arrives in the GenerateDataKey response itself and no Decrypt call is needed.",
+    "tags": [
+      "kms",
+      "envelope-encryption",
+      "data-keys"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "GenerateDataKey, and then discard the plaintext copy that is returned",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Encrypt, passing a symmetric key that the service generates locally",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "GenerateDataKeyWithoutPlaintext, and then store the encrypted data key",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "GenerateDataKey, under a key policy that denies the service kms:Decrypt",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "kms-data-keys",
+        "anchor": "data-keys-create",
+        "sha256": "0dfdc703db9b677d531d0863a619795b2b090d2b8f79198968b105e2d3da38c3"
+      }
+    ]
+  },
+  {
+    "key": "s3-sse-kms-cross-account-read",
+    "topicSlug": "encryption-and-certificates",
+    "taskStatement": "2.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A role in account B must read existing objects in an S3 bucket in account A. The objects use SSE-KMS with the aws/s3 key, and the role already has the required S3 permissions through its own policy and the bucket policy, yet downloads fail. Which actions will fix this? (Select TWO.)",
+    "explanation": "An AWS managed key such as aws/s3 cannot be used to share data with another account, and its permissions cannot be changed. The objects must be encrypted again with a customer managed key whose key policy allows the role, and cross-account use also needs an IAM policy in account B that allows kms:Decrypt on that key. Editing the aws/s3 key policy is not possible, and an IAM policy in account B cannot make the aws/s3 key usable from another account. Changing the bucket's default encryption affects only new objects, so the existing objects stay encrypted with aws/s3.",
+    "tags": [
+      "s3",
+      "sse-kms",
+      "cross-account"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a statement to the key policy of the aws/s3 key in account A that allows the role to decrypt",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Re-encrypt the objects with a customer managed key whose key policy allows the role to decrypt",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Change the bucket's default encryption to a customer managed key whose key policy allows the role",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Attach a policy to the role that allows kms:Decrypt on the customer managed key in account A",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Attach a policy to the role that allows kms:Decrypt on the aws/s3 key in account A",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-using-kms-encryption",
+        "anchor": "sse-kms-cross-account-operations",
+        "sha256": "b2e45a969fdc833ff679e99bc23242d4472a5cc0778374be66e0ef5963009bb5"
+      },
+      {
+        "sourceId": "s3-using-kms-encryption",
+        "anchor": "aws-managed-customer-managed-keys",
+        "sha256": "71e333180aa0831ea8930650c20415db2eef7c36eb66e0eed3d460e61ad68499"
+      },
+      {
+        "sourceId": "kms-concepts",
+        "anchor": "aws-managed-key",
+        "sha256": "c631169096d09cde02ef47ebb30d3fc59829498a06d72820e5aec8955f5de0a9"
+      },
+      {
+        "sourceId": "kms-key-policy-external-accounts",
+        "anchor": "allowing-users-in-other-accounts-to-use-a-kms-key",
+        "sha256": "0704db99dff450349f3f18b4dfbe432048b6b008704feedd121dd44857226522"
+      },
+      {
+        "sourceId": "s3-server-side-encryption",
+        "anchor": "protecting-data-with-server-side-encryption",
+        "sha256": "8cff85abe95842f8a4cc7e90b63ce3b8c59cf7407276a549a1245b0bb7cf2b12"
+      }
+    ]
+  },
+  {
+    "key": "s3-bucket-key-encryption-context-denied",
+    "topicSlug": "encryption-and-certificates",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "An application's role may use a customer managed key only when the kms:EncryptionContext:aws:s3:arn condition matches object ARNs under a reports/ prefix. After a team enables an S3 Bucket Key to reduce AWS KMS costs, requests for newly uploaded SSE-KMS objects under that prefix are denied. What should the developer do?",
+    "explanation": "With an S3 Bucket Key, Amazon S3 uses the bucket ARN as the encryption context instead of the object ARN, so a condition that expects object ARNs no longer matches. The policy must be updated to use the bucket ARN. A bucket ARN names no prefix, so the prefix limit then has to come from the S3 permissions on the objects. Automatic rotation changes key material only and does not affect the context. An extra encryption context header adds a pair, while Amazon S3 still supplies aws:s3:arn itself. A grant constraint on object ARNs expects a context that S3 no longer sends.",
+    "tags": [
+      "s3",
+      "bucket-key",
+      "encryption-context"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Enable automatic rotation on the key so that it issues material for the Bucket Key",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Send the object ARN in the x-amz-server-side-encryption-context header on each upload",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Create a grant for the role with an encryption context constraint on each object ARN",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Change the condition to expect the bucket ARN, and limit the prefix in S3 policies",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-bucket-key",
+        "anchor": "bucket-key-policies",
+        "sha256": "40460884a03ab2274329bb5f01f2cb60e0c1a834b95e37e01c36f6eba0b7d2a4"
+      },
+      {
+        "sourceId": "s3-using-kms-encryption",
+        "anchor": "encryption-context",
+        "sha256": "be16d177481660b0e68f937b89d64508f8c2dd9217a507ccb6b8c23b4faa827e"
+      },
+      {
+        "sourceId": "kms-rotate-keys",
+        "anchor": "rotate-aws-kms-keys",
+        "sha256": "5f9dd2980ee03c0a042cafee3f20caaebca575a221ddc70139e0bc488ca2ce93"
+      }
+    ]
+  },
+  {
+    "key": "kms-temporary-grant-immediate-use",
+    "topicSlug": "encryption-and-certificates",
+    "taskStatement": "2.2",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "An orchestrator must let a worker role decrypt data for one job only, identified by a jobId pair in the encryption context. The key policy and IAM policies must not change, and the worker starts immediately. Which steps meet these requirements? (Select TWO.)",
+    "explanation": "A grant gives temporary permission without editing policies, and an encryption context constraint limits it to requests that carry the job's pair. A new grant might not be known throughout KMS for a short time, and passing the grant token returned by CreateGrant lets the worker use it at once. The grant ID identifies a grant for retiring or revoking it and is not a substitute for the token. A SourceArn constraint is evaluated only for requests made by an AWS service, so it does not tie the worker's own calls to the job. The grant Name only lets KMS recognize a retried CreateGrant request and restricts nothing.",
+    "tags": [
+      "kms",
+      "grants",
+      "encryption-context"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Create a grant for Decrypt with an encryption context constraint for the job's jobId",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Create a grant for Decrypt with a SourceArn constraint that identifies the job's resource",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Have the worker pass the grant ID returned by CreateGrant in its Decrypt request",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Have the worker pass the grant token returned by CreateGrant in its Decrypt request",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Create a grant for Decrypt whose Name is the jobId, so that it covers only that job",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "kms-grants",
+        "anchor": "grants-in-aws-kms",
+        "sha256": "8733c5b3060367df6da61a5301c8e2a4e8f9626c328e3bfeb53d68142613d031"
+      },
+      {
+        "sourceId": "kms-grants",
+        "anchor": "grant-concepts",
+        "sha256": "bb6b252f51498e1bf19254ecfbc24d73f9ad4cdf71a76de70cdcc2532186f338"
+      },
+      {
+        "sourceId": "kms-create-grant-overview",
+        "anchor": "grant-constraints-ec",
+        "sha256": "4466343a9c9df813dd898cdd2a8be1ec12df9ccc26edafc082d19b9861a2085d"
+      },
+      {
+        "sourceId": "kms-create-grant-overview",
+        "anchor": "grant-constraints-source-arn",
+        "sha256": "d77e34b2ae7c834af904d3561c372812bae3abadea577daeffcf3e0238f37c92"
+      },
+      {
+        "sourceId": "kms-create-grant-overview",
+        "anchor": "grant-create",
+        "sha256": "e3db85429c9c44776b98da2d728f478abf0379e8ce466e0f514ea20710c0416a"
+      },
+      {
+        "sourceId": "kms-using-grant-token",
+        "anchor": "using-a-grant-token",
+        "sha256": "a5fe984a326dee996398d145152ba3e8c1e3b5d48613caf00526423f61815827"
+      }
+    ]
+  },
+  {
+    "key": "kms-rotation-every-180-days",
+    "topicSlug": "encryption-and-certificates",
+    "taskStatement": "2.2",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "A compliance rule requires new key material every 180 days for a symmetric customer managed key with AWS KMS generated material. Existing ciphertext must stay readable and the application must not change. Which solution has the LEAST operational overhead?",
+    "explanation": "Automatic rotation accepts a custom period, such as 180 days, keeps the key ID and ARN, and KMS picks the right material when decrypting old ciphertext. Creating a new key and moving an alias also works, but needs a scheduled process and the old keys kept enabled. Scheduling on-demand rotation adds code to run, and on-demand rotations are limited to 25 per key. AWS managed keys rotate yearly on a schedule that cannot be changed.",
+    "tags": [
+      "kms",
+      "key-rotation"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Schedule a function that creates a new key and moves the application's alias every 180 days",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Enable automatic key rotation on the key and set the rotation period to 180 days",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Schedule a function that starts an on-demand rotation of the key every 180 days",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Switch to the AWS managed key for the service and set its rotation period to 180 days",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "kms-rotating-keys-enable",
+        "anchor": "enable-automatic-key-rotation",
+        "sha256": "63a53c872bff6a2f1a3eb7bcb58232a144174b0d06865a5e7f6dd9a2be42ec53"
+      },
+      {
+        "sourceId": "kms-rotating-keys-enable",
+        "anchor": "rotate-keys-console",
+        "sha256": "fb4ab33a81b1db931ff402bfa76f8063dd7229c2c54b140813c55f1b626dcc79"
+      },
+      {
+        "sourceId": "kms-rotate-keys",
+        "anchor": "rotate-keys-how-it-works",
+        "sha256": "e975ca632d1f0eab671ca50308a75692f1c88310082677f3ed8a28fc1da387e4"
+      },
+      {
+        "sourceId": "kms-rotating-keys-on-demand",
+        "anchor": "perform-on-demand-key-rotation",
+        "sha256": "96fe2dfe14d566087123ba89e90dd6f4f1e0fe1f4430ea078a5f6a312eca2fc1"
+      },
+      {
+        "sourceId": "kms-rotate-keys-manually",
+        "anchor": "rotate-keys-manually",
+        "sha256": "a70b22062a7c294842746fabc9dcc4c2057f37de2c1d1d00840fd92c2f6cafaa"
+      }
+    ]
+  },
+  {
+    "key": "acm-cloudfront-automatic-renewal",
+    "topicSlug": "encryption-and-certificates",
+    "taskStatement": "2.2",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A company serves a web application from a load balancer in eu-west-1 through Amazon CloudFront with a custom domain. The viewer-facing certificate must renew without manual work, and the company can edit the domain's DNS records. Which actions meet these requirements? (Select TWO.)",
+    "explanation": "A certificate used with CloudFront must be requested or imported in us-east-1. With DNS validation, ACM renews the certificate automatically while it is in use and the CNAME record remains. A certificate in eu-west-1, the load balancer's Region, cannot be used by CloudFront, and certificates cannot be copied between Regions. Imported certificates get no managed renewal. With email validation, ACM sends notices as expiry approaches and someone has to act.",
+    "tags": [
+      "acm",
+      "cloudfront",
+      "certificates"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Request the public certificate from ACM in eu-west-1, the Region of the load balancer",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Request the public certificate from ACM in us-east-1, the US East (N. Virginia) Region",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Import a certificate from a third-party authority into ACM in the us-east-1 Region",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Validate the domain by email and approve the validation messages that ACM sends",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Validate the domain with DNS and keep the CNAME record that ACM provides in place",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "acm-overview",
+        "anchor": "acm-regions",
+        "sha256": "4cba8f0cc6586b72ff9567f6e72603da0db987574dcfd3daf80174d2056b5e2c"
+      },
+      {
+        "sourceId": "acm-managed-renewal",
+        "anchor": "managed-certificate-renewal-in-aws-certificate-manager",
+        "sha256": "97e9840ea855232ff07ad75a84f19f3661aaefecfb181169bbdeebac564cfd11"
+      },
+      {
+        "sourceId": "acm-dns-validation",
+        "anchor": "aws-certificate-manager-dns-validation",
+        "sha256": "29d7c77d7e230e65d4d8cedc6ac3ddbc0b08e8e74feed3bc1625b21c03c0b5ba"
+      },
+      {
+        "sourceId": "acm-import-certificate",
+        "anchor": "import-certificates-into-aws-certificate-manager",
+        "sha256": "568f7a09b72b783a4c5b0f024b151eb3f04f387c442fc2751de63f69550c9f7c"
+      }
+    ]
   }
 ]
