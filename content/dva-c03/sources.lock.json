@@ -11218,5 +11218,395 @@
       "example-credentials-specify-dynamic-jsonpath": "72effc9817f6d2b4bc5aff519f65198f19271ce24143c71d5ae0db3116f113f8",
       "example-credentials-specify-dynamic-intrinsic-function": "782d75058c9aa719ccc8499d96ee97f0c917f4fde30cc84ee16ff30c3767b5f3"
     }
+  },
+  "firehose-data-delivery": {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.md",
+    "fetchedAt": "2026-12-28T01:40:52.184Z",
+    "etag": "\"PAJw7Wrj/z22z83V8N4DB+WJPgM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:26 GMT",
+    "sections": {
+      "understand-data-delivery-in-amazon-data-firehose": "1b591d840385b19d8f7f501da2b517ff2daebd46822d79990f12dd1739dc181d"
+    }
+  },
+  "firehose-data-transformation": {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.md",
+    "fetchedAt": "2026-12-28T01:40:50.186Z",
+    "etag": "\"LS2Lz6HgXVaTpZT8haOGfs2UDQo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:31 GMT",
+    "sections": {
+      "transform-source-data-in-amazon-data-firehose": "d61a27bdea9d7f15f558d066d31e36948e5f30363b61d02345ab23662d049d00",
+      "data-transformation-flow": "94cdee984d5f7d3d2af00f7ca9c948fe640376188d1352cc397262c871e5a322",
+      "data-transformation-execution-duration": "23580e004c637f7443b86ce8a771c2de8c0223b1d30f1af0d09ba1770ba6608c"
+    }
+  },
+  "firehose-delivery-failures": {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/retry.md",
+    "fetchedAt": "2026-12-28T01:40:53.179Z",
+    "etag": "\"pL+keX4S1URnNuLPMMpGxek/bnw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:26 GMT",
+    "sections": {
+      "handle-data-delivery-failures": "0744a809c03c6aef4b427ef02ab3a773ef6298458ab76b1d4f8d34701c1f23a9",
+      "dd-retry-s3": "9a729ab0a1bf688e2a04a67533192845353d876118ad414c05f4e4dcc966f14f",
+      "dd-retry-rs": "7e0855b0a4d218ee08c848d7f1cf7d5172b336b405afed7b1dbfda826b99065a",
+      "dd-retry-osss": "c15ca90d7d3f7dc676ed1138a68894241bc7964bcc065fe0034f5dafb0d86ce5",
+      "dd-retry-splunk": "8e63a04ba79c1eb6f77b735a923d591af5b2df2375a1be6342c652a12cc0150b",
+      "dd-retry-http": "3e8b3329e0a84fdef1941c4d780bc4a7bffe0a5766b9ab855f105dd5049ba32d",
+      "dd-retry-snowflake": "85d106365daed0c007f2f468caf94e330b93ff57ce904cd1f95330144cf23bec"
+    }
+  },
+  "firehose-introduction": {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.md",
+    "fetchedAt": "2026-12-28T01:40:48.184Z",
+    "etag": "\"8DSqWnGeE3FiOQCwIyteK3qbZU0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:01:27 GMT",
+    "sections": {
+      "what-is-amazon-data-firehose": "4638401b6953e3f4097cd27af168063104074154be08fcb9d23ab7639bd97ece",
+      "key-concepts": "3f7e0d350593d777bc0098cc438b905538f6e291cd95a099f5f2c20f03f8e3eb",
+      "data-flow-diagrams": "0c98bf5540c266b94929bc4330564b62406301de5b2a7ccf7f5fe5822ce7a207"
+    }
+  },
+  "firehose-kinesis-source": {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-kinesis-streams.md",
+    "fetchedAt": "2026-12-28T01:40:49.178Z",
+    "etag": "\"9txg8O0b6h85wkpmYqAfF2BrCqU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:50 GMT",
+    "sections": {
+      "configure-source-settings-for-amazon-kinesis-data-streams": "6388e53dd9e1094cd6bc863e9ecf738dd229b336f3419b74a4d192e91486f30a"
+    }
+  },
+  "firehose-transformation-parameters": {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation-status-model.md",
+    "fetchedAt": "2026-12-28T01:40:51.363Z",
+    "etag": "\"wgN+qg64svv/Uc+FNRAYJViSQwo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "required-parameters-for-data-transformation": "2fabf5a2dcd60988d053892fefdcfe3591b5ac360e89d78f535cf50391c7bb83",
+      "for-kinesis-data-streams-and-direct-put": "db27c8b3332448f9cd1ee4e7c5b93b55a503b23a2f882921eaa3ef8d0b938ade",
+      "for-amazon-msk": "b01bf41eb896a8410ac0757b425df96d1e5f04108de7a462926a3aeffcbadce5"
+    }
+  },
+  "kinesis-after-resharding": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.md",
+    "fetchedAt": "2026-12-28T01:40:44.182Z",
+    "etag": "\"eqP8xCvxFBuA59XsPonnP8+X+oc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:37 GMT",
+    "sections": {
+      "complete-the-resharding-action": "6f387da2ad84e89d5eb789b6cb8344bff356df7d24bb66f7dfc461cc02ecd9d9",
+      "kinesis-using-sdk-java-resharding-wait-until-active": "a4f8abfa833cc974fa578205d13472b3ea23d59f2c2767048dc1ec9f0ad038bc",
+      "kinesis-using-sdk-java-resharding-data-routing": "cbea733c7fa6ba9aba0066b162d2e65128bb8d6a30a1c1aa9441e2ccb14b28a8"
+    }
+  },
+  "kinesis-agent": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.md",
+    "fetchedAt": "2026-12-28T01:40:32.356Z",
+    "etag": "\"c6yveOyzUdpXjIuJFeRjp13lkdc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:53 GMT",
+    "sections": {
+      "write-to-amazon-kinesis-data-streams-using-kinesis-agent": "e650818d8fe614eadd70ce278e56742c237eb11f592838ae23ce4a512c9c4f96",
+      "prereqs": "cdd38206e6d7f3547f492a8d27e948241e63880c43bdf670bf60a081501b1202",
+      "download-install": "cbb834f64976c30b64ae613f3c27ee5a28a0df00d3ea61729395bb9af3de2001",
+      "config-start": "8c83ae5603c52ff83991fc45df3b79fdf4fe912821bafa4318e7ff0b567c066d",
+      "agent-config-settings": "6baccea14feef4d1c7161e2b7afa6d5fbac5bc63c4f1d779db8c1d53ae335a39",
+      "sim-writes": "5db0657d370fe935226bb5f86a2c2acfbc6233bdd07ee337b7d1ec237e814e57",
+      "pre-processing": "2559f61680f725dc72705c4e4fb67123e5ba5a8fd730c784b3ad7c18f75f2354",
+      "cli-commands": "4e26ba7d48fbbc62d225d701a14d99f9aad3dd8cf503cc6072cd40af9cebaa32",
+      "agent-faq": "b07ed55203f0d88ebed77a69ea750333f4f62ec38193b32272aa2987376f7b86",
+      "agent-faq-1": "1ab53836e142db9546bf5cf7b26e3c8536130bbc117a5902c64e7742a0904bdb",
+      "agent-faq-2": "4d64672abc22e2734657ceab162a5d8b586a47f79e0d9b7625352966dcba9de8",
+      "agent-faq-4": "3b2ed8878988cf208f091df5fa296383ce2578dd4f3fd601a179d3ecb148d16f",
+      "agent-faq-5": "39848628a96837590617f7710f5b5686d83d785d7416ea2dccb9a7371bacde92",
+      "agent-faq-6": "2d4bf484eaf753d5c7f5c138ad1254ae2334a3f778663f9e5073ab1041e7635c",
+      "agent-faq-7": "c91d45034548abfd15c68911a592f552268bb84fc21d693a0d32addbdc79bb6b",
+      "agent-faq-8": "11983e9045f626a58c80461b1f07d06c85cc8d65c1622608be7fab1432e4285e"
+    }
+  },
+  "kinesis-capacity-modes": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.md",
+    "fetchedAt": "2026-12-28T01:40:26.154Z",
+    "etag": "\"Qj7izuO5OUgvk3CFg/rOnrEFKnM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:04 GMT",
+    "sections": {
+      "choose-the-right-mode-to-stream-in": "294286875f1d488faf2afff66d99207378c25f93c4efed014dd0573231e15bbd",
+      "diff-modes-kds": "30f9fe61e100aedd83b256fa2896b7922334d999b970fe88dc2109ca9dae3abc",
+      "ondemandmode": "eafab417b69e8f60bbe13cf1fd704ba6f06c7573347404ceaf12b668f4a341ba",
+      "hotshards": "faceea6cfce58bd5e80ea83ede95bf58f774219b6a5e0ccb270d3765f611dcd5",
+      "ondemand-advantage-mode": "fb3148561718be29c7a7c77fb7c40470292d449c9eb467a9eba091088e79b2eb",
+      "provisionedmode": "076a539aef793c6dbd9e5b13f97f3dccaedb4ec1430dcbd5047bedd2ee644194",
+      "switchingmodes": "40f533332ee1b6c33ce7436caa87c1f7541f054c05d6a423a0dfc4f07cd84367"
+    }
+  },
+  "kinesis-consumer-scaling": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-scaling.md",
+    "fetchedAt": "2026-12-28T01:40:45.182Z",
+    "etag": "\"HOMefgwX/jSHknLUnNjKgLyJCZ0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:08 GMT",
+    "sections": {
+      "use-resharding-scaling-and-parallel-processing-to-change-the-number-of-shards": "fbff06a5bbd7694b2c4441a38d89817e7f2c99b1c92f09d80b42151b2ed17a12",
+      "kinesis-record-processor-scaling-example": "28c625367d12241b4820b15cb8439c2b7fbadae70207060989b0a718a8317c01"
+    }
+  },
+  "kinesis-consumers": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.md",
+    "fetchedAt": "2026-12-28T01:40:34.355Z",
+    "etag": "\"fq/E1ognMtNIEJpX3FauVklJrdQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:36 GMT",
+    "sections": {
+      "read-data-from-kinesis-data-streams": "058c3740e9d4fca2ea38f207a0273d7c94f86aea8db610545bd3c709193c59b8"
+    }
+  },
+  "kinesis-consumers-sdk": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-consumers-with-sdk.md",
+    "fetchedAt": "2026-12-28T01:40:36.178Z",
+    "etag": "\"lblvIpXDiWBwQm9c0H/53Z92h/Q=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "develop-shared-throughput-consumers-with-the-aws-sdk-for-java": "0461f8e3a7e4e23e9e6b6f7e72494913790343f6f6cb46a4dc4306c4c60083f5",
+      "kinesis-using-sdk-java-get-data": "669ce318bfb817bca7158729b6a2e4757d36fd8ea633ffdd813344b73d6483b5",
+      "kinesis-using-sdk-java-get-data-shard-iterators": "2a8309adeba4b5dcb7f7d323fe61242545c2b22bddb8099fa7f4abc00d6c8328",
+      "kinesis-using-sdk-java-get-data-getrecords": "da6582eda82aff6a131cdd0a7b45a62a3b542fb8dbf6d3a44f8a8ea2f82f3120",
+      "kinesis-using-sdk-java-get-data-reshard": "a629edfd20a2cbfb369166d7f5fc9f7416d050310c655305352ed8196f9f8712"
+    }
+  },
+  "kinesis-duplicate-records": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.md",
+    "fetchedAt": "2026-12-28T01:40:46.175Z",
+    "etag": "\"T4yTjwgBOlE/8iXI+9B5xFdf+PU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:06 GMT",
+    "sections": {
+      "handle-duplicate-records": "49533e96b771cb5eb105ad65816257ecf795ac84454fd5324110cf98b9b9c92f",
+      "kinesis-record-processor-duplicates-producer": "8504bcb2557a8b648759dcf389ac23584f403b4b09b1865d93d88737d5b20a68",
+      "kinesis-record-processor-duplicates-consumer": "9aa7e0af0c7719c25588dbc6ac8cf2a0862162e0ad4aec723494fdd251654a61",
+      "kinesis-record-processor-duplicates-consumer-example": "44ffcdb18f37c1b10a0f35647c36441f99cb6756cc79fbafc5ce4e6bd388e7ed",
+      "kinesis-record-processor-duplicates-consumer-resilience": "d610c9ab07c1d4a31c299d23efd28267ae59855a73bdbb61908b6778c9a26525"
+    }
+  },
+  "kinesis-enhanced-fan-out": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.md",
+    "fetchedAt": "2026-12-28T01:40:37.177Z",
+    "etag": "\"lGPfVtQd8cZ5pS6SXg7tUSg9u18=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:07 GMT",
+    "sections": {
+      "develop-enhanced-fan-out-consumers-with-dedicated-throughput": "a07ed224955db1bda3d2b7c29f7cec838fdd323e6c182d5a807d8ebd8d16b3fd",
+      "enhanced-consumers-differences": "6003dd4e70d32ec446265ab4c72dd9795caf0aa9a41eddf647ce6fa17d083046",
+      "supported-regions": "f75d9f0c38c8b07dcf0c56d143c76b0fbb57ea490e2b5906a94f565cb6b60926"
+    }
+  },
+  "kinesis-introduction": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.md",
+    "fetchedAt": "2026-12-28T01:40:23.157Z",
+    "etag": "\"bwWgyEYn0IOzddnyoFZgI0xrhZM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:54 GMT",
+    "sections": {
+      "what-is-amazon-kinesis-data-streams": "d6be4e6e04a7fc33bcd8d2ca0fe6008a27c7efa4ea20a3e050af08add8db5fb5",
+      "use-service-for-what": "955fc9d5cf4a2356ef1c70070587bb5521588b024ee930f414a99afef8a3d2e7",
+      "using-the-service": "974aab3697d766cf7650cd3bada40e4abc9a4750e7ec2b12d07985bef09e9c56",
+      "related-services": "589b7c5d620f3be595f4bfccc96665698752b10fe5ef9f97271a3805606947db"
+    }
+  },
+  "kinesis-kcl-concepts": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kcl-concepts.md",
+    "fetchedAt": "2026-12-28T01:40:38.171Z",
+    "etag": "\"F7lkr8ZCUCz/Jd9LVJtc1BQUI94=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:29 GMT",
+    "sections": {
+      "kcl-concepts": "fc218ade9dbb108137eed28e844de9377567bae9dd4825bee7af2a718cba872f"
+    }
+  },
+  "kinesis-kcl-lease-tables": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.md",
+    "fetchedAt": "2026-12-28T01:40:39.185Z",
+    "etag": "\"kvgHUdB0IG0LfXXIjWX/R6gPwf8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:26 GMT",
+    "sections": {
+      "dynamodb-metadata-tables-and-load-balancing-in-kcl": "d3670f2d9cf61e26a21d10f6b31248f26f4734a3f753d07a56446c49130f44e5",
+      "kcl-leasetable": "feb551dd66d87ef2e237700ae183905e340068ab39255152adc45ec4ad4d3d43",
+      "kcl-worker-metrics-table": "23f03ad2bb8b1a7e374f9025286a51fda16f92c173df2c780675b0752574ecf7",
+      "kcl-coordinator-state-table": "d9603a1d822a524782c2c929153990f8fdf3ba4f1293fe1ed9bd4e948c8d6e5b",
+      "kcl-capacity-mode": "0163ed0669ba26b7e0dcfbb08751ca6c8735efcbf68dcd057d4cd673776187ae",
+      "kcl-assign-leases": "cfb967119030d9fd55929deb29be6e7429a8630350dd3ba258b0e825a681e634"
+    }
+  },
+  "kinesis-key-concepts": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.md",
+    "fetchedAt": "2026-12-28T01:40:24.168Z",
+    "etag": "\"EfFAO4vYQuIKSTJSuHqGnOzg9PM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:26 GMT",
+    "sections": {
+      "amazon-kinesis-data-streams-terminology-and-concepts": "6206ebfda037f3fc68525139936a6db40b6f8db1827af20267c06b057424a7c4",
+      "high-level-architecture": "fc21bbbe7d598e97173e26bd76af29eabc07d6e5a6a3b70264d032661e277e5f",
+      "terminology": "2fdfc6f7f6a8bd53fec042a93f52d245dabc62c68fa806cf996414ded7474386",
+      "stream": "e410460c863094c4a0ea8f30fa6f6aff6644412cf4c1c6c280989a6cb34f2e67",
+      "data-record": "f8349120c57c95dd9f2d824ebbcd783cd61b88d8b3e4f83880c8e9ffd8b1806e",
+      "stream-capacity-mode": "b5096114bcf23ce9dbb24fc5a6ec55f5ffd691c39c2baf9fdc8245fd1d1de65d",
+      "producers": "cdc0725e0b71c4d4f1e9ac85fc64e54306ef762ed92aa81e172cefdf3108e4be",
+      "consumers": "1e2637a8ec6d316a73371e0580615b1b7a874b4766916d43ef464e9039a8a925",
+      "enabled-application": "0fda5aa7d31fda45e6f08fe4baee9667127ce25942f8942394bb40ef7a2346e1",
+      "queue-concept": "649a776a4f3a96efa17611064359e4a0bc4dbd66169ff12cb94ef4df72557f95",
+      "queue-consumer-concept": "9a28e59dc6ebe1d3af39f068355fe9da606a65b856ed6a1f15ca803e2b009212",
+      "stateful-processing-concept": "77f6681017453c6751bd7849ca2e778fd8a11a4430a06622391ea3b88b52ff78",
+      "stateless-processing-concept": "8f52c67db31096c4a8e7024348cdfa44cb10a60e2f1eb226bb312309ffb5a6c7",
+      "consumer-instance-concept": "ac11d5b54566d881b69bb506f2ceffd44da79325813c6e9f40bf2146c319d0ec",
+      "dead-letter-record-concept": "e342212bbf8f5ce0bb75554604eca7c110b929fc45b67d9945123546ff0700a7",
+      "shard": "4f81a648676440b7b4369e43df86c0aef653785ff2166e97da02a26add3eb060",
+      "partition-key": "9300ab008376e17573facb9e4d2de0f152b08a9d6d24de2b85f6e5141dc572af",
+      "sequence-number": "ff70f9430329a7391af6bff0e46b844d442178b06fa8a1365d55246958325541",
+      "client-library": "d94c73405091fcc78b1f729c0a2ef5bb94013856b2360f2ebc2bc214ca69c6e1",
+      "application-name": "73c94798e6217120c977260084475d68d5d999442589ed3c8513048d4068e580",
+      "server-side-encryption-concept": "aa75ed03a170bb785df33f0d92a457a87ef4751d937b348e6ee7a668bc9e28cc",
+      "data-delivery-concept": "cf6240794863f7f57eabb319c2f7918cfdeae6c25dfc4a07752ef22fed23376e",
+      "data-delivery-concept-streaming-tables": "5029ea3a97b1383a6efa36dc13764348de8c72a6915ed2363fc2cd0cf37e660a",
+      "data-delivery-concept-s3": "89d1e0ecfa0330233cd6ca6d9cfe27754d32d2e198f59195447f9e3bc3b1e0d3"
+    }
+  },
+  "kinesis-kpl": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-kpl.md",
+    "fetchedAt": "2026-12-28T01:40:30.169Z",
+    "etag": "\"FRhsPgcXrTWmEpnABsbnIXghmDs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "develop-producers-using-the-amazon-kinesis-producer-library-kpl": "ab4f543804fefd47ea41b72d80e83ddc3d888b8c20d5b989504381326d9b7aff",
+      "developing-producers-with-kpl-role": "69fa998b5f791a4f0d03a900552f8f8e516b21c642d61610ee061c5b721eb1e1",
+      "developing-producers-with-kpl-advantage": "b07643c547eb4c9fa8a36f9541ed0534c4f77af69b94ee57b0601c96381011d4",
+      "developing-producers-with-kpl-when": "b66d85a57c9b734dec02a1314bebcfb7cfbca827bbdc78b9cf62299fd2a6a8e6"
+    }
+  },
+  "kinesis-kpl-concepts": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.md",
+    "fetchedAt": "2026-12-28T01:40:31.183Z",
+    "etag": "\"UOEhod2VF3r9c5e1xXWQI1yv/ig=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:26 GMT",
+    "sections": {
+      "kpl-key-concepts": "c4c178799e522dc299a944676ae57f96ae1a4adae3d821bd6f3cf568c07ca485",
+      "kinesis-kpl-concepts-records": "09f84d6c814b3cda26ab24ae6ec8a2cfa12ca0bfd6b8927556e3bc3b1e4bd78a",
+      "kinesis-kpl-concepts-batching": "5512482a5104e3b4f66b53cdf2926db8020a8399023e4387d62ff784c2dd5a31",
+      "kinesis-kpl-concepts-aggretation": "ee411f553396d602209ce58d1fd1ceaf04d6a519e603f763cb786f88fe7bb40a",
+      "kinesis-kpl-concepts-collection": "595f2d39daf6956632c3f7d77d7374f4c6a2db84142a17d1c2ffbb8cb868368a"
+    }
+  },
+  "kinesis-merge-shards": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-merge.md",
+    "fetchedAt": "2026-12-28T01:40:43.180Z",
+    "etag": "\"vxo88HdElRGCGbF2amHavx7Zvmw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:40 GMT",
+    "sections": {
+      "merge-two-shards": "3e170b5e79ab987c195e85a0bab26ba97dae4bdd011bdde7eb70f5fffcd73811"
+    }
+  },
+  "kinesis-producers": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/building-producers.md",
+    "fetchedAt": "2026-12-28T01:40:28.164Z",
+    "etag": "\"aXAOhl+C7Ho7hn+DDP6MuKoTUhI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:07 GMT",
+    "sections": {
+      "write-data-to-amazon-kinesis-data-streams": "64986a6679c300e115bf75917bfc4839e5f5bbdbff77df63ab1bf41d40db4df8"
+    }
+  },
+  "kinesis-producers-sdk": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.md",
+    "fetchedAt": "2026-12-28T01:40:29.171Z",
+    "etag": "\"T4NM0L1crwDGgRaIr6hnuXQaYWI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:08 GMT",
+    "sections": {
+      "develop-producers-using-the-amazon-kinesis-data-streams-api-with-the-aws-sdk-for-java": "5add6917481d36db2def45fa0beb7f3cbf7f4b1d0c87154bdd1dd670504c4738",
+      "kinesis-using-sdk-java-add-data-to-stream": "3a54a7512c2d94ab69b432d9bfb34ed5eeb371e59978bb6c41799b048fdf3f3c",
+      "kinesis-using-sdk-java-putrecords": "448ec3df9fba2a9d5fb02c573a4a674b9252b0eda4a2e85f07c22146b00dff16",
+      "kinesis-using-sdk-java-putrecords-example": "47bc302a7b07f474b8672dc3d084521772f8df65a06789993958f73aa0dde812",
+      "kinesis-using-sdk-java-putrecords-handling-failures": "b58a106c24a528f04125e65f0cf4ae9a8d707a9d223072e60b126260ff8cb5b6",
+      "kinesis-using-sdk-java-putrecord": "48b8c8f70304fb35fe93a8dd5572a75af2a91d37e373e36042bf984eb6732b1a",
+      "kinesis-using-sdk-java-putrecord-example": "30e146dedc552265ae18f697c8ca1eef601cf42c0fc15146db121708d4e031b3"
+    }
+  },
+  "kinesis-quotas": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.md",
+    "fetchedAt": "2026-12-28T01:40:25.172Z",
+    "etag": "\"92pggXC++lfLHofAvDf9xTNHcmk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:05 GMT",
+    "sections": {
+      "quotas-and-limits": "d49e08bf42e738f959968b6904b25215b67cbe002467550273d6add455d5fe26",
+      "kds-api-limits": "1b0d5a513799dea3cf1870082c85d50564390e2190a2c9d5a9c5fbd1ccd55bef",
+      "kds-api-limits-control": "aca4cdba710040c821a88143c5644d29d002b49f12171924ef547884c25afa11",
+      "kds-api-limits-data": "b11433b673673d8ddd4ad3c3fb52645f55510bce0a92f2cea5dc01e6931f5eaf",
+      "increasing-kds-limits": "b995f89a5323ead2edc0e375ed1380b32cd6a3606d85e6975b42ba7537a2a638"
+    }
+  },
+  "kinesis-resharding": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.md",
+    "fetchedAt": "2026-12-28T01:40:40.181Z",
+    "etag": "\"FwTPEt+vjrpeXxDEgDgxqGTJUZ4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:33 GMT",
+    "sections": {
+      "reshard-a-stream": "25c209bda9b4b0636a94d964f3d58af548bdc2590062432dc8f40fdfebca1973"
+    }
+  },
+  "kinesis-resharding-strategies": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-strategies.md",
+    "fetchedAt": "2026-12-28T01:40:41.181Z",
+    "etag": "\"WRTtJyssX4YzJsE7EdLaBG3Ek5U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:29 GMT",
+    "sections": {
+      "decide-on-a-strategy-for-resharding": "fc9987b3efd42c6689e20e58444d878049bdd79338f85a0558f85501d8fb4745"
+    }
+  },
+  "kinesis-retention": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.md",
+    "fetchedAt": "2026-12-28T01:40:27.166Z",
+    "etag": "\"9TpHo1Y1yoFflA7w5YA9n4E7HQY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "change-the-data-retention-period": "2795d4530dbf4bfbfc94cc9978d2565953607ad310d30ef65b9bdd032c903876"
+    }
+  },
+  "kinesis-shared-throughput-consumers": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/shared-throughput-consumers.md",
+    "fetchedAt": "2026-12-28T01:40:35.170Z",
+    "etag": "\"NtLZcDbtFOPXX/6YqkrGk5i1uLc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "develop-custom-consumers-with-shared-throughput": "b2da35c5d9b26d25097e183e8cb5dca62be0efcc0ea17927a03776b82324399c"
+    }
+  },
+  "kinesis-split-shard": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-split.md",
+    "fetchedAt": "2026-12-28T01:40:42.179Z",
+    "etag": "\"JaVBy4DsnHw858rE32AzKERMcG0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:54 GMT",
+    "sections": {
+      "split-a-shard": "568ff1332fa6915f8a5a42990222275b604d18c1382662fe3e21007d7d383f49"
+    }
+  },
+  "kinesis-troubleshooting-consumers": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-consumers.md",
+    "fetchedAt": "2026-12-28T01:40:47.188Z",
+    "etag": "\"dBy7m/ZFrwxrGCwNeq+1xb/gEgs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:35 GMT",
+    "sections": {
+      "troubleshoot-kinesis-data-streams-consumers": "90d6293d6530a6cb5c6645e4e1102a697b58fd308fdb9fcd573851b1896d96ee",
+      "compilation-error-leasemanagementconfig": "9e355c54e702ea0c1fabeb86e8dbdd7b589b7cf1487ea3effe7dfba7532f10f8",
+      "records-skipped": "25d869c26ffb450721785e752fd4830d1684c9eb60e40377f18940a10d565998",
+      "records-belonging-to-the-same-shard": "a70875648bc6cba31dddc1002fc7b89bc3c582d24bffcba80a91c0f53750e346",
+      "consumer-app-reading-slower": "7a327364a80d3d6462fdada9f1eef6f3dbbfcf97c247720eb678c00b59f3343c",
+      "getrecords-returns-empty": "35d19a7239f2ba789f0917885ee3931e7d0e3c6760a6438dfbe30a9499dcc462",
+      "shard-iterator-expires-unexpectedly": "455529f825a83f03744df542f5b462dce9dc6c0afce2a97820bfcd68ba013070",
+      "record-processing-falls-behind": "2735afeb7e96d3c20d8144cf870c85e0aeaac9045e0648c1252f48446a925e5f",
+      "unauthorized-kms-consumer": "44dc88656b1a4b52491579648db8ab11e90421c108d26d855719475ff774ecf3",
+      "dynamo-db-exception": "fc97b3400d8c61be9cf690f311161c51bc2842cfadabdd6bf4416479ffc0c116",
+      "troubleshooting-consumers-paths": "d8d1f5dfee4cd4b70a852f241844489031fd67bacb27adc531d9cf1f750c489c",
+      "misc-troubleshooting-consumer": "aa47cd30acc38dfd46f796399d339ebf64893b3d0079ba59a97a320aa923cc1d"
+    }
+  },
+  "kinesis-troubleshooting-producers": {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-producers.md",
+    "fetchedAt": "2026-12-28T01:40:33.173Z",
+    "etag": "\"PLFR/9xcnwvGIFrGWylUdtDfiAM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "troubleshoot-amazon-kinesis-data-streams-producers": "bfdb7d1e2f182e1e3ab3df86a9c3a454477b24a6fe78ed2fafa70e5ed3914b77",
+      "producer-writing-at-slower-rate": "ec1824cf702df721ef6d23ceb03f1f04b3bc56228607d4947d1e6aef0ee7c425",
+      "service-limits-exceeded": "9fb121b5020171c514f36d1c8ab45cee0b7f80ab77440f5b7d77e126ca3c2e7a",
+      "producer-optimization": "3a00ebfcf263743148f9423bb80c31948d62851c6ea56435e38506e1460978d5",
+      "misuse-tag": "5e591d52af8b03a331d584f6f7e40385bc7aeabeabf4a3c67b791b86c125f2a2",
+      "unauthorized-kms-producer": "c5f5fa6cac4b3ad5922dafa7ed8eb93e2b92a811133549562259c4085fa34f86",
+      "misc-troubleshooting-producer": "946d262500073039222ca6d204a979d98dbe7e652b6d92c5cefb5fe39615c0d7"
+    }
   }
 }

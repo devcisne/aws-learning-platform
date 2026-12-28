@@ -3618,5 +3618,160 @@
     "id": "lambda-durable-execution-idempotency",
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.md",
     "title": "Idempotency"
+  },
+  {
+    "id": "kinesis-introduction",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.md",
+    "title": "What is Amazon Kinesis Data Streams?"
+  },
+  {
+    "id": "kinesis-key-concepts",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.md",
+    "title": "Terminology and concepts"
+  },
+  {
+    "id": "kinesis-quotas",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.md",
+    "title": "Quotas and limits"
+  },
+  {
+    "id": "kinesis-capacity-modes",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.md",
+    "title": "Choose the right mode to stream in"
+  },
+  {
+    "id": "kinesis-retention",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.md",
+    "title": "Change the data retention period"
+  },
+  {
+    "id": "kinesis-producers",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/building-producers.md",
+    "title": "Write data to Kinesis Data Streams"
+  },
+  {
+    "id": "kinesis-producers-sdk",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.md",
+    "title": "Develop producers using the Kinesis Data Streams API with the AWS SDK for Java"
+  },
+  {
+    "id": "kinesis-kpl",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-kpl.md",
+    "title": "Develop producers using the Amazon Kinesis Producer Library (KPL)"
+  },
+  {
+    "id": "kinesis-kpl-concepts",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.md",
+    "title": "KPL key concepts"
+  },
+  {
+    "id": "kinesis-agent",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/writing-with-agents.md",
+    "title": "Write to Amazon Kinesis Data Streams using Kinesis Agent"
+  },
+  {
+    "id": "kinesis-troubleshooting-producers",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-producers.md",
+    "title": "Troubleshoot Kinesis Data Streams producers"
+  },
+  {
+    "id": "kinesis-consumers",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.md",
+    "title": "Read data from data streams"
+  },
+  {
+    "id": "kinesis-shared-throughput-consumers",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/shared-throughput-consumers.md",
+    "title": "Develop custom consumers with shared throughput"
+  },
+  {
+    "id": "kinesis-consumers-sdk",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/developing-consumers-with-sdk.md",
+    "title": "Develop shared-throughput consumers with the AWS SDK for Java"
+  },
+  {
+    "id": "kinesis-enhanced-fan-out",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.md",
+    "title": "Develop enhanced fan-out consumers with dedicated throughput"
+  },
+  {
+    "id": "kinesis-kcl-concepts",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kcl-concepts.md",
+    "title": "KCL concepts"
+  },
+  {
+    "id": "kinesis-kcl-lease-tables",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kcl-dynamoDB.md",
+    "title": "DynamoDB metadata tables and load balancing in KCL"
+  },
+  {
+    "id": "kinesis-resharding",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.md",
+    "title": "Reshard a stream"
+  },
+  {
+    "id": "kinesis-resharding-strategies",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-strategies.md",
+    "title": "Decide on a strategy for resharding"
+  },
+  {
+    "id": "kinesis-split-shard",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-split.md",
+    "title": "Split a shard"
+  },
+  {
+    "id": "kinesis-merge-shards",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-merge.md",
+    "title": "Merge two shards"
+  },
+  {
+    "id": "kinesis-after-resharding",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-after-resharding.md",
+    "title": "Complete the resharding action"
+  },
+  {
+    "id": "kinesis-consumer-scaling",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-scaling.md",
+    "title": "Use resharding, scaling, and parallel processing to change the number of shards"
+  },
+  {
+    "id": "kinesis-duplicate-records",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.md",
+    "title": "Handle duplicate records"
+  },
+  {
+    "id": "kinesis-troubleshooting-consumers",
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-consumers.md",
+    "title": "Troubleshoot Kinesis Data Streams consumers"
+  },
+  {
+    "id": "firehose-introduction",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.md",
+    "title": "What is Amazon Data Firehose"
+  },
+  {
+    "id": "firehose-kinesis-source",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/writing-with-kinesis-streams.md",
+    "title": "Configure source settings for Amazon Kinesis Data Streams"
+  },
+  {
+    "id": "firehose-data-transformation",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.md",
+    "title": "Transform source data"
+  },
+  {
+    "id": "firehose-transformation-parameters",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation-status-model.md",
+    "title": "Required parameters for data transformation"
+  },
+  {
+    "id": "firehose-data-delivery",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.md",
+    "title": "Understand data delivery"
+  },
+  {
+    "id": "firehose-delivery-failures",
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/retry.md",
+    "title": "Handle data delivery failures"
   }
 ]

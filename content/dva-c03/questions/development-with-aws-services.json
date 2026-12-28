@@ -2989,5 +2989,222 @@
         "sha256": "697001722f846825ec3853fad52ab4e1c8f5458d3734f6cc2afbd595390b26fa"
       }
     ]
+  },
+  {
+    "key": "kinesis-putrecords-partial-failure",
+    "topicSlug": "streaming-data",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A producer sends batches to a provisioned Kinesis data stream with PutRecords. During traffic peaks some events never appear in the stream, yet the application logs no errors. What should the developer change?",
+    "explanation": "A PutRecords request can succeed partly: a failed record does not stop the others, and the response lists an ErrorCode, such as ProvisionedThroughputExceededException, for each record that was not written. The producer has to check FailedRecordCount and send those entries again. A partial failure is reported inside a response that otherwise succeeds, not raised as an error, so catching exceptions, allowing the SDK more attempts at failed calls or checking the HTTP status of the call does not reach the rejected records. Resending a whole batch would also rewrite the records that succeeded.",
+    "tags": [
+      "kinesis",
+      "producers",
+      "error-handling"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Catch exceptions thrown by the PutRecords call and resend the whole batch when one is raised",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Check FailedRecordCount in each response and resend the entries that carry an ErrorCode",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Raise the maximum retry attempts of the SDK client so that throttled batches are sent again",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Resend the whole batch whenever the response to PutRecords has an HTTP status other than 200",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "kinesis-producers-sdk",
+        "anchor": "kinesis-using-sdk-java-putrecords-handling-failures",
+        "sha256": "b58a106c24a528f04125e65f0cf4ae9a8d707a9d223072e60b126260ff8cb5b6"
+      }
+    ]
+  },
+  {
+    "key": "kinesis-duplicate-payment-events",
+    "topicSlug": "streaming-data",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A producer retries PutRecord after network timeouts, and a Kinesis Client Library consumer resumes from its last checkpoint after each deployment. Each payment must be applied to a ledger only once. Which actions should the developer take? (Select TWO.)",
+    "explanation": "Both producer retries and consumer restarts can deliver an event more than once. The producer should embed its own primary key in the data, the same on every attempt, and the consumer should process idempotently, so that applying a payment ID a second time changes nothing. The sequence number does not identify a payment: a retried PutRecord whose first attempt had succeeded leaves two records with different sequence numbers. Frequent checkpoints shrink the repeated window, but a worker can still stop between applying a record and checkpointing it. A new payment ID on each attempt would make the copies of one payment look like different payments.",
+    "tags": [
+      "kinesis",
+      "idempotency",
+      "kcl"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Have the consumer treat the sequence number of each record as the identifier of the payment",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Have the producer add a unique payment ID to the data and send the same ID on every retry",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Have the consumer checkpoint after every record so that a restart cannot repeat a payment",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Have the consumer update the ledger so that a payment ID already applied has no further effect",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Have the producer assign a new payment ID on each attempt so that every record is unique",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "kinesis-duplicate-records",
+        "anchor": "kinesis-record-processor-duplicates-producer",
+        "sha256": "8504bcb2557a8b648759dcf389ac23584f403b4b09b1865d93d88737d5b20a68"
+      },
+      {
+        "sourceId": "kinesis-duplicate-records",
+        "anchor": "kinesis-record-processor-duplicates-consumer",
+        "sha256": "9aa7e0af0c7719c25588dbc6ac8cf2a0862162e0ad4aec723494fdd251654a61"
+      },
+      {
+        "sourceId": "kinesis-duplicate-records",
+        "anchor": "kinesis-record-processor-duplicates-consumer-resilience",
+        "sha256": "d610c9ab07c1d4a31c299d23efd28267ae59855a73bdbb61908b6778c9a26525"
+      }
+    ]
+  },
+  {
+    "key": "kinesis-hot-shard-country-key",
+    "topicSlug": "streaming-data",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Devices write to a provisioned Kinesis data stream with the country code as partition key, and most devices are in one country. One shard throttles writes while the others are nearly idle, and each device's events must stay in order. What should the developer do?",
+    "explanation": "The partition key is hashed to choose the shard, so every record for the busy country goes to one shard. Using the device ID gives many distinct keys that spread across shards, while all events of one device still share a key and keep their order within a shard. Splitting that shard cannot divide the records of a single partition key, which all have the same hash. A random key per record would spread the load but scatter one device's events across shards, where there is no ordering. On-demand mode adapts to uneven distribution, but not when one partition key alone exceeds a shard's write limits.",
+    "tags": [
+      "kinesis",
+      "partition-key",
+      "hot-shard"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Split the busy shard so that its hash key range is divided between two new shards",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Use a random value as each record's partition key so that writes spread evenly over shards",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Use the device ID as the partition key so that records spread across the shards",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Switch the stream to On-demand mode so that Kinesis manages its shards automatically",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "kinesis-key-concepts",
+        "anchor": "partition-key",
+        "sha256": "9300ab008376e17573facb9e4d2de0f152b08a9d6d24de2b85f6e5141dc572af"
+      },
+      {
+        "sourceId": "kinesis-capacity-modes",
+        "anchor": "hotshards",
+        "sha256": "faceea6cfce58bd5e80ea83ede95bf58f774219b6a5e0ccb270d3765f611dcd5"
+      },
+      {
+        "sourceId": "kinesis-producers-sdk",
+        "anchor": "kinesis-using-sdk-java-putrecord",
+        "sha256": "48b8c8f70304fb35fe93a8dd5572a75af2a91d37e373e36042bf984eb6732b1a"
+      }
+    ]
+  },
+  {
+    "key": "firehose-archive-stream-without-fields",
+    "topicSlug": "streaming-data",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "Applications consume a provisioned Kinesis data stream in real time. The same events must also be stored in Amazon S3 with two sensitive fields removed, with the least operational overhead and no change to the producers. Which actions should a developer take? (Select TWO.)",
+    "explanation": "Firehose can read an existing data stream as its source and deliver to S3, alongside the other consumers of the stream and with no consumer to write or run. Its data transformation invokes a Lambda function on buffered batches, which can remove the fields before delivery. A Firehose stream that takes Direct PUT data receives nothing from the data stream; something would have to send the events to it. Event filtering on a Lambda event source mapping decides which records invoke a function; it does not remove fields or deliver to S3. A Kinesis Client Library application could do the work but has to be written, hosted and operated.",
+    "tags": [
+      "kinesis",
+      "firehose",
+      "data-transformation"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Create a Firehose stream that uses the data stream as its source and the S3 bucket as its destination",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Create a Firehose stream that takes Direct PUT data and has the S3 bucket as its destination",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Add filter criteria to a Lambda event source mapping so that the two fields are stripped out",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Enable data transformation on the Firehose stream with a Lambda function that removes the fields",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Run a Kinesis Client Library application that removes the fields and uploads objects to the bucket",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "firehose-kinesis-source",
+        "anchor": "configure-source-settings-for-amazon-kinesis-data-streams",
+        "sha256": "6388e53dd9e1094cd6bc863e9ecf738dd229b336f3419b74a4d192e91486f30a"
+      },
+      {
+        "sourceId": "firehose-data-transformation",
+        "anchor": "data-transformation-flow",
+        "sha256": "94cdee984d5f7d3d2af00f7ca9c948fe640376188d1352cc397262c871e5a322"
+      },
+      {
+        "sourceId": "firehose-introduction",
+        "anchor": "key-concepts",
+        "sha256": "3f7e0d350593d777bc0098cc438b905538f6e291cd95a099f5f2c20f03f8e3eb"
+      },
+      {
+        "sourceId": "lambda-invocation-eventfiltering",
+        "anchor": "filtering-basics",
+        "sha256": "6e48a236229b06ac5874118331b93af26df67ce263c0f76b357cf9ba42a26219"
+      }
+    ]
   }
 ]

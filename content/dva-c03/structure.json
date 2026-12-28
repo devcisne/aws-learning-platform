@@ -186,6 +186,43 @@
           ]
         },
         {
+          "slug": "streaming-data",
+          "title": "Kinesis streaming",
+          "description": "Kinesis Data Streams shards, producers, consumers and resharding, and delivery with Amazon Data Firehose.",
+          "lessons": [
+            {
+              "slug": "kinesis-streams-and-shards",
+              "title": "Streams, shards and capacity",
+              "summary": "What a stream keeps, partition keys and ordering, shard limits, hot shards, capacity modes and retention.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+            },
+            {
+              "slug": "kinesis-producers",
+              "title": "Writing to a stream",
+              "summary": "PutRecord and PutRecords, partial failures, the Kinesis Producer Library and Agent, duplicates and order.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.html"
+            },
+            {
+              "slug": "kinesis-consumers",
+              "title": "Consuming a stream",
+              "summary": "Shard iterators, the Kinesis Client Library, checkpoints, enhanced fan-out and falling behind.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/streams/latest/dev/building-consumers.html"
+            },
+            {
+              "slug": "kinesis-resharding-and-scaling",
+              "title": "Resharding and scaling",
+              "summary": "Splitting and merging shards, parent and child shards, keeping order, and scaling consumers.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding.html"
+            },
+            {
+              "slug": "firehose-delivery",
+              "title": "Delivering streams with Amazon Data Firehose",
+              "summary": "Sources and destinations, buffering, Lambda transformation and delivery failures.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+            }
+          ]
+        },
+        {
           "slug": "dynamodb",
           "title": "DynamoDB",
           "description": "Modeling keys, sizing throughput, querying with indexes, writing safely under concurrency, and using streams, TTL and DAX.",
