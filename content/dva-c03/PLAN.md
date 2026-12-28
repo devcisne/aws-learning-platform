@@ -50,4 +50,4 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Tracing | `tracing` | 4.1, 4.2 | done |
 | Finding root causes | `root-causes` | 4.1 | done |
 | Performance and concurrency | `performance-and-concurrency` | 4.3 | |
-| Caching and messaging | `caching-and-messaging` | 4.3 | |
+| Caching and messaging | `caching-and-messaging` | 4.3 | done |

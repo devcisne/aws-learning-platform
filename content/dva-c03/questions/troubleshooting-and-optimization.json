@@ -1106,5 +1106,285 @@
         "sha256": "f49725c0aef3151e8752f3639dd0f91601f43213bd467758e4e5c076b481d1a2"
       }
     ]
+  },
+  {
+    "key": "caching-cloudfront-split-cache-and-origin-values",
+    "topicSlug": "caching-and-messaging",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A CloudFront origin returns different content for each `currency` query string value and records the `campaign` value for analytics. All query strings are in the cache key and the cache hit ratio is low. Which change improves it while the origin still receives both values?",
+    "explanation": "Only `currency` changes the response, so only it belongs in the cache key. A value in the cache policy is also sent to the origin, and an origin request policy sends further values without adding them to the key. Keying on `campaign` instead of `currency` serves one currency's content to requests for another and keeps the split by campaign. Listing only `currency` in the cache policy, with no origin request policy, fixes the key but the origin no longer receives `campaign`. Putting neither value in the key caches one version for all currencies.",
+    "tags": [
+      "cloudfront",
+      "caching",
+      "cache-key"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Put `campaign` in the cache policy and `currency` in an origin request policy",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Put `currency` in the cache policy and attach no origin request policy to it",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Put `currency` in the cache policy and `campaign` in an origin request policy",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Put no query strings in the cache policy and both in an origin request policy",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "cloudfront-understanding-the-cache-key",
+        "anchor": "cache-key-custom",
+        "sha256": "45ee5064c22ea51b7f7cdcfc030f4f81e08ed9ef2993b31f17c59d7c96de1a1c"
+      },
+      {
+        "sourceId": "cloudfront-cache-key-understand-cache-policy",
+        "anchor": "cache-key-understand-cache-policy-settings",
+        "sha256": "4e1619789b169e2e32d69e873b8dac132c2c953e0ea96f5cc89dfa0febecb784"
+      },
+      {
+        "sourceId": "cloudfront-origin-request-and-cache-policies",
+        "anchor": "understand-how-origin-request-policies-and-cache-policies-work-together",
+        "sha256": "50e25c69381d0aaa5cc3fc232374ee002673c868ce3f888564fa916f3421eb93"
+      }
+    ]
+  },
+  {
+    "key": "caching-elasticache-strategy-fresh-and-bounded",
+    "topicSlug": "caching-and-messaging",
+    "taskStatement": "4.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A product service caches database rows in ElastiCache. Readers should normally see an update on their next read, rows nobody reads must eventually leave the cache, and an empty replacement node must refill as requests arrive. Which actions should the developer take? (Select TWO.)",
+    "explanation": "Writing to the cache whenever the database is written (write-through) keeps updated rows current, and the TTL lets unread rows expire. Loading on a miss (lazy loading) refills an empty node with the rows that are requested. Updating only the database leaves the old value cached until the TTL ends, so the next read can be stale. Resetting the TTL on every hit does not refresh the value, and it lets a popular row avoid the expiry that would reload it. A nightly reload does not show updates on the next read, and it keeps putting unread rows back into the cache.",
+    "tags": [
+      "elasticache",
+      "caching-strategies",
+      "ttl"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Write each updated row to the cache, with a TTL, when writing the database",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "On an update, write only the database and let the cached row's TTL expire",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "On a cache miss, read the row from the database and cache it with a TTL",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "On each cache hit, reset the row's TTL so that rows in use remain cached",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Each night, reload every database row into the cache with a new TTL value",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.LazyLoading.Evaluation",
+        "sha256": "b0c82e905999083c946ccf36b2340ecd1186b11195d22d546d09cdc8f1ef8597"
+      },
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.WriteThrough.Evaluation",
+        "sha256": "8b380a9d685c25951d06c44e3a4f9b2ebcadf18da8b4a9a87d9f753eba445278"
+      },
+      {
+        "sourceId": "elasticache-caching-strategies",
+        "anchor": "Strategies.WithTTL",
+        "sha256": "20d2228196ea2a21b5c7c4142f6a04dcdd171a8d675a21f3f8a68133c4b61b48"
+      }
+    ]
+  },
+  {
+    "key": "messaging-sns-filter-on-payload",
+    "topicSlug": "caching-and-messaging",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A publisher that cannot be changed sends orders to an SNS topic as JSON, with `region`, `total` and `priority` in the message body. A subscribed SQS queue must receive only `eu` orders that either exceed 500 or have `high` priority. Which subscription filter configuration meets this?",
+    "explanation": "The values are in the payload, so the scope must be `MessageBody`. Separate property names are combined with AND, and `$or` expresses a choice between properties: `region` must be `eu`, and either the total or the priority condition must match. Listing `total` and `priority` side by side requires both. The `MessageAttributes` scope compares the policy with message attributes, not with the body that holds these values. Putting `region` inside `$or` delivers any `eu` order, and also high-priority or large orders from other regions.",
+    "tags": [
+      "sns",
+      "sqs",
+      "message-filtering"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Scope `MessageBody`: `{\"region\":[\"eu\"],\"total\":[{\"numeric\":[\">\",500]}],\"priority\":[\"high\"]}`",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Scope `MessageBody`: `{\"region\":[\"eu\"],\"$or\":[{\"total\":[{\"numeric\":[\">\",500]}]},{\"priority\":[\"high\"]}]}`",
+        "isCorrect": true
+      },
+      {
+        "id": "g",
+        "content": "Scope `MessageAttributes`: `{\"region\":[\"eu\"],\"$or\":[{\"total\":[{\"numeric\":[\">\",500]}]},{\"priority\":[\"high\"]}]}`",
+        "isCorrect": false
+      },
+      {
+        "id": "h",
+        "content": "Scope `MessageBody`: `{\"$or\":[{\"region\":[\"eu\"]},{\"total\":[{\"numeric\":[\">\",500]}]},{\"priority\":[\"high\"]}]}`",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sns-message-filtering-scope",
+        "anchor": "amazon-sns-subscription-filter-policy-scope",
+        "sha256": "983086d92f2f0e9dcb97a1bc790f322d1ce5d0b82e375da04f27ce8bac59ef87"
+      },
+      {
+        "sourceId": "sns-and-or-logic",
+        "anchor": "and-logic",
+        "sha256": "60683ff67c29c2fd21faec2a6b324637cbe0cfe7ad8c49f6fc252944d4a59cf2"
+      },
+      {
+        "sourceId": "sns-and-or-logic",
+        "anchor": "or-operator",
+        "sha256": "959f04a83379fdab23fdb67fc0b91e222de18bef2b125ea39a5a1ac3145e35b0"
+      }
+    ]
+  },
+  {
+    "key": "messaging-sqs-reduce-request-count",
+    "topicSlug": "caching-and-messaging",
+    "taskStatement": "4.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A worker on Amazon EC2 receives and deletes one message per request from a standard SQS queue, calling `ReceiveMessage` in a loop. Request charges are high, and most responses are empty at quiet times. Which changes reduce the number of requests for the same work? (Select TWO.)",
+    "explanation": "A wait time above 0 on the call turns on long polling, which waits for a message and cuts empty responses. Receiving up to 10 messages and deleting them in a batch moves more work per request. Setting the queue attribute does not help if every call sends `WaitTimeSeconds` 0, because the call's value makes it a short poll. Changing visibility in batches is an extra request that removes no receive or delete. A longer visibility timeout only changes when undeleted messages reappear.",
+    "tags": [
+      "sqs",
+      "long-polling",
+      "batching"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Raise the queue's visibility timeout to several times the processing time",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Set `WaitTimeSeconds` to 20 on the worker's `ReceiveMessage` requests",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Set the queue's `ReceiveMessageWaitTimeSeconds` to 20 and send a wait of 0",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Extend the timeout of received messages with `ChangeMessageVisibilityBatch`",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Receive up to 10 messages at a time and delete them with a batch request",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sqs-short-and-long-polling",
+        "anchor": "sqs-long-polling",
+        "sha256": "68a45688b6226cf010e2a13a2e4c4ed697c539d4acc221c4df68690209583b5c"
+      },
+      {
+        "sourceId": "sqs-throughput-horizontal-scaling-and-batching",
+        "anchor": "request-batching",
+        "sha256": "918d963c9be86812f96dbfec23d06694ce1de3102eed90b6e2e710a5ef5d5c56"
+      },
+      {
+        "sourceId": "sqs-short-and-long-polling",
+        "anchor": "sqs-short-long-polling-differences",
+        "sha256": "32e8316de531d36882c97e0d4c085d9932086463273c6491e245517fceec6e1f"
+      },
+      {
+        "sourceId": "sqs-visibility-timeout",
+        "anchor": "configuring-visibility-timeout",
+        "sha256": "2c2a9d820e9340c109c054fde8b6cfbf5da7b6f1da7a953a7c67f71e4bf4e571"
+      }
+    ]
+  },
+  {
+    "key": "messaging-fifo-parallelism-by-message-group",
+    "topicSlug": "caching-and-messaging",
+    "taskStatement": "4.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Every message sent to an SQS FIFO queue uses the message group ID `orders`. A backlog grows while most consumers sit idle, and each customer's orders must still be processed in sequence. Which change should the developer make?",
+    "explanation": "Messages in one group are handled one at a time, so a single group serializes the whole queue. Using the customer ID as the group ID keeps each customer's order and lets different customers be processed in parallel. High throughput mode raises request limits but the one group is still processed in sequence. More consumers cannot take further messages from a group that has one in flight. A unique group ID per message gives parallelism but removes the ordering between a customer's orders.",
+    "tags": [
+      "sqs",
+      "fifo",
+      "throughput"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Enable high throughput mode and keep sending with the group ID `orders`",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add more consumers and keep sending with the group ID `orders`",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Use a new unique value as the message group ID of every message",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Use the customer's ID as the message group ID of each message",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sqs-message-group-id",
+        "anchor": "using-the-message-group-id-with-amazon-sqs-fifo-queues",
+        "sha256": "bcf59dd01c687f4595aeb38b7132da0431a38dcbc558a80e913e29d65048a3ad"
+      },
+      {
+        "sourceId": "sqs-visibility-timeout",
+        "anchor": "visibility-timeout-standard-fifo-queues",
+        "sha256": "8ae180fdf2d710291a4570d483edae834d12286c3c56566dca96ee300379d718"
+      },
+      {
+        "sourceId": "sqs-high-throughput-fifo",
+        "anchor": "data-distribution-message-group-id",
+        "sha256": "4e36e83e99af8485dc99f45d65ac63374aa89ed24baf21bd72b01042c9987f99"
+      }
+    ]
   }
 ]

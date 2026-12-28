@@ -943,6 +943,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html"
             }
           ]
+        },
+        {
+          "slug": "caching-and-messaging",
+          "title": "Caching and messaging",
+          "description": "CloudFront cache keys and expiration, ElastiCache caching strategies, SNS filter policies and SQS messaging throughput.",
+          "lessons": [
+            {
+              "slug": "caching-cloudfront-cache-keys",
+              "title": "CloudFront cache keys",
+              "summary": "What goes into the cache key, cache and origin request policies, query strings, headers and cookies.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.html"
+            },
+            {
+              "slug": "caching-cloudfront-expiration",
+              "title": "Expiration and hit ratio",
+              "summary": "TTLs and Cache-Control, stale content, invalidation or versioned names, and raising the hit ratio.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+            },
+            {
+              "slug": "caching-elasticache-strategies",
+              "title": "Caching with ElastiCache",
+              "summary": "Lazy loading, write-through and TTL, query caching, and choosing a deployment option and engine.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+            },
+            {
+              "slug": "messaging-sns-filtering",
+              "title": "SNS fan-out and filter policies",
+              "summary": "Fan-out to queues, filter policy scope and matching rules, and publishing in batches.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+            },
+            {
+              "slug": "messaging-sqs-throughput",
+              "title": "Messaging throughput",
+              "summary": "Batching, long polling, visibility timeout heartbeats, FIFO message groups and high throughput.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-throughput-horizontal-scaling-and-batching.html"
+            }
+          ]
         }
       ]
     }

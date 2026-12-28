@@ -3773,5 +3773,115 @@
     "id": "firehose-delivery-failures",
     "url": "https://docs.aws.amazon.com/firehose/latest/dev/retry.md",
     "title": "Handle data delivery failures"
+  },
+  {
+    "id": "cloudfront-understanding-the-cache-key",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.md",
+    "title": "Understand the cache key"
+  },
+  {
+    "id": "cloudfront-cache-key-understand-cache-policy",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.md",
+    "title": "Understand cache policies"
+  },
+  {
+    "id": "cloudfront-understand-origin-request-policy",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-request-understand-origin-request-policy.md",
+    "title": "Understand origin request policies"
+  },
+  {
+    "id": "cloudfront-origin-request-and-cache-policies",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.md",
+    "title": "Understand how origin request policies and cache policies work together"
+  },
+  {
+    "id": "cloudfront-cache-hit-ratio",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.md",
+    "title": "Improve your cache hit ratio"
+  },
+  {
+    "id": "cloudfront-expiration",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.md",
+    "title": "Manage cache expiration"
+  },
+  {
+    "id": "cloudfront-header-caching",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.md",
+    "title": "Cache content based on request headers"
+  },
+  {
+    "id": "cloudfront-query-string-parameters",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.md",
+    "title": "Caching and query string parameters"
+  },
+  {
+    "id": "cloudfront-cookies",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Cookies.md",
+    "title": "Cache content based on cookies"
+  },
+  {
+    "id": "cloudfront-invalidation",
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.md",
+    "title": "Invalidate files to remove content"
+  },
+  {
+    "id": "elasticache-deployment-options",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.deployment.md",
+    "title": "Choosing between deployment options"
+  },
+  {
+    "id": "elasticache-caching-strategies",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.md",
+    "title": "Caching strategies for Memcached"
+  },
+  {
+    "id": "elasticache-caching-database-query-results",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.md",
+    "title": "Caching database query results"
+  },
+  {
+    "id": "elasticache-select-engine",
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.md",
+    "title": "Comparing node-based Valkey, Memcached, and Redis OSS clusters"
+  },
+  {
+    "id": "sns-subscription-filter-policies",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.md",
+    "title": "Subscription filter policies"
+  },
+  {
+    "id": "sns-and-or-logic",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/and-or-logic.md",
+    "title": "AND/OR logic"
+  },
+  {
+    "id": "sns-string-value-matching",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/string-value-matching.md",
+    "title": "String value matching"
+  },
+  {
+    "id": "sns-batch-api-actions",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-batch-api-actions.md",
+    "title": "Message batching"
+  },
+  {
+    "id": "sns-fifo-high-throughput",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/fifo-high-throughput.md",
+    "title": "High throughput FIFO topics"
+  },
+  {
+    "id": "sqs-batch-api-actions",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-batch-api-actions.md",
+    "title": "Batch actions"
+  },
+  {
+    "id": "sqs-throughput-horizontal-scaling-and-batching",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-throughput-horizontal-scaling-and-batching.md",
+    "title": "Increasing throughput using horizontal scaling and action batching with Amazon SQS"
+  },
+  {
+    "id": "sqs-high-throughput-fifo",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.md",
+    "title": "High throughput for FIFO queues"
   }
 ]

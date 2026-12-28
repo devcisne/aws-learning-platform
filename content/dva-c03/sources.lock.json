@@ -10730,7 +10730,7 @@
   },
   "sns-message-filtering-scope": {
     "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.md",
-    "fetchedAt": "2026-12-28T01:18:57.279Z",
+    "fetchedAt": "2026-12-27T18:11:36.724Z",
     "etag": "\"Rtxjfjx2rn+u21YCl06ZG+5mO88=-gzip\"",
     "lastModified": "Fri, 25 Dec 2026 12:58:45 GMT",
     "sections": {
@@ -10873,7 +10873,7 @@
   },
   "sqs-short-and-long-polling": {
     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.md",
-    "fetchedAt": "2026-12-28T01:18:45.289Z",
+    "fetchedAt": "2026-12-27T18:11:43.746Z",
     "etag": "\"UyfN/dSzTlkan19vG7qfJShQ2t8=-gzip\"",
     "lastModified": "Fri, 25 Dec 2026 13:03:22 GMT",
     "sections": {
@@ -10894,7 +10894,7 @@
   },
   "sqs-visibility-timeout": {
     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.md",
-    "fetchedAt": "2026-12-28T01:18:44.286Z",
+    "fetchedAt": "2026-12-27T18:11:44.752Z",
     "etag": "\"Opk0SkNVG3H136exD+cmHJ4WT4g=-gzip\"",
     "lastModified": "Fri, 25 Dec 2026 13:03:21 GMT",
     "sections": {
@@ -11607,6 +11607,299 @@
       "misuse-tag": "5e591d52af8b03a331d584f6f7e40385bc7aeabeabf4a3c67b791b86c125f2a2",
       "unauthorized-kms-producer": "c5f5fa6cac4b3ad5922dafa7ed8eb93e2b92a811133549562259c4085fa34f86",
       "misc-troubleshooting-producer": "946d262500073039222ca6d204a979d98dbe7e652b6d92c5cefb5fe39615c0d7"
+    }
+  },
+  "cloudfront-cache-hit-ratio": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.md",
+    "fetchedAt": "2026-12-27T18:11:25.719Z",
+    "etag": "\"oAPL4gljc9naWb7tZP73JCDsypE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "increase-the-proportion-of-requests-that-are-served-directly-from-the-cloudfront-caches-cache-hit-ratio": "ee39b6685eb55081168861140eb849e8154100bc6b4cca056e122fad49da12d1",
+      "cache-hit-ratio-duration": "948489e187f7a4f4e150eae801d64957c9a4c23b9fb567d8963ca188d8407bc5",
+      "cache-hit-ratio-use-origin-shield": "d9e123f4366f794e5fbf1f34a8950e8a23521956d153ef6a503c7d6ca169ddf4",
+      "cache-hit-ratio-query-string-parameters": "e5deea7ac7dd78f16e49b886404512b397b5afa805da5104ecb22bf1f26c688a",
+      "cache-hit-ratio-cookies": "4a3200d6ab1c931f64dd5e03eeaf51157b8dc398bbc5c0ee25b7b5237493d43c",
+      "cache-hit-ratio-request-headers": "df247d47e6f19148894892129642678c1c18e5ddae6fd02f256c16e00c27ec90",
+      "cache-hit-ratio-remove-accept-encoding": "d0b3f6a4294e04f977612aefab86c94bfc79669a3eb9e90e6521f34b68ebe3cc",
+      "cache-hit-ratio-http-streaming": "306fc07b4df12ae84c9713a52f7ce16f369864dee48988b4002a30fd7de76219"
+    }
+  },
+  "cloudfront-cache-key-understand-cache-policy": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.md",
+    "fetchedAt": "2026-12-27T18:11:22.714Z",
+    "etag": "\"ZavdbfaFzfOhZHIF3zs8ADeSs/k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:24 GMT",
+    "sections": {
+      "understand-cache-policies": "0d0f1ac99d49a3ef8d6e8d1606dbd4da9d07e22c9825141ed8c96e5f4758d5cd",
+      "cache-key-understand-cache-policy-info": "1d8f0f08ff845284a04e0635f41315ca4056f8be0303c5a13432bf30f9d013ec",
+      "cache-key-understand-cache-policy-ttl": "011efd312b16e8a33826fcc0fb49cabb3d97eecddec50ba1a4497777615f74b2",
+      "cache-key-understand-cache-policy-settings": "4e1619789b169e2e32d69e873b8dac132c2c953e0ea96f5cc89dfa0febecb784"
+    }
+  },
+  "cloudfront-cookies": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Cookies.md",
+    "fetchedAt": "2026-12-27T18:11:29.716Z",
+    "etag": "\"dh/Z6OXWaNjDoMAwsB8VVs4dhuw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "cache-content-based-on-cookies": "5c85e0cf933eefbc6ab724f4636d5f0039f9c38c347962e2eb88514bdda929b4"
+    }
+  },
+  "cloudfront-expiration": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.md",
+    "fetchedAt": "2026-12-27T18:11:26.725Z",
+    "etag": "\"J3NS8ij2DWZ5aZkxPO9o9HQU1HY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:28 GMT",
+    "sections": {
+      "manage-how-long-content-stays-in-the-cache-expiration": "a683555b898bedea02f1902d1a928e07af64c027167e73eceb0cd935f26a4c11",
+      "expiration-individual-objects": "310dd1ceffe2cde39f8e7203d70e93802a2c5e5bbeb78988a10c5c0e3e1e2b2f",
+      "stale-content": "f62cf2a5199e899e9287622c153c04119393140e3e2c7ec3dd8fabecce09a2ff",
+      "stale-while-revalidate": "830834065c6ef4b08efbb4d31cc1596313b600092e0fdfcdf04ba13c4e8c2923",
+      "stale-if-error-only": "82d13f80e1369c5f7366a1b49973430c11b1490b2901b3f5c4493bd652135e40",
+      "use-both-stale-directives": "9b6c72dd9786223f596849ac34522dbf57ecf64b8e14909cac965a001ff19c9d",
+      "ExpirationDownloadDist": "10707e8c08f98033761bce9cb0ef3fdff579bb14b6c764b422f21772127e52b0",
+      "ExpirationAddingHeadersInS3": "81a056725cbd1fd3b481dce708f6255df6fe117268331b34e110dd6b2f369e29"
+    }
+  },
+  "cloudfront-header-caching": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.md",
+    "fetchedAt": "2026-12-27T18:11:27.719Z",
+    "etag": "\"+n9InN4az2IaJAZqm4OeW0Y2EqA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:51 GMT",
+    "sections": {
+      "cache-content-based-on-request-headers": "beb8f705147c9596d1791765f4eb9fd98e8d2bb07fc18825700a4770a07f667a",
+      "header-caching-web": "66f8b5546370ca5797b14df78f107ed55784a9baabb526b5f994272b692f12e3",
+      "header-caching-web-selecting": "2b79a95d653d887f6e0fa3c8c42b2aefa1c8f333023b99fb6c658b9ced73a242",
+      "header-caching-web-cors": "22d752dba3fd2b85edfc9a414d8bfeb2de3692bcf7e742f867a1330589fb7f87",
+      "header-caching-web-device": "60a169aacb976ec6f5ae7a60dc18c35c1806e5b4a1e492ddbc90fb989ab7e8ce",
+      "header-caching-web-language": "7fed8e7a9ccc40586cb5a7c717a489654927bda55f32c1480118f9dedd07e296",
+      "header-caching-web-location": "9bcc872ac92427bf4838efbf8266fafc0298b2adeaae0aadc338a3e4405cf447",
+      "header-caching-web-protocol": "d4d74a90897b92f0165265658b073b25071a607ebba24cfc9a9b62a2d359febc",
+      "header-caching-web-compressed": "742e6e8ae5e1ed1cae6fa562391a8673336c84f006ea1dcd2d319330e6541d53",
+      "header-caching-web-performance": "36bacb61ecf7a8722625b9f1971af83a310fb78a06fee30ea0c9e9d6a0a262c0",
+      "header-caching-web-case": "86633a36441e6d7f00f92a3f7a2b19a0ab381ab356c0f666e1a4743c33a922ae",
+      "header-caching-web-response": "ee56a6ed5360d01591f35af2bc002dc23af87e7d007b2bde2160ee768d160c70"
+    }
+  },
+  "cloudfront-invalidation": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.md",
+    "fetchedAt": "2026-12-27T18:11:30.719Z",
+    "etag": "\"KsnODHZiegZRIB6n0Qs8wHv45Eo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "invalidate-files-to-remove-content": "7b39b8940e3e26a02cc535aeb3cdac8764a9bfdae4ecf44a67f4411cfa34ec73",
+      "Invalidation_Expiration": "79c93873e2acc5ed66abd0eb99f185a706b51d76280af28fb34f46318aca9ee4"
+    }
+  },
+  "cloudfront-origin-request-and-cache-policies": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-how-origin-request-policies-and-cache-policies-work-together.md",
+    "fetchedAt": "2026-12-27T18:11:24.712Z",
+    "etag": "\"OW0tuX5Khxy+P1zr3h6Xlp3qI4w=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "understand-how-origin-request-policies-and-cache-policies-work-together": "50e25c69381d0aaa5cc3fc232374ee002673c868ce3f888564fa916f3421eb93"
+    }
+  },
+  "cloudfront-query-string-parameters": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.md",
+    "fetchedAt": "2026-12-27T18:11:28.729Z",
+    "etag": "\"MhbjdKFak8KjEyC1cedlox5l0OA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:24 GMT",
+    "sections": {
+      "cache-content-based-on-query-string-parameters": "7597e8bb0c8b28c4e5e89881bf00524ad9e874bfc31cbfcd9cf2706cb4fc697d",
+      "query-string-parameters-console": "3cd4a2b5bc1d30d6f50dd86c9803c96416c04112f0e04d8d2032bee9a25577dc",
+      "query-string-parameters-optimizing-caching": "963668fcb01a63120aa1be5f5e85a82de22f89692075524a22c2821d1b32df1c",
+      "query-string-parameters-access-logs": "5739025c65404d5c9d50912fed495226920fbf192fd6db8c808ecf040d585b9b"
+    }
+  },
+  "cloudfront-understand-origin-request-policy": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-request-understand-origin-request-policy.md",
+    "fetchedAt": "2026-12-27T18:11:23.703Z",
+    "etag": "\"cazv0LHXwJjnNdyaefmrPw0K+aQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "understand-origin-request-policies": "4dea6bbb0db0c5ccd9f8ade4307d539b666dd1b86f4e7d30d8c613d70903cb08",
+      "origin-request-understand-origin-request-policy-info": "6ffa9dc9103f86a9d3d4d8da052b01864e6f474a0b0f5262a7d61514e1c10b89",
+      "origin-request-understand-origin-request-policy-settings": "3fd35932af5c74e76bb036c438f6431fececd876ce9f4723140ac55483c0a57f"
+    }
+  },
+  "cloudfront-understanding-the-cache-key": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/understanding-the-cache-key.md",
+    "fetchedAt": "2026-12-27T18:11:21.706Z",
+    "etag": "\"xh2142GjG7TE9yChSnYh4G387g0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:25 GMT",
+    "sections": {
+      "understand-the-cache-key": "a945b8288e73d92ccf4745b818d446a10f4b2b81a6faa26fb821622139f7f746",
+      "cache-key-default": "52b3769405b04b4adc8136971318379d136b29b487cb1261131ba7e9751bd533",
+      "cache-key-custom": "45ee5064c22ea51b7f7cdcfc030f4f81e08ed9ef2993b31f17c59d7c96de1a1c"
+    }
+  },
+  "elasticache-caching-database-query-results": {
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.md",
+    "fetchedAt": "2026-12-27T18:11:33.723Z",
+    "etag": "\"nV2y9OUwYw0lvcq+UKLUjEevI2k=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:17 GMT",
+    "sections": {
+      "caching-database-query-results": "0712b8d594fc16c74f93476fd24adfe49f503b2cc24f443a9b174297f2e7a084",
+      "caching-database-query-results-when-to-use": "5b49af803138ef529fd2773f730e8c7a8befbbdaec7ea3b9e12a2da4fe247832",
+      "caching-database-query-results-jdbc-wrapper": "e86b0dba73fc81e8982566fa0cf3b81dda6c4bb324f1ca34a501861eb701e93b",
+      "caching-database-query-results-how-it-works": "10fb17c6caffc3df4b684ba65e1bd9264d0d3d97c91ab0e8aa50a37da10ef19e",
+      "caching-database-query-results-hints": "47c926ce8838a159ff0dfc2d0877687e81366c343ffb64e93770f5437823a54d",
+      "caching-database-query-results-prerequisites": "427331427c7a992df034863f91e3d26027e4b1069fb422ecf908a8d60037ecba",
+      "caching-database-query-results-example": "c26931fd431ece3669879ae3df7a29de21f21c41df9ebc2f4b82e2d8cc7a65bf",
+      "caching-database-query-results-related": "96624ad63f73d49c74b29401f590f950493dc9011666044955624e350930aff2"
+    }
+  },
+  "elasticache-caching-strategies": {
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.md",
+    "fetchedAt": "2026-12-27T18:11:32.721Z",
+    "etag": "\"LI/NbecgUhvw42jrWqBIJtYde98=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:15 GMT",
+    "sections": {
+      "caching-strategies-for-memcached": "8233d9c10fd345d6836e2548a080939687b3b0435fdd44ec04c9e3f1024c2839",
+      "Strategies.ReadReplicas": "d077cd3e68222fc4a6bfd2f2def8b774dea8321f63cf9ef4445dd1fec51c9371",
+      "Strategies.LazyLoading": "211a4f321619e316b94f6322a85bd10141c9f73154d6ef3fd95bdeb3387b965b",
+      "Strategies.LazyLoading.Evaluation": "b0c82e905999083c946ccf36b2340ecd1186b11195d22d546d09cdc8f1ef8597",
+      "Strategies.LazyLoading.CodeExample": "644779cc493ad2115c821cbd20b9ff1fb651c3b338ad2248908564c8cf7ed6d2",
+      "Strategies.WriteThrough": "8652e9184e226ab188df1e3815e367adec4878c9973eacf1bc7edb7d52467feb",
+      "Strategies.WriteThrough.Evaluation": "8b380a9d685c25951d06c44e3a4f9b2ebcadf18da8b4a9a87d9f753eba445278",
+      "Strategies.WriteThrough.CodeExample": "e6ddeafc2b71d77193cd7e1f26af0c66b9c387f0fec9f229f7f20fe5bbf73fb5",
+      "Strategies.WithTTL": "20d2228196ea2a21b5c7c4142f6a04dcdd171a8d675a21f3f8a68133c4b61b48",
+      "Strategies.WithTTL.CodeExample": "d035f14ef8375e798d66951fe6df3811b030e0755a8a11d8b65061e35e4d71ba",
+      "Strategies.SeeAlso": "515ffe5b8f7cfbfd1b79fec4bb61323fb39001d9a411ee975251a5fcfb69f6b9"
+    }
+  },
+  "elasticache-deployment-options": {
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.deployment.md",
+    "fetchedAt": "2026-12-27T18:11:31.717Z",
+    "etag": "\"zsVLjIUdiAmCHMQ0lM833Hzg3Sc=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:11 GMT",
+    "sections": {
+      "choosing-between-elasticache-serverless-and-node-based-clusters": "56e4f5cb0b1ec8869766a2c7df72cc76ec8950555c9c176f47e4582b47438557",
+      "WhatIs.deployment.serverless": "0a3c7aeac1cef13393695bf42fa9a8ab1c8ae2f1eede91f0ad5ed2a9c05c8195",
+      "WhatIs.deployment.nodebased": "3227e22e300f641e687cb0f688966db90bdce0c057056db9d227bb1afabea248",
+      "WhatIs.deployment.when-serverless": "07c19aa9139fbdd618c0b80057dad124b4a52a45a41d231a556deafbc09f4089",
+      "WhatIs.deployment.when-nodebased": "b688238a92362a67e2460fe3c7c4d548bdbfb781d23d70c802747d769eb0c773",
+      "WhatIs.deployment.costs": "6f13259a0389432e8e3791d8dd68dd2bf2dfd82b1a378198dc7559170dbe90e3",
+      "WhatIs.deployment.costs.examples": "078a5702aa5d6f0deded39f8c1a09fb4120d9ea5a33e06d1b52ba8bef3978f31",
+      "WhatIs.deployment.costs.small": "63af42552ebfaecb68ef2558f1c00dc8836edce1b2f41f958d2f1cb99f440caf",
+      "WhatIs.deployment.costs.peaks": "d6a1a56d6c1379e2196bf2eb96c1daab25b3200f4b05c510dbb9d6f81427b04b",
+      "WhatIs.deployment.costs.steady": "f98e6ef7e377453d9d55c26fea97db2d098619b2a15e0ee6356ace88ff5d285e",
+      "WhatIs.deployment.costs.check": "d7fa629804edc21ad13e21c880f9af6874c0bddf2926f1ebecabbb47c435d60b",
+      "WhatIs.deployment.estimating": "c95e27d430401f5e9674adc0a99e54bde5c70c0933e9134d1aca830c2810a8b3",
+      "WhatIs.deployment.comparing": "14e228b49795f3722614a78aa0653ffeb6479500a49309ba83eead4f96d2e6bb"
+    }
+  },
+  "elasticache-select-engine": {
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.md",
+    "fetchedAt": "2026-12-27T18:11:34.735Z",
+    "etag": "\"4LuLh7a3+3NFA3emryFJ1S5Sx7o=-gzip\"",
+    "lastModified": "Sun, 27 Dec 2026 06:18:15 GMT",
+    "sections": {
+      "comparing-node-based-valkey-memcached-and-redis-oss-clusters": "b409e01021102d472021627cd8aa49c8ac403cbe249f8550b6090be914eef61a"
+    }
+  },
+  "sns-and-or-logic": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/and-or-logic.md",
+    "fetchedAt": "2026-12-27T18:11:38.734Z",
+    "etag": "\"n4f4hZI4ge+rzYl4uRw+GNpfuqs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:25 GMT",
+    "sections": {
+      "and-or-logic": "b00c469f2962b3b3bcd45c65c56b1bd1e95a8628d4117ebbbdd49ed96f116ee5",
+      "and-logic": "60683ff67c29c2fd21faec2a6b324637cbe0cfe7ad8c49f6fc252944d4a59cf2",
+      "or-logic": "ccca7db1e151bf1496c5ed0438cf5ae6fee01a28e144dd8e9feca40a61f642d9",
+      "or-operator": "959f04a83379fdab23fdb67fc0b91e222de18bef2b125ea39a5a1ac3145e35b0",
+      "or-operator-constraints": "9d66a374813f558c75ab3ed3e69ea70d41f6dae190b1b7531d3dbc9017418ae5"
+    }
+  },
+  "sns-batch-api-actions": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-batch-api-actions.md",
+    "fetchedAt": "2026-12-27T18:11:41.744Z",
+    "etag": "\"XiQhp5+4bYrZWbHrhZdKX/kOF4Q=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:27 GMT",
+    "sections": {
+      "amazon-sns-message-batching": "862aaddee90de0e9d9b337b8aeb9f484e8155d3385d9264e876ef27aa09c11d3",
+      "what-is-message-batching": "fca463ea2ee824ed1e8e7bff424f484f6114e5daca96b474095fb65cc6247c49",
+      "message-batching-how-it-works": "1f99546bcfd2b38e90e13ff8430c160937149e0c0002c784849a7f07c4b10792",
+      "message-batching-examples": "6aba67e1c9f5c7e4e5a10daff4b90207ccc135ce922a5a90e8b729209e13a80f"
+    }
+  },
+  "sns-fifo-high-throughput": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/fifo-high-throughput.md",
+    "fetchedAt": "2026-12-27T18:11:42.742Z",
+    "etag": "\"TdxCnLkC7jhbgztvotZcFqwXDRI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:54 GMT",
+    "sections": {
+      "high-throughput-fifo-topics-in-amazon-sns": "0f74fb412aa565e4948736d8de39d250fe5bf9a7a2b456ff78dbd82eacdf37ac",
+      "fifo-topic-use-cases": "2c50f8d2f102e17a588e67aef6f64d32e09167b732545e3745cc8f7caaf26116",
+      "fifo-topic-partitians-and-data-distribution": "68ec88ff45abb5d8175ccfdeb2a0ffd03607939ddcf7b88faf7cb52f13e56949",
+      "fifo-topic-message-group-ids": "452ff22c8c6127304819f1dda1783817091be5f0e1a6305f37782431ccf99efe",
+      "enable-high-throughput-on-fifo-topic": "eebc80bcdb5e7103050d945ca2370c4abc32e857fc5ae85890f6c8bffc53fae1",
+      "enable-high-throughput-for-sqs-fifo-queue": "d94a58166a9232d7d94d2436a1e602597492cb00c8722080b92ef1a4963fa513"
+    }
+  },
+  "sns-string-value-matching": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/string-value-matching.md",
+    "fetchedAt": "2026-12-27T18:11:39.735Z",
+    "etag": "\"lIWWZ6xqJ6/J7SPrSMksCjLCXZk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:26 GMT",
+    "sections": {
+      "string-value-matching": "1170a07fa82cc82e3a2aeb3c7527be0f9318b8aa11b98585a115c49b51f6756a",
+      "string-exact-matching": "d4e17b71839e1b676fcc9388efdc0f8767cf233cd1c3af035369907a861d944b",
+      "string-anything-but-matching": "be5c1a2ae7eb450812c423deae3026b1aff4230909c9930a0f48e05364756b0e",
+      "string-equals-ignore": "cfeb6ef1c4807ea476c2d4856086b48f113aea409a9ccb6648da4dc3d1dbef0d",
+      "string-address-matching": "b48b2efcc7e12931335d98b41f69e7827a76a8c7665c19500b362c0c76fc2d0c",
+      "string-prefix-matching": "f5ad903ce6e46aa68b81417aa603936e64110df3fbd9a929ee54d6f6cab32555",
+      "string-suffix-matching": "371a1fcafb584968e02e679620b4cf82c555762ee30322f86278a1393f2fea7f",
+      "string-value-wildcard": "3fff96ea23d35e1c7e7c2760f7cf5a40bbf34990ee1f6b5a69cacf120fa3f67a"
+    }
+  },
+  "sns-subscription-filter-policies": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.md",
+    "fetchedAt": "2026-12-27T18:11:37.737Z",
+    "etag": "\"TWy1GzwE9od/rSy/gzzu+CZ/iRw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:44 GMT",
+    "sections": {
+      "amazon-sns-subscription-filter-policies": "17b6e6384b5b815ef0e77f8e367db42c6f80e50257b1c9c8ffc677e711cb79a8"
+    }
+  },
+  "sqs-batch-api-actions": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-batch-api-actions.md",
+    "fetchedAt": "2026-12-27T18:11:45.740Z",
+    "etag": "\"Z3E3tEgvlPqy8aMzjP6rF8mvhPQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:22 GMT",
+    "sections": {
+      "amazon-sqs-batch-actions": "9d3e1b3e4825b12b8eeda42b20caffb20ef84badce80ef1c301750dad1708722",
+      "batching-message-actions": "a7ad8acee093e6a90431ef66a2c5eb7414648927978dfff8f7a52665d927a7d6"
+    }
+  },
+  "sqs-high-throughput-fifo": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.md",
+    "fetchedAt": "2026-12-27T18:11:47.928Z",
+    "etag": "\"VHdzmgdQFYW4+HwhqYuXzY2lj0Y=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:22 GMT",
+    "sections": {
+      "high-throughput-for-fifo-queues-in-amazon-sqs": "51031c99bf18ec1fd66a29beb283a3ff9a012301991939429ddfde597280154b",
+      "high-throughput-fifo-use-cases": "bc30f8eb88739ec024ae766a7ad5a6659b16cdf93c18bd891193d7b18d9bbd53",
+      "partitions-and-data-distribution": "ce72454028c0f03a5c593cd6a2e0f5c168ddf276f0f1eb4bff312b9a5ea75c85",
+      "data-distribution-message-group-id": "4e36e83e99af8485dc99f45d65ac63374aa89ed24baf21bd72b01042c9987f99",
+      "data-distribution-partition-limitations": "6ea4bc08539adb2d593014759ff3e18fe02311839c58dda8e56ae8acb81f5717"
+    }
+  },
+  "sqs-throughput-horizontal-scaling-and-batching": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-throughput-horizontal-scaling-and-batching.md",
+    "fetchedAt": "2026-12-27T18:11:46.754Z",
+    "etag": "\"hl3OBmdmIoM3AelpmAVvHp1YjAM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "increasing-throughput-using-horizontal-scaling-and-action-batching-with-amazon-sqs": "5e5e60b6919ce5bf1326097aa3cf7570478e632b1910f595c6d905f8a2071a13",
+      "horizontal-scaling": "8da38103b6658c09dbbaf5a47a70e5c8e0a11ddbc48fabd87acacecf1672d7c9",
+      "request-batching": "918d963c9be86812f96dbfec23d06694ce1de3102eed90b6e2e710a5ef5d5c56",
+      "working-java-example-batch-requests": "a0f799bf219979955b886178ce704d6568b7f33bf48f33cffc321c659e8e2d44",
+      "batch-request-java-example-prerequisites": "6fabc837986f329ef54025fba60440961f81f55912b3c74884a1b33413f98993",
+      "batch-request-java-example-code": "8c9ee48890dee5709aaa8dcffdfaf32f6784a2c6538039b9f889590750a83330",
+      "batch-request-java-example-monitoring-metrics": "ab22e5b097485d0ad789cd20c8d2e10bdd573b903faddd493727cc24a6ef363d"
     }
   }
 }
