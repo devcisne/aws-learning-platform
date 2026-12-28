@@ -17,8 +17,8 @@ database; content (lessons and questions) is kept in Git.
 - **Recommendations**: topics ranked by weak results and how long you have been away from them.
 - **Accounts**: email and password. Registration is off unless you turn it on; a command creates accounts.
 
-The content is a small sample: a few topics, lessons and questions in two of the four domains. Adding more is the next
-content change (see the roadmap in [`openspec/config.yaml`](openspec/config.yaml)).
+The content has lessons and practice questions for all 30 topics in the four exam domains (see the topic list in
+[`content/dva-c03/PLAN.md`](content/dva-c03/PLAN.md)).
 
 ## Requirements
 
