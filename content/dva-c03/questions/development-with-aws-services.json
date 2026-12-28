@@ -636,7 +636,11 @@
     "difficulty": "medium",
     "prompt": "A Lambda function consumes an SQS standard queue in batches of 10. When one message is malformed, the other nine are processed again, and the malformed message keeps returning for days. Which changes resolve both problems? (Select TWO.)",
     "explanation": "By default every message of a failed batch becomes visible again. With ReportBatchItemFailures turned on and the failed message IDs returned by the function, only those messages return to the queue. A redrive policy on the source queue moves a message to a dead-letter queue after maxReceiveCount receives, which ends the endless retries. A dead-letter queue and an on-failure destination configured on the function serve asynchronous invocation, while an SQS event source mapping invokes synchronously. Bisecting a batch is a setting for stream event sources, not for SQS.",
-    "tags": ["lambda", "sqs", "error-handling"],
+    "tags": [
+      "lambda",
+      "sqs",
+      "error-handling"
+    ],
     "options": [
       {
         "id": "a",
@@ -690,7 +694,11 @@
     "difficulty": "medium",
     "prompt": "Amazon S3 notifications invoke a Lambda function. Operations wants every upload event that the function fails to process, together with the error it returned, to arrive on a custom Amazon EventBridge event bus. The function code must not change. Which configuration meets this?",
     "explanation": "S3 invokes asynchronously, so an on-failure destination applies: Lambda sends it an invocation record when an event fails all attempts or expires, and the record includes the request payload and the response. An EventBridge event bus is a supported target, and the execution role needs events:PutEvents. An on-success destination receives successful invocations, so it never sees these failures. A dead-letter queue (SQS or SNS) gets the event with a few error attributes, not the function's response. A second S3 notification would deliver the upload event, which says nothing about whether the function failed.",
-    "tags": ["lambda", "asynchronous", "destinations"],
+    "tags": [
+      "lambda",
+      "asynchronous",
+      "destinations"
+    ],
     "options": [
       {
         "id": "a",
@@ -744,7 +752,11 @@
     "difficulty": "hard",
     "prompt": "A Lambda function reads a Kinesis data stream with default event source mapping settings. A malformed record makes the function fail repeatedly and its shard stops advancing. The team wants good records processed, bounded retries, and a note of where any discarded records were. What should the developer configure?",
     "explanation": "By default a Kinesis mapping retries the whole batch until it succeeds or the records expire. Bisecting splits a failed batch to isolate the bad record, a maximum retry count lets Lambda discard what still fails and move on, and an on-failure destination on the mapping receives the shard ID and sequence numbers of the discarded batch. The function's asynchronous retry setting and dead-letter queue do not apply to an event source mapping. More parallelization or concurrency does not get a failing batch past the record. Redrive policies belong to SQS queues, not to streams.",
-    "tags": ["lambda", "kinesis", "error-handling"],
+    "tags": [
+      "lambda",
+      "kinesis",
+      "error-handling"
+    ],
     "options": [
       {
         "id": "a",
@@ -788,7 +800,11 @@
     "difficulty": "medium",
     "prompt": "A Lambda function processes a DynamoDB stream correctly, but its IteratorAge keeps growing during busy hours. Changes to each item must still be applied in order, and the table must not be modified. What should the developer change?",
     "explanation": "ParallelizationFactor lets Lambda process up to 10 batches of one shard at the same time while records of the same item stay in order. A second function on the same stream reads all the records again, duplicating work without draining the first consumer's backlog. Provisioned concurrency pre-initializes environments but does not raise the number of batches processed per shard. Maximum concurrency is a setting of SQS event source mappings.",
-    "tags": ["lambda", "dynamodb-streams", "scaling"],
+    "tags": [
+      "lambda",
+      "dynamodb-streams",
+      "scaling"
+    ],
     "options": [
       {
         "id": "a",
@@ -832,7 +848,11 @@
     "difficulty": "hard",
     "prompt": "One Lambda function has event source mappings for an orders queue and a reports queue. Each report invocation calls a partner API that tolerates 5 concurrent requests, one per invocation, while order processing must keep scaling. Which configuration meets this?",
     "explanation": "Maximum concurrency is set per SQS event source mapping and caps the function instances that one queue can invoke, leaving the other mapping free to scale. Reserved concurrency applies to the whole function, so it would also cap order processing. Provisioned mode sets numbers of event pollers, each able to drive up to 10 concurrent invocations, and a minimum is not a ceiling. Batch size changes how many messages an invocation receives, not how many invocations run at once.",
-    "tags": ["lambda", "sqs", "concurrency"],
+    "tags": [
+      "lambda",
+      "sqs",
+      "concurrency"
+    ],
     "options": [
       {
         "id": "a",
@@ -876,7 +896,11 @@
     "difficulty": "hard",
     "prompt": "A Lambda function processes an SQS FIFO queue in batches of 10. When a message fails, messages already processed should not be redelivered, and each message group must still be applied in order. Which steps are needed? (Select TWO.)",
     "explanation": "ReportBatchItemFailures has to be turned on for the mapping so that Lambda reads the returned failures. For a FIFO queue the function should stop at the first failure and return the failed and all unprocessed messages, which preserves order. Order is kept only within a message group, so giving every message its own group removes the ordering between related messages. A thrown exception fails the whole batch, so processed messages come back too. A higher maxReceiveCount changes how often a message is retried before moving to a dead-letter queue, and a shorter visibility timeout changes when messages reappear; neither avoids redelivering processed messages.",
-    "tags": ["lambda", "sqs", "fifo"],
+    "tags": [
+      "lambda",
+      "sqs",
+      "fifo"
+    ],
     "options": [
       {
         "id": "a",
@@ -930,7 +954,11 @@
     "difficulty": "medium",
     "prompt": "An S3 bucket notification invokes a Lambda function by its unqualified ARN. The team wants new code to receive about 10 percent of upload events at first, with quick rollback, and wants later releases to leave the notification unchanged. What should the developer do?",
     "explanation": "An unqualified ARN invokes $LATEST. A weighted alias splits traffic between two published versions, and once the notification and the invoke permission refer to the alias ARN, releases and rollbacks only change the alias. A weighted alias cannot point to $LATEST. Provisioned concurrency pre-initializes environments and does not divide traffic between versions. Reserved concurrency limits how much of the account's concurrency a function uses, not which code receives an event.",
-    "tags": ["lambda", "aliases", "deployment"],
+    "tags": [
+      "lambda",
+      "aliases",
+      "deployment"
+    ],
     "options": [
       {
         "id": "a",
@@ -979,7 +1007,11 @@
     "difficulty": "medium",
     "prompt": "A Lambda function is invoked asynchronously to send price alerts. An alert still waiting after 10 minutes must never be sent, and when a send returns an error, Lambda must not run the function again for that alert. Which settings should the developer change? (Select TWO.)",
     "explanation": "For asynchronous invocation, maximum retry attempts (0 to 2) controls retries after function errors, and maximum event age limits how long Lambda keeps an event in its queue before discarding it. The function timeout limits how long one invocation runs, not how long an event waits. Reserved concurrency of 0 stops the function from being run at all, sending new events straight to a dead-letter queue or failure destination if there is one. A dead-letter queue keeps discarded events but changes neither retries nor age.",
-    "tags": ["lambda", "asynchronous", "retries"],
+    "tags": [
+      "lambda",
+      "asynchronous",
+      "retries"
+    ],
     "options": [
       {
         "id": "a",
@@ -1028,7 +1060,11 @@
     "difficulty": "medium",
     "prompt": "A Lambda function archives items that DynamoDB Time to Live removes from a table whose stream uses the NEW_AND_OLD_IMAGES view type. The application also deletes items, and those must not be archived. Which approach keeps invocation costs lowest?",
     "explanation": "TTL deletions carry a userIdentity of type Service with the principal dynamodb.amazonaws.com. An event filter on the mapping that matches it means the function is invoked only for expirations. Matching eventName REMOVE also lets application deletes through. Checking userIdentity in the handler is correct but pays for every invocation. A record without a NewImage is what any delete produces, so filtering on that also lets application deletes through.",
-    "tags": ["lambda", "dynamodb-streams", "event-filtering"],
+    "tags": [
+      "lambda",
+      "dynamodb-streams",
+      "event-filtering"
+    ],
     "options": [
       {
         "id": "a",
@@ -1082,7 +1118,11 @@
     "difficulty": "medium",
     "prompt": "A developer reviews four designs in which a function's output can invoke the same function again. With default settings and a current AWS SDK, in which design would Lambda's recursive loop detection leave the loop running?",
     "explanation": "Recursive loop detection covers loops through Amazon SQS, Amazon S3, Amazon SNS, Amazon EventBridge custom event buses and loops made only of Lambda functions. A loop through another service, such as DynamoDB, is not stopped, so that design needs its own safeguard. The SQS, S3 and SNS designs are stopped after about 16 invocations in one chain of requests.",
-    "tags": ["lambda", "recursion", "event-driven"],
+    "tags": [
+      "lambda",
+      "recursion",
+      "event-driven"
+    ],
     "options": [
       {
         "id": "a",
@@ -1126,7 +1166,11 @@
     "difficulty": "hard",
     "prompt": "Partners call a company's ordering REST API, which uses a Lambda proxy integration. Each partner buys a tier with a monthly request allowance, and orders with missing or wrongly typed fields must not reach the function. The company wants API Gateway to handle both without new code, and accepts that a partner may occasionally exceed its allowance. Which actions should a developer take? (Select TWO.)",
     "explanation": "A usage plan can set a quota, a target maximum number of requests in a time interval, which applies to each API key, so a plan per tier with a key per partner applies each monthly allowance. A request validator with a JSON Schema model checks field presence and types and returns 400 before the integration is called. A throttle limits the request rate and burst, not the number of requests in a month. Required request parameters cover the path, query string and headers, and only check that they are present and not blank, not the body. A proxy integration has no mapping templates, so one cannot be used to check orders. Quotas and throttles are applied on a best-effort basis and are not hard limits, so do not rely on them to control costs or block access.",
-    "tags": ["api-gateway", "usage-plans", "request-validation"],
+    "tags": [
+      "api-gateway",
+      "usage-plans",
+      "request-validation"
+    ],
     "options": [
       {
         "id": "a",
@@ -1180,7 +1224,11 @@
     "difficulty": "medium",
     "prompt": "A company runs the same REST API in two Regions for partners on several continents. Partners must use one domain name and be served by the Region with the lowest latency, and the backend must receive header names exactly as sent. Which design meets these requirements?",
     "explanation": "A Regional API's custom domain name is specific to its Region, so the same name can be configured in several Regions and routed with Route 53 latency-based records, and Regional endpoints pass header names through unchanged. An edge-optimized custom domain name applies across all Regions, so it cannot be set up separately per Region for latency routing, and edge-optimized APIs capitalize header names. A single edge-optimized API sends requests to the nearest CloudFront point of presence, but its backend still lives in one Region. Private APIs are reachable only from a VPC through an interface endpoint, so partners on the internet cannot call them.",
-    "tags": ["api-gateway", "endpoint-types", "custom-domains"],
+    "tags": [
+      "api-gateway",
+      "endpoint-types",
+      "custom-domains"
+    ],
     "options": [
       {
         "id": "a",
@@ -1229,7 +1277,12 @@
     "difficulty": "hard",
     "prompt": "An edge-optimized REST API builds reports through a Lambda proxy integration. As the data grew, generation reached about 2 minutes: clients now get 504 errors, although the logs show the function finishing successfully, and some reports are built several times. The API's endpoint type and hostname must not change. Which design should a developer use?",
     "explanation": "A REST API integration waits at most 29 seconds by default, while the function keeps running and retrying clients start it again. Returning a job ID at once, building the report in an asynchronously invoked worker and offering a status method keeps every request short. The timeout quota can be raised for Regional and private APIs, but not for edge-optimized ones, so that route is closed here by the endpoint requirement. More memory and timeout for the function do not make API Gateway wait longer, and retries with backoff start the work again. Caching stores responses that the integration returned in time; here none does.",
-    "tags": ["api-gateway", "lambda", "asynchronous", "timeouts"],
+    "tags": [
+      "api-gateway",
+      "lambda",
+      "asynchronous",
+      "timeouts"
+    ],
     "options": [
       {
         "id": "a",
@@ -1278,7 +1331,11 @@
     "difficulty": "hard",
     "prompt": "A REST API uses a Lambda non-proxy integration. The function raises a ValidationError with the message \"Invalid input: quantity\", but clients receive status 200. Without changing the function, how can the developer return status 400 for this error?",
     "explanation": "With a Lambda custom integration, function errors come back as 200 unless they are mapped. API Gateway matches the selection pattern of an integration response against the error's errorMessage, so a pattern for \"Invalid input.*\" on an integration response for 400, with 400 declared on the method response, does the mapping. A pattern naming the exception class does not match, because the class is reported in errorType, not in errorMessage. BAD_REQUEST_BODY is the response API Gateway produces when its own request validator rejects a body, not for errors raised by the function. Switching to proxy integration requires the function to return the proxy output format, so the unchanged function would produce 502 errors.",
-    "tags": ["api-gateway", "lambda", "error-handling"],
+    "tags": [
+      "api-gateway",
+      "lambda",
+      "error-handling"
+    ],
     "options": [
       {
         "id": "a",
@@ -1327,7 +1384,11 @@
     "difficulty": "medium",
     "prompt": "A REST API chooses its Lambda function through a stage variable. After a developer adds a prod stage whose variable names a new function, orders-prod, calls to that stage fail although the function succeeds when tested in Lambda. What should the developer do?",
     "explanation": "When a stage variable supplies the Lambda function name, API Gateway does not configure the invoke permission; it has to be added to each function, for example with lambda add-permission naming apigateway.amazonaws.com as the principal and the API as the source. The function's execution role controls what the function may call, not who may call the function. A canary attaches a second deployment to a stage for a share of traffic and does not grant permissions. A mapping template can use a stage variable to pass values to the backend, but it does not allow API Gateway to invoke a function.",
-    "tags": ["api-gateway", "stage-variables", "permissions"],
+    "tags": [
+      "api-gateway",
+      "stage-variables",
+      "permissions"
+    ],
     "options": [
       {
         "id": "a",
@@ -1366,7 +1427,11 @@
     "difficulty": "medium",
     "prompt": "A team reworked the integrations and mapping templates of a REST API that released mobile apps call on the prod stage. The apps cannot be changed. Before all users get the rework, the team wants to compare its error rate with that of the current configuration on real traffic. What should the team do?",
     "explanation": "A canary release on the stage serves a new deployment of the API to a configured percentage of traffic, chosen at random, on the same stage URL; canary requests also get their own Canary log group, and the canary can be promoted or turned off. A weighted Lambda alias splits traffic between function versions, so it cannot run two sets of mapping templates and integrations. A stage variable changes a value that the whole stage uses; it does not divide requests between stages. Deploying straight to prod gives the rework to every user before it has been compared.",
-    "tags": ["api-gateway", "canary", "deployment"],
+    "tags": [
+      "api-gateway",
+      "canary",
+      "deployment"
+    ],
     "options": [
       {
         "id": "a",
@@ -1410,7 +1475,10 @@
     "difficulty": "hard",
     "prompt": "A REST API caches GET /products, which accepts category and currency query strings; only category is a cache key. Caching must stay on for this method. Users sometimes see prices in the wrong currency, and only support staff should be able to refresh a single cached entry on demand. Which actions meet these needs? (Select TWO.)",
     "explanation": "Parameters that are cache keys have their responses cached separately; currency changes the response, so it must be part of the key. A client can reload one entry by sending Cache-Control: max-age=0, and requiring authorization for invalidation limits that to principals allowed execute-api:InvalidateCache. Flushing the stage cache discards every entry, not one, and sends all traffic to the backend until the cache fills. A TTL of 0 disables caching for the method. API keys identify clients for usage plans and do not control cache invalidation.",
-    "tags": ["api-gateway", "caching"],
+    "tags": [
+      "api-gateway",
+      "caching"
+    ],
     "options": [
       {
         "id": "a",
@@ -1469,7 +1537,11 @@
     "difficulty": "hard",
     "prompt": "A REST API uses a TOKEN Lambda authorizer that caches results and builds its IAM policy from the methodArn of the request. Users allowed to read and create orders report that POST /orders returns 403 right after a successful GET /orders, but works several minutes later. The number of authorizer invocations must not rise noticeably. What should a developer do?",
     "explanation": "With caching on, a TOKEN authorizer uses the token header as the cache key, so the policy built for the GET is reused for the POST, which it does not allow. A policy that covers every method and resource the caller may use stays valid for later requests. A TTL of 0 would fix the symptom but invokes the authorizer on every request. A REQUEST authorizer whose only identity source is the Authorization header has the same cache key, so the same policy is reused. Redeploying leaves the function building the same narrow policy, so the error returns with the next cached entry.",
-    "tags": ["api-gateway", "lambda-authorizer", "authorization"],
+    "tags": [
+      "api-gateway",
+      "lambda-authorizer",
+      "authorization"
+    ],
     "options": [
       {
         "id": "a",
@@ -1513,7 +1585,11 @@
     "difficulty": "medium",
     "prompt": "A web application on another origin sends PUT requests with a JSON body to a REST API that uses a Lambda proxy integration. The requests work from a command line tool, but the browser blocks them. Which actions are needed? (Select TWO.)",
     "explanation": "A PUT is not a simple request, so the browser first sends an OPTIONS preflight that the API must answer with the allowed origin, methods and headers, so it needs an OPTIONS method that returns them (a mock integration or the function can supply the response). With a proxy integration there is no integration response for API Gateway to add headers to, so the function itself must return Access-Control-Allow-Origin. That also rules out mapping the header in the PUT method's integration response. Ignoring backend CORS headers and adding configured ones is how HTTP APIs behave, not REST APIs. A resource policy controls who may invoke the API and does not send CORS headers.",
-    "tags": ["api-gateway", "cors", "lambda"],
+    "tags": [
+      "api-gateway",
+      "cors",
+      "lambda"
+    ],
     "options": [
       {
         "id": "a",
@@ -1572,7 +1648,11 @@
     "difficulty": "hard",
     "prompt": "An internal API must be callable only through one interface VPC endpoint. Applications in the same VPC must also keep calling the default endpoints of other teams' public API Gateway APIs. Which actions meet these requirements? (Select TWO.)",
     "explanation": "A private REST API is callable only from a VPC through an interface endpoint, and a resource policy with an aws:SourceVpce condition restricts it to that endpoint. Turning on private DNS for the endpoint makes the default endpoints of public APIs inaccessible from the VPC, so the guidance is to leave it off and create a Route 53 private hosted zone for the private API. Private APIs are REST only, not HTTP APIs. A private integration lets an API reach resources inside a VPC; it does not restrict who can call the API. A Regional API remains a public endpoint.",
-    "tags": ["api-gateway", "private-api", "vpc"],
+    "tags": [
+      "api-gateway",
+      "private-api",
+      "vpc"
+    ],
     "options": [
       {
         "id": "a",
@@ -1626,12 +1706,32 @@
     "difficulty": "hard",
     "prompt": "An application uses a DynamoDB table in provisioned mode. Each second it makes 90 eventually consistent GetItem reads of 5 KB items, and 30 TransactWriteItems calls that each write one 1.5 KB item. What is the minimum capacity that the table needs for this traffic?",
     "explanation": "Each read rounds 5 KB up to 8 KB, which is 2 read capacity units, and eventual consistency halves that to 1, so 90 reads need 90 RCUs. Each write rounds 1.5 KB up to 2 KB, which is 2 write capacity units, and a transactional write needs twice as much (one operation to prepare and one to commit), so 4 units times 30 is 120 WCUs. 180 RCUs forgets the discount for eventually consistent reads. 60 WCUs forgets the cost of the transaction. 180 RCUs with 60 WCUs makes both mistakes.",
-    "tags": ["dynamodb", "capacity", "transactions"],
+    "tags": [
+      "dynamodb",
+      "capacity",
+      "transactions"
+    ],
     "options": [
-      { "id": "a", "content": "180 read capacity units and 120 write capacity units", "isCorrect": false },
-      { "id": "b", "content": "90 read capacity units and 60 write capacity units", "isCorrect": false },
-      { "id": "c", "content": "90 read capacity units and 120 write capacity units", "isCorrect": true },
-      { "id": "e", "content": "180 read capacity units and 60 write capacity units", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "180 read capacity units and 120 write capacity units",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "90 read capacity units and 60 write capacity units",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "90 read capacity units and 120 write capacity units",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "180 read capacity units and 60 write capacity units",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1659,12 +1759,32 @@
     "difficulty": "hard",
     "prompt": "An orders table is keyed on OrderId and has a global secondary index whose partition key is OrderStatus, which has four values. During sales, writes to the table fail with a ThrottlingException that names the index, with the reason IndexWriteKeyRangeThroughputExceeded, although the table and the index both show spare capacity. Which change addresses the cause?",
     "explanation": "The reason code means a partition of the index exceeded its limit, even though overall capacity looks sufficient. Index partitions follow the index partition key, and four status values concentrate the writes; the index cannot keep up, so DynamoDB throttles the table writes (back-pressure). Spreading the writes over more key values fixes it: a suffix calculated from the order ID divides each status into several keys, and a reader queries each suffix and merges the results. Raising the table's write capacity does not change the index's partitions. Retrying with exponential backoff helps with brief spikes, but under sustained load it does not remove the cause. A KEYS_ONLY projection makes index entries smaller, but every write still lands on the same four key values.",
-    "tags": ["dynamodb", "gsi", "throttling"],
+    "tags": [
+      "dynamodb",
+      "gsi",
+      "throttling"
+    ],
     "options": [
-      { "id": "a", "content": "Raise the write capacity of the table so that it can absorb the peak rate of order writes", "isCorrect": false },
-      { "id": "b", "content": "Index a status value with a calculated suffix, and query every suffix when reading one status", "isCorrect": true },
-      { "id": "e", "content": "Retry the throttled writes with exponential backoff and a higher maximum number of attempts", "isCorrect": false },
-      { "id": "f", "content": "Replace the index with one on the same key that uses a KEYS_ONLY projection", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "Raise the write capacity of the table so that it can absorb the peak rate of order writes",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Index a status value with a calculated suffix, and query every suffix when reading one status",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Retry the throttled writes with exponential backoff and a higher maximum number of attempts",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Replace the index with one on the same key that uses a KEYS_ONLY projection",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1702,13 +1822,38 @@
     "difficulty": "hard",
     "prompt": "A production table uses CustomerId as partition key and OrderId as sort key. The application now needs to list the orders for one product across all customers, showing OrderTotal, and to list the few orders awaiting manual review. Each list must come from a single Query with no further reads, neither may read the whole table, and slightly stale results are acceptable. Which changes meet these requirements? (Select TWO.)",
     "explanation": "Global secondary indexes can be added to an existing table and can use a different partition key, so an index on ProductId finds a product's orders across customers. A query on a global secondary index returns only projected attributes, so OrderTotal must be projected, for example with INCLUDE. An index holds only the items that have its key attributes, so an attribute written on orders awaiting review and removed afterwards produces a small (sparse) index that lists just those. A local secondary index cannot be added to an existing table and keeps the table's partition key, so it could not span customers. With KEYS_ONLY, OrderTotal is not in the index and a global secondary index query cannot fetch it from the table, so the application would need further reads. An index with CustomerId as partition key is still grouped by customer, and a Query takes one partition key value, so it cannot list a product's orders across customers.",
-    "tags": ["dynamodb", "gsi", "lsi", "data-modeling"],
+    "tags": [
+      "dynamodb",
+      "gsi",
+      "lsi",
+      "data-modeling"
+    ],
     "options": [
-      { "id": "a", "content": "Add a global secondary index with ProductId as partition key that projects OrderTotal", "isCorrect": true },
-      { "id": "b", "content": "Add a local secondary index with ProductId as sort key that projects OrderTotal", "isCorrect": false },
-      { "id": "c", "content": "Add a global secondary index with ProductId as partition key that uses a KEYS_ONLY projection", "isCorrect": false },
-      { "id": "d", "content": "Add a global secondary index keyed on a ReviewQueue attribute that is set only while an order awaits review", "isCorrect": true },
-      { "id": "f", "content": "Add a global secondary index with CustomerId as partition key and OrderTotal as sort key", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "Add a global secondary index with ProductId as partition key that projects OrderTotal",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Add a local secondary index with ProductId as sort key that projects OrderTotal",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a global secondary index with ProductId as partition key that uses a KEYS_ONLY projection",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add a global secondary index keyed on a ReviewQueue attribute that is set only while an order awaits review",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Add a global secondary index with CustomerId as partition key and OrderTotal as sort key",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1736,12 +1881,32 @@
     "difficulty": "medium",
     "prompt": "A Lambda function queries one customer's order history with a filter expression on order status. For customers with many orders it sometimes returns an empty list, although matching orders exist. The function makes a single Query call. What should the developer change?",
     "explanation": "A Query reads at most 1 MB per call and applies the filter after reading, so a page can contain no matching items and still carry a LastEvaluatedKey. The function has to send further requests, passing that value as ExclusiveStartKey, until a response has no LastEvaluatedKey. Stopping at the first empty page fails for the same reason: an empty page is not the end of the results. Limit sets a smaller page, and cannot make a call read past the 1 MB maximum. A strongly consistent read changes how current the data is, not how much of the item collection one call reads.",
-    "tags": ["dynamodb", "query", "pagination"],
+    "tags": [
+      "dynamodb",
+      "query",
+      "pagination"
+    ],
     "options": [
-      { "id": "a", "content": "Set ConsistentRead to true so that the filter is evaluated against the latest version of each order", "isCorrect": false },
-      { "id": "b", "content": "Set a high Limit value so that a single call evaluates the customer's whole order history", "isCorrect": false },
-      { "id": "c", "content": "Repeat the Query from each LastEvaluatedKey, and stop at the first page that returns no items", "isCorrect": false },
-      { "id": "d", "content": "Repeat the Query from each LastEvaluatedKey, and stop when a response no longer includes one", "isCorrect": true }
+      {
+        "id": "a",
+        "content": "Set ConsistentRead to true so that the filter is evaluated against the latest version of each order",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Set a high Limit value so that a single call evaluates the customer's whole order history",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Repeat the Query from each LastEvaluatedKey, and stop at the first page that returns no items",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Repeat the Query from each LastEvaluatedKey, and stop when a response no longer includes one",
+        "isCorrect": true
+      }
     ],
     "sources": [
       {
@@ -1764,13 +1929,37 @@
     "difficulty": "hard",
     "prompt": "Placing an order must create an item in an Orders table and reduce the quantity in a Stock table. Both changes must happen or neither, stock must not go below zero, and the client resends a request within seconds after a timeout. A resend of a request that had succeeded must report success. Which actions should the developer take? (Select TWO.)",
     "explanation": "TransactWriteItems applies writes across tables as one all-or-nothing operation, and a condition on the stock update cancels the whole transaction if the quantity is too low. Passing the same client request token on a resend makes it return success without making changes (the token is valid for 10 minutes). BatchWriteItem is not all-or-nothing and does not support UpdateItem. A read followed by an unconditional transaction leaves a gap in which another order can take the stock. An atomic counter is not idempotent, so a resend would subtract again, and compensating writes can themselves fail between the two steps.",
-    "tags": ["dynamodb", "transactions", "idempotency"],
+    "tags": [
+      "dynamodb",
+      "transactions",
+      "idempotency"
+    ],
     "options": [
-      { "id": "a", "content": "Write both items with BatchWriteItem, and resend the requests that the response reports as failed", "isCorrect": false },
-      { "id": "b", "content": "Use TransactWriteItems with a Put for the order and a conditional Update for the stock quantity", "isCorrect": true },
-      { "id": "c", "content": "Read the stock with a strongly consistent GetItem, then use TransactWriteItems without conditions", "isCorrect": false },
-      { "id": "d", "content": "Reduce the stock with an atomic counter, then Put the order, and add the stock back if the Put fails", "isCorrect": false },
-      { "id": "e", "content": "Send a ClientRequestToken derived from the order request, and reuse it when the request is resent", "isCorrect": true }
+      {
+        "id": "a",
+        "content": "Write both items with BatchWriteItem, and resend the requests that the response reports as failed",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Use TransactWriteItems with a Put for the order and a conditional Update for the stock quantity",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Read the stock with a strongly consistent GetItem, then use TransactWriteItems without conditions",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Reduce the stock with an atomic counter, then Put the order, and add the stock back if the Put fails",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Send a ClientRequestToken derived from the order request, and reuse it when the request is resent",
+        "isCorrect": true
+      }
     ],
     "sources": [
       {
@@ -1803,12 +1992,33 @@
     "difficulty": "hard",
     "prompt": "An application reads and writes a table through a DAX cluster. After a user adds a comment, the page that lists the post's comments with a Query on the table omits it for several minutes, although a GetItem for that comment returns it. The list must include new comments immediately, and other reads should keep using the cache. What should the developer do?",
     "explanation": "DAX keeps Query results in a query cache that item writes do not update or invalidate, which is why GetItem (served from the item cache) shows the comment while the list does not. A strongly consistent Query is passed through to DynamoDB and its result is not cached, so it reflects the new comment, and other reads still use DAX. The item cache TTL does not govern Query result sets. TransactWriteItems through DAX also populates the item cache only. More read replicas add capacity and availability, and they hold the same cached data.",
-    "tags": ["dynamodb", "dax", "caching", "consistency"],
+    "tags": [
+      "dynamodb",
+      "dax",
+      "caching",
+      "consistency"
+    ],
     "options": [
-      { "id": "a", "content": "Shorten the TTL of the DAX item cache so that the list of comments is refreshed sooner", "isCorrect": false },
-      { "id": "b", "content": "Add comments with TransactWriteItems through DAX so that the cached list is updated", "isCorrect": false },
-      { "id": "c", "content": "Set ConsistentRead to true on the Query that builds the list of comments for a post", "isCorrect": true },
-      { "id": "d", "content": "Add read replica nodes to the cluster so that each node receives new comments sooner", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "Shorten the TTL of the DAX item cache so that the list of comments is refreshed sooner",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add comments with TransactWriteItems through DAX so that the cached list is updated",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Set ConsistentRead to true on the Query that builds the list of comments for a post",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Add read replica nodes to the cluster so that each node receives new comments sooner",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1836,13 +2046,38 @@
     "difficulty": "hard",
     "prompt": "A sessions table has TTL enabled on an epoch-seconds attribute. The application sometimes accepts sessions hours after they expire. Expired sessions must also be archived to Amazon S3, but sessions that users end by logging out, which deletes the item, must not be. Which actions meet these requirements? (Select TWO.)",
     "explanation": "TTL deletion is not immediate: expired items can remain for days and are still returned by reads, so the application must check the expiry time itself. Deletions made by TTL appear in the stream with a userIdentity of type Service and principal dynamodb.amazonaws.com, so a filter on those fields selects expirations and leaves out logouts, and a view type that includes the old image gives the function the data to archive. Filtering on REMOVE events would archive logouts too. TTL ignores attributes that are not numbers, so a date string would stop expiry altogether. A strongly consistent read returns the latest version of an item, and an expired item that has not been deleted is still there.",
-    "tags": ["dynamodb", "ttl", "streams", "data-lifecycle"],
+    "tags": [
+      "dynamodb",
+      "ttl",
+      "streams",
+      "data-lifecycle"
+    ],
     "options": [
-      { "id": "a", "content": "Compare the expiry attribute with the current time when a session is read, and reject expired ones", "isCorrect": true },
-      { "id": "b", "content": "Store the expiry time as an ISO 8601 string so that TTL can remove each session at the exact time", "isCorrect": false },
-      { "id": "c", "content": "Read sessions with ConsistentRead set to true so that items past their expiry are no longer returned", "isCorrect": false },
-      { "id": "d", "content": "Archive from a stream with old images, filtering on the DynamoDB service principal in userIdentity", "isCorrect": true },
-      { "id": "e", "content": "Archive from a stream with old images, filtering on records whose eventName is REMOVE", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "Compare the expiry attribute with the current time when a session is read, and reject expired ones",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Store the expiry time as an ISO 8601 string so that TTL can remove each session at the exact time",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Read sessions with ConsistentRead set to true so that items past their expiry are no longer returned",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Archive from a stream with old images, filtering on the DynamoDB service principal in userIdentity",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Archive from a stream with old images, filtering on records whose eventName is REMOVE",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1870,12 +2105,33 @@
     "difficulty": "hard",
     "prompt": "A provisioned table stores device readings with the current date as partition key and the timestamp followed by the device ID as sort key. About 3,000 readings under 1 KB arrive each second. Provisioned write capacity is far above that rate, yet writes for the current date are throttled. The application fetches individual readings with GetItem, knowing the date, device ID and timestamp. Which change should the developer make?",
     "explanation": "All of the day's writes go to one partition key, and a partition is designed for at most 1,000 write units per second. Because the writes follow an ever-increasing sort key, splitting the item collection by sort key does not spread them. A suffix calculated from the device ID spreads the writes over several keys and can be recomputed at read time, so GetItem still works; with a good spread, ten suffixes leave each key around 300 writes per second. A random suffix spreads writes too, but the reader cannot tell which suffix an item received. More table capacity does not raise the per-partition limit. DAX writes through to the table, so the same key still receives every write.",
-    "tags": ["dynamodb", "partition-key", "sharding", "throttling"],
+    "tags": [
+      "dynamodb",
+      "partition-key",
+      "sharding",
+      "throttling"
+    ],
     "options": [
-      { "id": "a", "content": "Append to the date a suffix from 1 to 10 that is calculated from the device ID of the reading", "isCorrect": true },
-      { "id": "b", "content": "Append to the date a suffix from 1 to 10 that is chosen at random when the reading is written", "isCorrect": false },
-      { "id": "c", "content": "Keep the date as partition key and raise the table's write capacity to well above 3,000 units", "isCorrect": false },
-      { "id": "d", "content": "Keep the date as partition key and send the readings to the table through a DAX cluster", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "Append to the date a suffix from 1 to 10 that is calculated from the device ID of the reading",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Append to the date a suffix from 1 to 10 that is chosen at random when the reading is written",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Keep the date as partition key and raise the table's write capacity to well above 3,000 units",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Keep the date as partition key and send the readings to the table through a DAX cluster",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1913,12 +2169,33 @@
     "difficulty": "medium",
     "prompt": "An on-demand table has never received more than 8,000 writes per second. A product launch at a known time is expected to raise traffic to 30,000 writes per second within a few minutes, spread evenly across partition keys. What should the developer do to avoid throttling?",
     "explanation": "On-demand mode instantly handles up to double the previous peak, here 16,000 writes per second, and can throttle traffic that exceeds double the peak within 30 minutes. Pre-warming the table before the launch prepares it for the expected rate. Auto scaling reacts only after consumption has breached its target for two consecutive minutes, too late for this rise. A maximum throughput setting caps what the table may consume and does not prepare capacity. DAX passes writes through to the table, so the table still receives all of them.",
-    "tags": ["dynamodb", "on-demand", "throttling", "capacity"],
+    "tags": [
+      "dynamodb",
+      "on-demand",
+      "throttling",
+      "capacity"
+    ],
     "options": [
-      { "id": "a", "content": "Switch to provisioned mode and let auto scaling raise capacity from the current level during the launch", "isCorrect": false },
-      { "id": "b", "content": "Pre-warm the table for the expected write rate before the launch begins", "isCorrect": true },
-      { "id": "c", "content": "Set the table's maximum on-demand write throughput to 30,000 before the launch begins", "isCorrect": false },
-      { "id": "d", "content": "Put a DAX cluster in front of the table so that it absorbs the writes above the previous peak", "isCorrect": false }
+      {
+        "id": "a",
+        "content": "Switch to provisioned mode and let auto scaling raise capacity from the current level during the launch",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Pre-warm the table for the expected write rate before the launch begins",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Set the table's maximum on-demand write throughput to 30,000 before the launch begins",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Put a DAX cluster in front of the table so that it absorbs the writes above the previous peak",
+        "isCorrect": false
+      }
     ],
     "sources": [
       {
@@ -1951,13 +2228,38 @@
     "difficulty": "medium",
     "prompt": "Staff edit product records through a web application that reads an item, lets the user change some fields, and saves it with PutItem. When two people edit the same product at once, each changing different fields, one person's changes disappear. The application must not lock records while they are being edited, and both people's changes must be kept. Which actions should the developer take? (Select TWO.)",
     "explanation": "Optimistic locking detects the conflict at write time: each item carries a version number, the save succeeds only if the version still matches the one that was read, and it increments the version. When the condition fails, the application has to read the current item and apply the user's changes to it before saving again. A strongly consistent read returns the latest data at that moment and does nothing about writes that happen afterwards. Raising the version number and resending the same item overwrites the other person's changes, which is the problem itself. A transaction containing one unconditional Put is still an unconditional overwrite.",
-    "tags": ["dynamodb", "optimistic-locking", "conditional-writes", "concurrency"],
+    "tags": [
+      "dynamodb",
+      "optimistic-locking",
+      "conditional-writes",
+      "concurrency"
+    ],
     "options": [
-      { "id": "a", "content": "Just before each PutItem, fetch the product again using a strongly consistent read", "isCorrect": false },
-      { "id": "b", "content": "When a save is rejected, increase the version held in the application and resend that item", "isCorrect": false },
-      { "id": "c", "content": "Make each write conditional on the version being unchanged since the read, and increment it", "isCorrect": true },
-      { "id": "d", "content": "Wrap the PutItem in TransactWriteItems so that simultaneous edits of a product are serialized", "isCorrect": false },
-      { "id": "e", "content": "If the condition fails, reload the product, apply this user's changes to it, and save again", "isCorrect": true }
+      {
+        "id": "a",
+        "content": "Just before each PutItem, fetch the product again using a strongly consistent read",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "When a save is rejected, increase the version held in the application and resend that item",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Make each write conditional on the version being unchanged since the read, and increment it",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Wrap the PutItem in TransactWriteItems so that simultaneous edits of a product are serialized",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "If the condition fails, reload the product, apply this user's changes to it, and save again",
+        "isCorrect": true
+      }
     ],
     "sources": [
       {
@@ -1974,6 +2276,244 @@
         "sourceId": "dynamodb-workingwithitems",
         "anchor": "WorkingWithItems.ConditionalUpdate",
         "sha256": "fb4d863ab215d56bc9ee62107bd5d94232f97d8d85bb08d12aaa601740773ac2"
+      }
+    ]
+  },
+  {
+    "key": "s3-shared-report-lost-updates",
+    "topicSlug": "s3-and-data-lifecycles",
+    "taskStatement": "1.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "Several workers each read a JSON report from an S3 bucket, add their own results and upload it under the same key. Some results go missing from the report when workers overlap. Every result must end up in the current report, without adding another service. What should the developer do?",
+    "explanation": "An If-Match header carrying the ETag that the worker read makes S3 refuse the write if the object has changed since, so the worker can read the newer report, add its results to it and try again. If-None-Match with an asterisk succeeds only when no object has that key, so every update of an existing report would fail. Versioning keeps each upload, but one version is still current and it holds only one worker's additions on top of what that worker read. An Object Lock legal hold protects a single object version from deletion and overwriting; it does not stop another PUT from creating a newer version.",
+    "tags": [
+      "s3",
+      "conditional-writes",
+      "concurrency"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Enable S3 Versioning on the bucket, so that each worker's upload is preserved as a separate version",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Upload with If-Match set to the ETag that was read, and on rejection read again and reapply",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Upload with If-None-Match set to an asterisk, and on rejection read again and reapply",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Place an Object Lock legal hold on the report while editing it, and remove the hold after uploading",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-conditional-writes",
+        "anchor": "conditional-write-etags",
+        "sha256": "bb3180af9de645647772c303a0115a31a4237904dbc03023b2f986484d6f3f76"
+      },
+      {
+        "sourceId": "s3-conditional-writes",
+        "anchor": "conditional-error-response",
+        "sha256": "50006963ac861b7f02dbd078e4dbc1edc95c0aee0ff4b9c0ba216a636408bc76"
+      },
+      {
+        "sourceId": "s3-versioning-workflows",
+        "anchor": "versioning-workflows-examples",
+        "sha256": "522d461e6422158fcadabf3519bdf333a410e7796ea22a2585db728a0de71aac"
+      },
+      {
+        "sourceId": "s3-object-lock",
+        "anchor": "object-lock-overview",
+        "sha256": "f65095ad07c359cec9e889181cf3877d3fc69c153b7c9fbb43048130508b64f7"
+      },
+      {
+        "sourceId": "s3-object-lock",
+        "anchor": "object-lock-legal-holds",
+        "sha256": "8727b0e93bb0922e631aa36aba3903f7ddd5b79aca91a77db90ecf9179357bd6"
+      }
+    ]
+  },
+  {
+    "key": "s3-versioned-bucket-keeps-growing",
+    "topicSlug": "s3-and-data-lifecycles",
+    "taskStatement": "1.3",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A versioned S3 bucket has a lifecycle rule that expires objects 30 days after creation, but its storage keeps growing. Replaced and expired data is not needed after one more week, and the application's large multipart uploads are often interrupted. Which changes remove the unneeded data? (Select TWO.)",
+    "explanation": "In a versioning-enabled bucket, Expiration only adds a delete marker and the data stays as a noncurrent version, so a NoncurrentVersionExpiration action is needed to delete it permanently. Parts of an upload that was never completed are not objects, and only AbortIncompleteMultipartUpload removes them. ExpiredObjectDeleteMarker removes delete markers that have no other versions left, not the data in noncurrent versions. Suspending versioning leaves existing versions in place, and expiring a current version that has a version ID still keeps it as noncurrent. Expiring sooner creates the delete markers earlier but deletes no data.",
+    "tags": [
+      "s3",
+      "lifecycle",
+      "versioning",
+      "multipart-upload"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a NoncurrentVersionExpiration action that applies 7 days after a version becomes noncurrent",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Add an ExpiredObjectDeleteMarker action in a separate rule that applies to the whole bucket",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Suspend versioning on the bucket, so that the existing expiration rule deletes objects for good",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add an AbortIncompleteMultipartUpload action that applies 7 days after an upload is started",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Change the Expiration action so that it applies to objects 7 days after they are created",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-lifecycle-rule-elements",
+        "anchor": "intro-lifecycle-rules-actions",
+        "sha256": "348d2e7934d96a38e9579facd0f9965896125d162d10c0bb2c88016a0c8dd85b"
+      },
+      {
+        "sourceId": "s3-lifecycle-rule-elements",
+        "anchor": "lifecycle-actions-bucket-versioning-state",
+        "sha256": "4330df0846d626a041cab0760c8ba488fc4085bcd6708db1db06498b9ef72776"
+      },
+      {
+        "sourceId": "s3-lifecycle-abort-incomplete-mpu",
+        "anchor": "configuring-a-bucket-lifecycle-configuration-to-delete-incomplete-multipart-uploads",
+        "sha256": "532b0d9f0bb5d3c012f5dd3fcf306ff90964e7b3a598b626e949071bf5a4c4cf"
+      }
+    ]
+  },
+  {
+    "key": "s3-archive-scans-opened-quarterly",
+    "topicSlug": "s3-and-data-lifecycles",
+    "taskStatement": "1.3",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A clinic keeps large medical scans in Amazon S3 for years. A scan is opened about once a quarter and must then display immediately, and the data must survive the loss of an Availability Zone. Which storage class meets these needs with the lowest storage cost?",
+    "explanation": "S3 Glacier Instant Retrieval is meant for long-lived data read about once a quarter that needs millisecond access, it stores data in at least three Availability Zones, and its storage costs less than S3 Standard-IA. Standard-IA meets the access and resilience needs but costs more to store. S3 One Zone-IA keeps data in a single Availability Zone, so it is not resilient to losing it. S3 Glacier Flexible Retrieval is archival: an object has to be restored first, which takes minutes even with Expedited retrieval.",
+    "tags": [
+      "s3",
+      "storage-classes"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "S3 Standard-Infrequent Access",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "S3 One Zone-Infrequent Access",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "S3 Glacier Flexible Retrieval",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "S3 Glacier Instant Retrieval",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-glacier-storage-classes",
+        "anchor": "GIR",
+        "sha256": "38b9bfb713e2acc44cf2ad8efe7a9a60d4f2df112cde5a38d1f95cc0430a1ab3"
+      },
+      {
+        "sourceId": "s3-glacier-storage-classes",
+        "anchor": "GFR",
+        "sha256": "df86882dfe1292032c33d8befc0ed1eb2ed8e130804dc3842510c30da90a9c16"
+      },
+      {
+        "sourceId": "s3-storage-classes",
+        "anchor": "sc-compare",
+        "sha256": "3d59681db88ee80984af8cedc5baca370c1c991737ef8ec8947c1381053f1503"
+      }
+    ]
+  },
+  {
+    "key": "s3-event-index-order-and-keys",
+    "topicSlug": "s3-and-data-lifecycles",
+    "taskStatement": "1.3",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A Lambda function keeps a search index up to date from S3 event notifications. Files with spaces in their names fail with a NoSuchKey error, and an older upload of a file sometimes replaces a newer one in the index. Which changes should a developer make? (Select TWO.)",
+    "explanation": "The object key in a notification is URL encoded (a space arrives as a plus sign), so it has to be decoded before it is used in a request. Notifications are delivered at least once and not necessarily in order; for events on one key, the greater sequencer value is the later event, so the function can ignore an event that is older than what the index already holds. S3 does not support SQS FIFO queues as a notification destination. A reserved concurrency of 1 caps the function at one concurrent instance, which limits parallel processing but does nothing to put events back into the order in which the changes happened. Versioning keeps every upload but does not change how notifications are ordered.",
+    "tags": [
+      "s3",
+      "event-notifications",
+      "lambda",
+      "ordering"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Store each key's sequencer value, and ignore an event whose value is lower than the stored one",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Send the notifications to an SQS FIFO queue that uses the object key as the message group",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "URL-decode the object key taken from the event before using it in requests to Amazon S3",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Set the function's reserved concurrency to 1, so that changes are applied in the order made",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Enable versioning on the bucket, so that notifications for one key arrive in version order",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "s3-event-message-structure",
+        "anchor": "event-message-structure",
+        "sha256": "e5e03906b9736d2464d907b7ef3ade16f3365a0949a1252283667b1de4911967"
+      },
+      {
+        "sourceId": "s3-event-types-destinations",
+        "anchor": "event-ordering-and-duplicate-events",
+        "sha256": "4f3e00e04f643e20f6347d68e111811e66a19e0ae762b806b94f4bb1f7149ca1"
+      },
+      {
+        "sourceId": "s3-event-types-destinations",
+        "anchor": "amazon-sqs-queue",
+        "sha256": "c6cca486bfce9bb50583107ca2fb9cb3ff5f3b1d560735cbd1ca7dde19934b77"
+      },
+      {
+        "sourceId": "lambda-reserved-concurrency",
+        "anchor": "configuring-reserved-concurrency-for-an-event-function",
+        "sha256": "8632dd31a9c9a4addbf55ac78c411d03a04f1572e709fa4a0001f8513cce45ef"
       }
     ]
   }

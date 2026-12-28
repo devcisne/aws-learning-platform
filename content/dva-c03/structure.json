@@ -153,6 +153,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html"
             }
           ]
+        },
+        {
+          "slug": "s3-and-data-lifecycles",
+          "title": "S3 and data lifecycles",
+          "description": "Consistency and versioning, storage classes, lifecycle rules, multipart upload and performance, and event notifications in Amazon S3.",
+          "lessons": [
+            {
+              "slug": "s3-consistency-and-versioning",
+              "title": "Consistency and versioning",
+              "summary": "Strong consistency, concurrent writers, conditional writes, versions, delete markers and Object Lock.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+            },
+            {
+              "slug": "s3-storage-classes",
+              "title": "Storage classes",
+              "summary": "Choosing a class by access pattern, Intelligent-Tiering, the Glacier classes and restoring archived objects.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+            },
+            {
+              "slug": "s3-lifecycle-rules",
+              "title": "Lifecycle rules",
+              "summary": "Transitions and expiration, filters, behavior in versioned buckets, unfinished uploads and overlapping rules.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+            },
+            {
+              "slug": "s3-multipart-and-performance",
+              "title": "Multipart upload and performance",
+              "summary": "Uploading in parts, byte-range downloads, request rates per prefix, 503 errors and Transfer Acceleration.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+            },
+            {
+              "slug": "s3-event-notifications",
+              "title": "Event notifications",
+              "summary": "Event types, destinations, key filtering, EventBridge, and handling duplicate or unordered events.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+            }
+          ]
         }
       ]
     },
