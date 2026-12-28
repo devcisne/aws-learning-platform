@@ -2438,7 +2438,7 @@
   },
   "iam-id-credentials-temp-request": {
     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.md",
-    "fetchedAt": "2026-12-27T07:53:19.928Z",
+    "fetchedAt": "2026-12-27T07:50:31.701Z",
     "etag": "\"YP6g4MgyXnb9MCooXp2wzad3hFo=-gzip\"",
     "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
     "sections": {
@@ -9710,6 +9710,369 @@
       "UsingRESTAPI": "ca48aa21f8234ebde8be36b407449c4c747679d2a83882454aae416de9f49394",
       "PayingforStorage": "d6d47bae289cb087c017635978e30765da1f149f3ae54e5e595183a31a9e600b",
       "pci-dss-compliance": "cdceb360aa9168c7123c971e4e7ee4520f2ba29a0c88a07337b3c61d79568248"
+    }
+  },
+  "iam-confused-deputy": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.md",
+    "fetchedAt": "2026-12-27T07:50:27.690Z",
+    "etag": "\"USEe5XT+EbRlAOEZ2rZaguaTHm8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "the-confused-deputy-problem": "9ed890b9adca2c288c864e0fa4f8f2f8a4e650131a336c8f6aecb08472c70d8d",
+      "mitigate-confused-deputy": "73ebbc3a7abce2db8a9ebca58af2edb14691f7f7b44bdbfc84a5f5cc4295b222",
+      "json": "c09f3dea4bc51c4048f4c21a292a50b85d51ce7acfd378648e85f09d4b43bc68",
+      "cross-service-confused-deputy-prevention": "bd00f9e66e566cf6d35b607ca4b6cf408295229f0f212b207186d4b38b5ceb04",
+      "cross-service-confused-deputy-prevention-resource": "6013a23ac814f223b82d4c42d6ba9148196c518a9acf02fb865174ea79a4193e",
+      "json-2": "188e9d48d794472123d0986ef9802bc4a4599066eb052b3daf172fe3aa9cd547",
+      "json-3": "530ad2863dbc5d77ff0182b402fdf3fcaa56171a5bd9d9ed232d1900152605eb",
+      "cross-service-confused-deputy-prevention-resource-control": "29d1d04165230bc0a9b0494cf3fad1f26910a36e06c1305243f1e015e78440c2",
+      "json-4": "2b07d985de077bea09db0a87251e2f740e657b3a9c69387ed7eb3fe8939e8d39"
+    }
+  },
+  "iam-id-credentials-temp-control-access-assumerole": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_assumerole.md",
+    "fetchedAt": "2026-12-27T07:50:33.702Z",
+    "etag": "\"S+3zSFdRIzmU0l11V06ime67EbQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "permissions-for-assumerole-assumerolewithsaml-and-assumerolewithwebidentity": "7d3efcccf275c60f3bb0a8323d86250fcdda526df51025451a4b962b6af1e5f4",
+      "permissions-assume-role-example": "79cfca84f1374698ee089891e16898b1c377621b79e81ff59a2afbb02d6e8ec5",
+      "permissions-assume-role-example-role-access-policy": "162e4526ea0822274217abee059fbff1f8ce07c1ce3267a6ba79e92197c44472",
+      "json": "861741d0a5354f1aa449242e671aad94c718e7decbf20ba3f0d9203a6df6ad43",
+      "permissions-assume-role-example-passed-policy": "382d6ec778f1632e4c594a4f005c94643844461c5862af24564c0366c5f80615",
+      "json-2": "93e7ccdaec726d1b982da6d4ffa017fe2150eff5a5269b0556f670c092001568",
+      "permissions-assume-role-example-resource-based-policy": "dc194404e4eaa337db2eec82947e3af5651d48e881e4e9278af4537b550e4626",
+      "json-3": "663f200cb349ad9c31306c290263a56d5d37b196a9dccb038ae494999508ec1b"
+    }
+  },
+  "iam-id-credentials-temp-use-resources": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.md",
+    "fetchedAt": "2026-12-27T07:50:32.876Z",
+    "etag": "\"odSYDnXY5FCpKKAKtMj1duIbSi0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:00 GMT",
+    "sections": {
+      "use-temporary-credentials-with-aws-resources": "d280fba419c7fe62d690e1581d6e1044ec3f07623d0b8e203e5bdcb7ec4d83a5",
+      "using-temp-creds-sdk-ec2-instances": "cd77bab51654069a297c742b7c53ef1411e7e903ca6239ad3cbb3fb546429b9e",
+      "using-temp-creds-sdk": "ce8ce6d21a2d8ab1de867c6d252b1004233f0804c06ca6d358dfc48599c59746",
+      "using-temp-creds-sdk-cli": "22006710e71f225599590e0ff3f561ebd35dbe742aafee46ccb2c9574a41ba89",
+      "RequestWithSTS": "fa46a302401042d9cf7ce75d72718fc33b3691334c7c08371a16c1f277072ae4",
+      "using-temp-creds-more-info": "73cf973cf64865474284e8f7cdc721a187c896b232df9e7cac9a6b2d7a09a3e5"
+    }
+  },
+  "iam-id-roles": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.md",
+    "fetchedAt": "2026-12-27T07:50:14.671Z",
+    "etag": "\"uhH79+3w2jYsgUdAqcqg2M6MdQs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "iam-roles": "360ddcb23d0e827b1a8a9cf53ccd6d48fc26f10fa8792cfd4666e0f06c6a0dcc",
+      "id_which-to-choose": "3f0b38508069448c3d3de6eec8cef363ff4f51de2e13fac740ef9a3d22e499b9",
+      "id_roles_terms-and-concepts": "c540780eb08bf805fb0cd4c264b9efe35b43b1d96a4cce3bf82691f50eff17b2",
+      "id_roles_additional-resources": "e82c37f77106ccaccecc5dbd23bb043e7ca817148ed5918e47f214a3af5d1807"
+    }
+  },
+  "iam-id-roles-common-scenarios-aws-accounts": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.md",
+    "fetchedAt": "2026-12-27T07:50:25.680Z",
+    "etag": "\"WTuJtFJ1z/nZKEQ48T8CXXPIkZw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:50 GMT",
+    "sections": {
+      "access-for-an-iam-user-in-another-aws-account-that-you-own": "da22c04bd6b1e10d5ef894a7d83bbcad0ffde880d58b820e434934812a463184",
+      "id_roles_common-scenarios_aws-accounts-example": "dc9b44dd59293e61ad077be46256a0228b8f9e8b3bbb4d796a36a18df7e39999",
+      "id_roles_common-scenarios_more-info": "31db1cb7acdd777747cc30c7a79f548d32e93fbe7b42e7a8b496bb4cd6dad3e0"
+    }
+  },
+  "iam-id-roles-common-scenarios-third-party": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.md",
+    "fetchedAt": "2026-12-27T07:50:26.688Z",
+    "etag": "\"03PQbKHgzYRNPBeALJD4DoBOn8E=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:32 GMT",
+    "sections": {
+      "access-to-aws-accounts-owned-by-third-parties": "d222a89e711f17397fcef89e213ebe047f95baa0240dff4857e0d895faf6e077",
+      "id_roles_third-party_external-id": "773b89c8d347459e1feede199855e165781cd247c3bd27868cd7a4bb6c263f03",
+      "external-id-use": "dfd25f74421da385a123c771b9e3bef357e430d31618359ee7e4d0d14c0dde8a",
+      "id_roles_third-party_example": "dd0bcc3ba41e9457ab930cd959356db9fe66b4d80b2537f1e9918d79de4437c4",
+      "id_roles_third-party_key-points": "cb11b841f4b704fb8f0df5df7b2798c817b2b325369d3a5520f3e56d8c893b37",
+      "id_roles_third-party_additional_resources": "686de774be7197d94b11cd73fe562fea0ffc3eb3cec89371a0f39626913f0b7c"
+    }
+  },
+  "iam-id-roles-create-for-custom": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.md",
+    "fetchedAt": "2026-12-27T07:50:16.664Z",
+    "etag": "\"XhRLqEgQc8KYYTDuhDhtQujUPcI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:32 GMT",
+    "sections": {
+      "create-a-role-using-custom-trust-policies": "c99a85c7f96093267b73c803310cbfacf390050f61807aae9a64246a6545739c",
+      "roles-creatingrole-custom-trust-policy-console": "4c6d5a7c8ebbb333de3aa4b2b3641f0c68c9c50a04431c55eaf7ad2f95e5ce12"
+    }
+  },
+  "iam-id-roles-create-for-service": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.md",
+    "fetchedAt": "2026-12-27T07:50:15.669Z",
+    "etag": "\"oZ/qcD2hri7CsocD4YFdHG6jHC4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "create-a-role-to-delegate-permissions-to-an-aws-service": "3cb0fdad9294b9e91cf0200c722654ab159ea3904e065832efbe4a9556d8b62b",
+      "id_roles_create_service-permissions": "8f7bf1a811610bff672afcc831465c9c705df3d4a66af92a65d2434912ad573d",
+      "json": "267b292a560ec030673562a272519844abed403c04f091237b7b5a6d1cfe66ff",
+      "json-2": "cd424435d2efcb922c72a6eaa4d0777a6f8faf511530820ff56de28413648123",
+      "roles-creatingrole-service-console": "978f0bab751f407b39b39ea8deb1fb185f924df8b306d8a8334d9cecb25c4b8b",
+      "console": "f17f5501a135c0bda88cd7918f4ae9f7ed067f3849da45bc69b9c47e8ac5b855",
+      "roles-creatingrole-service-cli": "c6b922cb0b538d21dce94a6463ea857aaa1d39aa636ca816ee27bd29973981c2",
+      "json-3": "a0a2b02e55bfeedcaaf5ea32cd406177f5fe5430519230e036f1d55ba1703dfe",
+      "json-4": "3a7be073437488273f04585f6732224173ddbd0222cc94b74ac6eac28352ca88",
+      "roles-creatingrole-service-api": "b5b4225948ef5c27ae082a6536b4c8cd68b8f42da582b78db13e242daad34aa4"
+    }
+  },
+  "iam-id-roles-manage-assume": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.md",
+    "fetchedAt": "2026-12-27T07:50:20.660Z",
+    "etag": "\"n9SQp85Hm4Cdfh91dXcs4GeeB5I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:02 GMT",
+    "sections": {
+      "methods-to-assume-a-role": "2832ef49812887765606eb2d00759eac5ae54472f1a238879d6bbab67d66894a"
+    }
+  },
+  "iam-id-roles-update-role-trust-policy": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.md",
+    "fetchedAt": "2026-12-27T07:50:17.546Z",
+    "etag": "\"cXl56pysmSUWcyzWofsyIFsiYfs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:49 GMT",
+    "sections": {
+      "update-a-role-trust-policy": "9222823646fb6ad305795af05743c278b073217cc825a4df41244c8171d22800",
+      "id_roles_update-trust-policy-console": "d2de8b8829c30ad745c050a14f45e1a6f26853d56711069facfa64d599eb3563",
+      "id_roles-update-trust-policy-cli": "ec8b655a8110302b6e6559157162816e77cbc7ca2c69eff08a4c22115a67741d",
+      "json": "76dfef3b4c50fdf170970f93b97afd3e359d6b748c0ca6ab8107f5353e13439e",
+      "json-2": "52cb862f10539709ecd288ad972cfc3ce1eab92cc160caca93b972353bc56692",
+      "id_roles-update-trust-policy-api": "38cfc1b264530a2fcfbe7517ca5141d27f9f292b5757bd0c996cfcd65dab84a2",
+      "json-3": "40157404ae650b20a58da948ab9916013c759c568c6c275e88bc41afdeca0f2b",
+      "json-4": "ee79b697c94c09c3dfcb6cd975594b2d900a48ef30dfdce56b2d5fe361f1f1b8"
+    }
+  },
+  "iam-id-roles-use-permissions-to-switch": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.md",
+    "fetchedAt": "2026-12-27T07:50:19.703Z",
+    "etag": "\"ob683ZSm9NMLPB8Cr0ROhEsu5VU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "grant-a-user-permissions-to-switch-roles": "ed5bc3246b4a0a178560237b9ff58c7c68c64a45dfadedc86c615d752cd5b9da",
+      "roles-usingrole-createpolicy": "736680a5381fa101fe2d2e41190ebfc4793914a9b81deca0fb97ee256d679269",
+      "json": "653db2018d3c7fa5015a0e4342b9b3d719f09fbcf17f233a71e254e13ef9c8dc",
+      "roles-usingrole-giveuser": "89154d9c8b80553087afdf9fce038785cb00b4da32fb1b797625f11df358817c"
+    }
+  },
+  "iam-id-roles-use-switch-role-api": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-api.md",
+    "fetchedAt": "2026-12-27T07:50:21.685Z",
+    "etag": "\"9Q6pClkxLZjjXdu8VTgNj9yS9AY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "switch-to-an-iam-role-aws-api": "7455472c17df3c388924a24f41d9b0d3e9d213a1b90ab003041dbf9a8ddb0b17",
+      "net": "8fbe9d52926faa49767d6fb0846db3f32f24b06c16e97840c23b08e37a359705",
+      "bash": "4e8ea60d97895c207c448e20668c8dcb1942b0190d07adce09dc79010e00031e",
+      "c": "fa716e4b23ebacdca82d894a91a124987361f4479b229cbb18f2b872087f0d82",
+      "go": "99f7c0c5b06abe8859d82ca9e168ea5d2dccd38804a5097d9b07ecc9ca2b7a6b",
+      "java": "2d13dd02017cff014c058af63e1f7954980c0c2ce19f702b5f1d8cb2dab48cb8",
+      "javascript": "78b86f39e67f3ec72bfc872158fb985592c6e6af24820fdd44de0372b8a60536",
+      "kotlin": "f2f90d05111afecfc6e0b75b331aa08883460c6bf55e58c8d47bc6662c56849e",
+      "php": "a9b60dd9a96554b67993786d8cbfdad898384b17958cbdefffeea7df55e5062b",
+      "python": "8122b49743f214912c03462b042bcb9aea4e53f169238d125e6ecb0d6f24c63d",
+      "ruby": "f08066c87a93568507a09220c7a2a6ecfd93ff04352aa3f7294f3580020b2cff",
+      "rust": "c8437716bb960cebd78d542cbe196f5ef0ee15dbbca8c5546038f3adc789022d"
+    }
+  },
+  "iam-id-roles-use-switch-role-ec2": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.md",
+    "fetchedAt": "2026-12-27T07:50:23.672Z",
+    "etag": "\"Z2FsD40btZC+3Cg4ls/GRw2+s30=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "use-an-iam-role-to-grant-permissions-to-applications-running-on-amazon-ec2-instances": "8ec398cca9219d7b13ac9ad95813946fa922ad06678e97b393a08e963354244d",
+      "roles-usingrole-ec2instance-roles": "417db61685ccde97cc10517b9a100cefc1b8e94bb69da8ce27954787b486d3f3",
+      "roles-usingrole-ec2instance-permissions": "f12eed6e34d30ef604d70625f96e268fb1ef9be049074d21604abe22259b8960",
+      "json": "91ee36b141eb9331a68434940a145f4995e46bd0cf9395def8dd086e7822abc1",
+      "roles-usingrole-ec2instance-passrole": "b671b66106ab6ef34677bea907be057188a4d30bd118b7d05bd4129edf84a039",
+      "json-2": "54df2221dce8314c82d0f338ea4189ec896658236ccb62b48cf7492b66257d20",
+      "switch-role-ec2-another-account": "7bfef9e5bc52e0adba208d5b2c06249bea95b5274911ae31ad96af00744a47d3",
+      "json-3": "e70c3c7f8da6f82c989dc6ecdc1fcdfa1446e63ffd3213c05dcb1bf834cd3396",
+      "json-4": "adc987aec52bebf56050fef464122427f12cf4b814e57e14c1d456e7466f60d5",
+      "json-5": "51b154fa20cf9b7d69384031535f43bbf26a45eec7e026d4eef124aadc364582",
+      "json-6": "6a92925cd06d6f52dc803976fe305c621eb07345eedc5c3dad011abc24b480f7",
+      "roles-usingrole-ec2instance-get-started": "ceecf6f0336f38808222dd791712d7edeb3a18445acc6247499b0d9fd74125d4",
+      "roles-usingrole-ec2instance-related-info": "b6a8406d07eb816a8dd5a8f2506d74b7a57a27ec3aa3c984654f7070719b8355"
+    }
+  },
+  "iam-id-roles-use-switch-role-ec2-instance-profiles": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.md",
+    "fetchedAt": "2026-12-27T07:50:24.668Z",
+    "etag": "\"SWcXQBs/hjZ/mRzwP4zgh3ZoFQQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "use-instance-profiles": "bf4ac0fec25834879593dedcefba8d798b89a169b302530c4b0ac5f932891583",
+      "instance-profiles-manage-console": "db819eb012d865696795e1e5cb4030d9b39673a9169a19a65f253974c9a92931",
+      "instance-profiles-manage-cli-api": "55acae20f50effefe807cae040ea647a596f2efbc64dd7972359f26ad3d4d4cc",
+      "instance-profiles-manage-cli": "6e555e936ac0cae35edbc839e44711befe23eae51aecd5b9a627646a28a86ad0",
+      "instance-profiles-manage-api": "9ae096ece162177364be653bfdace2fce8209badf241276be1034fbb2f7bf838"
+    }
+  },
+  "iam-reference-sigv": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.md",
+    "fetchedAt": "2026-12-27T07:50:34.690Z",
+    "etag": "\"bsK45JKWHQa2PcpXoNEn6ceMPYk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:52 GMT",
+    "sections": {
+      "aws-signature-version-4-for-api-requests": "8c02e0f246117eaf1b5c97f2fdc6df36bfa25484323688f92b91353fc2f58ed0",
+      "how-aws-signing-works": "95d8f7dc075fed3abfe832868b0989532c0cabdcd83a6a2db2a1e4d6f310cf19",
+      "how-sigv4a-works": "5fa941480d7b8e8f0b1514bd17bc15066822cf16bc7db85bc770c938134f3822",
+      "when-do-you-need-to-sign": "df5299f1e3ce4e0779b7a5db8fa4f4d162182e966cf536b6e6452cb617e757d4",
+      "why-requests-are-signed": "e1fc655da18c30e2fa5ce4081332722c50621146f544b00c5dd96fbfd13a124a",
+      "reference_aws-signing-resources": "3c4a8b54ff8fc4fed04e651383a1a9f88c5617bebf34f592f9522d1bc46ea047"
+    }
+  },
+  "iam-reference-sigv-create-signed-request": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.md",
+    "fetchedAt": "2026-12-27T07:50:36.699Z",
+    "etag": "\"Qs8shWvJtIAVUFVywyQ5ma+TlUI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:47 GMT",
+    "sections": {
+      "create-a-signed-aws-api-request": "bbed662ded98919d46ef14e7634f094b09645a7db5c053074911b7d0457f8d98",
+      "temporary-security-credentials": "b6b23e698996c587af820f20fb9bc3ab365391696992dcdf8ad63a09a22e22eb",
+      "create-signed-request-steps": "81477d42421742a6409e73ed227af2b90c84e9bfc8f2690ac0ba9a8419b4b532",
+      "create-canonical-request": "c01810a8584210f63480f4330febdcd63f73df7d9bf8769dc262a9d50866fe46",
+      "create-canonical-request-hash": "4a36b25783bb95ea946bc52f4cc14959fdf95a896fb56a0b64a67f6603d1b768",
+      "create-string-to-sign": "d9542a0a61137674737abd4aa5c1f38dde85ce1103ab6cea435034451670eb2a",
+      "derive-signing-key": "b269126d2bf24eb1734de67bb322d51dc698dc2b2a884756cfe06615cef058f0",
+      "derive-signing-key-sigv4": "3f3038e3a2d374ccb7495c94beb31da678d6d90142060656d40344e293e837e0",
+      "derive-signing-key-sigv4a": "39d85a63417f3a37920ebffa175e33d8feedc7aba50f03392f666ca518c7b233",
+      "calculate-signature": "95b321b1038ec454c1ff92dabbf74455f7ab506dca20322a9dbe6ea735b53278",
+      "add-signature-to-request": "dcd2d330238b06a8e1fd93e295807e02dd43256ae9a7cc515df5e49e064e21d0"
+    }
+  },
+  "iam-reference-sigv-troubleshooting": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-troubleshooting.md",
+    "fetchedAt": "2026-12-27T07:50:37.696Z",
+    "etag": "\"CNY4+A2vkM11ZfR40JwMcLmL8x4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:52 GMT",
+    "sections": {
+      "troubleshoot-signature-version-4-signing-for-aws-api-requests": "6eb47096b4709496bada79eef96fee1f7f772fa02a91c0169edb4eb813aa803a",
+      "signature-v4-troubleshooting-credential": "9f10eaccafbfe9fb239cc634a272de0763a18b95d93be1c54d0caeb57b3abc20",
+      "signature-v4-troubleshooting-canonical-errors": "93f46b09b6273569dbf0a2207553d788d3f2ae89e8f65e725926161a3f13610f",
+      "signature-v4-troubleshooting-credential-header": "d332e8030f4fd4db61d5629e115a34ee2a29426788da2d121cf67c1a4d8a8651",
+      "signature-v4-troubleshooting-credential-scope": "dccdcdbe83133ac4929875263a912e80d35012873b3e4ad5aa8de6247036f37c",
+      "signature-v4-troubleshooting-key-signing": "de4c71ec04d847c3d9ac954bb50cb2d8215c30ba063cf1e5bfb99789f5236760"
+    }
+  },
+  "iam-troubleshoot-roles": {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_roles.md",
+    "fetchedAt": "2026-12-27T07:50:38.688Z",
+    "etag": "\"x+khqG+sVwMGrKg+6bISDiFwq1Q=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "troubleshoot-iam-roles": "e78ca2cb18f6836334524df3eed3aa1c9e07fa30b57f2fb92fa48c76aa78be1a",
+      "troubleshoot_roles_cant-assume-role": "3b0c130112b908951db004495b627e81a03b342884af4a51147a1670191b5104",
+      "troubleshoot_roles_new-role-appeared": "67f51458f9d9fa88d223a89860d310a1bdfbde9591614e51dda70ec9b89254a1",
+      "troubleshoot_roles_cant-edit-delete-role": "089027eda81b13513c79212b7009d4c50c5bc4466738fc2f17eca255ab4b19d7",
+      "troubleshoot_roles_not-auth-passrole": "b3cec7abe33f058ce5965a8f02950c4be76ccb4e11559003ce7d8f0edb3f4986",
+      "troubleshoot_roles_cant-set-session": "70ed9ee59b8e3c3febc0086a785f8416b13061bbbc1cd3dd8a98420e1a47b8d7",
+      "troubleshoot_roles_cant-switch-role-console": "7a5a57881314dd4f71e2ea6618ac0ef2df6211bc6963c6cdc07937d1e9c7481c",
+      "troubleshoot_roles_session-policy": "6524ef5bdcd28fde968da5e4b4822834d2a27759c459592d5adba28bfe6da486",
+      "troubleshoot_serviceroles_edited-policy": "97a4048dcb0b8797dc5dadc1321573b1f33c5eb04ce2ed4cde7109be4a1a4037",
+      "troubleshoot_serviceroles_console-use-case": "cd663092535be1e547e79c988d5fda087743fc3e2db6735f5697c9c8cb6cef17"
+    }
+  },
+  "sdkref-environment-variables": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/environment-variables.md",
+    "fetchedAt": "2026-12-27T07:50:40.697Z",
+    "etag": "\"UNtZ1Z+ROE22viC4JR8v1ZVlyDg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:43 GMT",
+    "sections": {
+      "using-environment-variables-to-globally-configure-aws-sdks-and-tools": "a727ec17bc36fc32536c5a47a7f61aecd98c760cc10e75b20ac44ebff7efe8c3",
+      "envvars-set": "9ada64d261a4fb2fc8e859d8f9681e8ae76037eabc6fda06956b7ccf7039674d",
+      "linux-macos-or-unix": "4804364762e29d9648dc0fd7da4408068db149aeb9829d7818f837e1cd4fb7df",
+      "windows-command-prompt": "559d6ed625bad690c64e423967b6d5b9d5d83833d3fef247b1199f1bd1330c66",
+      "powershell": "4190f816dd7f42320fd45871c31e6014f1efbf0b9f83e98e36342557d33b289e",
+      "serverless": "75487cf5396ff3d85c917faf62029f014d5d78d55cd018a9f60ed9638f35d76d"
+    }
+  },
+  "sdkref-feature-assume-role-credentials": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-assume-role-credentials.md",
+    "fetchedAt": "2026-12-27T07:50:42.706Z",
+    "etag": "\"gEEDGmLeyM7XMG6uxBRfDVyot0M=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:44 GMT",
+    "sections": {
+      "assume-role-credential-provider": "c3a730eda236a44f23b0ce2dd0dcbd29aa652dae5b6bd356d6cf1efae0ceda74",
+      "feature-assume-role-credentials-settings": "c16a7a8c56532009fed049fc99ad3a9bf231c4ec4f5b4013cb8ef41ca3d8175a",
+      "assume-role-sdk-compat": "4a5ac3e739a12248e6fea7b9b859786fcdbcc7e108b3b7d6bf940184726c0415"
+    }
+  },
+  "sdkref-feature-container-credentials": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-container-credentials.md",
+    "fetchedAt": "2026-12-27T07:50:43.886Z",
+    "etag": "\"Vcj+d9oGHBCpWuBNWTNFL9Nf5Xs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:44 GMT",
+    "sections": {
+      "container-credential-provider": "80654c8f634f813023e321ef1c32827c58ac622f0d650a4441effc272ab1f5e3",
+      "feature-container-credentials-sdk-compat": "cfb4e0c51ec7f612835cd8baca9a5469be305a09c9f3d74b12b09184f7c9aec4"
+    }
+  },
+  "sdkref-feature-credential-refresh": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.md",
+    "fetchedAt": "2026-12-27T07:50:45.699Z",
+    "etag": "\"jRArA3A+5u6DMMRtAUMbakO660U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:44 GMT",
+    "sections": {
+      "credential-refresh-behavior": "b82aadb356ee66850f48befbe94c78b6df9ec02ac2feaf81089e1f22b49baa7a",
+      "credential-refresh-providers": "582dfa2aa17ab03e3561a18148b4ecab35c62a93b613d137e0268802dff53d8d",
+      "how-credential-refresh-works": "bfe9d0f67a459ec51fe1556f1b63c409220dfd1976d056d7782c386f53087a3f",
+      "what-happens-when-a-refresh-fails": "9d0267782b0117b3722759b0df325335936154de5604db0175566fe3950c2e9c",
+      "non-recoverable-failures": "bda3d34859359ec7f9134b02a836a83383d5a37be9d881c1239bc2a4db97bb43",
+      "invalidation-on-authentication-failure": "322e249066d4b898e0330dc6d89ca5497327ccd90fde63a8be48807bdc0769e2",
+      "what-you-might-observe": "15d4f6d7011d0676401c6b1240677ce0e1c24384916ab341d076dcf5350933ff",
+      "the-refresh-failure-log-message": "b4d0ac28dd0f25b94db7eb968813272b7b23f0aa56e503094ec287dfa4b9d572",
+      "feature-credential-refresh-sdk-compat": "10a17910016b66d5b206e6ea51a473a7069a3cdbc2cd84081a4912c0694225cb"
+    }
+  },
+  "sdkref-feature-imds-credentials": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-imds-credentials.md",
+    "fetchedAt": "2026-12-27T07:50:44.724Z",
+    "etag": "\"PMu/lV+vn0RFqsc3wJqLkJiIV20=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:44 GMT",
+    "sections": {
+      "imds-credential-provider": "98c938cfd8c87f4ed429d7c8a93be647b09685a557206249f03acb1bbab6bd30",
+      "feature-imds-credentials-sdk-security": "64e99d87cdadbfbb14ff5adc6f0513057370cf44f7de70fc5df533fc64d67b9e",
+      "feature-imds-credentials-disabling": "44da4cb5bc0256ece679b8d72003ed89727e198555831279e447b2688f23f60b",
+      "feature-imds-credentials-disabling-unix": "55eb9aa166a5d978a78f25e5e685b25d43104ec50d64ed1bc15b44d7b5883c05",
+      "feature-imds-credentials-disabling-windows": "f1c70b96f3e9207e88b0b840d393c9a1cd6ab9ade84ba3c783275af387589ed1",
+      "feature-imds-credentials-sdk-compat": "3b86666dbf166203d40d0845346a124a2b3b276386eec9485e8f4a1ee753f6b6"
+    }
+  },
+  "sdkref-file-format": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/file-format.md",
+    "fetchedAt": "2026-12-27T07:50:41.729Z",
+    "etag": "\"pQz8oRPJBmNfabTkntcms5WaZr4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:45 GMT",
+    "sections": {
+      "using-shared-config-and-credentials-files-to-globally-configure-aws-sdks-and-tools": "324372c2913aa5d2a428eab7c357c3cb807872af14c0e348d4c13b0f9a86a388",
+      "file-format-profile": "11040bf120a8d99659920779a56b1485afb9e1a2d2efbed59ae2aa1bd56345ea",
+      "set-named-profile": "fb3606609388990a028fc69c8834afc4ff44a4057c8e2790b53cbe10b67ef9d0",
+      "file-format-config": "d017818ef7c3569ff082b5fe59393d1cfd81631223ff0a7a16f1428cf228d47e",
+      "section-types": "bf1e9a6d9854b1cccf896e22df57d7e7c35a6daf75501956a947f544fafe8128",
+      "section-default": "cd20c031cc79ff167994cdb4291c5197cfa181724fda5c9768df85d7a5b27d87",
+      "section-profile": "bc0ad359c44168506d13a9093d3be83be2c77fe9db59b91ee971c06a2cbfecb6",
+      "section-session": "0bd598d38025a8acac3c816a86c226672c2a572567ad6b4d185405628dc8b947",
+      "section-services": "fce02e50c8a84d724f3b1d54e6088774e7951d0a2def6b153b445dd6e545984c",
+      "file-format-creds": "93cd167cc1d07b22fbd74ce6c34d9a58cc769ba7f1a884a6153e93a3f322050b"
+    }
+  },
+  "sdkref-standardized-credentials": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.md",
+    "fetchedAt": "2026-12-27T07:50:39.702Z",
+    "etag": "\"IZ0YJ4ZCZycvhLH3hQS/skYSSvc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:44 GMT",
+    "sections": {
+      "aws-sdks-and-tools-standardized-credential-providers": "220c37e9c3b67a89975a4cc8a49bad699a61beebce5db56fa58c420f07a75014",
+      "credentialProviderChain": "10636175acda6be6c1c11cc21bef43934ae128db2ea1b82e3c40c974c4fc63c2",
+      "sdk-chains": "27587d83be3ceb3fab89087c2fec92b928092268862eda3ac6e1452856229688"
     }
   }
 }

@@ -229,6 +229,43 @@
           ]
         },
         {
+          "slug": "roles-and-credentials",
+          "title": "Roles and temporary credentials",
+          "description": "Assuming roles with STS, trusting and passing them, how SDKs find credentials, and how requests are signed.",
+          "lessons": [
+            {
+              "slug": "iam-roles-and-trust-policies",
+              "title": "Roles and trust policies",
+              "summary": "What a role is, trust versus permissions policy, who can be a principal, and service roles.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+            },
+            {
+              "slug": "sts-assume-role-and-cross-account",
+              "title": "AssumeRole and cross-account access",
+              "summary": "Temporary credentials, the two grants across accounts, external IDs, session policies, chaining and MFA.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html"
+            },
+            {
+              "slug": "passrole-and-service-roles",
+              "title": "Passing roles to services",
+              "summary": "iam:PassRole, instance profiles, and protecting resources that AWS services write to.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+            },
+            {
+              "slug": "sdk-credential-provider-chain",
+              "title": "How the SDK finds credentials",
+              "summary": "The provider chain, precedence, profiles, roles on compute services and automatic refresh.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html"
+            },
+            {
+              "slug": "signing-requests-with-sigv4",
+              "title": "Signing requests",
+              "summary": "What SigV4 does, how the signature is built, temporary credentials and signing errors.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html"
+            }
+          ]
+        },
+        {
           "slug": "cognito-and-federation",
           "title": "Cognito and federation",
           "description": "User pools versus identity pools, tokens, hosted sign-in and federation, using tokens with APIs, Lambda triggers and AWS credentials.",

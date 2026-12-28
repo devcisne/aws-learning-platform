@@ -3073,5 +3073,130 @@
     "id": "s3-transfer-acceleration",
     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.md",
     "title": "Configuring Transfer Acceleration"
+  },
+  {
+    "id": "iam-id-roles",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.md",
+    "title": "Roles"
+  },
+  {
+    "id": "iam-id-roles-create-for-service",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.md",
+    "title": "Create a role for an AWS service"
+  },
+  {
+    "id": "iam-id-roles-create-for-custom",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-custom.md",
+    "title": "Create a role using custom trust policies"
+  },
+  {
+    "id": "iam-id-roles-update-role-trust-policy",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-trust-policy.md",
+    "title": "Update a role trust policy"
+  },
+  {
+    "id": "iam-id-roles-use-permissions-to-switch",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_permissions-to-switch.md",
+    "title": "Grant permissions to switch roles"
+  },
+  {
+    "id": "iam-id-roles-manage-assume",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.md",
+    "title": "Methods to assume a role"
+  },
+  {
+    "id": "iam-id-roles-use-switch-role-api",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-api.md",
+    "title": "Switch roles (AWS API)"
+  },
+  {
+    "id": "iam-id-roles-use-switch-role-ec2",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.md",
+    "title": "Use roles for applications on Amazon EC2"
+  },
+  {
+    "id": "iam-id-roles-use-switch-role-ec2-instance-profiles",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.md",
+    "title": "Use instance profiles"
+  },
+  {
+    "id": "iam-id-roles-common-scenarios-aws-accounts",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.md",
+    "title": "Access across AWS accounts"
+  },
+  {
+    "id": "iam-id-roles-common-scenarios-third-party",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.md",
+    "title": "Access to third-party AWS accounts"
+  },
+  {
+    "id": "iam-confused-deputy",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.md",
+    "title": "The confused deputy problem"
+  },
+  {
+    "id": "iam-id-credentials-temp-use-resources",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.md",
+    "title": "Use temporary credentials with AWS resources"
+  },
+  {
+    "id": "iam-id-credentials-temp-control-access-assumerole",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_assumerole.md",
+    "title": "Permissions for AssumeRole API operations"
+  },
+  {
+    "id": "iam-reference-sigv",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.md",
+    "title": "AWS Signature Version 4"
+  },
+  {
+    "id": "iam-reference-sigv-create-signed-request",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.md",
+    "title": "Create a signed request"
+  },
+  {
+    "id": "iam-reference-sigv-troubleshooting",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-troubleshooting.md",
+    "title": "Troubleshoot SigV4"
+  },
+  {
+    "id": "iam-troubleshoot-roles",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_roles.md",
+    "title": "Troubleshoot IAM roles"
+  },
+  {
+    "id": "sdkref-standardized-credentials",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.md",
+    "title": "Standardized credential providers"
+  },
+  {
+    "id": "sdkref-environment-variables",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/environment-variables.md",
+    "title": "Environment variables"
+  },
+  {
+    "id": "sdkref-file-format",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/file-format.md",
+    "title": "Shared config and credentials files"
+  },
+  {
+    "id": "sdkref-feature-assume-role-credentials",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-assume-role-credentials.md",
+    "title": "Assume role credential provider"
+  },
+  {
+    "id": "sdkref-feature-container-credentials",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-container-credentials.md",
+    "title": "Container credential provider"
+  },
+  {
+    "id": "sdkref-feature-imds-credentials",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-imds-credentials.md",
+    "title": "IMDS credential provider"
+  },
+  {
+    "id": "sdkref-feature-credential-refresh",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.md",
+    "title": "Credential refresh behavior"
   }
 ]

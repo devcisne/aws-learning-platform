@@ -1786,5 +1786,341 @@
         "sha256": "137abcb51a9680b88d6f3ee0b2da1d7a0b32bf731ac40f74cdfd71c8010a2c94"
       }
     ]
+  },
+  {
+    "key": "sts-cross-account-role-both-grants",
+    "topicSlug": "roles-and-credentials",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "An application in account A runs with the IAM role AppRole and must read a DynamoDB table in account B by assuming the role DataRole in account B. DataRole already has a permissions policy that allows the reads. Which additional configuration is required? (Select TWO.)",
+    "explanation": "A cross-account request has to be allowed on both sides. The trust policy of DataRole, the resource-based policy on the role being assumed, must name AppRole (or account A) as a principal, and the identity-based policy of AppRole must allow sts:AssumeRole on the ARN of DataRole. A trust policy on AppRole controls who may assume AppRole, which is not what is being assumed here. Allowing sts:AssumeRole on AppRole in DataRole's permissions points the grant in the wrong direction. iam:PassRole lets a principal assign a role to an AWS service; it does not let the principal assume the role.",
+    "tags": [
+      "iam",
+      "sts",
+      "cross-account"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "A trust policy statement on AppRole that names account B as a principal",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "A trust policy statement on DataRole that names AppRole as a principal",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "A permissions statement on DataRole that allows sts:AssumeRole on AppRole",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A permissions statement on AppRole that allows sts:AssumeRole on DataRole",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "A permissions statement on AppRole that allows iam:PassRole on DataRole",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-policy-evaluation-cross-account",
+        "anchor": "cross-account-policy-evaluation-logic",
+        "sha256": "fd5b3c54c10fae0f19fb495360a60adf80a08735a60bbcb5da1013f479bd1ef9"
+      },
+      {
+        "sourceId": "iam-id-roles-use-permissions-to-switch",
+        "anchor": "roles-usingrole-createpolicy",
+        "sha256": "736680a5381fa101fe2d2e41190ebfc4793914a9b81deca0fb97ee256d679269"
+      },
+      {
+        "sourceId": "iam-pass-role",
+        "anchor": "grant-a-user-permissions-to-pass-a-role-to-an-aws-service",
+        "sha256": "083084a2094262abe4bd24073e433a6afe3ae5cb0a53ac335526ab8cd622952e"
+      }
+    ]
+  },
+  {
+    "key": "sts-external-id-saas-vendor",
+    "topicSlug": "roles-and-credentials",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A SaaS vendor uses one application to assume an IAM role in each customer's AWS account. A developer must design the trust setup so that one customer cannot get the vendor to act on another customer's role by submitting that role's ARN. What should the developer do?",
+    "explanation": "This is the cross-account confused deputy problem. The vendor generates an ID that is unique for each customer, each customer requires it with an sts:ExternalId condition in the trust policy, and the vendor always sends the ID of the customer it is acting for, which another customer cannot change. If customers choose their own IDs, one customer can choose another's. aws:SourceAccount protects resources that AWS service principals access on behalf of a resource; with the vendor's account as the value it does not tell the vendor's customers apart. Trusting one specific vendor role is narrower than trusting the account, but the same role serves every customer, so the request made for the wrong customer still succeeds.",
+    "tags": [
+      "iam",
+      "sts",
+      "cross-account",
+      "confused-deputy"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Have each customer choose an external ID, require it in the trust policy, and send it to the vendor",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Require an aws:SourceAccount condition with the vendor's account ID in each customer's trust policy",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Generate a unique external ID per customer at the vendor and require it in each customer's trust policy",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Name the vendor application's IAM role, not the vendor's account, as principal in each trust policy",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-confused-deputy",
+        "anchor": "mitigate-confused-deputy",
+        "sha256": "73ebbc3a7abce2db8a9ebca58af2edb14691f7f7b44bdbfc84a5f5cc4295b222"
+      },
+      {
+        "sourceId": "iam-confused-deputy",
+        "anchor": "cross-service-confused-deputy-prevention",
+        "sha256": "bd00f9e66e566cf6d35b607ca4b6cf408295229f0f212b207186d4b38b5ceb04"
+      }
+    ]
+  },
+  {
+    "key": "iam-passrole-scoped-to-ec2",
+    "topicSlug": "roles-and-credentials",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "Developers who can already call ec2:RunInstances must be able to launch instances with the IAM role orders-app, but must not be able to give any other role to a service or give orders-app to another service. Which elements should the new Allow statement in the developers' policy contain? (Select TWO.)",
+    "explanation": "Assigning a role to a service requires iam:PassRole. Setting the Resource to the ARN of orders-app limits which role can be passed, and the iam:PassedToService condition limits which service can receive it. sts:AssumeRole would let the developers take on the role themselves, subject to its trust policy, and has nothing to do with assigning it to an instance. Tag conditions on the role do not work reliably with iam:PassRole. A Principal element belongs in resource-based policies such as the role's trust policy, not in an identity-based policy.",
+    "tags": [
+      "iam",
+      "passrole",
+      "ec2",
+      "least-privilege"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "The action iam:PassRole with the ARN of orders-app as the Resource",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "The action sts:AssumeRole with the ARN of orders-app as the Resource",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "A condition on iam:ResourceTag that matches a tag on orders-app",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A Principal element that names the service ec2.amazonaws.com",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "A condition on iam:PassedToService that equals ec2.amazonaws.com",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-pass-role",
+        "anchor": "grant-a-user-permissions-to-pass-a-role-to-an-aws-service",
+        "sha256": "083084a2094262abe4bd24073e433a6afe3ae5cb0a53ac335526ab8cd622952e"
+      },
+      {
+        "sourceId": "iam-element-principal",
+        "anchor": "aws-json-policy-elements-principal",
+        "sha256": "3d160c8aa96c55e17ef6afdff9cc34c9b69cdd3f28ef7223bd75943667dd77d8"
+      },
+      {
+        "sourceId": "iam-id-roles-use-permissions-to-switch",
+        "anchor": "roles-usingrole-createpolicy",
+        "sha256": "736680a5381fa101fe2d2e41190ebfc4793914a9b81deca0fb97ee256d679269"
+      }
+    ]
+  },
+  {
+    "key": "sdk-leftover-keys-override-instance-role",
+    "topicSlug": "roles-and-credentials",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application on Amazon EC2 uses the AWS SDK default credential provider chain and receives AccessDenied for an action that the instance profile role allows. A developer had earlier tested on the instance with the access keys of their own IAM user, which does not have that permission. What should be done to make the application use the role?",
+    "explanation": "The chain stops at the first source that yields valid credentials, and the instance metadata provider is checked only after several other providers, so access keys left in environment variables or the shared files are used instead of the role. Removing them lets the chain reach the instance profile credentials. Associating the profile again does not change which source the SDK picks first. AWS_EC2_METADATA_DISABLED=true stops the SDK from using instance metadata, which removes the role as a source. Allowing the user to assume the role does not make the application call AssumeRole; it would keep signing with the user's keys.",
+    "tags": [
+      "sdk",
+      "credentials",
+      "ec2"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Disassociate the instance profile from the instance and then associate it again",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Remove the developer's access keys from the environment and shared files",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Set AWS_EC2_METADATA_DISABLED to true in the application's environment",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Allow the IAM user to call sts:AssumeRole on the instance profile role",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sdkref-standardized-credentials",
+        "anchor": "credentialProviderChain",
+        "sha256": "10636175acda6be6c1c11cc21bef43934ae128db2ea1b82e3c40c974c4fc63c2"
+      },
+      {
+        "sourceId": "sdkref-feature-imds-credentials",
+        "anchor": "imds-credential-provider",
+        "sha256": "98c938cfd8c87f4ed429d7c8a93be647b09685a557206249f03acb1bbab6bd30"
+      },
+      {
+        "sourceId": "sdkref-feature-imds-credentials",
+        "anchor": "feature-imds-credentials-sdk-security",
+        "sha256": "64e99d87cdadbfbb14ff5adc6f0513057370cf44f7de70fc5df533fc64d67b9e"
+      }
+    ]
+  },
+  {
+    "key": "sts-role-chaining-long-running-task",
+    "topicSlug": "roles-and-credentials",
+    "taskStatement": "2.1",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "A Python task on Amazon ECS uses its task role to assume a second role whose maximum session duration is 12 hours. The job runs for four hours, but AssumeRole fails when it requests DurationSeconds of 14400. Which change lets the job finish without code that tracks credential expiration?",
+    "explanation": "Using one role to assume another is role chaining, which limits the session to one hour whatever the role's maximum is, and a longer DurationSeconds makes the call fail. A profile with role_arn and credential_source = EcsContainer makes the SDK assume the role from the task role credentials and renew the session before it expires. Raising the task role's maximum session duration does not lift the chaining limit, and neither does asking for 14400 seconds through duration_seconds in a profile. Keys and a token passed to a client as fixed values give the SDK nothing to refresh them with, so they stop working after the hour.",
+    "tags": [
+      "sts",
+      "role-chaining",
+      "sdk",
+      "credentials"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Raise the task role's maximum session duration to 12 hours, and then request 14400 seconds again",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Call AssumeRole once for 3600 seconds, and let the SDK client refresh the keys that it returns",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Set role_arn, credential_source and a duration_seconds of 14400 in a profile that the SDK uses",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Set role_arn and credential_source in a profile, and create the SDK clients from that profile",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-id-roles-manage-assume",
+        "anchor": "methods-to-assume-a-role",
+        "sha256": "2832ef49812887765606eb2d00759eac5ae54472f1a238879d6bbab67d66894a"
+      },
+      {
+        "sourceId": "sdkref-feature-assume-role-credentials",
+        "anchor": "feature-assume-role-credentials-settings",
+        "sha256": "c16a7a8c56532009fed049fc99ad3a9bf231c4ec4f5b4013cb8ef41ca3d8175a"
+      },
+      {
+        "sourceId": "iam-id-roles",
+        "anchor": "id_roles_terms-and-concepts",
+        "sha256": "c540780eb08bf805fb0cd4c264b9efe35b43b1d96a4cce3bf82691f50eff17b2"
+      },
+      {
+        "sourceId": "sdkref-feature-credential-refresh",
+        "anchor": "credential-refresh-providers",
+        "sha256": "582dfa2aa17ab03e3561a18148b4ecab35c62a93b613d137e0268802dff53d8d"
+      }
+    ]
+  },
+  {
+    "key": "sigv4-custom-client-temporary-credentials",
+    "topicSlug": "roles-and-credentials",
+    "taskStatement": "2.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A developer is writing a client in a language that has no AWS SDK. It must call an AWS API over HTTPS with temporary credentials from AWS STS. Which actions are required to authenticate each request? (Select TWO.)",
+    "explanation": "Temporary credentials sign like long-term ones: the secret access key starts the SigV4 key derivation, which is scoped to a date, Region and service, and the resulting key signs the string to sign. The request must also carry the session token in X-Amz-Security-Token, as a header or a query parameter. The secret access key is never sent with the request. GetSessionToken returns temporary credentials to an IAM user; it does not turn temporary credentials into something that replaces signing. A role ARN is not part of authenticating a request: the signature and the session token do that.",
+    "tags": [
+      "sigv4",
+      "sts",
+      "credentials"
+    ],
+    "options": [
+      {
+        "id": "f",
+        "content": "Call GetSessionToken before each request to exchange the credentials for a signature",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Calculate a Signature Version 4 signature with a key derived from the secret access key",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Send the secret access key in the Authorization header together with the signature",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "Send the ARN of the assumed role so that the service can look up the session's permissions",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Add the session token that AWS STS returned to the request as X-Amz-Security-Token",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "iam-id-credentials-temp-use-resources",
+        "anchor": "RequestWithSTS",
+        "sha256": "fa46a302401042d9cf7ce75d72718fc33b3691334c7c08371a16c1f277072ae4"
+      },
+      {
+        "sourceId": "iam-reference-sigv-create-signed-request",
+        "anchor": "derive-signing-key-sigv4",
+        "sha256": "3f3038e3a2d374ccb7495c94beb31da678d6d90142060656d40344e293e837e0"
+      },
+      {
+        "sourceId": "iam-id-credentials-temp-request",
+        "anchor": "api_getsessiontoken",
+        "sha256": "d2fd4aa64c1da6935c6fc24f20a02538f4332d45baaa2a61781a0c045ceac002"
+      }
+    ]
   }
 ]
