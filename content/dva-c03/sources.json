@@ -2808,5 +2808,105 @@
     "id": "cloudwatch-otlp-endpoints",
     "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.md",
     "title": "OTLP Endpoints"
+  },
+  {
+    "id": "lambda-troubleshooting-invocation",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.md",
+    "title": "Invocation"
+  },
+  {
+    "id": "lambda-troubleshooting-execution",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.md",
+    "title": "Execution"
+  },
+  {
+    "id": "lambda-troubleshooting-deployment",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.md",
+    "title": "Deployment"
+  },
+  {
+    "id": "lambda-troubleshooting-configuration",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-configuration.md",
+    "title": "Configuration"
+  },
+  {
+    "id": "lambda-troubleshooting-networking",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.md",
+    "title": "Networking"
+  },
+  {
+    "id": "lambda-troubleshooting-event-source-mapping",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-event-source-mapping.md",
+    "title": "Event source mapping"
+  },
+  {
+    "id": "lambda-services-apigateway-errors",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.md",
+    "title": "Errors"
+  },
+  {
+    "id": "apigateway-http-api-troubleshooting-lambda",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-troubleshooting-lambda.md",
+    "title": "Lambda integrations"
+  },
+  {
+    "id": "apigateway-http-api-troubleshooting-jwt",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-troubleshooting-jwt.md",
+    "title": "JWT authorizers"
+  },
+  {
+    "id": "apigateway-http-api-throttling",
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.md",
+    "title": "Throttling"
+  },
+  {
+    "id": "dynamodb-throttling-diagnosing-workflow",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.md",
+    "title": "Diagnosing throttling"
+  },
+  {
+    "id": "dynamodb-troubleshootingthrottling-cloudwatch",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling-cloudwatch.md",
+    "title": "CloudWatch throttling metrics"
+  },
+  {
+    "id": "dynamodb-troubleshootinglatency",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingLatency.md",
+    "title": "Latency"
+  },
+  {
+    "id": "dynamodb-troubleshootinginternalservererrors",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingInternalServerErrors.md",
+    "title": "Internal server errors"
+  },
+  {
+    "id": "codedeploy-deployments-view-logs",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-view-logs.md",
+    "title": "View deployment log data"
+  },
+  {
+    "id": "codedeploy-error-codes",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/error-codes.md",
+    "title": "Error codes"
+  },
+  {
+    "id": "codedeploy-troubleshooting-deployments",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.md",
+    "title": "Troubleshoot EC2/On-Premises deployment issues"
+  },
+  {
+    "id": "codedeploy-troubleshooting-deployments-lambda",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments-lambda.md",
+    "title": "Troubleshoot AWS Lambda deployment issues"
+  },
+  {
+    "id": "codedeploy-troubleshooting-ecs",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ecs.md",
+    "title": "Troubleshoot Amazon ECS deployment issues"
+  },
+  {
+    "id": "codedeploy-troubleshooting-ec2-instances",
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ec2-instances.md",
+    "title": "Troubleshoot instance issues"
   }
 ]

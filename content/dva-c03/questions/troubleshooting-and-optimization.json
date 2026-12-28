@@ -835,5 +835,276 @@
         "sha256": "bfd90b18942cc3636dfb4a75432945bcec20230fccce9ba7a2728677a4bd8235"
       }
     ]
+  },
+  {
+    "key": "root-causes-duplicate-work-on-client-timeout",
+    "topicSlug": "root-causes",
+    "taskStatement": "4.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An application uses an AWS SDK with a 60-second read timeout to invoke a Lambda function synchronously. Reports that take about four minutes are often generated more than once, although every run in the function's logs succeeds. Which change addresses the cause?",
+    "explanation": "The AWS CLI and SDKs automatically retry on client timeouts. The client stops waiting after 60 seconds, long before the report is done, and sends the request again while the first run is still working, so the report is produced more than once without any function error. Setting the client's read timeout higher than the function timeout stops the client from giving up early. Raising the function's timeout does not change how long the client waits. The retry settings for asynchronous invocation do not affect a synchronous call, whose retries come from the client. TCP keep-alive helps stop an idle-looking connection from being dropped on the way, but the read timeout still expires.",
+    "tags": [
+      "lambda",
+      "timeouts",
+      "sdk",
+      "retries"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Raise the function's timeout so that it is well above the longest report duration",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Raise the client's read timeout so that it is above the function's timeout setting",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Set the function's retry attempts for asynchronous invocation to a value of zero",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Turn on TCP keep-alive in the client so that its idle connections are not dropped",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-invocation-sync",
+        "anchor": "invoke-a-lambda-event-function-synchronously",
+        "sha256": "26298820075028665b117eb48f9bc3fa3b80ceeec6a9c78c36d03dca22cf555e"
+      },
+      {
+        "sourceId": "lambda-invocation-async-error-handling",
+        "anchor": "how-lambda-handles-errors-and-retries-with-asynchronous-invocation",
+        "sha256": "af54e552c37aec4f254a119fcb3d08eaf1ce8b8b0df37eb982baa98af8e369ac"
+      }
+    ]
+  },
+  {
+    "key": "root-causes-proxy-integration-502",
+    "topicSlug": "root-causes",
+    "taskStatement": "4.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "Clients of a REST API with a Lambda proxy integration intermittently receive `502 Bad Gateway`. Which conditions would produce this status code? (Select TWO.)",
+    "explanation": "API Gateway returns 502 when the function runs but returns an error, or returns a response in the wrong format, such as a bare record without the proxy response structure. When the Lambda API rejects the invocation, which includes throttling and a missing permission to invoke, API Gateway returns 500. A request that exceeds API Gateway's own throttling limits gets 429, and an integration that times out gets 504.",
+    "tags": [
+      "api-gateway",
+      "lambda",
+      "status-codes"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Lambda throttles the invocation because the function has no concurrency left",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "The function raises an exception that its code does not catch for some requests",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "API Gateway stops waiting because the integration exceeds its time limit",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "The function returns a database record without the proxy response structure",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "The function's resource-based policy does not allow API Gateway to invoke it",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-services-apigateway-errors",
+        "anchor": "handling-lambda-errors-with-an-api-gateway-api",
+        "sha256": "dc54064f2b29598a1f2e0945e3d321196e06a8cb1b22af5f2f065d1d0b38b495"
+      },
+      {
+        "sourceId": "apigateway-lambda-proxy-integration",
+        "anchor": "api-gateway-simple-proxy-for-lambda-output-format",
+        "sha256": "7aa904c68d48d31afde0b9aa00749c4c83ae6fee3e1da24e47f7b6811c3bfa46"
+      },
+      {
+        "sourceId": "apigateway-supported-gateway-response-types",
+        "anchor": "gateway-response-types-for-api-gateway",
+        "sha256": "c91f02438c937a8e8d4deb08dca8ef9784368f547a6166e8e61da8951ff670e5"
+      },
+      {
+        "sourceId": "lambda-troubleshooting-invocation",
+        "anchor": "troubleshoot-invocation-issues-in-lambda",
+        "sha256": "6c578e01929c46ba5bc6f8473d398bb22e51dcd669439e7f52a490ec65fd7a48"
+      }
+    ]
+  },
+  {
+    "key": "root-causes-queue-backlog-with-errors",
+    "topicSlug": "root-causes",
+    "taskStatement": "4.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A Lambda function processes an SQS queue. The age of the oldest message keeps rising, the function's error count is growing, its concurrent executions have fallen, and it shows no throttles. What should the developer do first?",
+    "explanation": "When the processing function throws errors, the messages return to the queue and Lambda stops scaling the function up, which is why concurrency falls while the backlog grows. The function's logs show the type of error, and processing recovers after the fix is deployed. A concurrency quota increase helps when the function is throttled, and it shows no throttles. A longer visibility timeout only delays when failed messages come back. A dead-letter queue moves repeatedly failing messages aside, which shrinks the backlog without processing them.",
+    "tags": [
+      "lambda",
+      "sqs",
+      "metrics"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Request a higher concurrency quota so that more copies of the function can run",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Lengthen the queue's visibility timeout so that failed messages return less often",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Find the error in the function's logs and deploy a fix for the failing code",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Add a dead-letter queue to the source queue so that failing messages move out",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "lambda-troubleshooting-event-source-mapping",
+        "anchor": "esm-processing-function",
+        "sha256": "c509ea2c11259e6b58bf9fbefe13e62be08fffe06d7f6d8e22b07fad0d926952"
+      },
+      {
+        "sourceId": "lambda-troubleshooting-event-source-mapping",
+        "anchor": "esm-throttling",
+        "sha256": "9a2d6fa6f20ee4f1366b6a4a730f3c06723439f7e53833051d5fde792e829454"
+      },
+      {
+        "sourceId": "lambda-services-sqs-configure",
+        "anchor": "events-sqs-queueconfig",
+        "sha256": "614f2def3ae52e0cdfb9ae24562bc03f9dd38778e196fc4b3344f1653c11d81b"
+      }
+    ]
+  },
+  {
+    "key": "root-causes-codedeploy-all-events-skipped",
+    "topicSlug": "root-causes",
+    "taskStatement": "4.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A CodeDeploy in-place deployment to newly launched EC2 instances in private subnets fails with `HEALTH_CONSTRAINTS`, and every lifecycle event on the instances is skipped. Which items should the developer check? (Select TWO.)",
+    "explanation": "When every lifecycle event is skipped, the instance never carried out the deployment. The documented causes include a CodeDeploy agent that is not installed or not running, and an instance that cannot reach the CodeDeploy and Amazon S3 endpoints on port 443, which in a private subnet needs a route through a NAT gateway. Exit codes of hook scripts matter only once scripts run. Load balancer health checks are the usual cause of a failed AllowTraffic event, not of skipped events. An ApplicationStop script comes from the last successful deployment, which newly launched instances do not have, and a failing script would be a failed event rather than a skipped one.",
+    "tags": [
+      "codedeploy",
+      "ec2",
+      "deployment-failures"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Whether the scripts listed in the AppSpec file's hooks exit with a status of zero",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Whether the CodeDeploy agent is installed on the instances and currently running",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Whether the load balancer's target group health check matches the application",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Whether the instances have an HTTPS route out to CodeDeploy and Amazon S3",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Whether the previous revision's `ApplicationStop` script fails on the instances",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "codedeploy-troubleshooting-deployments",
+        "anchor": "troubleshooting-skipped-lifecycle-events",
+        "sha256": "f19128d33e2aec598baaefb5a7444c3c5bdd251456fce518dfc6435e32370918"
+      },
+      {
+        "sourceId": "codedeploy-troubleshooting-deployments",
+        "anchor": "troubleshooting-deployments-allowtraffic-no-logs",
+        "sha256": "8a9febdad9cd5ea98cf48b0cffd9288a305d287cb9bf26149e759dda78b0ba7d"
+      },
+      {
+        "sourceId": "codedeploy-troubleshooting-deployments",
+        "anchor": "troubleshooting-deployments-lifecycle-event-failures",
+        "sha256": "bab27b9123f5fe588613f91817bbeb3d9f02e452635d3198bb8a64e4956c1cdf"
+      }
+    ]
+  },
+  {
+    "key": "root-causes-http-api-unknown-500",
+    "topicSlug": "root-causes",
+    "taskStatement": "4.1",
+    "questionType": "single",
+    "difficulty": "easy",
+    "prompt": "A new HTTP API with a Lambda integration returns `{\"message\":\"Internal Server Error\"}`, and the function's log group has no entries for these requests. Which step will show the developer why the requests fail?",
+    "explanation": "The `$context.integrationErrorMessage` variable in the API's access log records what went wrong between API Gateway and the integration, for example that API Gateway lacked permission to invoke the function. Error metrics show how many requests failed, not why. HTTP APIs do not offer execution logs, which are a REST API feature. More logging in the handler helps only once the code runs, and the log group shows no sign that it does.",
+    "tags": [
+      "api-gateway",
+      "logging",
+      "status-codes"
+    ],
+    "options": [
+      {
+        "id": "e",
+        "content": "Review the stage's 5xx error count for the failing route in CloudWatch metrics",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Add code that logs the incoming event at the start of the function's handler",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Turn on execution logging for the stage and read the API's execution log group",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Enable access logging on the stage and log the integration error message",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "apigateway-http-api-troubleshooting-lambda",
+        "anchor": "http-api-troubleshooting-lambda-internal-server-error",
+        "sha256": "a65129b98c13509c95a04a1e3b7a7fb1939dfe0294b02bc49a0a8350c46ef82c"
+      },
+      {
+        "sourceId": "apigateway-http-api-vs-rest",
+        "anchor": "http-api-vs-rest.differences.monitoring",
+        "sha256": "f49725c0aef3151e8752f3639dd0f91601f43213bd467758e4e5c076b481d1a2"
+      }
+    ]
   }
 ]

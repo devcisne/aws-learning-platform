@@ -8919,5 +8919,335 @@
       "xray-console-segments": "e8ef17733e1c554f826a3f266fb8265360ddc379cd743d3100f1fdd87cf4562b",
       "xray-console-subsegments": "ecbdb5e8dc0211b03a4339462e6c740af871cf11fc56353d193ad1b9b651272f"
     }
+  },
+  "apigateway-http-api-throttling": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.md",
+    "fetchedAt": "2026-12-27T17:53:16.293Z",
+    "etag": "\"mTKzL5etpliwjeKgMw9WQXkW6Ew=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:36 GMT",
+    "sections": {
+      "throttle-requests-to-your-http-apis-for-better-throughput-in-api-gateway": "3c518d51d4c82bfe3aa82b165fb5609cc98e42456eb908f6990527074ba83de7",
+      "http-api-protect-throttling-account": "dbb01d3005279331d117d842a26dff7d0a954ecc3832fc149edd7bbdd961447c",
+      "http-api-protect-throttling-route": "0d339d967b586122205359d35fd1bc98b9f547996a45f039c5281e9bf312c5e2"
+    }
+  },
+  "apigateway-http-api-troubleshooting-jwt": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-troubleshooting-jwt.md",
+    "fetchedAt": "2026-12-27T17:53:15.291Z",
+    "etag": "\"A0+ft4FIWFshBU0qQkY4oJdrG40=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:11 GMT",
+    "sections": {
+      "troubleshooting-issues-with-http-api-jwt-authorizers": "6a0fe3a6b616aba083f76bc8402378e356c5c687341a5301e670d3c43f4fe18d",
+      "http-api-troubleshooting-jwt.unauthorized": "d967c904008eca8300a7c5fbbc746106949d239f2fa8f9e70b1701fa11f3e01b"
+    }
+  },
+  "apigateway-http-api-troubleshooting-lambda": {
+    "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-troubleshooting-lambda.md",
+    "fetchedAt": "2026-12-27T17:53:14.290Z",
+    "etag": "\"8ilFZRIFiGn7FusBGGvxcGUICY8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:43 GMT",
+    "sections": {
+      "troubleshooting-issues-with-http-api-lambda-integrations": "a3809ad4444b0bbb55dc810814f4fc40c34702ada2d36abec2937afafa442f44",
+      "http-api-troubleshooting-lambda-internal-server-error": "a65129b98c13509c95a04a1e3b7a7fb1939dfe0294b02bc49a0a8350c46ef82c"
+    }
+  },
+  "cloudwatch-logs-analyzinglogdata": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.md",
+    "fetchedAt": "2026-12-27T17:53:23.304Z",
+    "etag": "\"XkXsDPByZ7ncjMgakduQQxXBGoA=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:13 GMT",
+    "sections": {
+      "analyzing-log-data-with-cloudwatch-logs-insights": "0e8ff7351b63ce2af3e75768ab364eb76f8f4b9a2c4bb46f319cb24f1b25a2fc"
+    }
+  },
+  "cloudwatch-logs-querysyntax-examples": {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.md",
+    "fetchedAt": "2026-12-27T17:53:24.311Z",
+    "etag": "\"hMs9iDyYxXoYG4zN9gueSRwCoAQ=-gzip\"",
+    "lastModified": "Sat, 26 Dec 2026 08:57:11 GMT",
+    "sections": {
+      "sample-queries": "07d6788bd5cc52aa73956de49a9a58b3ac36cde0beda5ded4dd94efb2fa84214",
+      "CWL_QuerySyntax-examples-general": "118d6e50178abab07a69f001b350a86356864cfc2d56ae50151cc2820392c81d",
+      "CWL_QuerySyntax-examples-Lambda": "90c0fa0fd8a7f803a314429773d2c94d7446ac76046da7c47c6301a33c59d360",
+      "CWL_QuerySyntax-examples-VPC": "081370e5be2bf84a23ab8f7e99d088e7b4491039dd02427c31d5310f2bd5ab63",
+      "CWL_QuerySyntax-examples-Route53": "0d1ec2a98343bac62d9938be49f09384ca0a3d388a89307af57aed7da23cfa8e",
+      "CWL_QuerySyntax-examples-CloudTrail": "52b8fa6d49a895827449af044ae50eb5a24005e1639955191efbb37260c26f99",
+      "CWL_QuerySyntax-examples-APIGateway": "5279672b3e6e1c7c0260ef54b75fe5cf7ab65ca97003c30076174c97eb546366",
+      "CWL_QuerySyntax-examples-NATGateway": "8a3546e1690e8a42499322ab0679dc19c63d020d4e888f7a4f98055eb374e7b5",
+      "CWL_QuerySyntax-examples-Apache": "2e362fb01debca1ea16188f73a703767c560eab120f9667994d33c352928925d",
+      "CWL_QuerySyntax-examples-EventBridge": "68663667eff93cc9cd77b411e26638e6e04f4913fe48582fd82b0a81e147f774",
+      "CWL_QuerySyntax-examples-ResourceTags": "22c20c352aeb753bb92aa45c302ef7978702b2273743b3f3770639d144dcc06d",
+      "CWL_QuerySyntax-examples-parse": "20b7a49e0fd7077b0a6a8ae92ff36ecf4baa0c953162db5aa954d0e3787fe435"
+    }
+  },
+  "codedeploy-deployments-view-logs": {
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-view-logs.md",
+    "fetchedAt": "2026-12-27T17:53:26.318Z",
+    "etag": "\"+f2k23fzptoUBjrDFyUT+T6u2rc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:50 GMT",
+    "sections": {
+      "view-log-data-for-codedeploy-ec2-on-premises-deployments": "8c1259f264b89738efa9a40f4a03788d0f7bfd8ed25ca8c8f6923ebed87feaf7",
+      "deployments-view-logs-cloudwatch": "f299608ecaa6dea56218e8ac2cbf499703469840d8e51e65d5d3a0a378973bf6",
+      "deployments-view-logs-instance": "da83df242447b6baea9366e1a6dac9ac57ffd0bbfac8e944bc676dfbca3a0502",
+      "deployments-view-logs-instance-unix": "3c899627a29a216f600edc5ca6162acffc9093e6232923e8f5ca2a4c943cb154",
+      "deployments-view-logs-instance-windows": "092c60cef7ec49b23e47533f59998b3ee51e95d9bfbc20f03d4f29712a33fe57"
+    }
+  },
+  "codedeploy-error-codes": {
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/error-codes.md",
+    "fetchedAt": "2026-12-27T17:53:27.310Z",
+    "etag": "\"934swC4roWzTYZ0PsoB1Y7OERO0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:58 GMT",
+    "sections": {
+      "error-codes-for-aws-codedeploy": "65dcb659ae478fb563814682160250bee82d323c4d9f96ee7cb055dadaadfe19",
+      "error-codes-related-topics": "c1e8752a19cf20adf24a24ea2046f06894441a327197ac16f0e72cf5adf2dc2b"
+    }
+  },
+  "codedeploy-troubleshooting-deployments": {
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.md",
+    "fetchedAt": "2026-12-27T17:53:28.317Z",
+    "etag": "\"AI8LnvYUj0GTBdBiaan15aKT3xI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:27 GMT",
+    "sections": {
+      "troubleshoot-ec2-on-premises-deployment-issues": "1b748eb4613c350a927126248093667ffdadab02f539ba091ba1b1e283c3f976",
+      "troubleshooting-agent-commandpoller-error": "2f20d1a6b55a5972348432350831675073f68f262fffed784996a926466738e4",
+      "troubleshooting-deployments-agent-SHA-256": "95b77743ff961ffcfee18f325dfc9b2872f6d494f41195e79957029ee4d5b1fd",
+      "troubleshooting-same-files-different-app-name": "a338c6db1b6d481b144681d4fa27e68919fadd001ad2a12d64cd88b22b075c7a",
+      "troubleshooting-same-files-different-app-name-failed-deployment": "e3048e1f4c4adb776fd0893eebad6f8b61845039e05f5d824bc225576c0c43ec",
+      "troubleshooting-long-file-paths": "7c97fc6a64e597a5fafdbec601a785f8e943e242d1b52c43c4812f63c341a1b2",
+      "troubleshooting-long-running-processes": "e289c4cf177debf3862eb288e95eb194d1b48524a141f2ea22e1074c1befb109",
+      "troubleshooting-deployments-allowtraffic-no-logs": "8a9febdad9cd5ea98cf48b0cffd9288a305d287cb9bf26149e759dda78b0ba7d",
+      "troubleshooting-deployments-lifecycle-event-failures": "bab27b9123f5fe588613f91817bbeb3d9f02e452635d3198bb8a64e4956c1cdf",
+      "troubleshooting-deployments-downloadbundle": "3faebc10e901974d99740c154d1c1a4cf97a5435c98f92a8f7a4598d40a69fd5",
+      "troubleshooting-skipped-lifecycle-events": "f19128d33e2aec598baaefb5a7444c3c5bdd251456fce518dfc6435e32370918",
+      "troubleshooting-deployments-powershell": "9d8a4d9cb5e7e4d83b1c820272db7960bfee28c94b1257db8ed8690dae1296e2"
+    }
+  },
+  "codedeploy-troubleshooting-deployments-lambda": {
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments-lambda.md",
+    "fetchedAt": "2026-12-27T17:53:29.316Z",
+    "etag": "\"TT9V2bQckw3L0O/8WtellO/k+Hc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "troubleshoot-aws-lambda-deployment-issues": "d351db26e71d2d743822963b04bb69dc74d588a25ba4e833a3d75cca92ff0dbd",
+      "troubleshooting-manually-stopped-lambda-deployment": "acdd14d0423b11b54e064896a91dfeb4f46d32538986eaf16a0fc31ce0c699d5"
+    }
+  },
+  "codedeploy-troubleshooting-ec2-instances": {
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ec2-instances.md",
+    "fetchedAt": "2026-12-27T17:53:31.322Z",
+    "etag": "\"XyOy/RKaIus/sLxuB0nOWd9XQME=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:33 GMT",
+    "sections": {
+      "troubleshoot-instance-issues": "3df7a3de04eac43fcc61ea4a0ef0b407656fff8db4f891cb2fb299c56d7a4543",
+      "troubleshooting-EC2-tags": "686bafb862fd79d2aaa1c68ed343733d790498f19933e0ceaf96593a0d4e064c",
+      "troubleshooting-sds-agent": "32cfafccd8bfd01c01309ec653f3a7c1d087b0714dedf12d789644efe1d0d600",
+      "troubleshooting-one-hour-timeout": "dbc78eef9bb83a5284e724f0b282a3068e456c03aa18969f145800f850364c94",
+      "troubleshooting-deploy-failures": "bc110cee2ad2c28a55bad3b4a229440ea064da0c45216aa19e9643f9eca20137",
+      "troubleshooting-create-new-log-file": "cd23fa7efa8e3081e4b8001e37549d769182aeb14c09f79efe4c166ce00d47b2",
+      "troubleshooting-instance-time-failures": "23668af73b928984fbad70b7e7d19150042e5d79be1dc5ef8282d61db54157b8"
+    }
+  },
+  "codedeploy-troubleshooting-ecs": {
+    "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ecs.md",
+    "fetchedAt": "2026-12-27T17:53:30.314Z",
+    "etag": "\"aliZxPor4qJ+0uqiEOpGz3LhbqE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:51 GMT",
+    "sections": {
+      "troubleshoot-amazon-ecs-deployment-issues": "2920fc6455ea9c708ab52956fa107b4af35488143aa80095407b1dfc9c49152b",
+      "troubleshooting-ecs-timeout": "74bbace6ef57114c567f064ec0ca0e31305699495f0c21963c8a17b079dfaca2",
+      "troubleshooting-ecs-timeout-notif": "ed0497d340caef6f7783310b40640de6dc24f0a0556e0f730a3a57f8ba6d5172",
+      "troubleshooting-ecs-iam": "5a80d225ba1d97dd674c162da395cd000e86fa13cd8d1d3543880be60cb5580e",
+      "troubleshooting-ecs-timeout-callback": "0ce2a7f79a1561c2467c7db0428e6c7cbf9460407eb16c356e26c4b0855feab1",
+      "troubleshooting-ecs-lifecycle": "c49573f9a8544b68811802f0eef6d3d2318d90f3d43808ba8f7c65adcea98460",
+      "troubleshooting-ecs-elb": "8c7d0282989fc84411e084be1e59ada4cffec0b796df2047f53ea8fb7252b787",
+      "troubleshooting-ecs-auto-scaling": "f3d77eb3c2c7538a70b76ee3240dafa93cd96ae433ad2f1518d8172b16e38574",
+      "troubleshooting-ecs-lb": "b82613810aa27333f4c6d4d1799953db499e744fc8e5f2b559ca05dfa87c760d",
+      "troubleshooting-ecs-task-set-stability": "09b857853afb6e88cdf3d11b56a7d920351f6d51518160ab1725dca2d5c2b48f",
+      "troubleshooting-ecs-lb-multi": "56e1e85d41e406460c7c2968ad21450836ec990cf8b7e2ac096151441d5a3307",
+      "troubleshooting-ecs-lb-bg": "bd1fe998577807a8313dc632090b0da605e4858273c247b72b75852eccd1e379",
+      "troubleshooting-ecs-exec": "a43285f456904f3ded94d2e2d3332cb6ec8a6960b9500a2be71b8565bb6f45dc"
+    }
+  },
+  "dynamodb-throttling-diagnosing-workflow": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.md",
+    "fetchedAt": "2026-12-27T17:53:19.295Z",
+    "etag": "\"n7oclWSm4naEq0PAdVpaMCuPQak=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "diagnosing-throttling": "cd848ca0b1993650dd3672ce60101c6a8c8fd1ff70d7f5706cf69b8f7e10973a",
+      "throttling-exceptions": "3fe6c861244bf03a0df7230bdc1310bec385a64324e5838a918be9b7c08a9d05",
+      "throttling-exceptions-examples": "eb9e3993a445aae3e5d5d51aa5146d8a503a878dfe1bdd50235cec275c1eb901",
+      "throttling-exceptions-example1": "3f2ecd88afa253e03d7466c37744a09f7483871de2055468d821d6f73b88921d",
+      "throttling-exceptions-example2": "704867230f8f6ae242a1884539411ff9029e9021215423512c24444def9f85c1",
+      "throttling-diagnosing": "1a3079347b63c76765c3de47227227ca09b06cddddff85976cf4928fa949c95b",
+      "analyze-exception": "1e6880b47492126ce9de64bcdb31fe06dce8cc956e93271c20c3732417bb8699",
+      "analyze-cloudwatch-metrics": "bd6575e63d284d04f4f272085cb214bcabcf235dcaf6e6f745d68d00758ad640",
+      "throttling-diagnosing-cci": "a0be8b8a3656933a17079a9b7bf1129943a8fd60f21128266715643238468282",
+      "throttling-diagnosing-remediate": "6b958ce68a425878fc1c216b8252c5c0ed7e6f723f898d7c977979277ebf15b0",
+      "throttling-diagnosing-monitor": "3b7c353314408c9886d3d4cdde1c8e05687e214b020052a42e870d7700059cb2"
+    }
+  },
+  "dynamodb-troubleshootinginternalservererrors": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingInternalServerErrors.md",
+    "fetchedAt": "2026-12-27T17:53:22.313Z",
+    "etag": "\"lo3M1TvUt2NYpH7O4qVlPnjjewM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "troubleshooting-internal-server-errors-in-amazon-dynamodb": "1aed9d8a4a9ca1c2271cef2be358f78fcd9f936613efc30e13d409550248e2fe",
+      "ServerErrors-investigating": "ef3fe1026ffa3a3b222ae04612a5c40203155a68d98af9214f9b4ca01a8d185f",
+      "ServerErrors-minimizing-impact": "2609270743ae55c1e2916401053b4ccaed2c802b41c72e20f3503526d6dae9a5",
+      "ServerErrors-improving-operational-awareness": "56148c64a5decbafbddbb603462558903a0194d4908a2d380d055a9cf718589c"
+    }
+  },
+  "dynamodb-troubleshootinglatency": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingLatency.md",
+    "fetchedAt": "2026-12-27T17:53:21.308Z",
+    "etag": "\"kDZdtHLzDG4yz1UN+4npOrOMP/U=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:09 GMT",
+    "sections": {
+      "troubleshooting-latency-issues-in-amazon-dynamodb": "29bfa31fc61cae3c2aebff86c0f66103d80083987cd97e57d68c2db3207346c0"
+    }
+  },
+  "dynamodb-troubleshootingthrottling-cloudwatch": {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling-cloudwatch.md",
+    "fetchedAt": "2026-12-27T17:53:20.304Z",
+    "etag": "\"v8lu0/SfYoj9jjpy3q1aOX6273c=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "cloudwatch-throttling-metrics": "21407f4adc541f8b1952c79cdae848dfc1b3a9305ed43a16652622983f2be40f"
+    }
+  },
+  "lambda-services-apigateway-errors": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.md",
+    "fetchedAt": "2026-12-27T17:53:13.301Z",
+    "etag": "\"yJArR4MiLSyMullptrz4Szm05Us=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:37 GMT",
+    "sections": {
+      "handling-lambda-errors-with-an-api-gateway-api": "dc54064f2b29598a1f2e0945e3d321196e06a8cb1b22af5f2f065d1d0b38b495"
+    }
+  },
+  "lambda-troubleshooting-configuration": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-configuration.md",
+    "fetchedAt": "2026-12-27T17:53:10.282Z",
+    "etag": "\"dqvPQPu6evXU197JjksuagtXg4k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "troubleshoot-configuration-issues-in-lambda": "167ac5e616052bcc655ff616520eebe19288e5a8c5d9450a07e9d72c348051d1",
+      "memory-config": "95e7ad6cffb57006f538d41a2efeb05b140c8a2e49df0af2ef4f05ae52991a8b",
+      "cpu-bound-config": "2c39258e0d660e1dec9815745a32e139cb6e61012941e47f29e44ce1aca46e6b",
+      "timeouts": "29cf52a72439f2458c64956d3f6ad04a5d1088926c7569aa7c1409a8bdcdb1ae",
+      "memory-leakage": "44e543de87ad693eecf445190fd5c5db5fe035483eeb9c8971ede4512c2c34f3",
+      "asynchronous-results": "b93d7fdb15043bdd067f4d2a241f252a2891e5c35b894448c2f9f73af3853d5e"
+    }
+  },
+  "lambda-troubleshooting-deployment": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.md",
+    "fetchedAt": "2026-12-27T17:53:09.278Z",
+    "etag": "\"3MN1Jh+D/IdrjKd2KEVprW8lAC8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:31 GMT",
+    "sections": {
+      "troubleshoot-deployment-issues-in-lambda": "094264816b9db2cdaf7de60ba06e144953ff023e07294b67c2a940aa19480fd1",
+      "troubleshooting-deployment-denied": "1bce5a4d7990abf1ab592c9f6920877c43ca248003826fa28d69444b99541ddd",
+      "troubleshooting-deployment-updatefunctioncode": "39199e28075a468dc679427a7841d25917b21c69c0f627af587e41c63f94271b",
+      "troubleshooting-deployment-PermanentRedirect": "a5f5b47d85e2a25857d67b86c2060860cefcb2eeb27b5d7051c460ff5497130d",
+      "troubleshooting-deployment-functionHandler1": "3506f51d70b356d294d2e6577e0c12120c8399df5e812d91d5676db3e8fa532f",
+      "troubleshooting-deployment-functionHandler2": "cb007920b67786326be27132185c679308a95875803796d4bf4852eeaa811c8e",
+      "troubleshooting-deployment-CodeStorageExceeded": "1ecd7766edd12d7ab96e9a351dab26ddab1250bb82a0945f28f1f1042b01bba5",
+      "troubleshooting-deployment-LayerConversionFailed": "92c8ec780874db2cc2613ae66db540e55614437efd26ea694e6a0d70f13fbaeb",
+      "troubleshooting-deployment-InvalidParameterValueException1": "6e9ff7426cbf672f5079e2e095714288df71633e5c8740b0154e45a9e150c17a",
+      "troubleshooting-deployment-InvalidParameterValueException2": "9c1e2602db01d3272194312c519d470551f22db514f1f824c5c97bce41f65f84",
+      "troubleshooting-deployment-quotas": "f13803695441ac078d834fc49e8319985650bca7e9c51db750a3adf0298d74bb",
+      "troubleshooting-deployment-provisioned-concurrency": "5283766c2f8788fe50c8899c32e428e60f80d582c08262bf92c3e11fdd799606"
+    }
+  },
+  "lambda-troubleshooting-event-source-mapping": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-event-source-mapping.md",
+    "fetchedAt": "2026-12-27T17:53:12.287Z",
+    "etag": "\"ZnCLPhdqm6foP6XlmScTZoQWY5s=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:26 GMT",
+    "sections": {
+      "troubleshoot-event-source-mapping-issues-in-lambda": "ae55bb8f396d6ac41892751dfd3e5f2efebfa18e180840b1087f0a7d8df04126",
+      "esm-throttling": "9a2d6fa6f20ee4f1366b6a4a730f3c06723439f7e53833051d5fde792e829454",
+      "esm-processing-function": "c509ea2c11259e6b58bf9fbefe13e62be08fffe06d7f6d8e22b07fad0d926952",
+      "esm-backpressure": "ab8b4906cf00ccab41c7996518141ba670184e72ff9216c90c6011019199ca45"
+    }
+  },
+  "lambda-troubleshooting-execution": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.md",
+    "fetchedAt": "2026-12-27T17:53:08.287Z",
+    "etag": "\"RzWYD+RJ1JdbGqWvXEmng1VHqu8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:19 GMT",
+    "sections": {
+      "troubleshoot-execution-issues-in-lambda": "257ff6195b9b9b2ba6f9b45f6835a434494be4a90e7af41674f27c95d2498125",
+      "troubleshooting-execution-remote-debugging": "ca9512ceedb2fe9f6e351675f9e1fcce968a2ea441ac4185c516243e560ed364",
+      "troubleshooting-execution-toolong": "fc8fbd1ebbcc015ae9cab631d5502159d54c5973570f853f882f93cb20b915a2",
+      "troubleshooting-execution-unexpected-payload": "37638aab02fe4c311a40f1539411ac7aa1770c41345dc80a942a16e20c12e2b5",
+      "troubleshooting-execution-large-payload": "87ede5eca88fa070655b3fe95011bf3d8e399a59b69e0a1c7f6ff6bfea36e11f",
+      "troubleshooting-execution-json-encoding": "81b8a3c58c92d9daab5ed84463be7ee9fa95b32d5f49096e1de204f85c92fbc9",
+      "troubleshooting-execution-logstraces": "40ff9ec95d49811ef340c3109d3b4a7c2a4f5e14cadaeba2f3308d0ce3b73d1d",
+      "troubleshooting-execution-missinglogs": "c72990e735d109ad053f3248d26eb0e098d9b906e122bcf0dc26ea4fa7e501bf",
+      "troubleshooting-execution-unfinished": "97ebf59a869d5db8e08a797b2fbed350366015ce7a70a59931bc543e454c7f49",
+      "unintended-function": "50a9f7c796c5f0e925c67443186fdc60b112e1979a79ea63fc12e082e06e0f7c",
+      "infinite-loops": "da182c2647c216a4db9ce959b0ab7f902a6ac7f00838fcb3281d3ef3d3a96480",
+      "downstream-unavailability": "7927d455f28cbdaf21297362a6b6493f416b3c984ffec329198b948bf6b1ae6b",
+      "troubleshooting-execution-versions": "8811e7ec192ebcf2979464e8bf3b812f73e26cd8177b59b3bb797053815163db",
+      "node-js": "2b6dca43a89ab36f3d3f9a2bdb2defef5b8e8a743636cc771a9ca87475c333b2",
+      "python": "2bdf18ac7e0905cd22e8b5c03fddca5e0bb5c529d0f51f12826b2f4fb2fbc432",
+      "ruby": "53de28d1471032264a5a9a1cfc1662e89c3e6529897fd477d998dad233d666eb",
+      "java": "edbf0cbe3310ea9d85d52089d2b3dca17ee08ddc7435fcc1b0c5b3caf1c308da",
+      "go": "3cbfc3201222ea7d877018e4f5f71d3f6616d2dab27bcd58574a268bbaa33bae",
+      "c": "f47d7348ca2e429bea5b5b6492895231ecc2684209cd7bed0716e87002bcfc32",
+      "powershell": "f601b2715030bd7f1b602a69e952f7a5be6140fb09a62daa46cd2d91de7864ae",
+      "troubleshooting-execution-libraries": "370a3ef05caebf792ac2b461adf6ba456ba8de83c63d0629e697ba0e33efbeb5",
+      "troubleshooting-execution-java-perf": "2bdbb5c459533945b24c1fcde4d9613e7549872d329383c18ca2fe7b4108f5da",
+      "troubleshooting-kafka-error-handling": "3bf6740cf4bcec7b42c36c6cc4907060dee47247116e015c42dc173a73c30980"
+    }
+  },
+  "lambda-troubleshooting-invocation": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.md",
+    "fetchedAt": "2026-12-27T17:53:07.278Z",
+    "etag": "\"Wo15vXRfUIkNUJV75AtVKYYnwU0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:25 GMT",
+    "sections": {
+      "troubleshoot-invocation-issues-in-lambda": "6c578e01929c46ba5bc6f8473d398bb22e51dcd669439e7f52a490ec65fd7a48",
+      "troubleshooting-timeouts": "bc580d83bae3c07d8cf21ea6dc662b6d3261f5aa7083e9696ef1f30e06449b50",
+      "troubleshooting-invocation-noauth": "5891b62b123dcea2fb16354bf83b86bfc095adaa71fc88153e7dd4c5308765f3",
+      "troubleshooting-invocation-bootstrap": "1195259873bcfa9cdac907378842b6937c162d86068d040b63419bfe60fe5adb",
+      "troubleshooting-invocation-ResourceConflictException": "c14433d5f6414e4fe936e391546f7d6f8faf11d0831b33344201ca936a1e82bd",
+      "troubleshooting-invocation-pending": "98d33313eacb9c45759f5e02243c5b7b146c2c37c32ae3148a5ed4ac90336c5b",
+      "troubleshooting-invocation-allconcurrency": "b12b8b47c61cac9c2314d3acf06bcb8eb474ed21bb2913bc89826aa5ea60ad68",
+      "troubleshooting-invocation-cannotinvoke": "449c0915fc9f89c7274aebf35e891adf84579e915e431a76707c58a6b95a7917",
+      "troubleshooting-invocation-loop": "d2c536efcc0581e011a6abf406bbef466ddb664a7d7b36b6da1c4568b8b1d1cc",
+      "troubleshooting-invocation-alias": "aa0d5a95da28fbb8374561da08fc3bc1b81f0c6eb18700f8802685e0f6b29769",
+      "troubleshooting-invocation-coldstart": "763aa46efa0a7373679d02f111f621467258e68a6f78bd2da6afe92c33402d8a",
+      "troubleshooting-invocation-newversion": "9eb720c48209d6a4449b65214e998e9a5843d445b707f610cfc156ca9225843a",
+      "troubleshooting-invocation-nodejs-exit": "ef1883eddb30c9dc6acdab4cc0c60525feb422cf1d0e9d46704d6739af963ff0",
+      "troubleshooting-invocation-efsmount": "af0d4d679d8b45a758266a91fe3e5acb712f460fcf559fda7e2e265d7528da7f",
+      "troubleshooting-invocation-efsconnect": "1064516ab4b141df6e0f60c35663e0776a2e1721490e0b3a7f3ca67649d5151b",
+      "troubleshooting-invocation-efstimeout": "a5ded9a3e4303c0b041c64551a2c5ed51b2b0c9d8f68f7b6dcfc94ae251e9fdf",
+      "troubleshooting-invocation-s3filesmount": "30d94242b735e245071a85e46856562cad441ae025644717d5b7b1e6ea11355b",
+      "troubleshooting-invocation-s3filesconnect": "6ccbcbfbf07c627f0f4ae6dc2f097ac2b4485798cdec380162101cfa4c5a14ac",
+      "troubleshooting-invocation-s3filestimeout": "7f92c1a5114870b5730bc05f2de35a78a96c0f3558244ea6258aa89ee5980b98",
+      "troubleshooting-invocation-ioprocess": "9155159dd898b38211f248d0e10773559d3da9657d63b1672876569e84798685",
+      "troubleshooting-deployment-container-artifact": "9dd355920bc5bc9510ad92917b8600e5c7d80b2b26c4c8903ef0a87e0861f144",
+      "troubleshooting-deployment-container-entrypoint": "f29e7e98591cfcc31cd515bdcfd065246b4b64d529a3bdd21799f920869df4c8"
+    }
+  },
+  "lambda-troubleshooting-networking": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.md",
+    "fetchedAt": "2026-12-27T17:53:11.288Z",
+    "etag": "\"XAZt36w74kDMbxrYcMRS6ugx5UQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "troubleshoot-networking-issues-in-lambda": "925905ff137f6b8663d8906ad44e403169f6d67f90e2f561865da52b5c05f28a",
+      "troubleshooting-networking-cfn": "5b6f77f8fc842b372c582be9e14e4a3607e393d240ddda8595fc044f71cf2e32",
+      "troubleshooting-networking-tcp-udp": "5ea25866f28f12f18beb1418700aafde46e6324739d119da50bffa4c8f8d07e4",
+      "troubleshooting-networking-access": "96c0722f5a5c275bcdd9cf90caa8b5568f718d16035f813fa02a1c414efe1127",
+      "troubleshooting-networking-limit": "335589c4366569be6f6fe563b698a96ee8c49343b36bd50065eb2e1b26b71827",
+      "troubleshooting-networking-eni": "8262a0615fd84962c6ce3177d16a297f97f60d32f7307c227386f401322a9b86",
+      "troubleshooting-networking-dns-tcp": "5cebebb877fe4f9ddee069832d1ab941898b59fab640d23bec5a3bb1bc1496a6",
+      "troubleshooting-networking-localhost": "f059566484514c72db27d97ad6fa1b6e6526b9aba2c8b2fceac4afd59e002512"
+    }
   }
 }

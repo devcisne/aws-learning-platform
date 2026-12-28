@@ -690,6 +690,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"
             }
           ]
+        },
+        {
+          "slug": "root-causes",
+          "title": "Finding root causes",
+          "description": "Diagnosing failures across services: status codes, throttling, timeouts, permissions and deployment errors.",
+          "lessons": [
+            {
+              "slug": "root-causes-status-codes",
+              "title": "Reading errors and status codes",
+              "summary": "Which layer answered, Lambda invocation and function errors, API Gateway 500 and 502, and which errors to retry.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html"
+            },
+            {
+              "slug": "root-causes-throttling",
+              "title": "Diagnosing throttling",
+              "summary": "Finding the limit that was hit in API Gateway, Lambda, SQS consumers and DynamoDB, and retrying safely.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html"
+            },
+            {
+              "slug": "root-causes-timeouts-and-connectivity",
+              "title": "Timeouts and connectivity",
+              "summary": "Which timer fired, client retries, slow functions, leaks across warm starts, VPC paths and latency.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-configuration.html"
+            },
+            {
+              "slug": "root-causes-permissions",
+              "title": "Permission errors",
+              "summary": "Reading access denied messages, implicit and explicit denies, invocation permissions, credentials and 403s.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html"
+            },
+            {
+              "slug": "root-causes-deployment-failures",
+              "title": "Deployment failures",
+              "summary": "Where each tool logs the reason, Lambda upload and startup errors, and CodeDeploy lifecycle failures.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html"
+            }
+          ]
         }
       ]
     }
