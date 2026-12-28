@@ -11054,7 +11054,7 @@
   },
   "sdkref-retry-behavior": {
     "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.md",
-    "fetchedAt": "2026-12-28T01:30:07.486Z",
+    "fetchedAt": "2026-12-28T02:11:44.910Z",
     "etag": "\"NWqDOzgWCS3BfdD/9+twkTH+FHs=-gzip\"",
     "lastModified": "Fri, 25 Dec 2026 10:10:45 GMT",
     "sections": {
@@ -12421,6 +12421,454 @@
       "Welcome.WhatsNext": "0e258318efc923fb542fa1d632f84449a0dd976f11e069bba162919921c36197",
       "Welcome.WhatsNext.GettingStarted": "9feaa7a48b1ca5d167f94bfa9ba39532b7f269d663ac3b841134d537f8f9371f",
       "Welcome.WhatsNext.DBTopics": "22d77f6cd60756936d5cbfe7df303d1104c3ba21e01e373eadeaac9a6f7d994b"
+    }
+  },
+  "amazonq-code-issue-severity": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-issue-severity.md",
+    "fetchedAt": "2026-12-28T02:11:50.921Z",
+    "etag": "\"pNmRv/nsUZSuCGODJmMIXVNyys4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "code-issue-severity-in-amazon-q-developer-code-reviews": "8094233981d7190065a15932531c73b449f17d1943b1c76f6fdeb1535f054056",
+      "severity-calculation": "52887e09f0131c45772b81a3178011e01dbe37f81ea11b5af303f790cd3ba2ab",
+      "severity-definitions": "7fd479a7f57684d0566a8d9297de264ec559e666c42451092853578a464b2ad3"
+    }
+  },
+  "amazonq-code-reviews": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-reviews.md",
+    "fetchedAt": "2026-12-28T02:11:49.919Z",
+    "etag": "\"qZCTWYkTUaA6T6adERPhu/qm2OI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:30 GMT",
+    "sections": {
+      "reviewing-code-with-amazon-q-developer": "7f6d9be072f829889715cbe760571315247f0bc0906bc59a06fe276be544bb60",
+      "how-code-reviews-work": "65e4cf9f77cad5f842dc9c8e43a2c35ee672e338778056ac8d1f9f75b12a35e9",
+      "issue-types": "218908d451447d4bcc81c946b26f07e8a629cd1651f3ee130be002d0e85775fb",
+      "quotas": "975334f0996679e8068be20021c5ef53c4898fca3841545ec32c19fefce77807"
+    }
+  },
+  "amazonq-code-transformation": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-transformation.md",
+    "fetchedAt": "2026-12-28T02:11:53.926Z",
+    "etag": "\"lMbJ3D0MmAjBeSOHZjPAKpHwusg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "upgrading-java-versions-with-amazon-q-developer": "4906d007f5035a86436e022da9cbf3609c9ad03a8e60f32d50507f567304cacf",
+      "supported-languages-IDEs": "a5d05c26e3ca4c76b93dd63dfffda6c9c8cc550de3dd025ee2347041da56b198",
+      "java-upgrade-prerequisites": "e28f6ded55eedd42a43d51fb33485757cca90962be9dcd275938e8476d9863c6",
+      "configure-project": "edeb31aca3871c65f1e412e1ed0e8d821c3ebb6999bf44bf730b3ac0f4d85041",
+      "configure-jetbrains": "95c70af53925f9d06aab7befc5cd60babdce4aa887b77b25bf835ae736a45f57",
+      "configure-vsc": "7d2e234a253af208ac5b1b0447e5000f9cc8ed4cf64a3f8c1240314911afe264",
+      "create-dependency-upgrade-file": "00876f97e30e4e8606eabbcece762d44e330f27719c4886e9bc78b0e97d4b329",
+      "transform-code-java": "24f3c902700965564d2686855f70d84ba9480475f6e18468f8b60b08b9427f11",
+      "jetbrains": "a29a7ec2b2447b616e04abb2b0c20127323082eb4b0c00e83d2b6e06a00da56a",
+      "visual-studio-code": "6685d13ebfa1497c5b409c534c409991b32cd54a56919978c608a2cbeba75254"
+    }
+  },
+  "amazonq-context-project-rules": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/context-project-rules.md",
+    "fetchedAt": "2026-12-28T02:11:52.929Z",
+    "etag": "\"8Sz5BDMh3FLnzZ2HLq8ZbGmYi1I=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "creating-project-rules-for-use-with-amazon-q-developer-chat": "c7ea9db60718c3d6807e0bb66e397b23243c348d5d4b183455db5425f30b4adc"
+    }
+  },
+  "amazonq-explain-update-code": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/explain-update-code.md",
+    "fetchedAt": "2026-12-28T02:11:51.919Z",
+    "etag": "\"3pHaYg3XnkRycYvMxAnpb1vSmyU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "explaining-and-updating-code-with-amazon-q-developer": "e702805a50c3fa6cd6a1767f661e9bf0d4cc9cf54e864499bb6f978b33b6c2f8",
+      "send-code": "4ecfc9a861f2fcc446b5b57f943ba6445bdb056c5eec181b675310a9db5373ee"
+    }
+  },
+  "amazonq-ide-end-of-support": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.md",
+    "fetchedAt": "2026-12-28T02:11:46.925Z",
+    "etag": "\"KU+iEz6Jcoft/m83SRcV2JqavfA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:39 GMT",
+    "sections": {
+      "amazon-q-developer-ide-plugins-end-of-support": "dec01254afe26327d800795b1fd1a223411f2468e725160d2e486b2d923a2cd1",
+      "q-developer-ide-migrating-to-kiro": "bebcf28d3600f9ba33f4dfd224ea460d4d77b4c5a2dfdc027dca6a9ef69c9ad3"
+    }
+  },
+  "amazonq-inline-suggestions": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/inline-suggestions.md",
+    "fetchedAt": "2026-12-28T02:11:48.909Z",
+    "etag": "\"vudZR3fYRDn4a0vCrs/QsOAVcdk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:36 GMT",
+    "sections": {
+      "generating-inline-suggestions-with-amazon-q-developer": "e3855e32d587c26d5e7a27b5783a4cce89e06812b48de899c1e89c374f52951b",
+      "toggling-suggestions": "62368339fff1014b0c2908364264438f139ad78888bab13d06032d70013b9932",
+      "visual-studio-code": "99ec95d8a87adca5c83bab80fa8c2e0636e2a3016998a51b548b994b7faf8119",
+      "jetbrains": "8866223f71cf78a04b581bfce0a5c51f0051776b172c3819b4e733251a138d5b",
+      "eclipse": "41c2a9a41e572186595e7f257bb99a5a10db48b55215d820c1cb4898ab84fd8c",
+      "visual-studio": "6db0aaa728b8ba6aab84e501f200820c5344db60b755bccb76e01dd15709d48e",
+      "aws-cloud9": "7f3e58eb0dec1674a3331f918892969dc9486fa5443b11bb1718514120831977",
+      "aws-lambda": "d22f33e0a82d93928190565ade69ba5176dacdc7e592be9b63bd46268170597d",
+      "amazon-sagemaker-ai-studio": "5300ab86f27b52c866f229cfe68492d292198c200910b3cbe41d32e857f504eb",
+      "jupyterlab": "64fa04ae417d90ed5a64c193c68be70155594da3176050231da2dad95a7a10d5",
+      "aws-glue-studio-notebook": "aa4fe08baefd6b7bc6dc5008264f3cfb101ce5cc337208c34404e15cf153b8ce",
+      "what-is-walkthrough": "5103f706edc9d80d534d355c213b5da6aa5dc7e22c81c856b219328ce9e79ab9"
+    }
+  },
+  "amazonq-upgrade-to-kiro": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/upgrade-to-kiro.md",
+    "fetchedAt": "2026-12-28T02:11:47.915Z",
+    "etag": "\"5gZwg5GItxXwsQbS+ksbFzOi0ec=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "upgrade-to-kiro": "5a223ecef17bd70227599eed70fa1069cb542d9f15e445ba721ce91d84c8bcb8",
+      "cancel-q-developer": "e42f57f0d31be7c5f59e7968803098a1f084ad0887f701dfed21ce9b7d7e1191"
+    }
+  },
+  "amazonq-what-is": {
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.md",
+    "fetchedAt": "2026-12-28T02:11:45.906Z",
+    "etag": "\"QW6Yh5a1DxZl4mvDWyXEAL+M70o=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:33 GMT",
+    "sections": {
+      "what-is-amazon-q-developer": "cad2b073a2140f06eb4497cb15467905a6bf605438ea20c7c7cea4469d494b33",
+      "quick-start": "2bbc4a38f2c422744501272677b20e709e70b10befa062668aa32014e6818f61",
+      "pricing": "cd9e345e3ec75621c7c3aa4268bbe53fc4e12f93d7c328c3b0cd2b08bc0b8df5"
+    }
+  },
+  "bedrock-agents": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.md",
+    "fetchedAt": "2026-12-28T02:11:42.897Z",
+    "etag": "\"IYm1JHjFGbzMDbpAPALEU/ILhXM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:56 GMT",
+    "sections": {
+      "automate-tasks-in-your-application-using-ai-agents": "1727758e2fc7e441931fdcf90ac981b533562a820f1eab8764a8458ccb163ab1"
+    }
+  },
+  "bedrock-agents-how": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.md",
+    "fetchedAt": "2026-12-28T02:11:43.903Z",
+    "etag": "\"3ygREBPfQaOx/xXTAG8HGfwMAb0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:36 GMT",
+    "sections": {
+      "how-amazon-bedrock-agents-works": "e4ec4d004e229acb2da33d921322ab917aba3d3c09564538616c8cc0a8a5ccfc",
+      "agents-btl": "9529638566628bb4043471648dc47fc0aad2f6d122afbd66ec3913878884ce7f",
+      "agents-rt": "927f209785e64757593eb36885175c05b66820764558330ee84cdd834ff1e376"
+    }
+  },
+  "bedrock-api-error-codes": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.md",
+    "fetchedAt": "2026-12-28T02:11:31.766Z",
+    "etag": "\"EFn40Vyv6Vs+yGKlR9oQNKKoXJs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:48 GMT",
+    "sections": {
+      "troubleshooting-amazon-bedrock-api-error-codes": "91b607a523f869b1016b56e39d4c05d9a1edd600b7c84506703757c88a5d892b",
+      "ts-access-denied": "79528712953a2b7e5fc3a514c0c5d97356843c35067ab10b7ea13712b5e7ebab",
+      "ts-ftu-form": "c2d6b917397c76f97e89a9a672540660ad54f38d22cbaf62e433e869f8325e61",
+      "ts-incomplete-signature": "6c2ee326e3f4847cc60aeb1b2313ebaecd19345b69db2b51866474ff0e419cd9",
+      "ts-internal-failure": "95fb4cc801d83993637f16ce906db5d58b94b06e1d69b7f38ac72281ba89db78",
+      "ts-invalid-action": "fe95ad0a7c5501243e58f7eef1b6b75a5e41f0f0f6d3415f9ae0351fd6d2aafc",
+      "ts-invalid-client-token": "f16f64d02bedfee0d4626328e44486fd9402bb69835802fe4a2f663755cef049",
+      "ts-mp-agreement-failed": "66dff8d18b0b21201a88661a4700b1d9949f62691fbed91188b682d0495675c7",
+      "ts-mp-agreement-pending": "3305576163f429a28165b770256e69039a6e244bc8d8d0d2d4fc0ec1d0c07496",
+      "ts-mp-agreement-created": "cae8eba5bbb0710d46450831b2f19f07d6f421243088f7720e595e102fb8dce1",
+      "ts-not-authorized": "2f4c513f5e4d5f3b03d6808a184eb805b1f5476919ea9b8317aa22744b448a73",
+      "ts-request-expired": "f015496e84dbf86217d12bc9600958281b45a5a7a5f7b6fbed99273f1e0a77c8",
+      "ts-service-unavailable": "ce778ea4a9d37bc8929cc700142f0f979fdc27b4935ada7fcc3193b46034d985",
+      "ts-overloaded-error": "20f9d22378a02eb56022a5a83cffbda55987f99a44e01bdf2751a1ff7d340618",
+      "ts-throttling-exception": "e5f8a8db36a11095ed9d342118872d46716df1a633fd4d89035df0e40879f953",
+      "ts-validation-error": "d32c20af2805c188e080261ae8eeb82114a3d3f5258bfdde6156a0637f1fb301",
+      "ts-resource-not-found": "2b1f4dde56e25274ec3f8b9d1c3e4df0e4349036d4c67985724286e20d714bc4",
+      "ts-connection-timeout": "3ad415b786474ad67f111a4480f776d61d3024d49bdcb628e25eb838614478fd"
+    }
+  },
+  "bedrock-apis": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/apis.md",
+    "fetchedAt": "2026-12-28T02:11:23.061Z",
+    "etag": "\"C4N6cw0FRmz3CRdCkmQ6k6c/xzk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:40 GMT",
+    "sections": {
+      "apis-supported-by-amazon-bedrock": "44ef6a39fd8bf17043af4beec34d47c2c916cfadd5054a1b9dd2915610ab986a"
+    }
+  },
+  "bedrock-converse-api": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.md",
+    "fetchedAt": "2026-12-28T02:11:25.885Z",
+    "etag": "\"GWphXW0kC+0JoRTByzeZDoFoG6Y=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:34 GMT",
+    "sections": {
+      "inference-using-converse-api": "2a2ccd3419308e1afabac12b16ed1a0416c59f0d1a3049402b7431c7420e5ddf",
+      "converse-api-usage": "05e47249e3272a97ec29ccd0e9a5b4699f474e3bb65b788bfaf8bdb4f759937b",
+      "conversation-inference-call-request": "d6b068a8721954aa0961492f2e90c010af180c67ade753d821c171ba1c3fc63d",
+      "converse-messages": "f4acf14a3c8447f60e0987c1672603727700ad8fb0d897268fbca7f135a10c50",
+      "text": "f4c86d6ab6050fd0821eaa4800a4eb7df2dc196cddb469ad2f978f58abc8b72f",
+      "image": "fe0c8635d1e22809012613fbc06904a7f5d3bfe559715ed7a7ac11de2c20b63b",
+      "document": "d4f7d5eae21caede7fb69d2d453446390923ea5206ba86748f0dad0fe9303f0b",
+      "video": "66b56b018c93ae5f8f15a8f710374f08c7151f6c816129c01e73521c5e2cea5e",
+      "cachepoint": "8dfd040288493fa9455ae184a66ecb5b2fc12908196e82ce64768e8a3dd33f69",
+      "guardcontent": "feb6011a6d23110310966a851da8714b64fec351b08a56c6036401a1cc639ce9",
+      "reasoningcontent": "bd57d4cc802ae1519b92e8116c13792e4836052cfa66a82e3b9aa7da328c853d",
+      "tooluse": "649eaff529602ca27a6f57a54f30844e9207277b940e90eeb0a3a302a0c82097",
+      "toolresult": "4abe4b4a3db99f6328cf1f9b868874c1652851e004050be9429ea88f33a9f3dd",
+      "converse-system": "c74e3e1d3cb0f7875831273dd65f63a381b06593a61dc8d87b6319007ddbec46",
+      "converse-inference": "0998bc25d4bf0b1b43bf503e8f73ae479a58ccb5843929c06e2084309f215cd2",
+      "converse-additional-model-request-fields": "502e6b5e57bb6a52ea9edb3ec58aed3352e8bba1364d363d50c7b429981098d5",
+      "converse-prompt-variables": "a999e7e1cdf15e086c73503f2dd98dd97afe25c2129942c704928b397e05ecee",
+      "converse-guardrail": "9b5e3de481bd1a4dc276c1988a678cfa1f88e6ada3c4a8b1dfe4fd609172fb86",
+      "converse-tool": "21f486a684b4f8292f16ef42f4c4c9718e304d1b7e98dc4757c0706f9f4bc2b7",
+      "converse-additional-model-response-field-paths": "e255ae615b1bdb4144657956e38bda15349fc300f9148664de16766a1d1605cd",
+      "converse-request-metadata": "1b5695c9e6d1d8aa1a28832b24e8497761e3ec64d7472cb89a70c7204be6d722",
+      "inference-service-tiers": "c3db299cb53cb0bc0f3f47314b1e744ca48844e2985a2826f2a9942ca6867bbe",
+      "conversation-inference-call-response": "42048f8004da8d7fbcb815f308b853267e4f4c1ffebd07e6c3642ca291b63d3d",
+      "conversation-inference-call-response-converse": "9a76dd25b3640a2f39b9548ba5d230a66f46b4b505588538bf371d41b6d687b7",
+      "conversation-inference-call-response-converse-stream": "75f1823f0613241ddb741e5afc4235d6c8b6a6c698f8584363f7b4236d237d64",
+      "converse-api-examples": "404bd8d44488d5ce6fb93e52ac90277b1a258dc82c99ca21407182332f916346",
+      "text-2": "cda372a3851c85c410d7bdeda035d28976d66f3fd5cd2fbe21484ee1b3a96a22",
+      "image-2": "d17becb1a2beaa45f988dbe814d4049f18a0dbe38dea9470bdb95c503d5cc582",
+      "document-2": "846195a825f27209d6a352915aebf69b8db37fdebc428fc2e0a90ff27aa7b01e",
+      "streaming": "dd3a39792d8da9feaef8d2cdb2cdcf8882079b4dd12ebe2ee913188147cf8eed",
+      "video-2": "9084638125416f4e3704c38e6d1e51d2f7ca99352e3b410124640435416a85d7"
+    }
+  },
+  "bedrock-converse-stream-example": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-runtime_example_bedrock-runtime_ConverseStream_AmazonNovaText_section.md",
+    "fetchedAt": "2026-12-28T02:11:26.886Z",
+    "etag": "\"b4hiTTB34b4UIUbt41SMU8OEJB0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:58 GMT",
+    "sections": {
+      "invoke-amazon-nova-on-amazon-bedrock-using-bedrock-s-converse-api-with-a-response-stream": "9b9c3bed0285c08d9de7624dc11e9cf4c9b7af2b054fdb62679f219889a5a3b0",
+      "net": "536c17392fbfba07900715c704c639bf04245b2b3f0765456f8f4902d50f3fb9",
+      "java": "aa2dd60d5b62f8a09c2dc55710c002ca298bb00652de1e2656fba423fff32ae9",
+      "javascript": "8cb170e9086a5889cde21626adeec8c9ee3b86e54b9fc596863c40fb37f5fbf0",
+      "kotlin": "a303785dcde02a553f9ab44809469d94e43c6aaf3f63989615be3163da2d2e48",
+      "python": "d3ceed50117e84ec02162944a5aedea78c33efd4ed00969802625c3fd9bd4910",
+      "swift": "90e75719fccd69e9eabd3a3f5352143ce00322921bba22819d0efb622ea2729a"
+    }
+  },
+  "bedrock-cross-region-inference": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.md",
+    "fetchedAt": "2026-12-28T02:11:35.887Z",
+    "etag": "\"zyYYd06gm/2Yu6DcBhsU+gQ2oh8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:52 GMT",
+    "sections": {
+      "route-model-inference-requests-across-aws-regions-with-cross-region-inference": "24a455afbb1dfe17ce2fc2f8d9e3b5d88695aff4806c5bb94f2efa6ab34880e8",
+      "cross-region-inference-comparison": "99bb7185b3a9ae59e3689aa85c36e28329d194d72572c0c6592f5fa8c4d3a300",
+      "cross-region-inference-general-considerations": "6ff699f627feb4c107661b7648b0716fd7d7babd1e2d3e7f7e75efdada1f6c52"
+    }
+  },
+  "bedrock-endpoints": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.md",
+    "fetchedAt": "2026-12-28T02:11:23.881Z",
+    "etag": "\"l2H2WW7MKIATzuzOpEhEBv7mv/k=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:57 GMT",
+    "sections": {
+      "inference-endpoints-supported-by-amazon-bedrock": "9db83c8e8e51ee9018788229f98ef47f41ff56707a0dcfacbcb5a3a75ad3ac76"
+    }
+  },
+  "bedrock-inference-api-restrictions": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api-restrictions.md",
+    "fetchedAt": "2026-12-28T02:11:27.883Z",
+    "etag": "\"2gME509D5XlfGLvcDnziCHhNbPo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:05 GMT",
+    "sections": {
+      "api-restrictions": "ab06925f6af64b660f8851bf28a764c9e625211757873c4ba267f285ba0a1137"
+    }
+  },
+  "bedrock-inference-parameters": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.md",
+    "fetchedAt": "2026-12-28T02:11:29.062Z",
+    "etag": "\"8JeAL/YJRy73mN6HIUaLwg504lI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:00 GMT",
+    "sections": {
+      "influence-response-generation-with-inference-parameters": "be0b8718974c37edca22ae6a9374a0de0b9b5b4e493d24d9c3bcd76c9d906f5e",
+      "inference-randomness": "1ea4a16715980f852088ccf4b7ac0022061de45f3e544cefcf9cbd1afe0e73b6",
+      "inference-length": "7a7c98cb93df65bc2a6435195ba3fa78b767b72f4d641f8ef6cc82bd9dbc09bd"
+    }
+  },
+  "bedrock-inference-profiles": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.md",
+    "fetchedAt": "2026-12-28T02:11:36.898Z",
+    "etag": "\"G7UmOlk+dGgAyTZlWwbpusXiqTc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:43 GMT",
+    "sections": {
+      "set-up-a-model-invocation-resource-using-inference-profiles": "dc6102bb25c2292d1c2166cae3e02c7fd5b84c4aef93ead09c7ec2bc1a86f711"
+    }
+  },
+  "bedrock-invoke-api": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.md",
+    "fetchedAt": "2026-12-28T02:11:24.879Z",
+    "etag": "\"kZBGgEZV7Ny9gJq/2LiTDFvTTp4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:36 GMT",
+    "sections": {
+      "inference-using-invoke-api": "17a93e211e4206efeb412f56238c2d3bffe723857df3814972fa06598f442215",
+      "invoke-model-usage": "f7bc93c6655309fd945ac48a36db360ac6e775f36d775547a014d8ccb4e93f56",
+      "inference-example-invoke": "270ff0220f24f5963a12382cea29a771f77a0d6b8942caa526d367741c47d2d6",
+      "w2aac15c15c24c13c19c11": "432a4d1ad9ca97f0a1951505b59941333603e90de2fdf03dd68eed81efc89402",
+      "cli": "dbfe373dce39546dbfaaed0b342d160f628831ab0182402f5ec27ccb905783ed",
+      "python": "4ef18a30abdf908878207996bb160b107344d47f7130fc0167a2c14631aed6bb",
+      "w2aac15c15c24c13c19c13": "969b44157222f29ede897ecc5f4c4d231415a9fb556dab14ad297542721fffdb",
+      "cli-2": "59f1bb705e58c5cb3697e18820077ed695ba1c22f4d6c651fa3bfb1825ae276d",
+      "python-2": "9f05dd62f3bb8e02e481a1aeca79ba91dad472ef464aa388e7d9220e4fdad1cb",
+      "w2aac15c15c24c13c19c15": "9fd2aa47e7132eaf45f6895f962034039830e29e79b2b709b1878023a6470803",
+      "cli-3": "9c5195725b5eed6849040c0a62bd903c3893728790a297bbd978595475acd45a",
+      "python-3": "b31e9132fe7acb2e73376e8429193e06cdd079e4e515857b8f755d3304783b46",
+      "w2aac15c15c24c13c19c19": "15f1059f9d6715f5913bef6a933a86049e2d7aa57b25d4bd3981196fc2256127",
+      "cli-4": "ec0237f66da966e564178868dabd48501f39a2e2660a768d3543161f5b35dfa8",
+      "python-4": "e510a7fc5a6e917082b5cc189ad4ee80c65b1f004eb0824b6afa386ebfe22495",
+      "w2aac15c15c24c13c19c21": "91c4ae8f0c3f3615fec26f35674760facd98758274ef0e7760c67f80e89dccae",
+      "cli-5": "cfcb5aef672a37629a9c4f76c7981ce896fb215ddee5494f0304d09069d040a9",
+      "python-5": "ab3bd6b3e593f657899e97ecd39cda1b56f69ee822656fdd5bef2f238f3875d5",
+      "w2aac15c15c24c13c19c23": "dfa88c6a6ddd4877a631fb80e95697df0b4383930531eb80fb679dbdd83475b1",
+      "cli-6": "cf94864aa02587aa6551a50941b991b86b92f27e2172aebb15481245bcb3771b",
+      "python-6": "4434929729d51016d10026e21acb04f77afed03c2427f8450054f14b9ac2331f",
+      "w2aac15c15c24c13c19c25": "5698760a8c7996b845a4e0d76569e34e7d6730700bc136f7952eb8c7f5b6eadc",
+      "cli-7": "5258c6ec7e1a5c76f984b5a094dad4e428a58356a5260a95561eb473c9de5af9",
+      "python-7": "e053b045d84eae62a5ed9911fc35f01bbc826e20789a4d86fb5872f3298963d4",
+      "w2aac15c15c24c13c19c27": "3c6f44e2b80700c8b54715d08fd390baaf3c093a8c506c2f8b5b23dbd8b84fb8",
+      "cli-8": "98ba1c088950faf9e26c4e2536d450e2b4969b815398dd8707f412a23938c93d",
+      "python-8": "aec7cf1c6a1b9df0563e181fd7c30156a9bb05c7ed270b21fa4449726a1d6740",
+      "inference-examples-stream": "349c03fd069c370fd94b06407d757941a6fec6278d962e6a0e96c4329e9635e0"
+    }
+  },
+  "bedrock-kb-how-it-works": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.md",
+    "fetchedAt": "2026-12-28T02:11:39.894Z",
+    "etag": "\"cYUgGHHiKMaa78tm74WWylQFHqY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:38 GMT",
+    "sections": {
+      "how-amazon-bedrock-knowledge-bases-work": "123dda171d6983dc5ab0665d6906f9f9b92092afc6fa4988ca3d725f81f56f01"
+    }
+  },
+  "bedrock-kb-test-retrieve": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.md",
+    "fetchedAt": "2026-12-28T02:11:40.894Z",
+    "etag": "\"PNnrJmP2tIed22DgFoXo1SlObz8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:07 GMT",
+    "sections": {
+      "query-a-knowledge-base-and-retrieve-data": "ed82a48554f5c3153fee037581c9f549bee6bb390b56ac928965851537169b20",
+      "console": "070972197ec99dcf142b45bf3300e84348c4382afb6d7472671c8a865affbd3a",
+      "api": "6712f4b5408386a660ef683cf551ea367f2a0699446e212b5eb90beec7a312d0"
+    }
+  },
+  "bedrock-kb-test-retrieve-generate": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.md",
+    "fetchedAt": "2026-12-28T02:11:41.896Z",
+    "etag": "\"02NNcufFQ1X/pNcyzIMnI3zgUjQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:02 GMT",
+    "sections": {
+      "query-a-knowledge-base-and-generate-responses-based-off-the-retrieved-data": "a68a18874f86088900f82a63131b1f570d15cd812882d2cc9d32e90e00809dfa",
+      "console": "ea00c99bab4b3291532de9738cfd511ad77c74a745183ac6e34c7bd4d79f9329",
+      "api": "852a64ec08356ace97013309bb769cb6d832c40987bec0dac145cb63fbbcf88c"
+    }
+  },
+  "bedrock-knowledge-base": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.md",
+    "fetchedAt": "2026-12-28T02:11:38.889Z",
+    "etag": "\"qhrhAUSWa+6TxaTD5b2Av2xUav8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:57 GMT",
+    "sections": {
+      "retrieve-data-and-generate-ai-responses-with-amazon-bedrock-knowledge-bases": "ebbf96cbe702e199363f96c7f93be7f0f7f3c2cadf1c3da2859b63c4c7d5af64"
+    }
+  },
+  "bedrock-overview": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.md",
+    "fetchedAt": "2026-12-28T02:11:21.871Z",
+    "etag": "\"l68YegiiPO4bpu/itSMPY9BySdE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:50 GMT",
+    "sections": {
+      "overview": "0095cfeed0d1e85e17c62af3f7a0d268cace5a142e2d5f80243cd369e888021a",
+      "quickstart": "5e4da62bcbb73f6f3998fe6657fdb52205864bdcd6cc14f38dd6229152d4231b",
+      "messages-api": "e6e0d3b043e3ec52ec9a15cf6f7d7337c3af2fc14bfecbb0ed8d34e3a2552886",
+      "responses-api": "2d4ccea167ee6097d68e35b379200eb2bf8ac7f241b87e5151b29083142d94db",
+      "chat-completions-api": "c98de15994514e0ae207c840d6261fa420b27387ee7883c516f4111c0c62a0a9",
+      "converse-api": "03146f5fdb407feb183c3bc39c9ae7a91770e5f76087f052c9cf732fbaf9ea40",
+      "invoke-api": "8d5b448fb633721b02b86f0772edcb2c5aa8fc9dc56344b9f99e12aa2908bb7c",
+      "featured-models": "f2128f03920ef08841a80d92a2f4308c7f0b7c46536b4d08d599333497ab09db",
+      "whats-new": "dfe7ecb06ac5fe9a8da2fb696b3f585e680ca00a96688a1822a3c9434cae9b0b",
+      "start-building": "c1aac0f954ecc8269a4294f9767901ff3e4e20896f59bf5fb7b75a328134a1b8"
+    }
+  },
+  "bedrock-quotas-runtime": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-runtime.md",
+    "fetchedAt": "2026-12-28T02:11:32.835Z",
+    "etag": "\"wYe7j3fF5XTJ9d2VcYsTGP3rBLI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:41 GMT",
+    "sections": {
+      "quotas-for-the-bedrock-runtime-endpoint": "049fa2c3b9954494b4553e8f29682621adf64fbb06bb41153d164d6296809cdf",
+      "quotas-runtime-types": "27e6836b3047c0d71fb2017692f3c4c475ddd404766806b87f451be9e528ded3",
+      "quotas-runtime-other": "e26a92ab5c5cafc386b7e5c62b3efc57c16e1db1d8e680bc23cb6bfc8c0ede3b",
+      "quotas-runtime-increase": "50911c1dd449adba2b3a66c594beab3f0863c072689de696f90e5f02a9d3235b"
+    }
+  },
+  "bedrock-quotas-token-burndown": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.md",
+    "fetchedAt": "2026-12-28T02:11:33.889Z",
+    "etag": "\"d1cgSp5H5W7YRLqIdvI6M/sVpvg=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:54 GMT",
+    "sections": {
+      "how-tokens-are-counted-in-amazon-bedrock": "522aa07e5f19f016d8fd53ac094d5128bacfce44b87c2399c90c9e5598b86037",
+      "quotas-token-burndown-management": "1a75a840e399d3ae8d5b75fc031fc216d2fc6a9af9766564fdaf7cac1415011b",
+      "quotas-token-burndown-max-tokens": "9caffc0718463b4e04c917b023221e6ea54e92d5a37dcb9d351ef85a25ff36ac",
+      "quotas-token-burndown-max-tokens-too-high": "06e4aae14c56f7583c8e76109c2f35c7956a680bf5eecca846e23f1f882bddf4",
+      "quotas-token-burndown-max-tokens-optimized": "c7c67f7a6dbc2a8e2069ace637bb0dda41185085bc2c27a14c5e72ee8a3cd3ed",
+      "quotas-token-burndown-max-tokens-optimize": "b0eaa0f75b1509b79ec3ddc4252d10e627fef0f0107ac596be32d6032ac1ff42"
+    }
+  },
+  "bedrock-scaling-throughput-best-practices": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.md",
+    "fetchedAt": "2026-12-28T02:11:34.885Z",
+    "etag": "\"aiOPz1uXoan9zEnZ3dgxBPB7shk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:57 GMT",
+    "sections": {
+      "capacity-best-practices": "005b45b3ee1755064006213234aaa229f2c5a6bce6a23d499a292039134b620d",
+      "scaling-endpoints": "874ec55c5480ced7cf22779dca0a1204d477056cdf5a3fb73d7ff0cc0f56e126",
+      "scaling-what-are-quotas": "c05d2973b6545da6315a796aec09de878a5d18196b8634715941a17f6cf5122f",
+      "scaling-endpoint-differences": "6d8935648bbd53e30e6c060bef415b45bdb6c71e9de808f8f61da948bbfd6156",
+      "scaling-mantle-quotas": "9f66bc61473621e3b1030234d4684ec57ae899f654d025510bc9392e4ef7ee25",
+      "scaling-runtime-quotas": "754e52b27b8f96c9b3ca2e9231d9841a8aa19daf7f3fbea0aa3abfdab1c4ed19",
+      "scaling-http-errors": "bfcc3c5de7c828c2b8f24a479b1d5e4909c68c5293fbc816dcf1aca2547cae70",
+      "scaling-diagnosing-throttling": "a0e425b81af37b901442bd1d3617bcee3984cebc52b902c3b94955f341640ec1",
+      "scaling-error-handling": "3f92a49db507e8c45a78d525fefed7bcb805f2eeb23bd5f52414cac3a7815a7d",
+      "scaling-transient-errors": "668f1aa28e82f659c1a17fd22b829fa1293d8695cb61f217b6e0e91444b546a5",
+      "scaling-sustained-errors": "9352c3bcb38cf8af2735bf23c97e7273d0b26509b9f4bb202abe7763150d594f",
+      "scaling-ramp-up": "8a202040280e5c923a00b69da4096e3c9b58974aee8c71bee1ca28da89f403e7",
+      "scaling-ramp-procedure": "a91d91d0f01a49ffcf051c936e6a92db47d3064ff412f960dfee03a2f63d90c1",
+      "scaling-additional-best-practices": "a996641fd636a94eb62c72aa53e76d94c5bdf2b3e2ca1d53ac249434aa035574",
+      "scaling-prompt-caching": "f15aaf45367842783fa6e15d3da8aae30ca57425819faf93f8e6e8528a3b862d",
+      "scaling-tested-fallback": "7955f973b8a019436085c6fc045afcfbcd4c1df85755a5d324eaf358e3345f46",
+      "scaling-regional-availability": "363d9425191ac9103e9f10e54b5c122efb79bf151ffae54cd21740c8ab2734d7",
+      "scaling-getting-help": "589ba608a587093f711267925a036e6d7c10bb5199e76419c149465504b0e116",
+      "scaling-summary": "29f982c6fc5d253cc8690103919768f0e1c5827244840b3d15443c26382f84e0"
+    }
+  },
+  "bedrock-service-tiers-inference": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.md",
+    "fetchedAt": "2026-12-28T02:11:37.892Z",
+    "etag": "\"kBvtfWGiSvnP9jPN+wum8FZ8BXE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:00:02 GMT",
+    "sections": {
+      "service-tiers-for-optimizing-performance-and-cost": "fe385ee5e3e774dbf4c21966d71a98b537ce7f4c5276d533a4eb8e25522ef342",
+      "w2aac30b5b5": "507700dbdd116121dfecdddd192c68d887a9e7df6aa656e24dab130501a738e3",
+      "w2aac30b5b7": "0b7bfecd0452e0f9d8f1fc73afdeb331069509b701ff5c574efa795d1e20314d",
+      "w2aac30b5b9": "40440a167b217717233cd6d7df38ddf7b278065cfa2d1daa0fc59e702168844b",
+      "w2aac30b5c11": "6501c08f2e52f1557c9fb6773a3939e50c5787ebcba5af1350a4a1d338a0a04b",
+      "w2aac30b5c13": "25484d5790a613c024ba32219e4951754cc4c3aa9bd124472b0b82e6283ed828"
+    }
+  },
+  "bedrock-tool-use": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.md",
+    "fetchedAt": "2026-12-28T02:11:29.892Z",
+    "etag": "\"FOvWykjZF5f/FGTiVcYW+cMZv2Y=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:47 GMT",
+    "sections": {
+      "use-a-tool-to-complete-an-amazon-bedrock-model-response": "ac85b00bda032559a5f44a7a1d0a5c782e1eb9a4ee701e54013ec48ebe5c8c2f"
+    }
+  },
+  "bedrock-tool-use-client-side": {
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.md",
+    "fetchedAt": "2026-12-28T02:11:30.885Z",
+    "etag": "\"aDpLS4Pf5zWdyBwFsT52kJ34oCU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:53 GMT",
+    "sections": {
+      "client-side-tool-use": "430b4bbe69c9f9dbb397e7e99a0151c43e8e5887b09598f718160956894e0cef"
     }
   }
 }

@@ -332,6 +332,43 @@
               "awsDocsUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.deployment.html"
             }
           ]
+        },
+        {
+          "slug": "ai-services-and-tools",
+          "title": "AI services and tools",
+          "description": "Calling Amazon Bedrock from an application, streaming, throttling and retries, retrieval, tools and agents, and AI tools for writing code.",
+          "lessons": [
+            {
+              "slug": "bedrock-calling-models",
+              "title": "Calling a model from your application",
+              "summary": "Endpoints, Converse and InvokeModel, conversation history, inference parameters, stop reasons and files.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+            },
+            {
+              "slug": "bedrock-streaming-responses",
+              "title": "Streaming responses",
+              "summary": "ConverseStream events, partial answers and failures, tools while streaming and long-lived connections.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+            },
+            {
+              "slug": "bedrock-throttling-and-retries",
+              "title": "Quotas, throttling and retries",
+              "summary": "429 versus 503, how max tokens consumes quota, SDK retries, ramping up, inference profiles and service tiers.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html"
+            },
+            {
+              "slug": "bedrock-retrieval-tools-and-agents",
+              "title": "Retrieval, tool use and agents",
+              "summary": "Knowledge bases with Retrieve and RetrieveAndGenerate, the tool use loop, and what agents add.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+            },
+            {
+              "slug": "ai-development-tools",
+              "title": "AI development tools",
+              "summary": "Amazon Q Developer suggestions, code actions, project rules, code reviews and Java upgrades, and the move to Kiro.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+            }
+          ]
         }
       ]
     },

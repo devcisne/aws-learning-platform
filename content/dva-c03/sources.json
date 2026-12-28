@@ -4048,5 +4048,165 @@
     "id": "lambda-rds-vs-dynamodb",
     "url": "https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.md",
     "title": "Amazon RDS vs DynamoDB"
+  },
+  {
+    "id": "bedrock-overview",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.md",
+    "title": "Amazon Bedrock overview"
+  },
+  {
+    "id": "bedrock-apis",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/apis.md",
+    "title": "Inference APIs"
+  },
+  {
+    "id": "bedrock-endpoints",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.md",
+    "title": "Inference endpoints"
+  },
+  {
+    "id": "bedrock-invoke-api",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.md",
+    "title": "Inference using Invoke API"
+  },
+  {
+    "id": "bedrock-converse-api",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.md",
+    "title": "Inference using Converse API"
+  },
+  {
+    "id": "bedrock-converse-stream-example",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-runtime_example_bedrock-runtime_ConverseStream_AmazonNovaText_section.md",
+    "title": "Invoke Amazon Nova with ConverseStream"
+  },
+  {
+    "id": "bedrock-inference-api-restrictions",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api-restrictions.md",
+    "title": "API restrictions"
+  },
+  {
+    "id": "bedrock-inference-parameters",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.md",
+    "title": "Inference parameters"
+  },
+  {
+    "id": "bedrock-tool-use",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.md",
+    "title": "Tool use"
+  },
+  {
+    "id": "bedrock-tool-use-client-side",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.md",
+    "title": "Client-side tool use"
+  },
+  {
+    "id": "bedrock-api-error-codes",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.md",
+    "title": "Troubleshooting Amazon Bedrock API error codes"
+  },
+  {
+    "id": "bedrock-quotas-runtime",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-runtime.md",
+    "title": "bedrock-runtime quotas"
+  },
+  {
+    "id": "bedrock-quotas-token-burndown",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.md",
+    "title": "Token counting and quota burndown"
+  },
+  {
+    "id": "bedrock-scaling-throughput-best-practices",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.md",
+    "title": "Best practices for scaling throughput"
+  },
+  {
+    "id": "bedrock-cross-region-inference",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.md",
+    "title": "Cross-Region inference"
+  },
+  {
+    "id": "bedrock-inference-profiles",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.md",
+    "title": "Inference profiles"
+  },
+  {
+    "id": "bedrock-service-tiers-inference",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.md",
+    "title": "Reserved, Standard, Priority, and Flex tiers"
+  },
+  {
+    "id": "bedrock-knowledge-base",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.md",
+    "title": "Knowledge Bases"
+  },
+  {
+    "id": "bedrock-kb-how-it-works",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.md",
+    "title": "How knowledge bases work"
+  },
+  {
+    "id": "bedrock-kb-test-retrieve",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.md",
+    "title": "Query a knowledge base and retrieve data"
+  },
+  {
+    "id": "bedrock-kb-test-retrieve-generate",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.md",
+    "title": "Query a knowledge base and generate responses"
+  },
+  {
+    "id": "bedrock-agents",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.md",
+    "title": "Agents: Automate tasks"
+  },
+  {
+    "id": "bedrock-agents-how",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.md",
+    "title": "How Amazon Bedrock Agents work"
+  },
+  {
+    "id": "amazonq-what-is",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.md",
+    "title": "What is Amazon Q Developer?"
+  },
+  {
+    "id": "amazonq-ide-end-of-support",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.md",
+    "title": "Amazon Q Developer IDE plugins end of support"
+  },
+  {
+    "id": "amazonq-upgrade-to-kiro",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/upgrade-to-kiro.md",
+    "title": "Upgrade to Kiro"
+  },
+  {
+    "id": "amazonq-inline-suggestions",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/inline-suggestions.md",
+    "title": "Generating inline suggestions"
+  },
+  {
+    "id": "amazonq-code-reviews",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-reviews.md",
+    "title": "Reviewing code"
+  },
+  {
+    "id": "amazonq-code-issue-severity",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-issue-severity.md",
+    "title": "Code issue severity"
+  },
+  {
+    "id": "amazonq-explain-update-code",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/explain-update-code.md",
+    "title": "Explaining and updating code"
+  },
+  {
+    "id": "amazonq-context-project-rules",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/context-project-rules.md",
+    "title": "Creating project rules"
+  },
+  {
+    "id": "amazonq-code-transformation",
+    "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/code-transformation.md",
+    "title": "Upgrading Java versions"
   }
 ]

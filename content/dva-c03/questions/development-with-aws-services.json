@@ -3441,5 +3441,262 @@
         "sha256": "69977ef05502019db1ad5537b08f68c6fa0298454e77ec3f86e92cec145e2886"
       }
     ]
+  },
+  {
+    "key": "bedrock-stream-chat-answers",
+    "topicSlug": "ai-services-and-tools",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A support chat application calls the Amazon Bedrock Converse API from an Amazon ECS service, and users wait many seconds before any text appears. The task role grants only the permissions that the current code needs. Which changes let users read an answer while the model is still generating it? (Select TWO.)",
+    "explanation": "ConverseStream returns the response as a series of events, and each contentBlockDelta carries a partial piece of output that can be forwarded at once. It requires bedrock:InvokeModelWithResponseStream, whereas Converse requires bedrock:InvokeModel, so the role needs the additional permission. The shared inferenceConfig parameters are maxTokens, stopSequences, temperature and topP; streaming is a separate operation, not a flag on Converse. Converse returns the reply as one complete message, so cutting it into chunks afterwards shows nothing sooner. The Priority tier can shorten response times, but a Converse call still returns nothing until the whole answer is ready.",
+    "tags": [
+      "bedrock",
+      "streaming",
+      "iam"
+    ],
+    "options": [
+      {
+        "id": "g",
+        "content": "Keep calling Converse and have the service stream each returned message to the browser in small chunks",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Call ConverseStream and forward the text of each contentBlockDelta event to the browser as it arrives",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Set a streaming flag in the inferenceConfig field and read partial text from the Converse response",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Allow the bedrock:InvokeModelWithResponseStream action on the model in the ECS task role",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "Request the Priority service tier on each Converse call so that the model's text reaches users sooner",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-converse-api",
+        "anchor": "converse-api-usage",
+        "sha256": "05e47249e3272a97ec29ccd0e9a5b4699f474e3bb65b788bfaf8bdb4f759937b"
+      },
+      {
+        "sourceId": "bedrock-converse-api",
+        "anchor": "conversation-inference-call-response-converse-stream",
+        "sha256": "75f1823f0613241ddb741e5afc4235d6c8b6a6c698f8584363f7b4236d237d64"
+      },
+      {
+        "sourceId": "bedrock-converse-api",
+        "anchor": "converse-inference",
+        "sha256": "0998bc25d4bf0b1b43bf503e8f73ae479a58ccb5843929c06e2084309f215cd2"
+      },
+      {
+        "sourceId": "bedrock-converse-api",
+        "anchor": "conversation-inference-call-response-converse",
+        "sha256": "9a76dd25b3640a2f39b9548ba5d230a66f46b4b505588538bf371d41b6d687b7"
+      },
+      {
+        "sourceId": "bedrock-service-tiers-inference",
+        "anchor": "w2aac30b5b7",
+        "sha256": "0b7bfecd0452e0f9d8f1fc73afdeb331069509b701ff5c574efa795d1e20314d"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-max-tokens-quota-reservation",
+    "topicSlug": "ai-services-and-tools",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "hard",
+    "prompt": "An application summarizes support tickets with the Converse API and receives ThrottlingException errors, although actual token use stays far below the model's tokens-per-minute quota. Summaries are about 500 tokens, each request sets maxTokens to 32,000, and the model has no requests-per-minute quota. What should the developer do to process more tickets within the current quota?",
+    "explanation": "When a request starts, Bedrock deducts the input tokens plus max_tokens from the token quota and returns what was not used as the request is processed and completes, so a 32,000 limit for a 500-token answer reserves far more than is needed. Lowering maxTokens toward the real response length lets more requests run within the same quota. Adaptive retry mode adds a client-side rate limiter that slows requests down, which does not make any request reserve less. A model's quota on bedrock-runtime is shared by the inference APIs, so splitting calls between Converse and InvokeModel adds nothing. A stop sequence ends generation when the model produces it, but does not change the maxTokens value deducted when the request starts.",
+    "tags": [
+      "bedrock",
+      "throttling",
+      "quotas"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Turn on the SDK's adaptive retry mode so that the client paces its requests when the service throttles them",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Split the requests between Converse and InvokeModel so that each operation draws on its own token quota",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Lower maxTokens in each request to a value slightly above the length that the summaries actually need",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Add a stop sequence to each request so that generation ends as soon as the summary has been written",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-quotas-token-burndown",
+        "anchor": "quotas-token-burndown-management",
+        "sha256": "1a75a840e399d3ae8d5b75fc031fc216d2fc6a9af9766564fdaf7cac1415011b"
+      },
+      {
+        "sourceId": "bedrock-quotas-token-burndown",
+        "anchor": "quotas-token-burndown-max-tokens",
+        "sha256": "9caffc0718463b4e04c917b023221e6ea54e92d5a37dcb9d351ef85a25ff36ac"
+      },
+      {
+        "sourceId": "bedrock-quotas-runtime",
+        "anchor": "quotas-for-the-bedrock-runtime-endpoint",
+        "sha256": "049fa2c3b9954494b4553e8f29682621adf64fbb06bb41153d164d6296809cdf"
+      },
+      {
+        "sourceId": "sdkref-retry-behavior",
+        "anchor": "adaptive-mode",
+        "sha256": "f8ef00422b019d2acc785618372b385e4069dceec59a06614d732bd49f9681d2"
+      },
+      {
+        "sourceId": "bedrock-converse-api",
+        "anchor": "converse-inference",
+        "sha256": "0998bc25d4bf0b1b43bf503e8f73ae479a58ccb5843929c06e2084309f215cd2"
+      }
+    ]
+  },
+  {
+    "key": "bedrock-filter-passages-before-model",
+    "topicSlug": "ai-services-and-tools",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A company keeps product manuals in an Amazon Bedrock knowledge base. A license check that runs in the application's code must remove passages that a customer is not entitled to see before any model generates an answer from them. Which approach meets this requirement with the LEAST development effort?",
+    "explanation": "Retrieve returns the matching source chunks without generating a response, so the application can apply its own license check and then send only the permitted text to a model with Converse. RetrieveAndGenerate retrieves and generates in one call, so the model has already used the passages by the time the application gets the answer and its citations. A guardrail is applied to the input and the generated response, not to the references retrieved from the knowledge base. Building a separate vector index repeats work that the knowledge base already does.",
+    "tags": [
+      "bedrock",
+      "knowledge-bases",
+      "rag"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Call RetrieveAndGenerate with a guardrail attached so that restricted passages are blocked before generation",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Call Retrieve, run the license check on the returned chunks, and send the permitted text with Converse",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Call RetrieveAndGenerate, run the license check on its citations, and discard answers that cite restricted text",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Embed the manuals into a separate vector index, search it from the application, and filter the matches",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "bedrock-kb-test-retrieve",
+        "anchor": "api",
+        "sha256": "6712f4b5408386a660ef683cf551ea367f2a0699446e212b5eb90beec7a312d0"
+      },
+      {
+        "sourceId": "bedrock-kb-test-retrieve",
+        "anchor": "query-a-knowledge-base-and-retrieve-data",
+        "sha256": "ed82a48554f5c3153fee037581c9f549bee6bb390b56ac928965851537169b20"
+      },
+      {
+        "sourceId": "bedrock-kb-test-retrieve-generate",
+        "anchor": "api",
+        "sha256": "852a64ec08356ace97013309bb769cb6d832c40987bec0dac145cb63fbbcf88c"
+      }
+    ]
+  },
+  {
+    "key": "amazonq-team-rules-and-security-review",
+    "topicSlug": "ai-services-and-tools",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "easy",
+    "prompt": "A team uses Amazon Q Developer in its IDEs. The team wants every developer's chat answers to follow its coding conventions, and wants its existing application, which has no uncommitted changes, checked for hardcoded credentials and injection flaws. Which actions meet these needs? (Select TWO.)",
+    "explanation": "Project rules are Markdown files in the project's .amazonq/rules folder, and Amazon Q uses them automatically as context when developers chat within the project. A code review detects secrets and security vulnerabilities such as SQL injection; when there are no changes to diff, a project review covers the codebase after filtering, which leaves out test code, unsupported languages and open source code. Auto reviews assess code as developers write it, so they do not check the existing application. Customizing inline suggestions shapes completions offered while typing, not chat answers, and does not scan the project. Code transformation upgrades Java versions and dependencies.",
+    "tags": [
+      "amazon-q",
+      "ai-tools",
+      "code-review"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Customize inline suggestions with the team's internal libraries and its preferred code style",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Turn on auto reviews so that Amazon Q assesses code while developers write it",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Describe the conventions in Markdown files in the project's .amazonq/rules folder",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Run a code transformation job on the project and review the proposed changes",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Ask Amazon Q Developer in the IDE to review the code in the project",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "amazonq-context-project-rules",
+        "anchor": "creating-project-rules-for-use-with-amazon-q-developer-chat",
+        "sha256": "c7ea9db60718c3d6807e0bb66e397b23243c348d5d4b183455db5425f30b4adc"
+      },
+      {
+        "sourceId": "amazonq-code-reviews",
+        "anchor": "how-code-reviews-work",
+        "sha256": "65e4cf9f77cad5f842dc9c8e43a2c35ee672e338778056ac8d1f9f75b12a35e9"
+      },
+      {
+        "sourceId": "amazonq-code-reviews",
+        "anchor": "issue-types",
+        "sha256": "218908d451447d4bcc81c946b26f07e8a629cd1651f3ee130be002d0e85775fb"
+      },
+      {
+        "sourceId": "amazonq-code-reviews",
+        "anchor": "reviewing-code-with-amazon-q-developer",
+        "sha256": "7f6d9be072f829889715cbe760571315247f0bc0906bc59a06fe276be544bb60"
+      },
+      {
+        "sourceId": "amazonq-inline-suggestions",
+        "anchor": "generating-inline-suggestions-with-amazon-q-developer",
+        "sha256": "e3855e32d587c26d5e7a27b5783a4cce89e06812b48de899c1e89c374f52951b"
+      },
+      {
+        "sourceId": "amazonq-code-transformation",
+        "anchor": "upgrading-java-versions-with-amazon-q-developer",
+        "sha256": "4906d007f5035a86436e022da9cbf3609c9ad03a8e60f32d50507f567304cacf"
+      }
+    ]
   }
 ]

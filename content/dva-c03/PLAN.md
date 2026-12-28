@@ -15,7 +15,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | DynamoDB | `dynamodb` | 1.3 | done |
 | S3 and data lifecycles | `s3-and-data-lifecycles` | 1.3 | done |
 | Choosing databases and caches | `databases-and-caches` | 1.3 | done |
-| AI services and tools | `ai-services-and-tools` | 1.1 | |
+| AI services and tools | `ai-services-and-tools` | 1.1 | done |
 
 ## Security (26%)
 
