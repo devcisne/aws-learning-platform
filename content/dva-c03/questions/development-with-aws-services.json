@@ -2516,5 +2516,235 @@
         "sha256": "8632dd31a9c9a4addbf55ac78c411d03a04f1572e709fa4a0001f8513cce45ef"
       }
     ]
+  },
+  {
+    "key": "sqs-fifo-group-and-deduplication-ids",
+    "topicSlug": "messaging-and-events",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A developer sends order status changes to an Amazon SQS FIFO queue. Changes for one order must be processed in the order sent, different orders must be processed in parallel, and a send retried a few seconds after a timeout must not add a duplicate. What should the developer do? (Select TWO.)",
+    "explanation": "A FIFO queue keeps order within a message group and lets consumers work on different groups in parallel, so the order ID is the right group ID. A producer that retries a send with the same message deduplication ID inside the deduplication interval adds no duplicate, so the ID must come from the status change itself. One group ID for all messages keeps order but puts every order in a single sequence, which removes the parallelism. A group ID that is unique to each status change puts each change in its own group, so changes to one order are no longer ordered. A deduplication ID generated for each attempt makes a retry look like a new message.",
+    "tags": [
+      "sqs",
+      "fifo",
+      "ordering",
+      "deduplication"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Use one fixed value as the message group ID of every status change",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Use the order ID as the message group ID of each status change",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Use a new random value as the deduplication ID on each send attempt",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Use the status change's own ID as the deduplication ID on every attempt",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "Use the status change's own ID as the message group ID on every attempt",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sqs-fifo-delivery-logic",
+        "anchor": "FIFO-sending-messages",
+        "sha256": "77a530502ddc700eafc1c19882ceb464aee6751551b49e742f3e17cb75d1615e"
+      },
+      {
+        "sourceId": "sqs-fifo-delivery-logic",
+        "anchor": "FIFO-behavior",
+        "sha256": "6234a42a889cf9ff32be80185be1787f7d44a296b42fd535698b65a23967cadb"
+      },
+      {
+        "sourceId": "sqs-fifo-delivery-logic",
+        "anchor": "FIFO-retrying-multiple-times",
+        "sha256": "66fdd5383255d97ea933667e12475a9d9ce85398fb68bee5b5701de3e7a4a1a1"
+      }
+    ]
+  },
+  {
+    "key": "sns-filter-on-message-body",
+    "topicSlug": "messaging-and-events",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An Amazon SNS topic delivers order events to several Amazon SQS queues, and the event type is only in the JSON message body. The refunds queue must receive only refund events, with no change to the publisher and the least operational overhead. What should the developer do?",
+    "explanation": "A subscription filter policy makes SNS deliver only matching messages to that subscriber, and a FilterPolicyScope of MessageBody applies the policy to a well-formed JSON payload. The default scope is MessageAttributes, so a policy left on the default is compared with attributes and not with the event type in the body. Setting the scope without a filter policy selects nothing: the subscription still receives every message, so other event types reach the refunds queue and the consumer has to receive and discard them. A forwarding Lambda function could filter, but it is extra code to write and operate for something the subscription does itself.",
+    "tags": [
+      "sns",
+      "sqs",
+      "message-filtering",
+      "fan-out"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add an event type filter policy to the refunds subscription and keep the default filter policy scope",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Set the refunds subscription's filter policy scope to MessageBody and discard other events in the consumer",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Subscribe a Lambda function to the topic that sends only the refund events on to the refunds queue",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Add an event type filter policy to the refunds subscription and set its filter policy scope to MessageBody",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sns-message-filtering",
+        "anchor": "amazon-sns-message-filtering",
+        "sha256": "0836732fdd5e006a2777d41e6afd941d36609a11417c6e643bc9a2a3d20b270d"
+      },
+      {
+        "sourceId": "sns-message-filtering-scope",
+        "anchor": "amazon-sns-subscription-filter-policy-scope",
+        "sha256": "983086d92f2f0e9dcb97a1bc790f322d1ce5d0b82e375da04f27ce8bac59ef87"
+      }
+    ]
+  },
+  {
+    "key": "eventbridge-putevents-partial-failure",
+    "topicSlug": "messaging-and-events",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A service publishes batches of events to an existing Amazon EventBridge event bus with PutEvents. Some events are missing from an archive that captures all events on the bus, although the service has logged no errors. What should the developer change?",
+    "explanation": "PutEvents processes the entries of a request independently: some can fail while the call itself returns normally. The response carries FailedEntryCount and one result per entry in request order, so the publisher must find the entries with an error code and send them again. Catching exceptions does not see these failures. A retry policy and a dead-letter queue apply to delivery from a rule to its target, after the bus has received the event; events missing from an archive of all events on the bus are not being lost at that stage.",
+    "tags": [
+      "eventbridge",
+      "putevents",
+      "error-handling"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Read FailedEntryCount in each response and resend the entries that returned an error code",
+        "isCorrect": true
+      },
+      {
+        "id": "b",
+        "content": "Catch exceptions from each PutEvents call and resend the whole batch when one is raised",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Configure a retry policy on each rule target that allows a longer maximum event age",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "Configure a dead-letter queue on each rule target and resend the events that arrive in it",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "eventbridge-putevents",
+        "anchor": "eb-failure-handling",
+        "sha256": "872f29eee328644d940c8d7930053d78a823021863ba5d42585b9e7c6c95457c"
+      },
+      {
+        "sourceId": "eventbridge-retry-policy",
+        "anchor": "how-eventbridge-retries-delivering-events",
+        "sha256": "bb765fe6f3ff2e4cd90de41ad239ffe2fb311ca3b1323de88d26371efc8551dc"
+      },
+      {
+        "sourceId": "eventbridge-archive",
+        "anchor": "eb-archive-archive",
+        "sha256": "72a2bf8e1f1797d1b21b21d2c537cca180f2c2fb47a2edebd0ce3631f110cba3"
+      }
+    ]
+  },
+  {
+    "key": "sns-to-sqs-two-dead-letter-queues",
+    "topicSlug": "messaging-and-events",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "An Amazon SNS topic delivers orders to an Amazon SQS queue that shipping workers poll. Orders that SNS cannot deliver to the queue, and orders that the workers repeatedly fail to process, must each be moved aside for investigation. What should the developer configure? (Select TWO.)",
+    "explanation": "The two failures happen at different hops. A delivery that SNS cannot complete is kept by a dead-letter queue named in the redrive policy of the subscription. A message that reached the queue but keeps being received without being deleted is moved by the queue's own redrive policy once it passes maxReceiveCount. An SNS dead-letter queue is attached to a subscription, not to a topic, because delivery happens per subscription. A longer retention period keeps messages in the same queue without separating the failing ones. A longer visibility timeout only hides a received message for longer before it is retried.",
+    "tags": [
+      "sns",
+      "sqs",
+      "dead-letter-queue",
+      "fan-out"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "A redrive policy on the SNS topic that names a dead-letter queue",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "A redrive policy on the shipping queue with a dead-letter queue and a receive limit",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "A message retention period on the shipping queue that is set to 14 days",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A redrive policy on the queue's SNS subscription that names a dead-letter queue",
+        "isCorrect": true
+      },
+      {
+        "id": "e",
+        "content": "A visibility timeout on the shipping queue that is set to the 12-hour maximum",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "sns-dead-letter-queues",
+        "anchor": "how-do-dead-letter-queues-work",
+        "sha256": "156d969d206b54bce0d74e69c875d113468f1c0c873dcf7a04e5f894de4e3747"
+      },
+      {
+        "sourceId": "sns-dead-letter-queues",
+        "anchor": "how-messages-moved-into-dead-letter-queue",
+        "sha256": "88195fa994631fdfdc12250fb960dc53b68cc573eec41f1c528ad5112ee3ef7a"
+      },
+      {
+        "sourceId": "sqs-dead-letter-queues",
+        "anchor": "policies-for-dead-letter-queues",
+        "sha256": "b89c90ba2ba670cc5ba468915a344c0d41073a641e1a464bcf6f6d7ebc0a76d3"
+      },
+      {
+        "sourceId": "sqs-visibility-timeout",
+        "anchor": "configuring-visibility-timeout",
+        "sha256": "2c2a9d820e9340c109c054fde8b6cfbf5da7b6f1da7a953a7c67f71e4bf4e571"
+      },
+      {
+        "sourceId": "sqs-welcome",
+        "anchor": "sqs-message-lifecycle",
+        "sha256": "c89e95c2606967562b7b7bb5b75c1d6484791e26037cb0542467150fc87fc1fc"
+      }
+    ]
   }
 ]

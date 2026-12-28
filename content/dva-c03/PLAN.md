@@ -9,7 +9,7 @@ The 30 topics approved by the owner on 2026-12-25, in study order. A topic is ad
 | Lambda functions | `lambda-functions` | 1.2 | done, depth approved |
 | Lambda events and errors | `lambda-events-and-errors` | 1.2 | done |
 | API Gateway | `api-gateway` | 1.1, 3.1 | done |
-| SQS, SNS and EventBridge | `messaging-and-events` | 1.1 | |
+| SQS, SNS and EventBridge | `messaging-and-events` | 1.1 | done |
 | SDK calls, retries and Step Functions | `resilient-applications` | 1.1 | |
 | Kinesis streaming | `streaming-data` | 1.1 | |
 | DynamoDB | `dynamodb` | 1.3 | done |

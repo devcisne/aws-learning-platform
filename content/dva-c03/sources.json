@@ -3368,5 +3368,175 @@
     "id": "acm-import-certificate",
     "url": "https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.md",
     "title": "Imported certificates"
+  },
+  {
+    "id": "sqs-welcome",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.md",
+    "title": "What is Amazon SQS?"
+  },
+  {
+    "id": "sqs-standard-queues",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.md",
+    "title": "Standard queues"
+  },
+  {
+    "id": "sqs-at-least-once-delivery",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.md",
+    "title": "Amazon SQS at-least-once delivery"
+  },
+  {
+    "id": "sqs-visibility-timeout",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.md",
+    "title": "Visibility timeout"
+  },
+  {
+    "id": "sqs-short-and-long-polling",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.md",
+    "title": "Short and long polling"
+  },
+  {
+    "id": "sqs-delay-queues",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.md",
+    "title": "Delay queues"
+  },
+  {
+    "id": "sqs-dead-letter-queues",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.md",
+    "title": "Dead-letter queues"
+  },
+  {
+    "id": "sqs-dead-letter-queue-redrive",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.md",
+    "title": "Configuring a dead-letter queue redrive"
+  },
+  {
+    "id": "sqs-fifo-queues",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.md",
+    "title": "FIFO queues"
+  },
+  {
+    "id": "sqs-fifo-delivery-logic",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.md",
+    "title": "FIFO delivery logic"
+  },
+  {
+    "id": "sqs-fifo-exactly-once-processing",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.md",
+    "title": "Exactly-once processing"
+  },
+  {
+    "id": "sqs-message-group-id",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagegroupid-property.md",
+    "title": "Using the message group ID"
+  },
+  {
+    "id": "sqs-message-quotas",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.md",
+    "title": "Message quotas"
+  },
+  {
+    "id": "sns-welcome",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.md",
+    "title": "What is Amazon SNS?"
+  },
+  {
+    "id": "sns-sqs-as-subscriber",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.md",
+    "title": "Fanout to Amazon SQS queues"
+  },
+  {
+    "id": "sns-message-filtering",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.md",
+    "title": "Message filtering"
+  },
+  {
+    "id": "sns-message-filtering-scope",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.md",
+    "title": "Subscription filter policy scope"
+  },
+  {
+    "id": "sns-fifo-topics",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.md",
+    "title": "Message ordering and deduplication using FIFO topics"
+  },
+  {
+    "id": "sns-fifo-message-ordering",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/fifo-topic-message-ordering.md",
+    "title": "Message ordering details"
+  },
+  {
+    "id": "sns-message-delivery-retries",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.md",
+    "title": "Message delivery retries"
+  },
+  {
+    "id": "sns-dead-letter-queues",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-dead-letter-queues.md",
+    "title": "Dead-letter queues"
+  },
+  {
+    "id": "sns-raw-message-delivery",
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.md",
+    "title": "Raw message delivery"
+  },
+  {
+    "id": "eventbridge-what-is",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.md",
+    "title": "What Is Amazon EventBridge?"
+  },
+  {
+    "id": "eventbridge-event-bus",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.md",
+    "title": "Event bus (default and Classic)"
+  },
+  {
+    "id": "eventbridge-custom-bus-what-is",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.md",
+    "title": "What is the Custom Event Bus?"
+  },
+  {
+    "id": "eventbridge-events",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-events.md",
+    "title": "Events"
+  },
+  {
+    "id": "eventbridge-putevents",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevents.md",
+    "title": "Sending events with PutEvents"
+  },
+  {
+    "id": "eventbridge-rules",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.md",
+    "title": "Rules"
+  },
+  {
+    "id": "eventbridge-event-patterns",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.md",
+    "title": "Event patterns"
+  },
+  {
+    "id": "eventbridge-targets",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.md",
+    "title": "Targets"
+  },
+  {
+    "id": "eventbridge-input-transformation",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.md",
+    "title": "Input transformation"
+  },
+  {
+    "id": "eventbridge-retry-policy",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.md",
+    "title": "Retrying event delivery"
+  },
+  {
+    "id": "eventbridge-dead-letter-queues",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.md",
+    "title": "Using dead-letter queues"
+  },
+  {
+    "id": "eventbridge-archive",
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.md",
+    "title": "Archive and replay"
   }
 ]

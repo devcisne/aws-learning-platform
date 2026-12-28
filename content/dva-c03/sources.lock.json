@@ -10510,5 +10510,416 @@
     "sections": {
       "protecting-data-with-encryption": "f40475f1e71c1083c3ad1a5dccf9efc7d3a022300fdd3e9ceea40c889f12f9df"
     }
+  },
+  "eventbridge-archive": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.md",
+    "fetchedAt": "2026-12-28T01:19:14.305Z",
+    "etag": "\"lmWFDF04tJdTY/j/ZAgdrMqdpx0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:04 GMT",
+    "sections": {
+      "archiving-and-replaying-events-in-amazon-eventbridge": "445e3d68f942ca3717ac84629be325787821c503e3f33081e5cb38be76391b73",
+      "eb-archive-archive": "72a2bf8e1f1797d1b21b21d2c537cca180f2c2fb47a2edebd0ce3631f110cba3",
+      "eb-archive-encryption": "4b5eec2f497b9acdde25000f1d7f9e423ec307e3c344103ee06d49db9aa1183d",
+      "eb-archive-timing": "f0137d0adfa5f09519db06b2dd30245a42e3949edc6232ee4241c2f982b58a77",
+      "eb-archive-managed-rule": "ad5cae1b87da81e2c557d6bf1170664ef56a28f23f659ba04bc62737b686c779",
+      "eb-archive-replay": "60772adf46f6b44cefeef5af8da8a2702913933571d0c2b3261f80ed8d9f6c48",
+      "eb-archive-replay-event-transform": "4c14ad2a13b4af4995fc39e3662b19bc77c350dad261f1e69e6615ff1e0db324",
+      "eb-archive-replay-considerations": "6a0be847b846346f5726748e865fd9718400c128cd2ec4935a39232ab6f9b3f4"
+    }
+  },
+  "eventbridge-custom-bus-what-is": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-what-is.md",
+    "fetchedAt": "2026-12-28T01:19:05.304Z",
+    "etag": "\"9Az8tcwrUY4fHGOBIUiSgHYgcUc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:06 GMT",
+    "sections": {
+      "what-is-the-eventbridge-custom-event-bus": "eab5221599b74d3438eb4af1d040f02efb1a5384cccd4cffac47f3273ad4cc83",
+      "eb-custom-bus-what-is-features": "91c48c96465c6b078c854e2c064a2899e8d6e18a6f365b6f75070afe938c2f8f",
+      "eb-custom-bus-what-is-resources": "5fbb913dd221e6fada024b7e5a1fa7d20de13670b6f5bb4d04bf0eec9c36cc72",
+      "eb-custom-bus-what-is-sharing": "4616e913d1ac5c13350afea596e5f94b080acf3d671b5e5efa74a70304719eb9",
+      "eb-custom-bus-what-is-retention": "d78a907759dd862c6dd5fa1e1afc854e0998baf577fabf93c9062501de09f974",
+      "eb-custom-bus-what-is-compare": "15246c7b3da8ffe6b21c3242cdd6aa98193587ef3ee55fee415e4236a0e4d890",
+      "eb-custom-bus-what-is-use-cases": "a69757a3e60e7cd73288ab1bbd45984b26c18f8f5598b81fbf0ef77dc1ab644f",
+      "eb-custom-bus-what-is-pricing": "ccbf6466fde97e145f1c2376588dbc7394170db2bc8f1ea329e4833311724457",
+      "eb-custom-bus-what-is-next": "0e9f045220e804791a5f63fb6d570821fa36ff64170b706e96fe02f76076c0a4"
+    }
+  },
+  "eventbridge-dead-letter-queues": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.md",
+    "fetchedAt": "2026-12-28T01:19:13.308Z",
+    "etag": "\"/yJ5jHFur49Z62Mz/YQU4laEReM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:10 GMT",
+    "sections": {
+      "using-dead-letter-queues-to-process-undelivered-events-in-eventbridge": "03de155e03de25eef80a26e6e2193d7c215cb4e6f45cd12c3b974e9bc6a3c536",
+      "eb-dlq-considerations": "57d4893d9732a01927db204a3d9bd503608dba89e028d5bc38faeccdff45ec49",
+      "eb-dlq-perms": "afb701a08d108495b9449b846689b9c9dd439d68386b8df4ce2733b81aefeba1",
+      "eb-dlq-resend": "d50ed8afe90c43b4a9a6d6938c086987fcee7204606c6b5ee187e8adaaf4e1c3"
+    }
+  },
+  "eventbridge-event-bus": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.md",
+    "fetchedAt": "2026-12-28T01:19:04.296Z",
+    "etag": "\"f/ncpwsuIEM8Ai9eHVlTKRSChh4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "amazon-eventbridge-event-bus-default-and-classic": "a64f8f74a0a6c94c7ae9f8d9ca7e2a3756491f9d447410a12345585a43263099",
+      "eb-what-is-how-it-works": "fb672442a6b513646453aeb2ddd700a5c5042167396595f2e414fd67b62d72d4"
+    }
+  },
+  "eventbridge-event-patterns": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.md",
+    "fetchedAt": "2026-12-28T01:19:09.300Z",
+    "etag": "\"3K1nY8exPt/Wo+Yh2kc1dJm+M5c=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:00 GMT",
+    "sections": {
+      "amazon-eventbridge-event-patterns": "a02062d2c265372c26acc86daa0a4d556f468dc1da67b5359678f4e6b9f18920",
+      "eb-event-patterns-buses": "81415230b2e3fc7069f7ce589bd6803099e3f8600d9822d82ad2dbb8c8721ecd",
+      "eb-event-patterns-pipes": "2b1f06a52b21c163ce5a4623cc5576e295be044ad0fd0bef7f54fa4c5d664709"
+    }
+  },
+  "eventbridge-events": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-events.md",
+    "fetchedAt": "2026-12-28T01:19:06.547Z",
+    "etag": "\"ADCqB0ZcKNbKDsCJ0ihemaf1nlc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:55 GMT",
+    "sections": {
+      "events-in-amazon-eventbridge": "d1bfbc653d3d04017129fd9a95fb5fed2a19bc1636536c5360bd029dfb0453bf",
+      "eb-service-event": "815e7deb23968401baff9f93519692496e5c3db3283c7bf15c4f1377353ce724"
+    }
+  },
+  "eventbridge-input-transformation": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.md",
+    "fetchedAt": "2026-12-28T01:19:11.315Z",
+    "etag": "\"fT/aVO/xdS/ZO+JgiaCuDoFB+98=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:06 GMT",
+    "sections": {
+      "amazon-eventbridge-input-transformation": "524f0fb46b438529dc1e2f9f13959c65f444f1c4369ebdcb7579d1cc07787611",
+      "eb-transform-input-predefined": "640f8db0012e2992d8c5d7c04398a854d950921330f7de2fc69c13a6e33add51",
+      "eb-transform-input-examples": "52d8adad4b14301b9c6ae463b28bf403a44c2d20efd184dab0406e0ea2e35aba",
+      "eb-transform-target-input-path": "bfa0445a54b7abfcfef1cc7532a9fe63c03eadce22e68705361f0fd944285474",
+      "eb-transform-target-input-template": "141518147876cc85160859969ca9f5293321b89b4f67fa96a93c3d5b323f9eb4",
+      "eb-transform-input-api": "98e750f9f1c68dfb84a9de76c40095501766db6e070a94bd3021b1240b3f543f",
+      "eb-transform-input-cfn": "b731984c23b5ba73888c346b4c950113d9109830cbe456e1b39fbdfcf10f5227",
+      "eb-transform-input-issues": "3f228423973b4a3be53c9c97ee96734c093bc5856d9c6bb6651d6891e178775e"
+    }
+  },
+  "eventbridge-putevents": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevents.md",
+    "fetchedAt": "2026-12-28T01:19:07.308Z",
+    "etag": "\"Z2B1ZRyRyXiqd59kUxifnh04/ww=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:09 GMT",
+    "sections": {
+      "sending-events-with-putevents-in-amazon-eventbridge": "867e05303e91909ce92265483fad6da88c8dfec6c19b8d9990afe2bf490b0c24",
+      "aws-sdk-for-java-version-2-x": "1f9c5af0a8cc55f621ad639a4902318e909ddafd1309d3047bcaa0d261682f5f",
+      "aws-sdk-for-java-version-1-0": "e2fdc6a7b601011ece1ae2e03db78d30e83aaac6744040d9b29aad66e5c3e709",
+      "eb-failure-handling": "872f29eee328644d940c8d7930053d78a823021863ba5d42585b9e7c6c95457c",
+      "eb-send-events-aws-cli": "68962a67ee294ca8f34ae4ca577af80e090a70367cdc6a68dcc0d1182c9de754",
+      "eb-putevent-size": "91c1fd8247f6f15367f7566bd75c4212997f4f4f71f8bfd1e8f6803903172474"
+    }
+  },
+  "eventbridge-retry-policy": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.md",
+    "fetchedAt": "2026-12-28T01:19:12.297Z",
+    "etag": "\"XtoB5LPpZWl2s/aYG8ZuW3II3L8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:07 GMT",
+    "sections": {
+      "how-eventbridge-retries-delivering-events": "bb765fe6f3ff2e4cd90de41ad239ffe2fb311ca3b1323de88d26371efc8551dc"
+    }
+  },
+  "eventbridge-rules": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.md",
+    "fetchedAt": "2026-12-28T01:19:08.303Z",
+    "etag": "\"ES90wjCfDtQD5yhzfS/DgX/Uyrc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:04 GMT",
+    "sections": {
+      "rules-in-amazon-eventbridge": "7c4f8de5b0b95002f4aa94772b57cec1326ac35f22560c1f218c98dd4bdd6781",
+      "eb-rules-match": "21799f2ad684ac9431350632ad5d0f2e87bc2e80b88c4089d0c4896232d04098",
+      "eb-rules-scheduled": "e3008d6644406b667e033a98818c8be670998859a62307943fce8834657c826a",
+      "eb-rules-managed": "9b460e40d1157346c1a0246c986ab5fa58d48519ecc7b3c4af6bc692f45370e2"
+    }
+  },
+  "eventbridge-targets": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-targets.md",
+    "fetchedAt": "2026-12-28T01:19:10.480Z",
+    "etag": "\"BeatRrSLEP+14iHPN+9/z/qwzhw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "event-bus-targets-in-amazon-eventbridge": "031bbe8427ffe2527c62eade93051441e1f8db5848449eb4c1cda315ac59e852",
+      "eb-console-targets": "8ea8f0a2616459d4c657583b87792a2c41c85fb3673a70947a6059d9c935bc3f",
+      "targets-specific-parms": "bddcb37a97bf2dcc22ce333398907fc639b27472da3f43348e996efdd24c4a34",
+      "dynamic-path-parameters": "68c464dbca2c2da82aae2374b98804b3f34e23ac39e0b4beaea4509ba441074e",
+      "requirements": "f480c3c7773b521482bd1e87a31bc2e2abc08dc671777d9720c98cc92a61a620",
+      "limitations": "5e6d5c71a568a8bfdc77b19bdd623185a0af5b41761f42a9b334180e6cec00ff",
+      "supported-parameters": "6dbb559c190c2ae663e1d21a6508187a8415bc76f61f1e8fd350b9d87a652bae",
+      "targets-permissions": "72bf8ea8ca726a1ec0f2cc0a40cbeeaff7f8e55bc6e87d70c700e9fd082c55b0",
+      "json": "ab9bcbf32890a5f36bcba9208d2c14bb172761ce4166a254265e78fcd3f7e11a",
+      "json-2": "ab1122944acbbeec29e076b7a3cd2c914bdbffc08cb81c542d7469e2e088cabb",
+      "targets-specifics-batch": "194e53ded25c64273dd147328e6760a2dd6fa5c0b0d301b065e1b8f0bbb98384",
+      "targets-specifics-cwl": "97b46fa696de6480e04243e651361dff6269f7b4f8409739e7f1bf2aa49d7c7a",
+      "targets-specifics-codebuild": "d8f29637dc70e7a804f1345286f16f7be7aa5923adb11f597e244198fddc61aa",
+      "targets-specifics-ecs-task": "7976ba3bb1e94ed19d7da265d346eb7c55070b774684fdfb0c5b14da1cf411af",
+      "targets-specifics-incident-manager": "1fa217aa2ab12d59d885848bad1f7fb02153af8edd47db53bbb582731002335b",
+      "targets-specifics-ssm-run-command": "f7a1e94fda3be4a54b1e8808885ea616530a9782372dd41a8e193379b6fbf585",
+      "targets-specifics-sqs": "5840ef369e1b98f9e7e14faaf6d6f86d563bc3049325a3e41703d6f03eef874f"
+    }
+  },
+  "eventbridge-what-is": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.md",
+    "fetchedAt": "2026-12-28T01:19:03.289Z",
+    "etag": "\"mNXI52MHG4iliKTnErzqORfD7lk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:08 GMT",
+    "sections": {
+      "what-is-amazon-eventbridge": "3893d9d95f56274fd677de31a65bf5b298c60cf7b5e6ccf6b74fc2276e9ca6d3",
+      "sign-up-for-aws": "4f67f5c4921d142e93aacd3c3496a36ad183a2c3b89e47b082d7751845cf9498"
+    }
+  },
+  "sns-dead-letter-queues": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-dead-letter-queues.md",
+    "fetchedAt": "2026-12-28T01:19:01.295Z",
+    "etag": "\"Hx0CV1S7GaBba8lUOL89+1klxKI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:02 GMT",
+    "sections": {
+      "amazon-sns-dead-letter-queues": "25e6c89e685dcd9a9cb7571231d3df185e0f875fb2972837e350d4d63b78b065",
+      "why-do-message-deliveries-fail": "07696e33f645074cfe8f32a92385f72271305cd181df35a97e088cf2384233ec",
+      "client-side-errors": "35ed61eda6293c18f0a70031d73d26b9fdd0cb23648ddbdf19f340855742e291",
+      "server-side-errors": "034347abe705f72c248f6703a82ed0d2ac609e1f79ba3da17f1ce4b406de2585",
+      "how-do-dead-letter-queues-work": "156d969d206b54bce0d74e69c875d113468f1c0c873dcf7a04e5f894de4e3747",
+      "how-messages-moved-into-dead-letter-queue": "88195fa994631fdfdc12250fb960dc53b68cc573eec41f1c528ad5112ee3ef7a",
+      "how-to-move-messages-out-of-dead-letter-queue": "1cf621f0d00305f185097fb7cd988935ec3cc56a8b2a5289e9f40dc383a68095",
+      "how-to-monitor-log-dead-letter-queues": "499deeecc0f48f509cd2444517c48d8b5d9b5e63eb545caa9466054c48ea193b"
+    }
+  },
+  "sns-fifo-message-ordering": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/fifo-topic-message-ordering.md",
+    "fetchedAt": "2026-12-28T01:18:59.287Z",
+    "etag": "\"FVkBYaSw4WWEhgade16KErhGEXY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:31 GMT",
+    "sections": {
+      "amazon-sns-message-ordering-details-for-fifo-topics": "02872efa557a036b67337763c06306eef4e4e1284007148a79f34e45081b9e7f"
+    }
+  },
+  "sns-fifo-topics": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-fifo-topics.md",
+    "fetchedAt": "2026-12-28T01:18:58.286Z",
+    "etag": "\"eHN68OI+gzZ3YPU5g8hZfKnUqCU=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:50 GMT",
+    "sections": {
+      "message-ordering-and-deduplication-strategies-using-amazon-sns-fifo-topics": "4a4a6aa8ed806e048da131ccacd2f49e5ee18c805c509d2098234b4d61009286"
+    }
+  },
+  "sns-message-delivery-retries": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-delivery-retries.md",
+    "fetchedAt": "2026-12-28T01:19:00.284Z",
+    "etag": "\"zFtW2ORjpyytfCR8q5ugpMD0DWM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:54 GMT",
+    "sections": {
+      "amazon-sns-message-delivery-retries": "4f75175c83e3c6b7b693ee70b156b41a6a2818dffc520e2ebe7fbde40252e10c",
+      "delivery-policies-for-protocols": "b30b303de2a5db9c3a6eb3d62ca7285369aa982ced89ea64636c48b82a804b35",
+      "delivery-policy-stages": "3c8ad97a8154d0082ab6bb547fd682b04ebc1d118fa9dff5a27549dcc873f247",
+      "creating-delivery-policy": "5faca65ff4c205c77dce34a39a68f849902415031b3b1f7a103867e7a97aff93"
+    }
+  },
+  "sns-message-filtering": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.md",
+    "fetchedAt": "2026-12-28T01:18:56.275Z",
+    "etag": "\"/COrvVrUybT28l+8c0ZOcyPhaEY=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:58 GMT",
+    "sections": {
+      "amazon-sns-message-filtering": "0836732fdd5e006a2777d41e6afd941d36609a11417c6e643bc9a2a3d20b270d"
+    }
+  },
+  "sns-message-filtering-scope": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.md",
+    "fetchedAt": "2026-12-28T01:18:57.279Z",
+    "etag": "\"Rtxjfjx2rn+u21YCl06ZG+5mO88=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:45 GMT",
+    "sections": {
+      "amazon-sns-subscription-filter-policy-scope": "983086d92f2f0e9dcb97a1bc790f322d1ce5d0b82e375da04f27ce8bac59ef87"
+    }
+  },
+  "sns-raw-message-delivery": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.md",
+    "fetchedAt": "2026-12-28T01:19:02.468Z",
+    "etag": "\"lQE9klzXbb0xlqwGTvtuKxwSKmk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:03 GMT",
+    "sections": {
+      "amazon-sns-raw-message-delivery": "0e9a64a445a71c532df56c6de6c27722ffc209557933659226eecc32383984a5",
+      "raw-message-console": "5ba49cd9267f8f055a3fc83cc15847cfe2d750a32721bacc8a4230848fd10de1",
+      "raw-message-examples": "115902c85f3af5b5ec5c0220ca051dacc12af2542f218403810045a7462e6ee8",
+      "message-atttributes-raw-message-delivery-sqs": "c4612e1efacad90716ba129f3b9f9aeebe3531acdfe80d8c5d9e8e9757390e27"
+    }
+  },
+  "sns-sqs-as-subscriber": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.md",
+    "fetchedAt": "2026-12-28T01:18:55.286Z",
+    "etag": "\"y5O+WND5eA6PA745m35JvheeUlM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:54 GMT",
+    "sections": {
+      "fanout-amazon-sns-notifications-to-amazon-sqs-queues-for-asynchronous-processing": "b8b308b4073da223a07047e9279a66ab41e62114a66fbd7f126f591c613a020b"
+    }
+  },
+  "sns-welcome": {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.md",
+    "fetchedAt": "2026-12-28T01:18:54.279Z",
+    "etag": "\"RLy7pNo+qmoJBKMjRvAeSc8lDPM=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:46 GMT",
+    "sections": {
+      "what-is-amazon-sns": "53a7b57b59e46c5fa6c16c2e794977d000a468fe9041e8097f0d125258dac258",
+      "how-it-works": "9606fc448deaa4acb988dee6b1178dcd71eba5f4732d7a0ad1012379d4b67319",
+      "welcome-accessing": "b890c58889eae5d6ff623e9781e06f2a5d9c0d0f54fc36d002cd08749f661625",
+      "sns-common-scenarios": "4a2c35ba1290783b2703285536c3f9386c453a630c6e31a2f57c9a174b1ecd94",
+      "SNSFanoutScenario": "77432dde3774f2592630b85ca3bd5b2c1e63d5a7e51e6a1718b27920f4183860",
+      "SNSAlertsScenario": "d55e55ef57e4be8047b0940d724350da224dd0fd962aeca908a4c8665185665b",
+      "SNSPushMessaging": "8f94cbcdb35122d06c6e561fb9c2f123cc8006776f7d8a8dcd1e7f262b3ec44c",
+      "SNSMobilePushScenario": "040be57b990d23df503f7174cf2296e12c069bbfd38161c792264b025d3a2800",
+      "welcome-pricing": "2efaf081c0a0c2719cfbcf128c600fb1f5c5f7ff176875f94043112646563e84"
+    }
+  },
+  "sqs-at-least-once-delivery": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.md",
+    "fetchedAt": "2026-12-28T01:18:43.159Z",
+    "etag": "\"50PjyleIqGP4qGVYOL2tKtOnANQ=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:25 GMT",
+    "sections": {
+      "amazon-sqs-at-least-once-delivery": "cba280f79c4e8c3ac586edc58b4701bae1352d5a7a71e053a1ff1246c1d50c65"
+    }
+  },
+  "sqs-dead-letter-queue-redrive": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.md",
+    "fetchedAt": "2026-12-28T01:18:48.278Z",
+    "etag": "\"OLLagwOwPNkTwy9H12vF1+eKB3s=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:28 GMT",
+    "sections": {
+      "learn-how-to-configure-a-dead-letter-queue-redrive-in-amazon-sqs": "02b2aa5e68a58770a6e1eb0a06641edd038bd11b3be11259c3a5d5aec96385f0",
+      "sqs-configure-dead-letter-queue-redrive-API": "8273f2875b6e7395dd40d7c813bd93166b4f2652a7b978472c3ff2035535841a",
+      "sqs-configure-dead-letter-queue-redrive-console": "e7f5403aa44e5e3fdbc3749f22e970dc0157bd3cde57d77a6c71080c15a7ce9b",
+      "sqs-configure-dead-letter-queue-redrive-permissions": "01952dc1677174872cf29e78eb70af26a4270d9842bee709b5ecbe8414c3349b",
+      "json": "405a6f760920f1beaa89d94c6b1e4ee3c182eb5e37bdc07a1dc60a50cd156534",
+      "json-2": "6e515b6cb5dd5567d02ab62152b0d6947e70d3eadab7b8bead2234bc4a144791",
+      "using-dlq-redrive-with-vpc-endpoint-access-control": "94d728defc2d08a6674b0b03682adf49c0f1d1f4499536bc4a5423531de3b609",
+      "json-3": "cabc86ff86de97fde01224b91c17ae0f5d554c8db9f5a8218c761d19956418cd",
+      "json-4": "b304918f678586145740a8189b3ff999ef0f44cb9949207c2672db31b6665900"
+    }
+  },
+  "sqs-dead-letter-queues": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.md",
+    "fetchedAt": "2026-12-28T01:18:47.274Z",
+    "etag": "\"mm1ieBjLyh9noEJ3+gLg07tlHv0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:23 GMT",
+    "sections": {
+      "using-dead-letter-queues-in-amazon-sqs": "697001722f846825ec3853fad52ab4e1c8f5458d3734f6cc2afbd595390b26fa",
+      "policies-for-dead-letter-queues": "b89c90ba2ba670cc5ba468915a344c0d41073a641e1a464bcf6f6d7ebc0a76d3",
+      "understanding-message-retention-periods": "297d5ce65d9791f251a08790513f6130e7ee73ab7396638452413ff5194ec9cb"
+    }
+  },
+  "sqs-delay-queues": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-delay-queues.md",
+    "fetchedAt": "2026-12-28T01:18:46.277Z",
+    "etag": "\"MDVT8GNuMD6lVXWrmMOGs08AHbo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:23 GMT",
+    "sections": {
+      "amazon-sqs-delay-queues": "da2502a29a220a9dd8deb03f71ebf7154de8998413ee964b55c0f0dfb3986c4b"
+    }
+  },
+  "sqs-fifo-delivery-logic": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.md",
+    "fetchedAt": "2026-12-28T01:18:50.276Z",
+    "etag": "\"ruxt4DqX1jmPyo+af03HheXTWcA=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:23 GMT",
+    "sections": {
+      "fifo-queue-delivery-logic-in-amazon-sqs": "5788f75957639fca57f038a22081e88c736544636c6625c577a77d21266401f6",
+      "FIFO-sending-messages": "77a530502ddc700eafc1c19882ceb464aee6751551b49e742f3e17cb75d1615e",
+      "FIFO-receiving-messages": "c44bd0687a94a240481cc9320799251023a6962d4f1c08ee09927f05c940ff7d",
+      "FIFO-retrying-multiple-times": "66fdd5383255d97ea933667e12475a9d9ce85398fb68bee5b5701de3e7a4a1a1",
+      "FIFO-behavior": "6234a42a889cf9ff32be80185be1787f7d44a296b42fd535698b65a23967cadb",
+      "FIFO-examples": "4c305d7ad429902673d541e9bec6c009c0315e53a28077a66247593a95b6e97f"
+    }
+  },
+  "sqs-fifo-exactly-once-processing": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.md",
+    "fetchedAt": "2026-12-28T01:18:51.210Z",
+    "etag": "\"nC3boBnB8oaC+Ee0J+BnJI1M3Gk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "exactly-once-processing-in-amazon-sqs": "704637347ae8dfa7ebe982fead247ee00aba4832a3731f5f7ea93e72462f5d60"
+    }
+  },
+  "sqs-fifo-queues": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.md",
+    "fetchedAt": "2026-12-28T01:18:49.271Z",
+    "etag": "\"s6Snqk+OeZM3ZqfHWFwn/P6nyXc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:27 GMT",
+    "sections": {
+      "amazon-sqs-fifo-queues": "5c4a29d83e3942d690a7358ef341920b35f1934ee2724b03ba1f49daa6b82660"
+    }
+  },
+  "sqs-message-group-id": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagegroupid-property.md",
+    "fetchedAt": "2026-12-28T01:18:52.277Z",
+    "etag": "\"zXoF9VjOzdbQkm5is3zuKbd9d70=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:34 GMT",
+    "sections": {
+      "using-the-message-group-id-with-amazon-sqs-fifo-queues": "bcf59dd01c687f4595aeb38b7132da0431a38dcbc558a80e913e29d65048a3ad"
+    }
+  },
+  "sqs-message-quotas": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.md",
+    "fetchedAt": "2026-12-28T01:18:53.276Z",
+    "etag": "\"K2Fc/Go3D+ZMdewD59ryE9B9Fjc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:35 GMT",
+    "sections": {
+      "amazon-sqs-message-quotas": "a638fa801ba0b34b5e4981bd7e4993a63a84e651b9c4db3acd4fe35c1167d748"
+    }
+  },
+  "sqs-short-and-long-polling": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.md",
+    "fetchedAt": "2026-12-28T01:18:45.289Z",
+    "etag": "\"UyfN/dSzTlkan19vG7qfJShQ2t8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:22 GMT",
+    "sections": {
+      "amazon-sqs-short-and-long-polling": "c0e5033a5805b4189973b1c72560d07f523ec03b83634af62c210015242155b4",
+      "sqs-short-polling": "f34c2e00d7f700a2abf9bf160bdfdff5188cbff18858ff1c8e7993b3257db138",
+      "sqs-long-polling": "68a45688b6226cf010e2a13a2e4c4ed697c539d4acc221c4df68690209583b5c",
+      "sqs-short-long-polling-differences": "32e8316de531d36882c97e0d4c085d9932086463273c6491e245517fceec6e1f"
+    }
+  },
+  "sqs-standard-queues": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.md",
+    "fetchedAt": "2026-12-28T01:18:42.272Z",
+    "etag": "\"9vXV48bfMcclGlynUmeBhjhHwM4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:23 GMT",
+    "sections": {
+      "amazon-sqs-standard-queues": "e41502f386cdc1d164e3f3ed16e6de6459cc9f62993935f8e8288c0231cb25bf"
+    }
+  },
+  "sqs-visibility-timeout": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.md",
+    "fetchedAt": "2026-12-28T01:18:44.286Z",
+    "etag": "\"Opk0SkNVG3H136exD+cmHJ4WT4g=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:21 GMT",
+    "sections": {
+      "amazon-sqs-visibility-timeout": "b487e2fe8a2be222a6b0fba2d4412d07c26da1da2a47d6b4a60044ba2da9b1fa",
+      "visibility-timeout-use-case": "214e94e88c3c82ea99d38a6580eb2e643a0eb7cccd69912439d8aa44cfc5717a",
+      "configuring-visibility-timeout": "2c2a9d820e9340c109c054fde8b6cfbf5da7b6f1da7a953a7c67f71e4bf4e571",
+      "inflight-messages": "a7547d25113e7d7340e7ecf3174eb0317c5ca3047a16c23594b4986437a17783",
+      "visibility-timeout-standard-fifo-queues": "8ae180fdf2d710291a4570d483edae834d12286c3c56566dca96ee300379d718",
+      "consumer-fails-to-process-message": "0a84464a161baea4702381cfb41d987aadf8ab9f140a207fbb70e211ac750bc6",
+      "changing-terminating-visibility-timeout": "781bfb90aeeb63eb249fb1d8787285a1433c37caa4d31ec65ee03dd1d367f2c6",
+      "visibility-timeout-best-practices": "5a3ee4faa4d6f65a697296084a3391a817ad7eb6ad49b48b3b27a6d21cbbd119"
+    }
+  },
+  "sqs-welcome": {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.md",
+    "fetchedAt": "2026-12-28T01:18:41.269Z",
+    "etag": "\"8Ff2lh1MOUySfdr6LPUfeq4nPCo=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:24 GMT",
+    "sections": {
+      "what-is-amazon-simple-queue-service": "4e5d1ef9782f04796a63afb097deb8315e2ebf31895dba979b03fbd6cfa47e5d",
+      "sqs-benefits": "f6160bccedd5215a77a72ee99f7bc6fc6c5f981bfe4ba47e00c62fcaf99cc298",
+      "sqs-basic-architecture": "5766565916797068a280df3d952828d6f9545ab1e8a122abd2e491e86257b057",
+      "sqs-distributed-queue": "cd76bb189664a87998b6d79960509101501312ea6146d7f07df06ab7c93a1bc9",
+      "sqs-message-lifecycle": "c89e95c2606967562b7b7bb5b75c1d6484791e26037cb0542467150fc87fc1fc",
+      "sqs-difference-from-amazon-mq-sns": "429502725070140bd18f04e35062bb29696266eb4ba024813485aa23211d25ab"
+    }
   }
 }

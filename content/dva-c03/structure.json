@@ -118,6 +118,43 @@
           ]
         },
         {
+          "slug": "messaging-and-events",
+          "title": "SQS, SNS and EventBridge",
+          "description": "Decoupling with queues, topics and event buses: delivery and ordering, fan-out, routing rules, failed messages and choosing between the services.",
+          "lessons": [
+            {
+              "slug": "sqs-queues-and-visibility",
+              "title": "SQS queues and visibility",
+              "summary": "Decoupling, standard queue delivery, visibility timeout, polling, delays and dead-letter queues.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+            },
+            {
+              "slug": "sqs-fifo-and-ordering",
+              "title": "FIFO queues and ordering",
+              "summary": "Message groups, deduplication, what exactly-once does not cover, throughput and dead-letter trade-offs.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html"
+            },
+            {
+              "slug": "sns-topics-and-fan-out",
+              "title": "SNS topics and fan-out",
+              "summary": "Publish and subscribe, queues as subscribers, the message envelope, filtering, retries and FIFO topics.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+            },
+            {
+              "slug": "eventbridge-events-and-rules",
+              "title": "EventBridge events and rules",
+              "summary": "Buses, event patterns, PutEvents failures, targets, input transformation, retries, archive and replay.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html"
+            },
+            {
+              "slug": "messaging-choosing-a-service",
+              "title": "Choosing between SQS, SNS and EventBridge",
+              "summary": "Synchronous or asynchronous, buffer, broadcast or route, combining services and matching each failure to its safety net.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+            }
+          ]
+        },
+        {
           "slug": "dynamodb",
           "title": "DynamoDB",
           "description": "Modeling keys, sizing throughput, querying with indexes, writing safely under concurrency, and using streams, TTL and DAX.",
