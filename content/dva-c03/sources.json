@@ -3538,5 +3538,85 @@
     "id": "eventbridge-archive",
     "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.md",
     "title": "Archive and replay"
+  },
+  {
+    "id": "sdkref-retry-behavior",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.md",
+    "title": "Retry behavior"
+  },
+  {
+    "id": "sdkref-pagination",
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-pagination.md",
+    "title": "Pagination"
+  },
+  {
+    "id": "step-functions-error-handling",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.md",
+    "title": "Handling errors"
+  },
+  {
+    "id": "step-functions-state-task",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-task.md",
+    "title": "Task"
+  },
+  {
+    "id": "step-functions-state-parallel",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.md",
+    "title": "Parallel"
+  },
+  {
+    "id": "step-functions-state-map",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map.md",
+    "title": "Map"
+  },
+  {
+    "id": "step-functions-redrive-executions",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.md",
+    "title": "Redriving state machines"
+  },
+  {
+    "id": "step-functions-choosing-workflow-type",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.md",
+    "title": "Choosing workflow type"
+  },
+  {
+    "id": "step-functions-service-integration-patterns",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.md",
+    "title": "Service integration patterns"
+  },
+  {
+    "id": "step-functions-best-practices",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/sfn-best-practices.md",
+    "title": "Best practices"
+  },
+  {
+    "id": "prescriptive-guidance-retry-backoff",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.md",
+    "title": "Retry with backoff pattern"
+  },
+  {
+    "id": "prescriptive-guidance-circuit-breaker",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.md",
+    "title": "Circuit breaker pattern"
+  },
+  {
+    "id": "prescriptive-guidance-publish-subscribe",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/publish-subscribe.md",
+    "title": "Publish-subscribe pattern"
+  },
+  {
+    "id": "prescriptive-guidance-saga-orchestration",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.md",
+    "title": "Saga orchestration pattern"
+  },
+  {
+    "id": "prescriptive-guidance-transactional-outbox",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.md",
+    "title": "Transactional outbox pattern"
+  },
+  {
+    "id": "lambda-durable-execution-idempotency",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.md",
+    "title": "Idempotency"
   }
 ]

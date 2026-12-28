@@ -10803,7 +10803,7 @@
   },
   "sqs-dead-letter-queues": {
     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.md",
-    "fetchedAt": "2026-12-28T01:18:47.274Z",
+    "fetchedAt": "2026-12-28T01:30:27.212Z",
     "etag": "\"mm1ieBjLyh9noEJ3+gLg07tlHv0=-gzip\"",
     "lastModified": "Fri, 25 Dec 2026 13:03:23 GMT",
     "sections": {
@@ -10920,6 +10920,303 @@
       "sqs-distributed-queue": "cd76bb189664a87998b6d79960509101501312ea6146d7f07df06ab7c93a1bc9",
       "sqs-message-lifecycle": "c89e95c2606967562b7b7bb5b75c1d6484791e26037cb0542467150fc87fc1fc",
       "sqs-difference-from-amazon-mq-sns": "429502725070140bd18f04e35062bb29696266eb4ba024813485aa23211d25ab"
+    }
+  },
+  "lambda-durable-execution-idempotency": {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-idempotency.md",
+    "fetchedAt": "2026-12-28T01:30:22.222Z",
+    "etag": "\"OvUgG2MjlRyE5J/Bi1+DmxGXBvI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:59:23 GMT",
+    "sections": {
+      "idempotency": "eee2cf5022199f5988c3d28ca7790dc6c1ab7bf59be3e535b4121ab7745019f0",
+      "durable-idempotency-execution-names": "86eb7857a8a51c03d83f7c49afa77524e755714ee7b4dda514fb934592c4b88d",
+      "durable-idempotency-behavior": "fa99df96094e4bd5d2b5a4da6a8b2b374f850d136affaf6f14295a45d6e3700e",
+      "durable-idempotency-steps": "403e7b301b11154541b7fd0d9d95259e0d5f8adb2e5877823a180daa726d7a52"
+    }
+  },
+  "prescriptive-guidance-circuit-breaker": {
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.md",
+    "fetchedAt": "2026-12-28T01:30:18.206Z",
+    "etag": "\"Xl1ZIklhhiUL9QVEI3swxPe9aDk=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:08:03 GMT",
+    "sections": {
+      "circuit-breaker-pattern": "b03886ead62677c19fb9b7006ec03487f25687acf00efab20f1dd33ad3d44617",
+      "circuit-breaker-intent": "462d9578573f0c9343670a85d90f35d02e3768266bccc977bdd6f512799fc4b2",
+      "circuit-breaker-motivation": "3dca529c36aa14f561d7ed711432909355033ca1fbf20331bdb46456d8cf855c",
+      "circuit-breaker-applicability": "c5c58641a06e4792ecd35c054c7344bfc87d0cf0cf2f5862169dc6bb3bb400c1",
+      "circuit-breaker-issues": "e567913849d2dfa1f835b83c4fcee881d75621b289e436c8b175cbc246edfc4e",
+      "circuit-breaker-implementation": "50c313341b980c0f861db01385155da7ac362302c5a3c801b6aec6838064699d",
+      "high-level-architecture.1c4341c8-9432-5f3c-97c2-baefdbfa9b14": "35cc1c842cc26c2e5e4ca966f0682fc42bffccb6d97b520e45cb791c17a6ae94",
+      "implementation-using-aws-services.ae554801-ca7e-512d-9b6b-663e6a1dea3e": "acdf533e94dd4e22ed6cf7b272820968e10a5fcd69998b362cd7daedce29b837",
+      "sample-code.3c83e8b6-52d8-5434-b1d4-19e080f8266f": "3391b5a6c7b1d6121023c033cba8ccf6d16cb9a65b6258c82f1e98552bacfbc7",
+      "github-repository.2d64aa01-d240-5274-a9c1-711946ba2c5c": "823bcd86ca77cf07ab43d89e0b9a3c87de8b973ecb1a702def8aa47a90ebfe46",
+      "circuit-breaker-blog": "0df4322fe299dec5aa7adbadd8e25e4a08cdd804fae82c56f84680938d5d30d2",
+      "circuit-breaker-resources": "ca56b56d41262bd7f183c7512ab01206b9c5991afe368819a87d109d0d373d90"
+    }
+  },
+  "prescriptive-guidance-publish-subscribe": {
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/publish-subscribe.md",
+    "fetchedAt": "2026-12-28T01:30:19.391Z",
+    "etag": "\"YMLpp4ziLLp/8+qiJ1sMmn2dlN4=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:53 GMT",
+    "sections": {
+      "publish-subscribe-pattern": "b6dae5f5416373db0a0580c61d1c526c378db8d327ae9ad0a0f8b4eca3afbc62",
+      "publish-subscribe-intent": "904276340f08958f7410f6d3933971850712df5beced184b82e381dc21e5033e",
+      "publish-subscribe-motivation": "689f36a6783da11dd52123d7feafb09852adf76b55eb417374481cd95589c2a7",
+      "publish-subscribe-applicability": "cbe8b9547ef13851a5b76ab6b97d554468c223a84f94515b717fca9da192c442",
+      "publish-subscribe-issues": "7acc35e981805928940bd2ef9c54b5109078e24a6d1ca84ec0e89fb0fc5e52fd",
+      "publish-subscribe-implementation": "50c313341b980c0f861db01385155da7ac362302c5a3c801b6aec6838064699d",
+      "high-level-architecture.568ac891-d508-5aa4-b64c-c7bbd14244b1": "9a90451dc8a0e7bd7dd82a86100a3bd6b06be1d29f4ed6ced1d4ccc7d4faf294",
+      "implementation-using-aws-services.9eaaa60b-8538-5199-8da1-05775854fa13": "29f6cc73a7fa8a5481454e8f94aa448d8c7315353dadebec4483c1a27980b474",
+      "amazon-sns.eac63337-7ae0-5a1a-958f-694b1f03d745": "1fc7f46467990e56a59bffdfc957805426567b5f84d2c7031e0f05e7d8ce68f9",
+      "amazon-eventbridge.54289773-e3e4-536c-b512-61988028adbd": "b483c0a462884fe7520127253e12b03ac89bffdff69042974cbaa65f5cf52700",
+      "publish-subscribe-workshop": "25f7faae6b1fbce61bbd5e3b05a63e92af142bc4030873dcc6c717bba3fcfe3e",
+      "publish-subscribe-blog": "04b322dfb805186af6dc799642ef3b87a697790539267faa5fd773df018f72c3",
+      "publish-subscribe-resources": "d9ee557b78f2a00d988d76e76baa39c4cb3592257b85c678516d85b216a62d8b"
+    }
+  },
+  "prescriptive-guidance-retry-backoff": {
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/retry-backoff.md",
+    "fetchedAt": "2026-12-28T01:30:17.198Z",
+    "etag": "\"QZH7YOK6osdaBBn5BvyGWL6vmK0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:07:53 GMT",
+    "sections": {
+      "retry-with-backoff-pattern": "a85737bca0c49f66752c91ba2d2e59334342c36a33ad4dd4eeb3fe8bf130b05d",
+      "retry-backoff-intent": "67f6ccf689d21cf9e987b63af900a334afa769080e269763ca159dfabf0951d0",
+      "retry-backoff-motivation": "17d9c8d796f12e77f1328f1bc50e01d49312c32614a7bd1a0835faf9fee27033",
+      "retry-backoff-applicability": "b19af5da0a502b9bcc1ccf27b5f340594a1c490c60ab791e7bd200311966fe65",
+      "retry-backoff-issues": "a42a3912f62f4c6d36c934ce6f389e8283e5001897f818d77f096c7b11f1b5b3",
+      "retry-backoff-implementation": "50c313341b980c0f861db01385155da7ac362302c5a3c801b6aec6838064699d",
+      "high-level-architecture.b9158b8d-5283-596e-9b09-6c3e53ed4280": "841f47284735b2ae3b312bb2eec7620b3790498c99f4929daebb96e16a4a7496",
+      "implementation-using-aws-services.a3aa1d68-6d1d-5ee0-8a0b-c44e38a75f2f": "b7995f761e74483162fc8d07f9c9336575bec9d508213a48e4bcc6d4511b254e",
+      "sample-code.65fd18cf-e6d2-5794-aa63-fa601505e6ea": "21fd191af5b2376dc5c5aa7b96745ca95643127442590e93b95317225f6e767b",
+      "github-repository.9942febf-0436-58a5-9a86-eb34928e5480": "273380dd82fb27cc99c0944d5f75d67df2e7ecea2e08914a65b3e116a866bc7d",
+      "retry-backoff-resources": "47a8157c181f4d92aa4b43821c13c358b8c0895add7a3a8b63cdbe3db60d2371"
+    }
+  },
+  "prescriptive-guidance-saga-orchestration": {
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.md",
+    "fetchedAt": "2026-12-28T01:30:20.386Z",
+    "etag": "\"F9vxQDnK54x3iiGsk5XnlXP9MK0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:08:06 GMT",
+    "sections": {
+      "saga-orchestration-pattern": "4bccb01b04e726685ec8f13e5dbfaf1627b3999b727c62f0cd33dabd43ba4231",
+      "saga-orchestration-intent": "6a8da43168e7573b3cbb9bb86e8a91e4333413d2378769e270a17a2300e2eaf5",
+      "saga-orchestration-motivation": "10aa6ae0e871d7a1f4643963f7cd44d95d70fb9523a6c57c75ce82c2e08a7349",
+      "saga-orchestration-applicability": "e7858cb6c222d6177f052e7eb4df676ab74911cd9bf9113730f7657a3a7aed2b",
+      "saga-orchestration-issues": "c31cb4465ceac2ad025279755cfc0ff6f5ae535eb8a66bfd340ebbb80ca1ac0f",
+      "saga-orchestration-implementation": "50c313341b980c0f861db01385155da7ac362302c5a3c801b6aec6838064699d",
+      "high-level-architecture.4ce1d1fe-ada6-5cfc-a679-fc7d811cbcd6": "eaeb39e2f4016e241083a75623a1dc5bb4391bb9097662331f4c569a44397f08",
+      "implementation-using-aws-services.bfedefeb-a318-57b7-8d0e-cd79010a4a66": "84544f52739ec926df5a24926a8c0654e32b7ba928df3fe9ab236a83fb695a86",
+      "the-step-functions-workflow.3637b9a7-e99a-5b6e-84dd-696f13cea202": "52b2dabd994837bc05036c120d8ea0c07846e1e4a91ddf84cd2d2939db686d26",
+      "sample-code.516c0dbd-021a-5223-b9c7-ffe41bae0dc9": "1c46494cb93876b13ca7e6b331321a85c518927c2976ad897007d2d5ee0a6cdb",
+      "task-definitions.1dc05256-6993-5d3c-8d9d-cf17b8f9d8f3": "19ab185330fdd591ca8291376fea8a6074b8af14b2cea8d7e6cc18da439f6a58",
+      "step-function-and-state-machine-definitions.3b03776b-2b80-5c5d-b3e5-dae3f664106a": "21d16e46546cbb377a41bc6b27fae047c27a6880b4007b51a854081d2803002e",
+      "github-repository.c7f5e8bf-abc7-5e00-a8b0-719974e0a1db": "64e74efaaf958ef7285c5224119d6ebc7e3b2c9cc511f1a98fa2c202ad63c9cc",
+      "saga-orchestration-blog": "4196cf484c43b5f98928058a42066d310f223792a9907de1ed6f48cddd01dc54",
+      "saga-orchestration-resources": "b08eba4832e28aa0975d108f03e18030b0a0da5e90b442f78a589b5553461194",
+      "saga-orchestration-videos": "43a2fa3ed1fdfa34f8b66c8f3b53e4aa96972cc12f4b760351d84b3e9b95fa48"
+    }
+  },
+  "prescriptive-guidance-transactional-outbox": {
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.md",
+    "fetchedAt": "2026-12-28T01:30:21.144Z",
+    "etag": "\"F63g6bCXgg8yQv+XYKSHd7rH+NI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:08:08 GMT",
+    "sections": {
+      "transactional-outbox-pattern": "33e93eee011060a807c29a2a81bc5fc496e103ab735611053b61b4983dbca58e",
+      "transactional-outbox-intent": "59afe8ddeb2b67f9791dc26643b9746185e6004e5b6f809ef5e6391d74dd6eaf",
+      "transactional-outbox-motivation": "8b6e084fbae81180d7666112ddb7bb6f5b21ca75f511b94b315e60424898eb2d",
+      "transactional-outbox-applicability": "74dc9dc5b52b365f3b64227add0b5cbe2760a6a6b0860e09c54bb20e8252e916",
+      "transactional-outbox-issues": "a285298046172906e0209c6f6ba7095a7f98dce0255c95fc87ca1d151c5706c2",
+      "transactional-outbox-implementation": "50c313341b980c0f861db01385155da7ac362302c5a3c801b6aec6838064699d",
+      "high-level-architecture.335232be-43c8-512c-a1c9-6aba15e5b1a1": "f33424f897944268745cb39f24d76ad75ab2ed1e4d2f2b6f897fad4336b393a7",
+      "implementation-using-aws-services.e7ef1cf1-d1ec-57b4-b49a-a99931654909": "be9cf52f13b304f9f7bf55cc31af8e6b8fa84ddc8ec77b25ddec5d7bae859a25",
+      "using-an-outbox-table-with-a-relational-database.cf77aee8-083c-53c3-87c4-f2ac9c018844": "17755a94c2c7458eae77bd43e3f832bb0506a4cf6ffa77caae0dba4c84a27950",
+      "transactional-using-code-cdc": "08c0f3ce0305f28f38ecb037d2af9cb1985890e38753c7a2be65aa6546becaee",
+      "transactional-outbox-code": "307c7081c0ee0c38d77f16b5d430fa6640d0345e639b2d4e8a2e3de1ba5cf111",
+      "using-an-outbox-table.31c3c135-7890-50bc-a3ea-f16e89610220": "884665dd0371117400a00f8340e5774e5a4537d1a54a9e3cb85aacc93dc745d9",
+      "transactional-implementation-code-cdc": "e1e54b1a833b8deb859a66e46f90db1b0fd0d72d30884d8d4a1e75011331edca",
+      "transactional-outbox-github-repo": "08634eeb70e2a9cf91ed85a3e06ce32b4c98398fde8ecc9836b206a2094b8355"
+    }
+  },
+  "sdkref-pagination": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-pagination.md",
+    "fetchedAt": "2026-12-28T01:30:08.187Z",
+    "etag": "\"X59JsDYBM8fpamAmQlLRiWvVtz8=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:45 GMT",
+    "sections": {
+      "pagination": "16032f48ca94d2af96295faa398eb626e4ab9a96a0de8fb2c94cf6d246a212cb",
+      "pagination-how-it-works": "7c49566d51941bb82f06334011181e2279114cf4fc06c04e1ed6fd31bf3b95be",
+      "pagination-paginators": "0ca6f3c181332dbb2cd57da55d3b54e9aaaea8db510a787ae1e01bfe905f6e86",
+      "pagination-sdk-compat": "c973afd6433f4061ed2e4ba40b9dc1a5eda330db2e2e3e01ca46c52e946eacd1"
+    }
+  },
+  "sdkref-retry-behavior": {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.md",
+    "fetchedAt": "2026-12-28T01:30:07.486Z",
+    "etag": "\"NWqDOzgWCS3BfdD/9+twkTH+FHs=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 10:10:45 GMT",
+    "sections": {
+      "retry-behavior": "25c2c0fefe9e2fc282b7e7adf53c23b84b417f1dfaf2052c9a27a5f181afd7fe",
+      "configuring-retries": "48f732224b61c301b58c2e228f80543859b54747374d30811bd8885ecbd9bd8f",
+      "choosing-a-retry-mode": "c70ad98d84ef8cad865cf1ae5cfe47e045a8c0308836ad1e1909fd6667ed656a",
+      "standard-mode": "8ff356c7a3743bfa9aa87b1b3dbb6421a9f97ab3b0e701e38dc71e1e66e06c94",
+      "adaptive-mode": "f8ef00422b019d2acc785618372b385e4069dceec59a06614d732bd49f9681d2",
+      "legacy-mode": "de30fdd0068f75d4e0f9411c4207d414138c7c86140b78a8f6c2327dc2f21788",
+      "retry-settings": "6f39b550f3da32ebae8807ddfa88e81e72631aa3315154935ebfcf86f02e9d15",
+      "configuration-precedence": "2549b4eff5a7651e4b69eba86fd540af75437f8a6a274306af7cdf1de8f215f1",
+      "language-specific-configuration": "1063544ab7dc87b4a34b1094e3eafaf28e32772509e7804460128a10c4f43b76",
+      "how-retries-work": "9cd5c1f3bf7986cc0cc0edf8f6d6497e26d42c3849c57fc2ee6ead5382a0bb55",
+      "what-happens-when-a-request-fails": "bb7a5d77a6cb8b2b498e2a0a0a0a653f80e1ed565c48f684342d4e8896398a99",
+      "which-errors-are-retried": "321bab565df99ba55062a0f5a2af208f54cad333be0ccb4c3df2437512436c9d",
+      "error-classification": "5d3acf8d86d347bbb19c8383e00bff06d35e53c1bb33cd54357004ea56b1575f",
+      "how-long-does-the-sdk-wait": "b1b56ad1ed0d9301b883aa4d50f07661f92583de64cdf5f665ef865976bf89b3",
+      "base-delays-by-error-type": "c5e931be22d7e6b8fcecda021186b5157f4a3ea390be35d58a09360a9ae4dc81",
+      "backoff-formula": "ce898b42a382e37ec26de5a3490b1ec7112f3f3cde519ab8ab2b7878af20fcad",
+      "worked-examples": "e7c395fb5fef9e05b574cf5a5d56ff7549b62fbd4d3dace6431f64a48bff3561",
+      "why-jitter-matters": "2b78f923a94b55aa1a82db4f943199896b490f223e27f4ac84db1db56efb070a",
+      "server-directed-retry-timing": "bc3c9a75392a1f048b2ece0b2870873665aa15a4099edc145877ecf9ebec4e88",
+      "retry-quota-token-bucket": "67d631763167115fec47cbb23d2ab5730b9ab6ec0f668a05061eab25f47261a0",
+      "how-the-retry-quota-works": "1caff5333e20ec7d238225de58cf255bf822c201ef72af418f1587005b354820",
+      "when-does-the-quota-block-retries": "a4292f7029978366bdbb66b2d4ab7358b37135d8a764184b7f83c9df790edcf7",
+      "practical-implications": "421e6fae6ba6fc5096ac6e18576634afe1be672619b0eb2c164a37f9fe51bd53",
+      "service-specific-behavior": "bbac5ccbcc726bde1af99b72c602f8404bedb6bd643401b89c02e899b7ca077c",
+      "dynamodb": "740fc6229bf118221b87645c91a17d74b98a0122addcc70c6ff535fab573d99e",
+      "long-polling-operations": "55efafbfde160eccca469a3d37f3a54372996e5d15c25ae363e795500705165c",
+      "feature-retry-behavior-sdk-compat": "586db6c6321371e6ad8074eee17bd22ef414e95c52069860bf1192dbf3a96f3a"
+    }
+  },
+  "step-functions-best-practices": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/sfn-best-practices.md",
+    "fetchedAt": "2026-12-28T01:30:16.201Z",
+    "etag": "\"sFAlccHI3MHMSoxWYfxk1jaTSlE=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:52 GMT",
+    "sections": {
+      "best-practices-for-step-functions": "509fb1b12872f18a0ccd694b48e9fc7ef17f71f37651e0be98753a2ba43ef6b8",
+      "cost-opt-exp-workflows": "b6aafb514e8743d52605e60b6252602bd215557eefdec57e412b7b40a304a27c",
+      "cost-opt-exp-wflow-nesting": "705ac0b3f6b9d761690bee9274193b36b0e47896ca9b6bc7bba81c5187200a75",
+      "cost-opt-exp-wflow-conversion": "60838fb6788c20b1968fa3a153e71818d7d2187e83bf65ab8190b8e1d91df27e",
+      "concepts-tagging": "cdd0a2649cfaf3131895cfb126dad2452fe75f905bc48984c70b7fedfc939ff6",
+      "tagging-cost": "2821d7975abf3f7979092d17610fc3b596f9fddfc206c18b3d6344f1f8f67515",
+      "tagging-security": "f666f4a95fff5ab8b457dfe35ad27bda7b2ba02c7bcdfc388b7e7c4257f1306e",
+      "tagging-console": "c60cbf616af846adaeccdc8999f11e194947ce39553c84894f65846de00a59c2",
+      "tagging-api": "564d566d6a3a864e904df0ed99dff5f67ecb42bf0e8b8ac77e520cd9bc403542",
+      "sfn-stuck-execution": "2c19a2b75d9750f0e2ff29f7d03f1e6be313c87a9d55a64f0faf02623eb9a3c5",
+      "avoid-exec-failures": "c4dd55cd23225ba1cc7522ff51ada88ed8f41b4f269703c635dc095dc417f7a1",
+      "bp-history-limit": "21adc33d120825a3683613da847e81851bad10565a23f084351167e60bf2f697",
+      "bp-lambda-serviceexception": "9e563fdf0c327a737d3e1bcd20aeee4cde640f04db59b05ea43f1f17b5287e52",
+      "bp-activity-pollers": "293020f0eaef37c6736b9f9e4a0cac6e741188b794cf5e17301178fdef9a44f3",
+      "bp-cwl": "a3a97d78667ea4f2e1c15222effb7a1548d561dc7d5b09aca537e7b49b8b5870"
+    }
+  },
+  "step-functions-choosing-workflow-type": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.md",
+    "fetchedAt": "2026-12-28T01:30:14.211Z",
+    "etag": "\"I4TQgQOuriuWkjy3nn4FtEVYGk0=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:28 GMT",
+    "sections": {
+      "choosing-workflow-type-in-step-functions": "899aebb8755db5dde249a964a2483fd4523b0c807a6e2b74eb2fe6be9b20f694",
+      "concepts-express-synchronous": "8d6f54b7ccef8566ecb5f914579a9c25bef0722d401e0e0d3eba2286a4d007dc",
+      "express-at-least-once-execution": "218b33c296537de8052ca84541a88b37dfb6518b4332d57404865d2fae2b5537"
+    }
+  },
+  "step-functions-error-handling": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.md",
+    "fetchedAt": "2026-12-28T01:30:09.189Z",
+    "etag": "\"qLSr7dvQJPbKXIdoJEydomaO6xc=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:27 GMT",
+    "sections": {
+      "handling-errors-in-step-functions-workflows": "f01bd17822a5d27af0c1c1dff6289a8f5a85a2b8d0d6c4e188a4bd96206dbb6e",
+      "error-handling-error-representation": "f3872ffbefc8305692974fe602af31adf453477fb2de0b6f02f67e60f29a64be",
+      "error-handling-retrying-after-an-error": "39dc4045affd8410f951d646b89622283fb5929ae46d05f1d8b07640a617cbca",
+      "retry-field-examples": "eb089c6b1339a197ceea0f9166da0c62d75ea78cbf2230fe6eaf54763f95fc15",
+      "error-handling-fallback-states": "72630ab821bc78b7730b3be43b3fda864d3ed3a4bd31773efeb9de3d5f8f004f",
+      "error-handling-error-output": "daf77ae89ba02e6fd3b1bbd14a2d8684c24f343ef73dbcdb8bcc614ce227895a",
+      "error-handling-integrations-json": "ca94826c672757ab610a9b70c17f31bbf43fa639212a1c584c9d166d81718f85",
+      "error-handling-examples": "dda8cb4bde451ee73b4a781f93dc6587e37dd8e493483c018afc30601b4c6431",
+      "error-handling-handling-failure-using-retry": "941fe22a60756d68fc965d5320308813bbd26175a3f4dafc4bc00981d780ac28",
+      "error-handling-handling-failure-using-catch": "6a80124fb5c562851fddc2d3d1354acdaa040bea0e5884ae42d1292b34a6e8ec",
+      "error-handling-handling-timeout-using-retry": "67b89432a5cd2f0d21ded7edf5a31e25164165ca7175265c80d9f198721d9c13",
+      "error-handling-handling-timeout-using-catch": "3e8837263e4fc52f7162a0860e21fc723ed5e58c331908442e98d7627bae62e0"
+    }
+  },
+  "step-functions-redrive-executions": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.md",
+    "fetchedAt": "2026-12-28T01:30:13.205Z",
+    "etag": "\"9yacEq1K+2DkTbzln0Sq7/ta1xI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:29 GMT",
+    "sections": {
+      "restarting-state-machine-executions-with-redrive-in-step-functions": "d0222c4508a97bf4a532a8002a9d00791e14c82f00480b236d064e9adec7bc59",
+      "redrive-eligibility": "519c8e0742a6805dc91ce35562e3a663f6f0ff907f9f37ece7ae2064e240f8da",
+      "redrive-behavior-states": "138b80107d7e09ba512c54b0d4bbd0ceae37bfcdecbe6f8118711af43c8033b0",
+      "redrive-iam-permission": "6513f86ffc00007c6c05ef910299e5e1f77ed5e23ba985135b037b1b9758df21",
+      "redrive-execution-console": "91b9678e760d1706046b1cbe20c9f4726ced4233f69f507ef3154e851e4204c5",
+      "redrive-execution-api": "598deea608a69b462e43c1da1788b860d2a0da2ab0ed246ed9154337428aaede",
+      "examine-redriven-executions": "649e41d815051938b6f7e2ca423de94e0583652eb040b79194bbe18dbdd3e4b7",
+      "redrive-retry-behavior": "bd7f77f7b1f708fa8f321c6ca20718822a2c4834f83be315e619eb90f9fb7b93"
+    }
+  },
+  "step-functions-service-integration-patterns": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.md",
+    "fetchedAt": "2026-12-28T01:30:15.196Z",
+    "etag": "\"aUgZir9hDEh+y8+9j2A7J2o80Cw=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "discover-service-integration-patterns-in-step-functions": "a8e6955dc2db9394fb820df5b1fc712e1f874016527b5d6cf23eb326fdfedefe",
+      "connect-to-services-integration-patterns": "4ab1e98430621a832cdb5d04ab4c95fe0dbf9a1c2ed3b3e1e70b7cb365429365",
+      "connect-default": "8d062e76e9ff29d9f7f5dfe20b040747f4313f5538061c96b37af427bab9654e",
+      "connect-default-timeout": "5fa70ca81aa570ab6de337704526005a8c7fc14e72989d29726bc0f8d0de93bf",
+      "connect-sync": "2e7850f49b174cc80e689299b5fa58c16f9daa804e85c3aa7f045342cb480bd3",
+      "connect-wait-token": "00cea85c393d34399560fb9a26ada911475b0f11bcc477e441d479d99bf76d60",
+      "connect-wait-example": "eba659ff7a9cd9686adcd7a0089ef4ee981e357b7a5d9a262695ca67cb7cc009",
+      "wait-token-contextobject": "8ef2a899a55eacacf29c081133f7fdd547bb59266029d6b486bae9af7d9414b3",
+      "wait-token-hearbeat": "407e1401ab229a318696bd351e3f4c575c5e5ae116b434c81ff222e223c8a650"
+    }
+  },
+  "step-functions-state-map": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map.md",
+    "fetchedAt": "2026-12-28T01:30:12.192Z",
+    "etag": "\"UWPxQqi62AuNKxzbbNpwHmkLT4A=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 13:03:28 GMT",
+    "sections": {
+      "map-workflow-state": "6f88a89233fe6a4207b93b10f64645a2420a22d996ac223ef5ff5abaae53a738",
+      "concepts-map-process-modes": "2dfec1ddcea5b53529d7a045d058b000ef81e410211091d34af716c9a7271a25",
+      "concepts-inline-vs-distributed-map": "f14c325fa9219f67c96276f66692c0198e1b59298b536f0dce7b457ec49d6f8a"
+    }
+  },
+  "step-functions-state-parallel": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.md",
+    "fetchedAt": "2026-12-28T01:30:11.186Z",
+    "etag": "\"R9I+t8PrPAuoy81TTpxeOGN4MJI=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:57 GMT",
+    "sections": {
+      "parallel-workflow-state": "c4699fcc4cdb1afefb1ad68082275a647334a12940f5921acd95ab94c0a9801b",
+      "parallel-example": "f973743531ea4fa33100d2da1822e22ad5d42dcf48c717999e6cc5db9fbf2352",
+      "state-parallel-output": "0e3abcf37506c54dbdab908bc599bb77eb0c2453e2f2e9567e9b7b62a02c98e0",
+      "error-handling": "d453f00f5927ea8c488899a880af3cc90e9cff520c46bc265d56392b5e0f0650"
+    }
+  },
+  "step-functions-state-task": {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-task.md",
+    "fetchedAt": "2026-12-28T01:30:10.178Z",
+    "etag": "\"zqDo1gT3TkVHBoPATkfad7/bkos=-gzip\"",
+    "lastModified": "Fri, 25 Dec 2026 12:58:34 GMT",
+    "sections": {
+      "task-workflow-state": "7d1c5c1790cf014c38699ef4773d247d824ecd6579f8b301f6797e4e55ee0cfb",
+      "task-types": "0c587db6c398d0811ddf8ab59d04d6fc2e2683e138fcbb075d7381b6920e6d22",
+      "state-task-activity": "a3277898b491b52a16d5a2a1dd87bcd0dcf5a07ad9b63d5c5974d73f5e5b531e",
+      "state-task-lambda": "93a85ccbab7a462ee469a694061f4a77aef7843bd9931bc5e064e5add7362cd2",
+      "state-task-connector": "816c28ca50f6202a6923d45175dae552e4c2ba07596b10707a10b5d54f68822b",
+      "task-state-fields": "2f49db1614bd5bb3fa4492cdf52218fe2bb7d2763e85e1da42e2b7c4bcf7364f",
+      "task-state-example": "02a0d07c931e980e5846e8abc80a5e4080357e985ec2f1fcdc6f2e8120453f0a",
+      "task-state-example-timeouts": "f577e751d616747abb9e808e5a2359003e382cf098795daba01feab46b10e502",
+      "task-state-example-static": "fa79c557e7d32b1d42f0b26f779fa30945fadf0ab24ea4f607fe45e740ad987d",
+      "task-state-example-dynamic": "fd9503a893c2fba82e9501c77876fb7242af81b63f30ae21ef920767f49f091d",
+      "task-state-example-credentials": "1eeb9ca869da5f590714d145f13d5784ace5c44271b7a8d9a387cdad66487d83",
+      "example-credentials-specify-role-arn": "95c1e781f3faf2c1e4f977d377efc6e7eb4ca5a00fe2584c66fcb4e6526e367f",
+      "example-credentials-specify-dynamic-jsonpath": "72effc9817f6d2b4bc5aff519f65198f19271ce24143c71d5ae0db3116f113f8",
+      "example-credentials-specify-dynamic-intrinsic-function": "782d75058c9aa719ccc8499d96ee97f0c917f4fde30cc84ee16ff30c3767b5f3"
     }
   }
 }

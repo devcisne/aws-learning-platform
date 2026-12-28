@@ -155,6 +155,37 @@
           ]
         },
         {
+          "slug": "resilient-applications",
+          "title": "SDK calls, retries and Step Functions",
+          "description": "Calling services safely: retries with backoff and jitter, idempotency and pagination, Step Functions error handling, circuit breakers and loose coupling.",
+          "lessons": [
+            {
+              "slug": "resilient-sdk-retries",
+              "title": "SDK retries, backoff and jitter",
+              "summary": "Which errors are retried, exponential backoff with jitter, max attempts, retry modes and writing your own loop.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+            },
+            {
+              "slug": "resilient-idempotency-and-pagination",
+              "title": "Idempotency and pagination",
+              "summary": "Making repeated requests harmless, built-in deduplication and its limits, and following pagination tokens.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-pagination.html"
+            },
+            {
+              "slug": "resilient-step-functions-errors",
+              "title": "Error handling in Step Functions",
+              "summary": "Error names, Retry and Catch, timeouts and heartbeats, compensation, workflow types and redrive.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+            },
+            {
+              "slug": "resilient-loose-coupling",
+              "title": "Loose coupling and circuit breakers",
+              "summary": "Synchronous versus asynchronous design, circuit breakers, graceful degradation and the transactional outbox.",
+              "awsDocsUrl": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.html"
+            }
+          ]
+        },
+        {
           "slug": "dynamodb",
           "title": "DynamoDB",
           "description": "Modeling keys, sizing throughput, querying with indexes, writing safely under concurrency, and using streams, TTL and DAX.",

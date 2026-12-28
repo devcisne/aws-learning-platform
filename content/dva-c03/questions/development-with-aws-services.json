@@ -2746,5 +2746,248 @@
         "sha256": "c89e95c2606967562b7b7bb5b75c1d6484791e26037cb0542467150fc87fc1fc"
       }
     ]
+  },
+  {
+    "key": "resilient-step-functions-synchronized-retries",
+    "topicSlug": "resilient-applications",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "A Step Functions workflow has a Task state that calls a service which sometimes throttles. Thousands of executions start together, and their retries keep arriving at the service in waves. Which change to the state's error handling should the developer make?",
+    "explanation": "The executions compute the same waits, so their retries stay synchronized. JitterStrategy set to FULL randomizes each wait between zero and the calculated interval, which spreads them out. A JitterStrategy of NONE, which is the default, adds no randomness, so a longer interval only moves the waves further apart. A BackoffRate with a MaxDelaySeconds cap makes waits grow up to a limit, but every execution still gets the same waits. A Catch that goes to a Wait state with a fixed duration and back to the task also holds every execution for the same time.",
+    "tags": [
+      "step-functions",
+      "retry",
+      "jitter"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Add a Retry rule with a BackoffRate of 2.0 and a MaxDelaySeconds value that caps the wait",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "Add a Retry rule with a longer IntervalSeconds value and a JitterStrategy of NONE",
+        "isCorrect": false
+      },
+      {
+        "id": "c",
+        "content": "Add a Retry rule with a BackoffRate of 2.0 and a JitterStrategy value of FULL",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Add a Catch rule that goes to a fixed-duration Wait state and then back to the task",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "step-functions-error-handling",
+        "anchor": "error-handling-retrying-after-an-error",
+        "sha256": "39dc4045affd8410f951d646b89622283fb5929ae46d05f1d8b07640a617cbca"
+      }
+    ]
+  },
+  {
+    "key": "resilient-step-functions-retry-then-fallback",
+    "topicSlug": "resilient-applications",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "medium",
+    "prompt": "A Standard workflow has a Task state that invokes a Lambda function to book a shipment. Temporary Lambda service errors must be tried again automatically, and if the step still fails, the workflow must run a state that cancels the order. Which configurations should the developer add? (Select TWO.)",
+    "explanation": "A Retry rule on the Task state that names the transient Lambda errors, such as Lambda.ServiceException and Lambda.SdkClientException, runs the step again. Step Functions applies retriers first, and when they are exhausted it applies a matching catcher, so a Catch rule for States.ALL moves to the cancel state. A Catch rule that sends Lambda service errors straight back to the same state repeats without a limit, so an error that persists never reaches the cancel state. A Catch rule for States.Timeout handles only timeouts, and other failures still fail the execution without cancelling the order. TimeoutSeconds ends a task that runs too long, but neither retries it nor runs another state.",
+    "tags": [
+      "step-functions",
+      "retry",
+      "catch"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "A Retry rule on the Task state that lists the temporary Lambda service error names",
+        "isCorrect": true
+      },
+      {
+        "id": "f",
+        "content": "A Catch rule on the Task state that lists those error names and returns to the same state",
+        "isCorrect": false
+      },
+      {
+        "id": "g",
+        "content": "A Catch rule on the Task state that matches States.Timeout and names the cancel state",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A Catch rule on the Task state that matches States.ALL and names the cancel state",
+        "isCorrect": true
+      },
+      {
+        "id": "h",
+        "content": "A TimeoutSeconds value on the Task state that ends a booking call that runs too long",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "step-functions-error-handling",
+        "anchor": "error-handling-retrying-after-an-error",
+        "sha256": "39dc4045affd8410f951d646b89622283fb5929ae46d05f1d8b07640a617cbca"
+      },
+      {
+        "sourceId": "step-functions-error-handling",
+        "anchor": "error-handling-fallback-states",
+        "sha256": "72630ab821bc78b7730b3be43b3fda864d3ed3a4bd31773efeb9de3d5f8f004f"
+      },
+      {
+        "sourceId": "step-functions-error-handling",
+        "anchor": "error-handling-error-representation",
+        "sha256": "f3872ffbefc8305692974fe602af31adf453477fb2de0b6f02f67e60f29a64be"
+      },
+      {
+        "sourceId": "step-functions-state-task",
+        "anchor": "task-state-fields",
+        "sha256": "2f49db1614bd5bb3fa4492cdf52218fe2bb7d2763e85e1da42e2b7c4bcf7364f"
+      },
+      {
+        "sourceId": "step-functions-best-practices",
+        "anchor": "bp-lambda-serviceexception",
+        "sha256": "9e563fdf0c327a737d3e1bcd20aeee4cde640f04db59b05ea43f1f17b5287e52"
+      }
+    ]
+  },
+  {
+    "key": "resilient-dependency-outage-fail-fast",
+    "topicSlug": "resilient-applications",
+    "taskStatement": "1.1",
+    "questionType": "single",
+    "difficulty": "medium",
+    "prompt": "An order service calls a payment service synchronously. When the payment service is down for several minutes, order requests pile up waiting on timeouts and exhaust the order service's resources. While the payment service is down, the order service must stop waiting on it, and payment calls must start again without anyone stepping in. What should the developer implement?",
+    "explanation": "A circuit breaker tracks failures, stops routing calls once they pass a threshold, returns an immediate failure while the circuit is open, and later tries the dependency again so normal routing resumes. Exponential backoff with jitter and more attempts suits brief faults; during a long outage it keeps requests waiting and adds calls. A shorter timeout without retries reduces each wait, but every request is still sent and still waits for the timeout. An API Gateway throttle limits the rate of incoming requests whatever the state of the payment service, so the requests it admits still wait.",
+    "tags": [
+      "resilience",
+      "circuit-breaker",
+      "fault-tolerance"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "content": "Retries with exponential backoff and jitter, with a higher maximum number of attempts",
+        "isCorrect": false
+      },
+      {
+        "id": "e",
+        "content": "A shorter client timeout for payment calls, with automatic retries turned off",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "An API Gateway throttle that rejects order requests above a set steady rate",
+        "isCorrect": false
+      },
+      {
+        "id": "d",
+        "content": "A circuit breaker that stops calls after repeated failures and tries again later",
+        "isCorrect": true
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "prescriptive-guidance-circuit-breaker",
+        "anchor": "circuit-breaker-motivation",
+        "sha256": "3dca529c36aa14f561d7ed711432909355033ca1fbf20331bdb46456d8cf855c"
+      },
+      {
+        "sourceId": "prescriptive-guidance-circuit-breaker",
+        "anchor": "circuit-breaker-applicability",
+        "sha256": "c5c58641a06e4792ecd35c054c7344bfc87d0cf0cf2f5862169dc6bb3bb400c1"
+      },
+      {
+        "sourceId": "prescriptive-guidance-circuit-breaker",
+        "anchor": "high-level-architecture.1c4341c8-9432-5f3c-97c2-baefdbfa9b14",
+        "sha256": "35cc1c842cc26c2e5e4ca966f0682fc42bffccb6d97b520e45cb791c17a6ae94"
+      },
+      {
+        "sourceId": "apigateway-api-gateway-request-throttling",
+        "anchor": "throttle-requests-to-your-rest-apis-for-better-throughput-in-api-gateway",
+        "sha256": "0f45c7ef146df3ecc5b3563f9a0e6b6f5be5961aba96a7f315aa4958737c6a4d"
+      }
+    ]
+  },
+  {
+    "key": "resilient-outbox-events-not-lost",
+    "topicSlug": "resilient-applications",
+    "taskStatement": "1.1",
+    "questionType": "multi",
+    "difficulty": "hard",
+    "prompt": "A booking function writes to a DynamoDB table and then sends a message to an SQS standard queue that a billing service consumes. Sometimes the function fails between the two steps and the booking is never billed. A failure of the booking function must not leave a saved booking unbilled, and no booking may be billed twice. Which actions should the developer take? (Select TWO.)",
+    "explanation": "Writing to a table and sending a message are a dual write, and either can fail alone. With DynamoDB Streams, the committed change is captured by the table itself and a Lambda function reading the stream publishes the message, so a crash in the booking function no longer loses the event. The publisher can send duplicates and a standard queue delivers at least once, so the billing service must be idempotent, for example by tracking what it has processed. TransactWriteItems groups write actions on DynamoDB items only, so it cannot include the SQS send. A dead-letter queue isolates messages that the consumer failed to process, and a message that was never sent cannot reach it. Retrying the send inside the same function does not help when the function itself stops.",
+    "tags": [
+      "loose-coupling",
+      "outbox",
+      "idempotency",
+      "dynamodb-streams"
+    ],
+    "options": [
+      {
+        "id": "g",
+        "content": "Group the table write and the message send into one TransactWriteItems request",
+        "isCorrect": false
+      },
+      {
+        "id": "b",
+        "content": "Publish the message from a function that reads the table's DynamoDB stream",
+        "isCorrect": true
+      },
+      {
+        "id": "c",
+        "content": "Make the billing service record processed booking IDs and skip repeated ones",
+        "isCorrect": true
+      },
+      {
+        "id": "d",
+        "content": "Retry the send with exponential backoff inside the booking function until it works",
+        "isCorrect": false
+      },
+      {
+        "id": "f",
+        "content": "Add a dead-letter queue to the billing queue and move its messages back later",
+        "isCorrect": false
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "prescriptive-guidance-transactional-outbox",
+        "anchor": "transactional-outbox-motivation",
+        "sha256": "8b6e084fbae81180d7666112ddb7bb6f5b21ca75f511b94b315e60424898eb2d"
+      },
+      {
+        "sourceId": "prescriptive-guidance-transactional-outbox",
+        "anchor": "transactional-using-code-cdc",
+        "sha256": "08c0f3ce0305f28f38ecb037d2af9cb1985890e38753c7a2be65aa6546becaee"
+      },
+      {
+        "sourceId": "prescriptive-guidance-transactional-outbox",
+        "anchor": "transactional-outbox-issues",
+        "sha256": "a285298046172906e0209c6f6ba7095a7f98dce0255c95fc87ca1d151c5706c2"
+      },
+      {
+        "sourceId": "prescriptive-guidance-transactional-outbox",
+        "anchor": "using-an-outbox-table-with-a-relational-database.cf77aee8-083c-53c3-87c4-f2ac9c018844",
+        "sha256": "17755a94c2c7458eae77bd43e3f832bb0506a4cf6ffa77caae0dba4c84a27950"
+      },
+      {
+        "sourceId": "dynamodb-transaction-apis",
+        "anchor": "transaction-apis-txwriteitems",
+        "sha256": "d8d55cb280af4a8b8bef45edce29dd52e200beaa4a62bcc87452db77f0f0476c"
+      },
+      {
+        "sourceId": "sqs-dead-letter-queues",
+        "anchor": "using-dead-letter-queues-in-amazon-sqs",
+        "sha256": "697001722f846825ec3853fad52ab4e1c8f5458d3734f6cc2afbd595390b26fa"
+      }
+    ]
   }
 ]
