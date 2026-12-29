@@ -14,14 +14,13 @@ context: |
   Roadmap. Done: merge-into-single-app (one Next.js app, session login, content read
   from Git), redesign-focus-ui (new look, collapsible topic sidebar, exam question
   list), favor-stale-topics (recommendations by weakness and time away),
-  switch-to-dva-c03 (new exam, Lambda functions sample topic, one page per lesson). Next:
-  1. CI plus browser tests of the main flows (on hold, owner's decision).
-  2. Content, in progress: the remaining 29 topics of content/dva-c03/PLAN.md, about 150
-     questions in total.
-     Questions are drafted from cited AWS docs; a second agent answers them without the
-     key and argues for each wrong option, and anything it can defend is held back. The
-     owner approves batches.
-  3. Deployment to one small AWS server with backups to S3. Must decide login
+  switch-to-dva-c03 (new exam, Lambda functions sample topic, one page per lesson),
+  content (all 30 topics of content/dva-c03/PLAN.md, 172 questions),
+  add-ci-and-browser-tests (GitHub Actions and Playwright tests of the main flows).
+  Questions are drafted from cited AWS docs; a second agent answers them without the
+  key and argues for each wrong option, and anything it can defend is held back. The
+  owner approves batches. Next:
+  1. Deployment to one small AWS server with backups to S3. Must decide login
      throttling before the first deployment.
   Open product decision: partial credit for multi-select (currently all-or-nothing).
 

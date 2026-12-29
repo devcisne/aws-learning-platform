@@ -41,6 +41,11 @@ Thumbs.db
 coverage
 .nyc_output
 
+# Browser test output
+test-results/
+playwright-report/
+blob-report/
+
 # Temp directories
 .temp
 .tmp
