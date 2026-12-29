@@ -22,6 +22,7 @@
         "content:hashes": "tsx src/content-tools/cli.ts hashes",
         "content:validate": "tsx src/content-tools/cli.ts validate",
         "content:check": "tsx src/content-tools/cli.ts check",
+        "content:reviewed": "tsx src/content-tools/cli.ts reviewed",
         "db:generate": "drizzle-kit generate",
         "db:migrate": "tsx --conditions=react-server scripts/db-migrate.ts",
         "account:set": "tsx --conditions=react-server scripts/account-set.ts",

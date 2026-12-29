@@ -3,11 +3,13 @@ import { join, resolve } from 'node:path';
 import { z } from 'zod';
 import {
     blueprintSchema,
+    lessonsLockSchema,
     questionSchema,
     sourcesLockSchema,
     sourcesSchema,
     structureSchema,
     type ContentFiles,
+    type LessonsLock,
     type Question,
 } from './schemas';
 import { validateContent, type ValidationError, type ValidationRule } from './validate';
@@ -19,7 +21,8 @@ export const contentDirectory = (): string => join(contentRoot(), 'dva-c03');
 // Relative paths (always with "/") of the files that make up the content, mapped to their text.
 export type ContentFileTexts = Readonly<Record<string, string>>;
 
-const CONTENT_FILE = /^(blueprint|structure|sources|sources\.lock)\.json$|^questions\/[^/]+\.json$|^lessons\/.+\.md$/;
+const CONTENT_FILE =
+    /^(blueprint|structure|sources|sources\.lock|lessons\.lock)\.json$|^questions\/[^/]+\.json$|^lessons\/.+\.md$/;
 
 // The content directory is data read at runtime, never bundled, so the bundler is told not to trace it
 // (otherwise it warns that the whole project is included in the server output).
@@ -147,6 +150,10 @@ export const parseContent = (files: ContentFileTexts): Parsed<ContentFiles> => {
         },
     };
 };
+
+// Read by the content tools only, so it is not part of the content the app loads and cannot stop it from starting.
+export const parseLessonsLock = (files: ContentFileTexts): Parsed<LessonsLock> =>
+    parseOptionalFile(files, 'lessons.lock.json', lessonsLockSchema, {});
 
 type ContentCheck =
     | { valid: true; content: ContentFiles }

@@ -84,7 +84,8 @@ Read from `.env.local` (or `.env`, or the environment); `.env.example` is the te
 | `pnpm db:migrate`                | Apply pending migrations to the database in `DATABASE_PATH`.                                          |
 | `pnpm account:set <email>`       | Create an account, or set a new password for it and end its sessions.                                 |
 | `pnpm content:validate`          | Check the content files against the rules in `STYLE.md`. Offline.                                     |
-| `pnpm content:check`             | List questions whose cited AWS documentation changed, by comparing with the lock file. Offline.       |
+| `pnpm content:check`             | List questions and lessons whose AWS source pages changed, by comparing with the lock files. Offline. |
+| `pnpm content:reviewed <lesson>` | Record lessons (`<topic>/<lesson>`, or `--all`) as reviewed against their current source pages.       |
 | `pnpm content:fetch`             | Download the cited AWS pages into `content/.cache` and update `sources.lock.json`. Needs the network. |
 | `pnpm content:hashes <sourceId>` | Print the anchors and hashes of a fetched source, for writing citations.                              |
 
@@ -166,6 +167,13 @@ To add or change questions:
 2. `pnpm content:hashes <sourceId>` prints the anchors and hashes to cite.
 3. Edit the files, then run `pnpm content:validate`. The app refuses to start while it fails.
 4. `pnpm content:check` lists questions whose cited documentation changed since they were written. Review those.
+
+`content:check` also covers lessons. A lesson's `## Sources` list is matched to `sources.json` (a `.html` link is the
+same page as the manifest's `.md`), and `lessons.lock.json` holds one fingerprint per listed page from the lesson's last
+review. Any change to a page flags the lesson, whether or not it touches what the lesson says. A lesson is also reported
+when its list changed, when it was never reviewed or lists nothing, and when a URL is not in the manifest or has not been
+fetched. After re-reading a reported lesson against its sources, run `pnpm content:reviewed <topic>/<lesson>`;
+`content:fetch` never writes `lessons.lock.json`.
 
 The Claude Code command `/content:derive-questions` drafts questions from the documentation by following these
 steps. The cache in `content/.cache` is never committed; only the section hashes in `sources.lock.json` are.

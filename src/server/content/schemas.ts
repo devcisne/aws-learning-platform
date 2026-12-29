@@ -46,6 +46,9 @@ const sourceLockEntrySchema = z.strictObject({
 
 export const sourcesLockSchema = z.record(z.string(), sourceLockEntrySchema);
 
+// What each lesson's source pages looked like when it was last reviewed: "<topic>/<lesson>" -> source id -> fingerprint.
+export const lessonsLockSchema = z.record(z.string(), z.record(z.string(), z.string()));
+
 const questionCitationSchema = z.strictObject({ sourceId: z.string(), anchor: z.string(), sha256: z.string() });
 
 // Option ids are permanent: attempts refer to them, so reordering or rewording an option must not change one.
@@ -102,6 +105,7 @@ export type Blueprint = z.infer<typeof blueprintSchema>;
 export type SourceEntry = z.infer<typeof sourcesSchema>[number];
 export type SourceLockEntry = z.infer<typeof sourceLockEntrySchema>;
 export type SourcesLock = z.infer<typeof sourcesLockSchema>;
+export type LessonsLock = z.infer<typeof lessonsLockSchema>;
 export type QuestionCitation = z.infer<typeof questionCitationSchema>;
 export type Question = z.infer<typeof questionSchema>;
 export type Structure = z.infer<typeof structureSchema>;

@@ -1,6 +1,7 @@
 import { findStaleQuestions } from '@/server/content/freshness';
-import { checkContent, parseContent, type ContentFileTexts } from '@/server/content/load-content';
-import type { ContentFiles, SourcesLock } from '@/server/content/schemas';
+import { findStaleLessons, reviewLessons, type StaleLesson } from '@/server/content/lesson-freshness';
+import { checkContent, parseContent, parseLessonsLock, type ContentFileTexts } from '@/server/content/load-content';
+import type { ContentFiles, LessonsLock, SourcesLock } from '@/server/content/schemas';
 import type { ValidationError } from '@/server/content/validate';
 import { fetchSources } from './fetch-sources';
 import { hashSection, sectionize } from './sections';
@@ -21,6 +22,7 @@ export type ToolEnvironment = {
         write: (sourceId: string, text: string) => void;
     };
     writeLock: (lock: SourcesLock) => void;
+    writeLessonsLock: (lock: LessonsLock) => void;
 };
 
 // The exit code of the process.
@@ -30,6 +32,10 @@ const printErrors = (errors: ValidationError[]): void => {
     for (const error of errors) console.log(`${error.subject}\t${error.rule}\t${error.detail}`);
 };
 
+const printStaleLesson = (stale: StaleLesson): void => {
+    console.log(`${stale.lessonId}\t${'subject' in stale ? stale.subject : '-'}\t(${stale.reason})`);
+};
+
 export const createCommands = (environment: ToolEnvironment): Record<string, Command> => {
     // Fetch and check only need well-formed files, not valid questions, so they can repair a broken bank.
     const parseOrReport = (): ContentFiles | null => {
@@ -37,6 +43,13 @@ export const createCommands = (environment: ToolEnvironment): Record<string, Com
         if (parsed.ok) return parsed.value;
         printErrors(parsed.errors);
         console.log(`${parsed.errors.length} problem(s) in the content files`);
+        return null;
+    };
+
+    const parseReviewsOrReport = (): LessonsLock | null => {
+        const parsed = parseLessonsLock(environment.readFiles());
+        if (parsed.ok) return parsed.value;
+        printErrors(parsed.errors);
         return null;
     };
 
@@ -99,10 +112,12 @@ export const createCommands = (environment: ToolEnvironment): Record<string, Com
             return 1;
         },
 
-        // Lists questions whose cited documentation sections changed since they were written.
+        // Lists questions whose cited documentation sections changed since they were written, and lessons whose
+        // source pages changed since they were reviewed.
         check: () => {
             const content = parseOrReport();
-            if (!content) return 1;
+            const reviews = parseReviewsOrReport();
+            if (!content || !reviews) return 1;
 
             const stale = findStaleQuestions(content.questions, content.lock);
             for (const citation of stale) {
@@ -114,7 +129,48 @@ export const createCommands = (environment: ToolEnvironment): Record<string, Com
                     ? `${staleKeys} of ${content.questions.length} questions need review`
                     : `All ${content.questions.length} questions match current sources`,
             );
-            return stale.length ? 1 : 0;
+
+            const staleLessons = findStaleLessons({ ...content, reviews });
+            staleLessons.forEach(printStaleLesson);
+            const lessonCount = Object.keys(content.lessonBodies).length;
+            const staleLessonCount = new Set(staleLessons.map((lesson) => lesson.lessonId)).size;
+            console.log(
+                staleLessonCount
+                    ? `${staleLessonCount} of ${lessonCount} lessons need review`
+                    : `All ${lessonCount} lessons match their reviewed sources`,
+            );
+            return stale.length || staleLessons.length ? 1 : 0;
+        },
+
+        // Record that lessons were read against the cached pages as they are now.
+        reviewed: (args) => {
+            if (args.length === 0) {
+                console.error('Usage: content:reviewed <topic/lesson>... | --all');
+                return 1;
+            }
+            const content = parseOrReport();
+            const reviews = parseReviewsOrReport();
+            if (!content || !reviews) return 1;
+
+            const all = args.includes('--all');
+            const unknown = args.filter((arg) => arg !== '--all' && !Object.hasOwn(content.lessonBodies, arg));
+            if (unknown.length > 0) {
+                console.error(`No such lesson: ${unknown.join(', ')}. Nothing recorded.`);
+                return 1;
+            }
+
+            const lessonIds = all ? Object.keys(content.lessonBodies) : args;
+            const recorded = reviewLessons(lessonIds, content);
+            // With --all the file is rebuilt, which drops lessons that no longer exist.
+            const updated = all ? recorded : { ...reviews, ...recorded };
+            environment.writeLessonsLock(updated);
+
+            // Whatever the check would still say about these lessons could not be recorded.
+            findStaleLessons({ ...content, reviews: updated })
+                .filter((lesson) => lessonIds.includes(lesson.lessonId))
+                .forEach(printStaleLesson);
+            console.log(`Recorded ${lessonIds.length} lesson(s) as reviewed`);
+            return 0;
         },
     };
 };
