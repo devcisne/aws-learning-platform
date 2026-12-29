@@ -5,7 +5,15 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-    globalIgnores(['.next/**', 'out/**', 'build/**', 'coverage/**', 'next-env.d.ts']),
+    globalIgnores([
+        '.next/**',
+        'out/**',
+        'build/**',
+        'coverage/**',
+        'test-results/**',
+        'playwright-report/**',
+        'next-env.d.ts',
+    ]),
 
     // Brings next, react, react-hooks, import and jsx-a11y (a subset of its rules) in already.
     ...nextVitals,

@@ -79,6 +79,7 @@ Read from `.env.local` (or `.env`, or the environment); `.env.example` is the te
 | `pnpm test`                      | Run all tests once.                                                                                   |
 | `pnpm test:watch`                | Run tests again on every change.                                                                      |
 | `pnpm test:cov`                  | Run tests with a coverage report.                                                                     |
+| `pnpm test:e2e`                  | Browser tests of the main flows, on a production build and a temporary database.                      |
 | `pnpm db:generate`               | Create a migration in `drizzle/` from changes to `src/server/db/schema.ts`.                           |
 | `pnpm db:migrate`                | Apply pending migrations to the database in `DATABASE_PATH`.                                          |
 | `pnpm account:set <email>`       | Create an account, or set a new password for it and end its sessions.                                 |
@@ -86,6 +87,21 @@ Read from `.env.local` (or `.env`, or the environment); `.env.example` is the te
 | `pnpm content:check`             | List questions whose cited AWS documentation changed, by comparing with the lock file. Offline.       |
 | `pnpm content:fetch`             | Download the cited AWS pages into `content/.cache` and update `sources.lock.json`. Needs the network. |
 | `pnpm content:hashes <sourceId>` | Print the anchors and hashes of a fetched source, for writing citations.                              |
+
+## Browser tests and CI
+
+`pnpm test:e2e` runs the Playwright tests in `e2e/`. Install their browser once first:
+
+```sh
+pnpm exec playwright install chromium
+```
+
+The tests build the app, serve it on port 3100 and use their own temporary database and test account, never
+`data/app.sqlite`. The build replaces `.next`, so restart a locally running app afterwards. They are not part of
+`pnpm check`, which stays fast and needs no browser.
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `pnpm check` and the browser tests on
+every push and on pull requests. It reports the result but does not block merges.
 
 ## Architecture
 
