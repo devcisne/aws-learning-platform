@@ -12,4 +12,4 @@
 
 - [x] 2.1 `.github/workflows/ci.yml` as in design.md. Verify: review of permissions and pinned SHAs
 - [x] 2.2 README and `openspec/config.yaml` roadmap. Verify: `pnpm check`, `openspec validate --all --strict`
-- [ ] 2.3 Push a branch, after the owner's approval. Verify: the Actions run is green (`gh run watch`)
+- [x] 2.3 Push a branch, after the owner's approval. Verify: the Actions run is green (`gh run watch`)
