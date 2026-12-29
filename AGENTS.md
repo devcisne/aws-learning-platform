@@ -29,7 +29,7 @@ Ask Diego before: committing, merging to `main`, pushing, deploying, spending mo
 
 - `pnpm check`: the gate (format check, lint, type check, tests, build)
 - `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`
-- `pnpm content:validate`, `content:check`, `content:fetch`, `content:hashes`
+- `pnpm content:validate`, `content:check`, `content:fetch`, `content:hashes`, `content:reviewed`
 - `pnpm db:migrate`, `pnpm db:generate`, `pnpm account:set <email>`
 - `openspec validate --all --strict`
 
